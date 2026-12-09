@@ -62,6 +62,147 @@ document.addEventListener('DOMContentLoaded', () => {
     return cat;
   }
 
+  // ---------------------------------------------------------------------
+  // WEAK AREAS FOCUS MODE TAXONOMY (23 OCTOBER 2026 EXAM DIAGNOSTIC)
+  // ---------------------------------------------------------------------
+  const PCIP_PASS_MARK = 75;
+
+  const PRIORITY_P1_CATEGORIES = [
+    'PCI DSS Foundations & Roles',
+    'PCI DSS Scoping & Network Segmentation',
+    'Scope & Segmentation',
+    'Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)'
+  ];
+
+  const PRIORITY_P2_CATEGORIES = [
+    'SAQs & Assessment Validation',
+    'Compensating Controls & v4.0 Customized Approach'
+  ];
+
+  const PRIORITY_P3_REQ_1_6_CATEGORIES = [
+    'Req 1 & 2: Network & Configurations',
+    'Req 1 & 2: Network Security & System Hardening',
+    'Req 3 & 4: Data Protection & Encryption',
+    'Req 5 & 6: Malware & Secure Systems',
+    'Req 5 & 6: Vulnerability & Secure Systems'
+  ];
+
+  const PRIORITY_P3_REQ_7_12_CATEGORIES = [
+    'Req 7 & 8: Access Control & Authentication',
+    'Req 9 & 10: Physical & Logging',
+    'Req 11 & 12: Testing, Monitoring & Policy'
+  ];
+
+  const PRIORITY_P3_CATEGORIES = [
+    ...PRIORITY_P3_REQ_1_6_CATEGORIES,
+    ...PRIORITY_P3_REQ_7_12_CATEGORIES
+  ];
+
+  const PRIORITY_P4_CATEGORIES = [
+    'Other PCI Standards (P2PE, PTS, SSF, PIN)'
+  ];
+
+  const PRIORITY_GROUP_DEFS = {
+    p1: {
+      id: 'p1',
+      presetValue: 'preset:p1',
+      order: 1,
+      tag: '[P1 Critical]',
+      shortTitle: 'Priority 1 — PCI DSS Overview',
+      diagnosticScore: '50% score | Critical',
+      diagnosticPct: 50,
+      severityLabel: 'Critical',
+      mappedSummary: 'Foundations & Roles · Scoping & Network Segmentation · Scope & Segmentation · CHD vs. SAD',
+      categories: PRIORITY_P1_CATEGORIES,
+      badgeClass: 'bg-rose-100 text-rose-800 border-rose-300'
+    },
+    p2: {
+      id: 'p2',
+      presetValue: 'preset:p2',
+      order: 2,
+      tag: '[P2 Critical]',
+      shortTitle: 'Priority 2 — SAQ Reporting',
+      diagnosticScore: '57% score | Critical',
+      diagnosticPct: 57,
+      severityLabel: 'Critical',
+      mappedSummary: 'SAQs & Assessment Validation · Compensating Controls & v4.0 Customized Approach',
+      categories: PRIORITY_P2_CATEGORIES,
+      badgeClass: 'bg-rose-100 text-rose-800 border-rose-300'
+    },
+    p3: {
+      id: 'p3',
+      presetValue: 'preset:p3',
+      order: 3,
+      tag: '[P3 High]',
+      shortTitle: 'Priority 3 — Requirements 1–12',
+      diagnosticScore: '60% score | High',
+      diagnosticPct: 60,
+      severityLabel: 'High',
+      mappedSummary: 'All Req 1 & 2, Req 3 & 4, Req 5 & 6, Req 7 & 8, Req 9 & 10, and Req 11 & 12 (+ Req 1–6 / 7–12 sub-filters)',
+      categories: PRIORITY_P3_CATEGORIES,
+      badgeClass: 'bg-amber-100 text-amber-900 border-amber-300'
+    },
+    p4: {
+      id: 'p4',
+      presetValue: 'preset:p4',
+      order: 4,
+      tag: '[P4 Maintain]',
+      shortTitle: 'Priority 4 — Quick Maintenance Review',
+      diagnosticScore: '80%+ score | Low',
+      diagnosticPct: 80,
+      severityLabel: 'Low',
+      mappedSummary: 'Other PCI Standards (P2PE, PTS, SSF, PIN)',
+      categories: PRIORITY_P4_CATEGORIES,
+      badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300'
+    }
+  };
+
+  function getCategoryPriorityMeta(cat) {
+    if (!cat) return PRIORITY_GROUP_DEFS.p3;
+    if (PRIORITY_P1_CATEGORIES.includes(cat)) return { ...PRIORITY_GROUP_DEFS.p1, subGroup: null };
+    if (PRIORITY_P2_CATEGORIES.includes(cat)) return { ...PRIORITY_GROUP_DEFS.p2, subGroup: null };
+    if (PRIORITY_P3_REQ_1_6_CATEGORIES.includes(cat)) return { ...PRIORITY_GROUP_DEFS.p3, subGroup: 'p3_1_6' };
+    if (PRIORITY_P3_REQ_7_12_CATEGORIES.includes(cat)) return { ...PRIORITY_GROUP_DEFS.p3, subGroup: 'p3_7_12' };
+    if (PRIORITY_P4_CATEGORIES.includes(cat)) return { ...PRIORITY_GROUP_DEFS.p4, subGroup: null };
+
+    // Resilient fallback matching for any custom/future category labels
+    if (cat.includes('Foundations') || cat.includes('Roles') || cat.includes('Scope') || cat.includes('Scoping') || cat.includes('Segmentation') || cat.includes('CHD') || cat.includes('SAD')) {
+      return { ...PRIORITY_GROUP_DEFS.p1, subGroup: null };
+    }
+    if (cat.includes('SAQ') || cat.includes('Compensating') || cat.includes('Customized')) {
+      return { ...PRIORITY_GROUP_DEFS.p2, subGroup: null };
+    }
+    if (cat.includes('Req 1 & 2') || cat.includes('Req 3 & 4') || cat.includes('Req 5 & 6')) {
+      return { ...PRIORITY_GROUP_DEFS.p3, subGroup: 'p3_1_6' };
+    }
+    if (cat.includes('Req 7 & 8') || cat.includes('Req 9 & 10') || cat.includes('Req 11 & 12')) {
+      return { ...PRIORITY_GROUP_DEFS.p3, subGroup: 'p3_7_12' };
+    }
+    if (cat.includes('Other') || cat.includes('P2PE') || cat.includes('PTS') || cat.includes('SSF')) {
+      return { ...PRIORITY_GROUP_DEFS.p4, subGroup: null };
+    }
+    return { ...PRIORITY_GROUP_DEFS.p3, subGroup: null };
+  }
+
+  function matchesPriorityFilterValue(cat, filterVal) {
+    if (!filterVal || filterVal === 'all') return true;
+    if (filterVal === 'preset:p1') return getCategoryPriorityMeta(cat).id === 'p1';
+    if (filterVal === 'preset:p2') return getCategoryPriorityMeta(cat).id === 'p2';
+    if (filterVal === 'preset:p3') return getCategoryPriorityMeta(cat).id === 'p3';
+    if (filterVal === 'preset:p3_1_6') return getCategoryPriorityMeta(cat).subGroup === 'p3_1_6';
+    if (filterVal === 'preset:p3_7_12') return getCategoryPriorityMeta(cat).subGroup === 'p3_7_12';
+    if (filterVal === 'preset:p4') return getCategoryPriorityMeta(cat).id === 'p4';
+    return (cat === filterVal) || (getCanonicalDomain(cat) === filterVal);
+  }
+
+  function getCategoryNaturalSortKey(cat) {
+    const reqMatch = cat && cat.match(/^Req\s+(\d+)/i);
+    if (reqMatch) {
+      return String(parseInt(reqMatch[1], 10)).padStart(3, '0') + '_' + cat;
+    }
+    return '500_' + (cat || '');
+  }
+
   // State
   let allQuestions = getQuestions();
   let currentTab = 'practice';
@@ -74,6 +215,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let practiceIndex = 0;
   let practiceFilteredList = [];
   let justSubmittedQid = null; // Tracks if a question was just submitted on screen to view its reasoning
+  let weightedDrillSession = null; // Active 25-Q Smart Weighted Weak-Area Mix session
+  let focusPlanCollapsed = (localStorage.getItem('pcip_focus_plan_collapsed') === 'true');
   let userAnswers = JSON.parse(localStorage.getItem('pcip_practice_answers') || '{}');
   let userSubmitted = JSON.parse(localStorage.getItem('pcip_practice_submitted') || '{}');
 
@@ -108,6 +251,42 @@ document.addEventListener('DOMContentLoaded', () => {
   incorrectQids.forEach(id => everIncorrectQids.add(Number(id)));
   localStorage.setItem('pcip_ever_incorrect', JSON.stringify([...everIncorrectQids]));
 
+  // Live Accuracy Helper for any Priority Preset or Category against the 75% PCIP Pass Mark
+  function computePoolAccuracyStats(predicateFn) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const pool = allQuestions.filter(predicateFn);
+    const total = pool.length;
+    let answered = 0;
+    let wrong = 0;
+    let everMissed = 0;
+    pool.forEach(q => {
+      if (completedQids.has(q.id)) {
+        answered++;
+        if (incorrectQids.has(q.id)) wrong++;
+      }
+      if (everIncorrectQids.has(q.id)) everMissed++;
+    });
+    const correct = Math.max(0, answered - wrong);
+    const unanswered = Math.max(0, total - answered);
+    const accPct = answered > 0 ? Math.round((correct / answered) * 100) : null;
+    const passDelta = accPct !== null ? (accPct - PCIP_PASS_MARK) : null;
+    const meetsPass = accPct !== null && accPct >= PCIP_PASS_MARK;
+    return { total, answered, correct, wrong, unanswered, everMissed, accPct, passDelta, meetsPass };
+  }
+
+  function getPriorityLiveStats(filterVal) {
+    return computePoolAccuracyStats(q => matchesPriorityFilterValue(q.category, filterVal));
+  }
+
+  function formatDropdownPassComparison(stats) {
+    if (stats.answered === 0) {
+      return `Live: --% (0 ans vs ${PCIP_PASS_MARK}% pass)`;
+    }
+    const sign = stats.passDelta >= 0 ? `+${stats.passDelta}%` : `${stats.passDelta}%`;
+    const statusMark = stats.meetsPass ? '✓' : '⚠';
+    return `Live: ${stats.accPct}% (${stats.correct}/${stats.answered} · ${statusMark} ${sign} vs ${PCIP_PASS_MARK}% pass)`;
+  }
+
   // Exam Simulator State
   let examActive = false;
   let examQuestions = [];
@@ -136,29 +315,356 @@ document.addEventListener('DOMContentLoaded', () => {
   const viewCheatsheet = document.getElementById('view-cheatsheet');
   const viewReview = document.getElementById('view-review');
   const viewTelltales = document.getElementById('view-telltales');
+  const priorityFocusPlanSection = document.getElementById('priority-focus-plan-section');
 
-  // Populate Filter Categories with live outstanding counts
+  // Populate Filter Categories grouped & badged with Priority Tags and Live Accuracy vs 75% PCIP Pass Mark
   const categoryFilterSelect = document.getElementById('category-filter');
   function populateCategories() {
     if (!categoryFilterSelect) return;
-    const currentVal = categoryFilterSelect.value || practiceFilter || 'all';
-    const cats = Array.from(new Set(allQuestions.map(q => q.category))).sort();
-    const totalOutstanding = allQuestions.filter(q => !completedQids.has(q.id)).length;
-    
-    categoryFilterSelect.innerHTML = `<option value="all">All Domains & Categories (${totalOutstanding} outstanding)</option>`;
-    cats.forEach(cat => {
-      const catOutstanding = allQuestions.filter(q => q.category === cat && !completedQids.has(q.id)).length;
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const currentVal = practiceFilter || categoryFilterSelect.value || 'all';
+    const allCats = Array.from(new Set(allQuestions.map(q => q.category)));
+    const overallStats = computePoolAccuracyStats(() => true);
+
+    const p1Stats = getPriorityLiveStats('preset:p1');
+    const p2Stats = getPriorityLiveStats('preset:p2');
+    const p3Stats = getPriorityLiveStats('preset:p3');
+    const p3Req16Stats = getPriorityLiveStats('preset:p3_1_6');
+    const p3Req712Stats = getPriorityLiveStats('preset:p3_7_12');
+    const p4Stats = getPriorityLiveStats('preset:p4');
+
+    categoryFilterSelect.innerHTML = '';
+
+    // 1. All Domains Option
+    const allOpt = document.createElement('option');
+    allOpt.value = 'all';
+    allOpt.textContent = `All Domains & Categories (${overallStats.unanswered} left${overallStats.accPct !== null ? ' · Live: ' + overallStats.accPct + '% vs 75%' : ''})`;
+    categoryFilterSelect.appendChild(allOpt);
+
+    // 2. Quick Priority Group Presets Optgroup (with live accuracy vs 75% pass mark)
+    const presetGroup = document.createElement('optgroup');
+    presetGroup.label = `🎯 Priority Focus Group Filters (Target: ${PCIP_PASS_MARK}% PCIP Pass Mark)`;
+
+    const presetOptions = [
+      {
+        value: 'preset:p1',
+        text: `[P1 Critical] All PCI DSS Overview (50% Diag) — ${formatDropdownPassComparison(p1Stats)} · ${p1Stats.unanswered} left`
+      },
+      {
+        value: 'preset:p2',
+        text: `[P2 Critical] All SAQ Reporting (57% Diag) — ${formatDropdownPassComparison(p2Stats)} · ${p2Stats.unanswered} left`
+      },
+      {
+        value: 'preset:p3',
+        text: `[P3 High] All Requirements 1–12 (60% Diag) — ${formatDropdownPassComparison(p3Stats)} · ${p3Stats.unanswered} left`
+      },
+      {
+        value: 'preset:p3_1_6',
+        text: `[P3 High] Sub-Filter: Requirements 1–6 — ${formatDropdownPassComparison(p3Req16Stats)} · ${p3Req16Stats.unanswered} left`
+      },
+      {
+        value: 'preset:p3_7_12',
+        text: `[P3 High] Sub-Filter: Requirements 7–12 — ${formatDropdownPassComparison(p3Req712Stats)} · ${p3Req712Stats.unanswered} left`
+      },
+      {
+        value: 'preset:p4',
+        text: `[P4 Maintain] Quick Maintenance Review (80%+ Diag) — ${formatDropdownPassComparison(p4Stats)} · ${p4Stats.unanswered} left`
+      }
+    ];
+
+    presetOptions.forEach(po => {
       const opt = document.createElement('option');
-      opt.value = cat;
-      opt.textContent = `${cat} (${catOutstanding} outstanding)`;
-      categoryFilterSelect.appendChild(opt);
+      opt.value = po.value;
+      opt.textContent = po.text;
+      presetGroup.appendChild(opt);
+    });
+    categoryFilterSelect.appendChild(presetGroup);
+
+    // 3. Individual Categories Grouped & Badged by Priority Tier (P1 -> P2 -> P3 -> P4)
+    const groupConfigs = [
+      {
+        id: 'p1',
+        tag: '[P1 Critical]',
+        label: `🔴 [P1 Critical] PCI DSS Overview (50% Diag) — ${formatDropdownPassComparison(p1Stats)}`
+      },
+      {
+        id: 'p2',
+        tag: '[P2 Critical]',
+        label: `🔴 [P2 Critical] SAQ Reporting (57% Diag) — ${formatDropdownPassComparison(p2Stats)}`
+      },
+      {
+        id: 'p3',
+        tag: '[P3 High]',
+        label: `🟠 [P3 High] Requirements 1–12 (60% Diag) — ${formatDropdownPassComparison(p3Stats)}`
+      },
+      {
+        id: 'p4',
+        tag: '[P4 Maintain]',
+        label: `🟢 [P4 Maintain] Quick Maintenance Review (80%+ Diag) — ${formatDropdownPassComparison(p4Stats)}`
+      }
+    ];
+
+    groupConfigs.forEach(gc => {
+      const matchingCats = allCats
+        .filter(c => getCategoryPriorityMeta(c).id === gc.id)
+        .sort((a, b) => getCategoryNaturalSortKey(a).localeCompare(getCategoryNaturalSortKey(b)));
+      if (!matchingCats.length) return;
+
+      const optGroup = document.createElement('optgroup');
+      optGroup.label = gc.label;
+      matchingCats.forEach(cat => {
+        const cStats = computePoolAccuracyStats(q => q.category === cat);
+        const liveStr = cStats.accPct !== null
+          ? ` · Live: ${cStats.accPct}%/${PCIP_PASS_MARK}%`
+          : '';
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = `${gc.tag} ${cat} (${cStats.unanswered} left${liveStr})`;
+        optGroup.appendChild(opt);
+      });
+      categoryFilterSelect.appendChild(optGroup);
     });
 
     if (currentVal && Array.from(categoryFilterSelect.options).some(o => o.value === currentVal)) {
       categoryFilterSelect.value = currentVal;
+    } else {
+      categoryFilterSelect.value = 'all';
     }
   }
+
+  // Render Prominent "Priority Focus Plan" Banner & Quick-Launch Cards
+  function renderPriorityFocusPlan() {
+    const gridEl = document.getElementById('priority-focus-cards-grid');
+    const toggleBtn = document.getElementById('toggle-focus-plan-btn');
+    const subtitleEl = document.getElementById('focus-plan-subtitle');
+    const collapsedSummaryEl = document.getElementById('focus-plan-collapsed-summary');
+    const weightedBtn = document.getElementById('start-weighted-drill-btn');
+    if (!gridEl) return;
+
+    const p1Stats = getPriorityLiveStats('preset:p1');
+    const p2Stats = getPriorityLiveStats('preset:p2');
+    const p3Stats = getPriorityLiveStats('preset:p3');
+    const p3Req16Stats = getPriorityLiveStats('preset:p3_1_6');
+    const p3Req712Stats = getPriorityLiveStats('preset:p3_7_12');
+    const p4Stats = getPriorityLiveStats('preset:p4');
+
+    if (weightedBtn) {
+      const isWeightedActive = !!(weightedDrillSession && weightedDrillSession.active);
+      weightedBtn.className = isWeightedActive
+        ? 'px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-emerald-500 to-teal-600 text-white ring-2 ring-white shadow-lg transition-all cursor-pointer flex flex-col items-start text-left'
+        : 'px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-rose-500 via-rose-600 to-amber-500 hover:from-rose-600 hover:via-rose-700 hover:to-amber-600 text-white shadow-lg shadow-rose-900/40 border border-white/15 transition-all cursor-pointer flex flex-col items-start text-left';
+    }
+
+    if (focusPlanCollapsed) {
+      gridEl.classList.add('hidden');
+      if (subtitleEl) subtitleEl.classList.add('hidden');
+      if (toggleBtn) toggleBtn.textContent = 'Expand Plan ▼';
+      if (collapsedSummaryEl) {
+        collapsedSummaryEl.classList.remove('hidden');
+        const fmtShort = (lbl, st) => `${lbl}: ${st.accPct !== null ? st.accPct + '%' : '--%'}`;
+        collapsedSummaryEl.textContent = `(${fmtShort('P1', p1Stats)} · ${fmtShort('P2', p2Stats)} · ${fmtShort('P3', p3Stats)} · ${fmtShort('P4', p4Stats)} vs 75% Pass)`;
+      }
+      return;
+    }
+
+    gridEl.classList.remove('hidden');
+    if (subtitleEl) subtitleEl.classList.remove('hidden');
+    if (collapsedSummaryEl) collapsedSummaryEl.classList.add('hidden');
+    if (toggleBtn) toggleBtn.textContent = 'Collapse ▲';
+
+    function buildLiveMeterHtml(stats) {
+      const hasAns = stats.answered > 0;
+      const barWidth = hasAns ? Math.min(100, Math.max(4, stats.accPct)) : 0;
+      const barColor = !hasAns
+        ? 'bg-slate-600'
+        : (stats.meetsPass ? 'bg-emerald-400' : (stats.accPct >= 60 ? 'bg-amber-400' : 'bg-rose-400'));
+      const liveTextClass = !hasAns
+        ? 'text-slate-300'
+        : (stats.meetsPass ? 'text-emerald-300' : 'text-rose-300');
+      const deltaBadge = !hasAns
+        ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-slate-300">Target ${PCIP_PASS_MARK}%</span>`
+        : (stats.meetsPass
+          ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 border border-emerald-400/30">✓ +${stats.passDelta}% vs 75%</span>`
+          : `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-200 border border-rose-400/30">${stats.passDelta}% vs 75%</span>`);
+
+      return `
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between gap-1 text-[11px]">
+            <span class="font-bold ${liveTextClass}">
+              Live: ${hasAns ? `${stats.accPct}% (${stats.correct}/${stats.answered})` : '--% (0 ans)'}
+            </span>
+            ${deltaBadge}
+          </div>
+          <div class="relative w-full h-2 bg-slate-800/90 rounded-full overflow-hidden border border-white/10" title="Live Accuracy vs ${PCIP_PASS_MARK}% PCIP Pass Mark">
+            <div class="${barColor} h-full rounded-full transition-all duration-300" style="width: ${barWidth}%"></div>
+            <div class="absolute top-0 bottom-0 w-0.5 bg-white/80" style="left: ${PCIP_PASS_MARK}%" title="75% PCIP Pass Mark"></div>
+          </div>
+          <div class="flex items-center justify-between text-[10px] text-slate-300/90">
+            <span><strong>${stats.unanswered}</strong> left of ${stats.total} Qs</span>
+            ${stats.wrong > 0
+              ? `<span class="text-rose-300 font-bold">${stats.wrong} missed</span>`
+              : `<span class="text-slate-400">75% pass line</span>`}
+          </div>
+        </div>
+      `;
+    }
+
+    const isWeighted = !!(weightedDrillSession && weightedDrillSession.active);
+    const activePreset = (!isWeighted && currentTab === 'practice') ? practiceFilter : '';
+
+    const p1Active = activePreset === 'preset:p1';
+    const p2Active = activePreset === 'preset:p2';
+    const p3AllActive = activePreset === 'preset:p3';
+    const p3Sub16Active = activePreset === 'preset:p3_1_6';
+    const p3Sub712Active = activePreset === 'preset:p3_7_12';
+    const p3AnyActive = p3AllActive || p3Sub16Active || p3Sub712Active;
+    const p4Active = activePreset === 'preset:p4';
+
+    gridEl.innerHTML = `
+      <!-- Card 1: Priority 1 (PCI DSS Overview - 50% Critical) -->
+      <div class="rounded-2xl p-4 bg-white/10 backdrop-blur-xs border ${p1Active ? 'border-rose-400 ring-2 ring-rose-400/70 bg-white/15' : 'border-white/15 hover:border-rose-400/50'} transition-all flex flex-col justify-between gap-3">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-rose-500/30 text-rose-200 border border-rose-400/40">
+              [P1 Critical]
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-950/80 text-rose-200 border border-rose-500/40">
+              50% Diag · Critical
+            </span>
+          </div>
+          <div>
+            <h3 class="text-sm font-black text-white leading-snug">Priority 1 — PCI DSS Overview</h3>
+            <p class="text-[11px] text-slate-300 leading-snug mt-1">
+              Foundations &amp; Roles · PCI DSS Scoping &amp; Network Segmentation · Scope &amp; Segmentation · CHD vs. SAD
+            </p>
+          </div>
+          ${buildLiveMeterHtml(p1Stats)}
+        </div>
+        <div class="flex items-center gap-1.5 pt-1">
+          <button type="button" onclick="activatePriorityPreset('p1')" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold ${p1Active ? 'bg-rose-500 text-white shadow-md' : 'bg-rose-600/90 hover:bg-rose-500 text-white'} transition-all cursor-pointer">
+            ${p1Active ? '✓ Active P1 Session' : `Study P1 (${p1Stats.unanswered || p1Stats.total} Qs)`}
+          </button>
+          ${p1Stats.wrong > 0 ? `
+            <button type="button" onclick="activatePriorityPreset('p1', 'incorrect')" class="py-2 px-2.5 rounded-xl text-[11px] font-bold bg-white/10 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 transition-all cursor-pointer" title="Drill ${p1Stats.wrong} missed Priority 1 questions">
+              ${p1Stats.wrong} Missed
+            </button>
+          ` : ''}
+        </div>
+      </div>
+
+      <!-- Card 2: Priority 2 (SAQ Reporting - 57% Critical) -->
+      <div class="rounded-2xl p-4 bg-white/10 backdrop-blur-xs border ${p2Active ? 'border-rose-400 ring-2 ring-rose-400/70 bg-white/15' : 'border-white/15 hover:border-rose-400/50'} transition-all flex flex-col justify-between gap-3">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-rose-500/30 text-rose-200 border border-rose-400/40">
+              [P2 Critical]
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-950/80 text-rose-200 border border-rose-500/40">
+              57% Diag · Critical
+            </span>
+          </div>
+          <div>
+            <h3 class="text-sm font-black text-white leading-snug">Priority 2 — SAQ Reporting</h3>
+            <p class="text-[11px] text-slate-300 leading-snug mt-1">
+              SAQs &amp; Assessment Validation · Compensating Controls &amp; v4.0 Customized Approach
+            </p>
+          </div>
+          ${buildLiveMeterHtml(p2Stats)}
+        </div>
+        <div class="flex items-center gap-1.5 pt-1">
+          <button type="button" onclick="activatePriorityPreset('p2')" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold ${p2Active ? 'bg-rose-500 text-white shadow-md' : 'bg-rose-600/90 hover:bg-rose-500 text-white'} transition-all cursor-pointer">
+            ${p2Active ? '✓ Active P2 Session' : `Study P2 (${p2Stats.unanswered || p2Stats.total} Qs)`}
+          </button>
+          ${p2Stats.wrong > 0 ? `
+            <button type="button" onclick="activatePriorityPreset('p2', 'incorrect')" class="py-2 px-2.5 rounded-xl text-[11px] font-bold bg-white/10 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 transition-all cursor-pointer" title="Drill ${p2Stats.wrong} missed Priority 2 questions">
+              ${p2Stats.wrong} Missed
+            </button>
+          ` : ''}
+        </div>
+      </div>
+
+      <!-- Card 3: Priority 3 (Requirements 1-12 - 60% High + Sub-filters Req 1-6 & Req 7-12) -->
+      <div class="rounded-2xl p-4 bg-white/10 backdrop-blur-xs border ${p3AnyActive ? 'border-amber-400 ring-2 ring-amber-400/70 bg-white/15' : 'border-white/15 hover:border-amber-400/50'} transition-all flex flex-col justify-between gap-3">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-amber-500/30 text-amber-200 border border-amber-400/40">
+              [P3 High]
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-950/80 text-amber-200 border border-amber-500/40">
+              60% Diag · High
+            </span>
+          </div>
+          <div>
+            <h3 class="text-sm font-black text-white leading-snug">Priority 3 — Requirements 1–12</h3>
+            <p class="text-[11px] text-slate-300 leading-snug mt-1">
+              All Req 1&amp;2, 3&amp;4, 5&amp;6, 7&amp;8, 9&amp;10, 11&amp;12 categories + sub-filters
+            </p>
+          </div>
+          ${buildLiveMeterHtml(p3Stats)}
+        </div>
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="activatePriorityPreset('p3')" class="flex-1 py-1.5 px-2.5 rounded-xl text-xs font-extrabold ${p3AllActive ? 'bg-amber-400 text-slate-950 shadow-md' : 'bg-amber-500 hover:bg-amber-400 text-slate-950'} transition-all cursor-pointer">
+              ${p3AllActive ? '✓ All Req 1–12' : `All Req 1–12 (${p3Stats.unanswered || p3Stats.total})`}
+            </button>
+            ${p3Stats.wrong > 0 ? `
+              <button type="button" onclick="activatePriorityPreset('p3', 'incorrect')" class="py-1.5 px-2 rounded-xl text-[11px] font-bold bg-white/10 hover:bg-amber-500/30 text-amber-200 border border-amber-400/30 transition-all cursor-pointer" title="Drill ${p3Stats.wrong} missed Priority 3 questions">
+                ${p3Stats.wrong} Missed
+              </button>
+            ` : ''}
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="activatePriorityPreset('p3_1_6')" class="py-1 px-2 rounded-lg text-[11px] font-bold ${p3Sub16Active ? 'bg-amber-300 text-slate-950 ring-1 ring-white' : 'bg-white/10 hover:bg-white/20 text-amber-100 border border-white/15'} transition-all cursor-pointer" title="Sub-filter: Req 1 & 2, Req 3 & 4, Req 5 & 6">
+              ${p3Sub16Active ? '✓ ' : ''}Req 1–6 (${p3Req16Stats.unanswered || p3Req16Stats.total})
+            </button>
+            <button type="button" onclick="activatePriorityPreset('p3_7_12')" class="py-1 px-2 rounded-lg text-[11px] font-bold ${p3Sub712Active ? 'bg-amber-300 text-slate-950 ring-1 ring-white' : 'bg-white/10 hover:bg-white/20 text-amber-100 border border-white/15'} transition-all cursor-pointer" title="Sub-filter: Req 7 & 8, Req 9 & 10, Req 11 & 12">
+              ${p3Sub712Active ? '✓ ' : ''}Req 7–12 (${p3Req712Stats.unanswered || p3Req712Stats.total})
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Priority 4 (Quick Maintenance Review - 80%+ Low) -->
+      <div class="rounded-2xl p-4 bg-white/10 backdrop-blur-xs border ${p4Active ? 'border-emerald-400 ring-2 ring-emerald-400/70 bg-white/15' : 'border-white/15 hover:border-emerald-400/50'} transition-all flex flex-col justify-between gap-3">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-emerald-500/30 text-emerald-200 border border-emerald-400/40">
+              [P4 Maintain]
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-950/80 text-emerald-200 border border-emerald-500/40">
+              80%+ Diag · Low
+            </span>
+          </div>
+          <div>
+            <h3 class="text-sm font-black text-white leading-snug">Priority 4 — Quick Maintenance</h3>
+            <p class="text-[11px] text-slate-300 leading-snug mt-1">
+              Other PCI Standards (P2PE, PTS, SSF, PIN) — keep sharp without over-investing
+            </p>
+          </div>
+          ${buildLiveMeterHtml(p4Stats)}
+        </div>
+        <div class="flex items-center gap-1.5 pt-1">
+          <button type="button" onclick="activatePriorityPreset('p4')" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold ${p4Active ? 'bg-emerald-500 text-slate-950 shadow-md' : 'bg-emerald-500/90 hover:bg-emerald-400 text-slate-950'} transition-all cursor-pointer">
+            ${p4Active ? '✓ Active P4 Session' : `Review P4 (${p4Stats.unanswered || p4Stats.total} Qs)`}
+          </button>
+          ${p4Stats.wrong > 0 ? `
+            <button type="button" onclick="activatePriorityPreset('p4', 'incorrect')" class="py-2 px-2.5 rounded-xl text-[11px] font-bold bg-white/10 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 transition-all cursor-pointer" title="Drill ${p4Stats.wrong} missed Priority 4 questions">
+              ${p4Stats.wrong} Missed
+            </button>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  window.togglePriorityFocusPlan = function() {
+    focusPlanCollapsed = !focusPlanCollapsed;
+    localStorage.setItem('pcip_focus_plan_collapsed', focusPlanCollapsed ? 'true' : 'false');
+    renderPriorityFocusPlan();
+  };
+
   populateCategories();
+  renderPriorityFocusPlan();
 
   // Tab Navigation Handling
   function switchTab(tab) {
@@ -177,6 +683,16 @@ document.addEventListener('DOMContentLoaded', () => {
       stopAudioNarration();
     }
 
+    // Show Priority Focus Plan prominently on Practice & Weak Areas views; hide during Exam Simulator & Reference tabs
+    if (priorityFocusPlanSection) {
+      if (tab === 'practice' || tab === 'review') {
+        priorityFocusPlanSection.classList.remove('hidden');
+        renderPriorityFocusPlan();
+      } else {
+        priorityFocusPlanSection.classList.add('hidden');
+      }
+    }
+
     if (tab === 'practice') {
       justSubmittedQid = null;
       if (tabPracticeBtn) {
@@ -185,7 +701,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (viewPractice) viewPractice.classList.remove('hidden');
       updatePracticeList();
-      if (practiceShuffle && practiceFilteredList.length > 0) {
+      if (!weightedDrillSession && practiceShuffle && practiceFilteredList.length > 0) {
         practiceIndex = Math.floor(Math.random() * practiceFilteredList.length);
       }
       renderPracticeQuestion();
@@ -281,16 +797,410 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     }
-    // Update category dropdown with live outstanding counts
+    // Refresh Domain Dropdown live accuracy & priority badges, Priority Focus Plan cards, and Active Session Banner
     populateCategories();
+    renderPriorityFocusPlan();
+    renderActiveFocusSessionBanner();
   }
+
+  // ---------------------------------------------------------------------
+  // WEIGHTED "SMART WEAK-AREA MIX" (25 Qs: ~40% P1, ~35% P2, ~25% P3)
+  // & ONE-CLICK PRIORITY FOCUS PRESETS
+  // ---------------------------------------------------------------------
+  function shuffleArrayCopy(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function pickPrioritizedWeakQuestions(pool, quota, usedIds, originMap) {
+    if (quota <= 0) return [];
+    const available = pool.filter(q => !usedIds.has(q.id));
+
+    // Prioritise unanswered and previously missed questions ahead of already-mastered questions:
+    // Tier 1: Currently missed (active unresolved errors)
+    // Tier 2: Unanswered (fresh unattempted items)
+    // Tier 3: Remediated (historically missed, later answered correct)
+    // Tier 4: Mastered (answered correct, never missed — fallback only if Tiers 1-3 exhausted)
+    const tierMissed = [];
+    const tierUnanswered = [];
+    const tierRemediated = [];
+    const tierMastered = [];
+
+    available.forEach(q => {
+      if (incorrectQids.has(q.id)) {
+        tierMissed.push(q);
+      } else if (!completedQids.has(q.id)) {
+        tierUnanswered.push(q);
+      } else if (everIncorrectQids.has(q.id)) {
+        tierRemediated.push(q);
+      } else {
+        tierMastered.push(q);
+      }
+    });
+
+    const ordered = [
+      ...shuffleArrayCopy(tierMissed),
+      ...shuffleArrayCopy(tierUnanswered),
+      ...shuffleArrayCopy(tierRemediated),
+      ...shuffleArrayCopy(tierMastered)
+    ];
+
+    const picked = [];
+    for (const q of ordered) {
+      if (picked.length >= quota) break;
+      if (!usedIds.has(q.id)) {
+        usedIds.add(q.id);
+        picked.push(q);
+        if (originMap) {
+          if (incorrectQids.has(q.id)) {
+            originMap[q.id] = 'missed';
+          } else if (!completedQids.has(q.id)) {
+            originMap[q.id] = 'unanswered';
+          } else if (everIncorrectQids.has(q.id)) {
+            originMap[q.id] = 'remediated';
+          } else {
+            originMap[q.id] = 'review';
+          }
+        }
+      }
+    }
+    return picked;
+  }
+
+  function buildWeightedWeakAreaDrill(targetCount = 25) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const p1Quota = Math.round(targetCount * 0.40); // 10 of 25 (40%)
+    const p2Quota = Math.round(targetCount * 0.35); // 9 of 25 (36%, ~35%)
+    const p3Quota = Math.max(1, targetCount - p1Quota - p2Quota); // 6 of 25 (24%, ~25%)
+
+    const usedIds = new Set();
+    const originMap = {};
+
+    const p1Pool = allQuestions.filter(q => getCategoryPriorityMeta(q.category).id === 'p1');
+    const p2Pool = allQuestions.filter(q => getCategoryPriorityMeta(q.category).id === 'p2');
+    const p3Pool = allQuestions.filter(q => getCategoryPriorityMeta(q.category).id === 'p3');
+
+    const p1Picked = pickPrioritizedWeakQuestions(p1Pool, p1Quota, usedIds, originMap);
+    const p2Picked = pickPrioritizedWeakQuestions(p2Pool, p2Quota, usedIds, originMap);
+
+    // Stratify P3 across the 6 Requirement pairs (Req 1&2, 3&4, 5&6, 7&8, 9&10, 11&12) so all 12 Requirements get balanced representation
+    const p3ReqDomains = shuffleArrayCopy([
+      'Req 1 & 2: Network & Hardening',
+      'Req 3 & 4: Data Protection & Crypto',
+      'Req 5 & 6: Malware & Secure Systems',
+      'Req 7 & 8: Access Control & MFA',
+      'Req 9 & 10: Physical & Logging',
+      'Req 11 & 12: Testing, Monitoring & Policy'
+    ]);
+
+    const p3Picked = [];
+    for (const reqDom of p3ReqDomains) {
+      if (p3Picked.length >= p3Quota) break;
+      const subPool = p3Pool.filter(q => getCanonicalDomain(q.category) === reqDom);
+      const subPick = pickPrioritizedWeakQuestions(subPool, 1, usedIds, originMap);
+      p3Picked.push(...subPick);
+    }
+    if (p3Picked.length < p3Quota) {
+      p3Picked.push(...pickPrioritizedWeakQuestions(p3Pool, p3Quota - p3Picked.length, usedIds, originMap));
+    }
+
+    let combined = [...p1Picked, ...p2Picked, ...p3Picked];
+    if (combined.length < targetCount) {
+      const fallbackPool = [...p1Pool, ...p2Pool, ...p3Pool];
+      combined.push(...pickPrioritizedWeakQuestions(fallbackPool, targetCount - combined.length, usedIds, originMap));
+    }
+
+    // Shuffle final 25 questions so P1, P2, and P3 items are interleaved naturally
+    const mixedQuestions = shuffleArrayCopy(combined.slice(0, targetCount));
+
+    return {
+      active: true,
+      targetCount: mixedQuestions.length,
+      questions: mixedQuestions,
+      originMap,
+      quotas: {
+        p1: mixedQuestions.filter(q => getCategoryPriorityMeta(q.category).id === 'p1').length,
+        p2: mixedQuestions.filter(q => getCategoryPriorityMeta(q.category).id === 'p2').length,
+        p3: mixedQuestions.filter(q => getCategoryPriorityMeta(q.category).id === 'p3').length
+      },
+      answers: {},
+      submitted: {},
+      results: {},
+      showSummary: false
+    };
+  }
+
+  window.startWeightedWeakAreaDrill = function(count = 25) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    weightedDrillSession = buildWeightedWeakAreaDrill(count);
+    justSubmittedQid = null;
+    practiceIndex = 0;
+
+    if (currentTab !== 'practice') {
+      switchTab('practice');
+    } else {
+      updatePracticeList();
+      renderPracticeQuestion();
+    }
+
+    const bannerEl = document.getElementById('active-focus-session-banner');
+    if (bannerEl) {
+      bannerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  };
+
+  window.exitWeightedWeakAreaDrill = function() {
+    weightedDrillSession = null;
+    justSubmittedQid = null;
+    practiceIndex = 0;
+    updatePracticeList();
+    renderPracticeQuestion();
+  };
+
+  window.activatePriorityPreset = function(presetKey, statusOverride = null) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    weightedDrillSession = null;
+    justSubmittedQid = null;
+
+    const filterValue = presetKey.startsWith('preset:') ? presetKey : `preset:${presetKey}`;
+    practiceFilter = filterValue;
+    practiceSearch = '';
+
+    const sInput = document.getElementById('search-questions');
+    if (sInput) sInput.value = '';
+
+    const presetStats = getPriorityLiveStats(filterValue);
+    let nextStatus = statusOverride;
+    if (!nextStatus) {
+      nextStatus = presetStats.unanswered > 0 ? 'unanswered' : 'all';
+    }
+    practiceStatusFilter = nextStatus;
+    localStorage.setItem('pcip_practice_status_filter', practiceStatusFilter);
+
+    const statusSelect = document.getElementById('practice-status-filter');
+    if (statusSelect) statusSelect.value = practiceStatusFilter;
+
+    populateCategories();
+    if (categoryFilterSelect) categoryFilterSelect.value = filterValue;
+
+    practiceIndex = 0;
+    if (currentTab !== 'practice') {
+      switchTab('practice');
+    } else {
+      updatePracticeList();
+      renderPracticeQuestion();
+    }
+  };
+
+  window.clearPriorityFocusFilter = function() {
+    weightedDrillSession = null;
+    justSubmittedQid = null;
+    practiceFilter = 'all';
+    practiceSearch = '';
+    practiceStatusFilter = 'unanswered';
+    localStorage.setItem('pcip_practice_status_filter', 'unanswered');
+
+    if (categoryFilterSelect) categoryFilterSelect.value = 'all';
+    const statusSelect = document.getElementById('practice-status-filter');
+    if (statusSelect) statusSelect.value = 'unanswered';
+    const sInput = document.getElementById('search-questions');
+    if (sInput) sInput.value = '';
+
+    practiceIndex = 0;
+    updatePracticeList();
+    renderPracticeQuestion();
+  };
+
+  function getPresetDescriptor(filterVal) {
+    switch (filterVal) {
+      case 'preset:p1':
+        return {
+          tag: '[P1 Critical]',
+          title: 'Priority 1 — PCI DSS Overview (50% Diag | Critical)',
+          desc: 'Foundations & Roles · PCI DSS Scoping & Network Segmentation · Scope & Segmentation · CHD vs. SAD',
+          theme: 'bg-rose-50 border-rose-300 text-rose-950',
+          pillTheme: 'bg-rose-600 text-white'
+        };
+      case 'preset:p2':
+        return {
+          tag: '[P2 Critical]',
+          title: 'Priority 2 — SAQ Reporting (57% Diag | Critical)',
+          desc: 'SAQs & Assessment Validation · Compensating Controls & v4.0 Customized Approach',
+          theme: 'bg-rose-50 border-rose-300 text-rose-950',
+          pillTheme: 'bg-rose-600 text-white'
+        };
+      case 'preset:p3':
+        return {
+          tag: '[P3 High]',
+          title: 'Priority 3 — All Requirements 1–12 (60% Diag | High)',
+          desc: 'All Req 1 & 2, Req 3 & 4, Req 5 & 6, Req 7 & 8, Req 9 & 10, and Req 11 & 12 categories',
+          theme: 'bg-amber-50 border-amber-300 text-amber-950',
+          pillTheme: 'bg-amber-500 text-slate-950',
+          isP3: true
+        };
+      case 'preset:p3_1_6':
+        return {
+          tag: '[P3 High · Req 1–6]',
+          title: 'Priority 3 Sub-Filter — Requirements 1–6 (60% Diag | High)',
+          desc: 'Req 1 & 2 (Network & Hardening) · Req 3 & 4 (Data Protection & Crypto) · Req 5 & 6 (Malware & Secure Systems)',
+          theme: 'bg-amber-50 border-amber-300 text-amber-950',
+          pillTheme: 'bg-amber-500 text-slate-950',
+          isP3: true
+        };
+      case 'preset:p3_7_12':
+        return {
+          tag: '[P3 High · Req 7–12]',
+          title: 'Priority 3 Sub-Filter — Requirements 7–12 (60% Diag | High)',
+          desc: 'Req 7 & 8 (Access Control & MFA) · Req 9 & 10 (Physical & Logging) · Req 11 & 12 (Testing, Monitoring & Policy)',
+          theme: 'bg-amber-50 border-amber-300 text-amber-950',
+          pillTheme: 'bg-amber-500 text-slate-950',
+          isP3: true
+        };
+      case 'preset:p4':
+        return {
+          tag: '[P4 Maintain]',
+          title: 'Priority 4 — Quick Maintenance Review (80%+ Diag | Low)',
+          desc: 'Other PCI Standards (P2PE, PTS, SSF, PIN)',
+          theme: 'bg-emerald-50 border-emerald-300 text-emerald-950',
+          pillTheme: 'bg-emerald-600 text-white'
+        };
+      default:
+        return null;
+    }
+  }
+
+  function renderActiveFocusSessionBanner() {
+    const bannerEl = document.getElementById('active-focus-session-banner');
+    if (!bannerEl) return;
+
+    // Case 1: Active 25-Question Smart Weighted Weak-Area Drill
+    if (weightedDrillSession && weightedDrillSession.active) {
+      const totalQ = weightedDrillSession.questions.length;
+      const submittedIds = Object.keys(weightedDrillSession.submitted).filter(id => weightedDrillSession.submitted[id]);
+      const ansCount = submittedIds.length;
+      const corrCount = submittedIds.filter(id => weightedDrillSession.results[id]).length;
+      const drillAcc = ansCount > 0 ? Math.round((corrCount / ansCount) * 100) : null;
+      const unansOriginCount = weightedDrillSession.questions.filter(q => weightedDrillSession.originMap[q.id] === 'unanswered').length;
+      const missedOriginCount = weightedDrillSession.questions.filter(q => weightedDrillSession.originMap[q.id] === 'missed' || weightedDrillSession.originMap[q.id] === 'remediated').length;
+
+      bannerEl.classList.remove('hidden');
+      bannerEl.innerHTML = `
+        <div class="rounded-2xl p-4 bg-gradient-to-r from-indigo-950 via-slate-900 to-rose-950 text-white border border-indigo-400/30 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-rose-500 text-white">
+                ⚡ Smart Weak-Area Mix (${totalQ} Qs)
+              </span>
+              <span class="text-xs font-bold text-indigo-200">
+                ${weightedDrillSession.quotas.p1} P1 (${Math.round((weightedDrillSession.quotas.p1 / totalQ) * 100)}%) ·
+                ${weightedDrillSession.quotas.p2} P2 (${Math.round((weightedDrillSession.quotas.p2 / totalQ) * 100)}%) ·
+                ${weightedDrillSession.quotas.p3} P3 (${Math.round((weightedDrillSession.quotas.p3 / totalQ) * 100)}%)
+              </span>
+              <span class="text-[11px] text-slate-300">
+                (${unansOriginCount} unanswered · ${missedOriginCount} previously missed)
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs text-slate-200">
+              <span>Drill Progress: <strong>${ansCount} / ${totalQ}</strong> answered</span>
+              <span>Session Score: <strong class="${drillAcc === null ? 'text-slate-300' : (drillAcc >= PCIP_PASS_MARK ? 'text-emerald-300' : 'text-amber-300')}">${drillAcc !== null ? `${drillAcc}% (${corrCount}/${ansCount}) vs ${PCIP_PASS_MARK}% Pass` : '--%'}</strong></span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            ${ansCount > 0 ? `
+              <button type="button" onclick="window.toggleWeightedDrillSummary()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-500 hover:bg-indigo-400 text-white transition-all cursor-pointer">
+                ${weightedDrillSession.showSummary ? '← Back to Questions' : '📊 Drill Breakdown'}
+              </button>
+            ` : ''}
+            <button type="button" onclick="startWeightedWeakAreaDrill(25)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all cursor-pointer">
+              ↻ New 25Q Mix
+            </button>
+            <button type="button" onclick="exitWeightedWeakAreaDrill()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/20 hover:bg-rose-500/40 text-rose-200 border border-rose-400/30 transition-all cursor-pointer">
+              ✕ Exit Drill
+            </button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // Case 2: Active Priority Focus Preset (P1, P2, P3, Req 1-6, Req 7-12, P4)
+    const desc = getPresetDescriptor(practiceFilter);
+    if (desc) {
+      const st = getPriorityLiveStats(practiceFilter);
+      const liveBadge = st.accPct !== null
+        ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${st.meetsPass ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-rose-100 text-rose-800 border border-rose-300'}">Live: ${st.accPct}% (${st.correct}/${st.answered}) · ${st.passDelta >= 0 ? '+' + st.passDelta : st.passDelta}% vs ${PCIP_PASS_MARK}% Pass</span>`
+        : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/80 text-slate-700 border border-slate-300">Live: --% (0 answered · ${PCIP_PASS_MARK}% Pass Target)</span>`;
+
+      bannerEl.classList.remove('hidden');
+      bannerEl.innerHTML = `
+        <div class="rounded-2xl p-4 border shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3 ${desc.theme}">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider ${desc.pillTheme}">
+                ${desc.tag}
+              </span>
+              <span class="text-xs sm:text-sm font-black">${desc.title}</span>
+              ${liveBadge}
+            </div>
+            <p class="text-xs opacity-85">
+              ${desc.desc} · <strong>${st.unanswered}</strong> unanswered remaining of <strong>${st.total}</strong> total questions${st.wrong > 0 ? ` · <strong>${st.wrong}</strong> currently missed` : ''}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            ${desc.isP3 ? `
+              <button type="button" onclick="activatePriorityPreset('p3')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${practiceFilter === 'preset:p3' ? 'bg-amber-600 text-white' : 'bg-white/80 hover:bg-white text-amber-950 border border-amber-300'} transition-all cursor-pointer">
+                All 1–12
+              </button>
+              <button type="button" onclick="activatePriorityPreset('p3_1_6')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${practiceFilter === 'preset:p3_1_6' ? 'bg-amber-600 text-white' : 'bg-white/80 hover:bg-white text-amber-950 border border-amber-300'} transition-all cursor-pointer">
+                Req 1–6
+              </button>
+              <button type="button" onclick="activatePriorityPreset('p3_7_12')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${practiceFilter === 'preset:p3_7_12' ? 'bg-amber-600 text-white' : 'bg-white/80 hover:bg-white text-amber-950 border border-amber-300'} transition-all cursor-pointer">
+                Req 7–12
+              </button>
+            ` : ''}
+            <button type="button" onclick="clearPriorityFocusFilter()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 transition-all cursor-pointer">
+              ✕ All Domains
+            </button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    bannerEl.classList.add('hidden');
+    bannerEl.innerHTML = '';
+  }
+
+  window.toggleWeightedDrillSummary = function() {
+    if (!weightedDrillSession || !weightedDrillSession.active) return;
+    weightedDrillSession.showSummary = !weightedDrillSession.showSummary;
+    renderActiveFocusSessionBanner();
+    renderPracticeQuestion();
+  };
 
   function updatePracticeList() {
     if (!allQuestions.length) allQuestions = getQuestions();
+
+    // When 25-Q Smart Weighted Weak-Area Drill is active, lock list to the 25 selected drill questions
+    if (weightedDrillSession && weightedDrillSession.active) {
+      practiceFilteredList = [...weightedDrillSession.questions];
+      if (practiceIndex >= practiceFilteredList.length) {
+        practiceIndex = Math.max(0, practiceFilteredList.length - 1);
+      }
+      const totalEl = document.getElementById('practice-total-count');
+      if (totalEl) totalEl.textContent = practiceFilteredList.length;
+      updatePracticeStats();
+      return;
+    }
+
     practiceFilteredList = allQuestions.filter(q => {
-      const matchCat = (practiceFilter === 'all') || 
-                       (q.category === practiceFilter) || 
-                       (getCanonicalDomain(q.category) === practiceFilter);
+      const matchCat = matchesPriorityFilterValue(q.category, practiceFilter);
       const matchSearch = !practiceSearch || 
         q.question.toLowerCase().includes(practiceSearch.toLowerCase()) || 
         q.explanation.toLowerCase().includes(practiceSearch.toLowerCase());
@@ -382,6 +1292,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const j = Math.floor(Math.random() * (i + 1));
         [practiceFilteredList[i], practiceFilteredList[j]] = [practiceFilteredList[j], practiceFilteredList[i]];
       }
+    } else if (practiceFilter && practiceFilter.startsWith('preset:') && practiceStatusFilter === 'all') {
+      // In preset 'all' review mode, surface unanswered & missed questions first
+      practiceFilteredList.sort((a, b) => {
+        const aMissed = incorrectQids.has(a.id) ? 1 : 0;
+        const bMissed = incorrectQids.has(b.id) ? 1 : 0;
+        if (aMissed !== bMissed) return bMissed - aMissed;
+        const aUnans = !completedQids.has(a.id) ? 1 : 0;
+        const bUnans = !completedQids.has(b.id) ? 1 : 0;
+        if (aUnans !== bUnans) return bUnans - aUnans;
+        return a.id - b.id;
+      });
     }
 
     if (practiceIndex >= practiceFilteredList.length) {
@@ -394,6 +1315,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function jumpToRandomQuestion() {
     justSubmittedQid = null;
+    if (weightedDrillSession && weightedDrillSession.active) {
+      weightedDrillSession.showSummary = false;
+      const unansIndices = practiceFilteredList
+        .map((item, idx) => (!weightedDrillSession.submitted[item.id] ? idx : -1))
+        .filter(idx => idx !== -1 && idx !== practiceIndex);
+      if (unansIndices.length > 0) {
+        practiceIndex = unansIndices[Math.floor(Math.random() * unansIndices.length)];
+      } else if (practiceFilteredList.length > 1) {
+        let newIdx = practiceIndex;
+        let attempts = 0;
+        while (newIdx === practiceIndex && attempts < 10) {
+          newIdx = Math.floor(Math.random() * practiceFilteredList.length);
+          attempts++;
+        }
+        practiceIndex = newIdx;
+      }
+      renderPracticeQuestion();
+      return;
+    }
+
     if (practiceStatusFilter === 'unanswered') {
       updatePracticeList();
     }
@@ -417,7 +1358,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function resetAllProgress() {
     const answeredCount = completedQids.size;
-    const msg = `Are you sure you want to reset all progress?\n\nThis will clear all ${answeredCount} completed questions across both Practice Mode and the Exam Simulator, making all 500 questions fresh and available again.`;
+    const msg = `Are you sure you want to reset all progress?\n\nThis will clear all ${answeredCount} completed questions across both Practice Mode and the Exam Simulator, making all ${allQuestions.length || 540} questions fresh and available again.`;
     if (!confirm(msg)) return;
 
     completedQids.clear();
@@ -425,6 +1366,12 @@ document.addEventListener('DOMContentLoaded', () => {
     userSubmitted = {};
     incorrectQids.clear();
     everIncorrectQids.clear();
+    if (weightedDrillSession && weightedDrillSession.active) {
+      weightedDrillSession.answers = {};
+      weightedDrillSession.submitted = {};
+      weightedDrillSession.results = {};
+      weightedDrillSession.showSummary = false;
+    }
     localStorage.removeItem('pcip_completed_qids');
     localStorage.removeItem('pcip_practice_answers');
     localStorage.removeItem('pcip_practice_submitted');
@@ -443,8 +1390,84 @@ document.addEventListener('DOMContentLoaded', () => {
     resetAllProgress();
   }
 
+  function renderWeightedDrillSummaryCard(container) {
+    const qs = weightedDrillSession.questions;
+    const submittedIds = Object.keys(weightedDrillSession.submitted).filter(id => weightedDrillSession.submitted[id]);
+    const ansCount = submittedIds.length;
+    const corrCount = submittedIds.filter(id => weightedDrillSession.results[id]).length;
+    const pct = ansCount > 0 ? Math.round((corrCount / ansCount) * 100) : 0;
+    const passed = ansCount > 0 && pct >= PCIP_PASS_MARK;
+
+    const bucketStats = ['p1', 'p2', 'p3'].map(pid => {
+      const def = PRIORITY_GROUP_DEFS[pid];
+      const bQs = qs.filter(q => getCategoryPriorityMeta(q.category).id === pid);
+      const bAns = bQs.filter(q => weightedDrillSession.submitted[q.id]);
+      const bCorr = bAns.filter(q => weightedDrillSession.results[q.id]);
+      const bPct = bAns.length > 0 ? Math.round((bCorr.length / bAns.length) * 100) : null;
+      return { def, total: bQs.length, answered: bAns.length, correct: bCorr.length, pct: bPct };
+    });
+
+    container.innerHTML = `
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-10 space-y-6 animate-fade-in">
+        <div class="text-center space-y-2 max-w-xl mx-auto">
+          <div class="w-16 h-16 mx-auto rounded-2xl ${passed ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' : 'bg-amber-50 text-amber-600 border border-amber-200'} flex items-center justify-center text-3xl font-bold">
+            ${passed ? '🏆' : '🎯'}
+          </div>
+          <span class="inline-block px-3 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider ${passed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">
+            ${ansCount < qs.length ? `In Progress (${ansCount}/${qs.length} Answered)` : (passed ? `≥${PCIP_PASS_MARK}% PCIP Pass Benchmark Met` : `Below ${PCIP_PASS_MARK}% Pass Benchmark`)}
+          </span>
+          <h3 class="text-2xl font-black text-slate-900">Weighted Weak-Area Drill Summary</h3>
+          <p class="text-sm text-slate-600">
+            Session Score: <strong class="text-slate-900">${ansCount > 0 ? `${pct}% (${corrCount}/${ansCount} correct)` : '0 answered'}</strong> against the <strong>${PCIP_PASS_MARK}% PCIP pass mark</strong>. All submitted answers have been saved to your progress tracker.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          ${bucketStats.map(bs => {
+            const bPass = bs.pct !== null && bs.pct >= PCIP_PASS_MARK;
+            return `
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-extrabold border ${bs.def.badgeClass}">${bs.def.tag}</span>
+                  <span class="text-xs font-bold text-slate-500">${bs.total} Qs in Mix</span>
+                </div>
+                <h4 class="text-sm font-black text-slate-900">${bs.def.shortTitle}</h4>
+                <div class="text-xl font-black ${bs.pct === null ? 'text-slate-400' : (bPass ? 'text-emerald-700' : 'text-rose-700')}">
+                  ${bs.pct !== null ? `${bs.pct}%` : '--%'}
+                  <span class="text-xs font-semibold text-slate-500">(${bs.correct}/${bs.answered} correct)</span>
+                </div>
+                <p class="text-[11px] text-slate-500">
+                  ${bs.pct === null ? 'No questions answered in this tier yet' : (bPass ? `✓ Meets ${PCIP_PASS_MARK}% pass target` : `${bs.pct - PCIP_PASS_MARK}% below ${PCIP_PASS_MARK}% target`)}
+                </p>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button type="button" onclick="window.toggleWeightedDrillSummary()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-all cursor-pointer">
+            ← Review Drill Questions
+          </button>
+          <button type="button" onclick="startWeightedWeakAreaDrill(25)" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-all cursor-pointer">
+            ⚡ Start Fresh 25-Q Weighted Drill
+          </button>
+          <button type="button" onclick="exitWeightedWeakAreaDrill()" class="px-5 py-2.5 rounded-xl text-sm font-bold border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition-all cursor-pointer">
+            Exit to Standard Practice
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
   function renderPracticeQuestion() {
     const container = document.getElementById('practice-card-container');
+    const isWeightedActive = !!(weightedDrillSession && weightedDrillSession.active);
+
+    if (isWeightedActive && weightedDrillSession.showSummary) {
+      renderWeightedDrillSummaryCard(container);
+      return;
+    }
+
     if (!practiceFilteredList.length) {
       const isUnansweredFilter = (practiceStatusFilter === 'unanswered');
       container.innerHTML = `
@@ -457,20 +1480,23 @@ document.addEventListener('DOMContentLoaded', () => {
           </h3>
           <p class="text-slate-600 text-sm leading-relaxed">
             ${isUnansweredFilter 
-              ? 'Awesome job! You have answered all available questions under this filter. You can review your submitted answers, switch categories, or reset answers below to practice from scratch.' 
+              ? 'Awesome job! You have answered all available questions under this filter. You can review your submitted answers, launch a 25-question Weighted Weak-Area Drill, or switch priority categories.' 
               : 'No questions match your current category, search keyword, or status filter. Try clearing your search query or switching filters.'}
           </p>
           <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
             ${isUnansweredFilter ? `
-              <button id="show-all-practice-btn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition-colors">
+              <button id="show-all-practice-btn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition-colors cursor-pointer">
                 Review Answered Questions
               </button>
             ` : `
-              <button id="clear-practice-filters-btn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition-colors">
+              <button id="clear-practice-filters-btn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition-colors cursor-pointer">
                 Reset Filters
               </button>
             `}
-            <button id="reset-practice-btn-empty" class="px-5 py-2.5 rounded-xl text-sm font-bold border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors">
+            <button type="button" onclick="startWeightedWeakAreaDrill(25)" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 shadow-sm transition-colors cursor-pointer">
+              ⚡ Weighted 25Q Drill
+            </button>
+            <button id="reset-practice-btn-empty" class="px-5 py-2.5 rounded-xl text-sm font-bold border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors cursor-pointer">
               ↺ Reset Practice Answers
             </button>
           </div>
@@ -492,18 +1518,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const clearFiltersBtn = document.getElementById('clear-practice-filters-btn');
       if (clearFiltersBtn) {
         clearFiltersBtn.addEventListener('click', () => {
-          practiceFilter = 'all';
-          practiceSearch = '';
-          practiceStatusFilter = 'unanswered';
-          if (categoryFilterSelect) categoryFilterSelect.value = 'all';
-          const sInput = document.getElementById('search-questions');
-          if (sInput) sInput.value = '';
-          const statSelect = document.getElementById('practice-status-filter');
-          if (statSelect) statSelect.value = 'unanswered';
-          localStorage.setItem('pcip_practice_status_filter', 'unanswered');
-          practiceIndex = 0;
-          updatePracticeList();
-          renderPracticeQuestion();
+          window.clearPriorityFocusFilter();
         });
       }
 
@@ -523,8 +1538,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Strict Guard: In 'unanswered' mode, if this question was already completed (and wasn't just submitted in this interaction), advance immediately!
-    if (practiceStatusFilter === 'unanswered' && completedQids.has(q.id) && justSubmittedQid !== q.id) {
+    // Strict Guard (standard unanswered mode only): if completed in another view, advance cleanly
+    if (!isWeightedActive && practiceStatusFilter === 'unanswered' && completedQids.has(q.id) && justSubmittedQid !== q.id) {
       updatePracticeList();
       if (practiceFilteredList.length > 0) {
         if (practiceIndex >= practiceFilteredList.length) practiceIndex = 0;
@@ -535,8 +1550,12 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const isSubmitted = userSubmitted[q.id] || false;
-    const selected = userAnswers[q.id] || [];
+    const isSubmitted = isWeightedActive
+      ? (!!weightedDrillSession.submitted[q.id])
+      : (userSubmitted[q.id] || false);
+    const selected = isWeightedActive
+      ? (weightedDrillSession.answers[q.id] || [])
+      : (userAnswers[q.id] || []);
     const isBookmarked = bookmarks.has(q.id);
 
     const idxEl = document.getElementById('practice-current-index');
@@ -601,28 +1620,52 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const catOutstanding = allQuestions.filter(x => x.category === q.category && !completedQids.has(x.id)).length;
     const catTotal = allQuestions.filter(x => x.category === q.category).length;
+    const priorityMeta = getCategoryPriorityMeta(q.category);
+
+    let weightedOriginPill = '';
+    if (isWeightedActive) {
+      const orig = weightedDrillSession.originMap[q.id];
+      if (orig === 'missed') {
+        weightedOriginPill = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300">🎯 Previously Missed</span>`;
+      } else if (orig === 'remediated') {
+        weightedOriginPill = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">🔄 Remediated Check</span>`;
+      } else if (orig === 'unanswered') {
+        weightedOriginPill = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-300">✨ Unanswered Priority</span>`;
+      }
+    }
+
+    const isLastWeightedItem = isWeightedActive && (practiceIndex >= practiceFilteredList.length - 1);
+    const nextDisabled = isWeightedActive
+      ? (practiceFilteredList.length <= 1 && !isSubmitted)
+      : (practiceFilteredList.length <= 1 || (!practiceShuffle && !isSubmitted && practiceIndex >= practiceFilteredList.length - 1));
+    const nextBtnLabel = (isLastWeightedItem && isSubmitted) ? 'Finish 25Q Drill →' : 'Next →';
 
     container.innerHTML = `
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
           <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold border ${priorityMeta.badgeClass}" title="${priorityMeta.shortTitle} (${priorityMeta.diagnosticScore})">
+              ${priorityMeta.tag}
+            </span>
             <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100 flex items-center gap-1.5" title="${catOutstanding} outstanding of ${catTotal} total questions in this category">
               <span>${q.category}</span>
               <span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${catOutstanding === 0 ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-indigo-100 text-indigo-800 border border-indigo-200'}">${catOutstanding} left</span>
             </span>
             <span class="px-2.5 py-1 rounded-full text-xs font-medium ${q.type === 'multiple' ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-slate-100 text-slate-600'}">
               ${q.type === 'multiple' ? 'Select All That Apply' : 'Single Correct Answer'}
-            ${practiceStatusFilter === 'equalize' ? `
+            </span>
+            ${weightedOriginPill}
+            ${!isWeightedActive && practiceStatusFilter === 'equalize' ? `
               <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-1">
                 <span>⚡</span> <span>Equalizing Under-Tested Domain</span>
               </span>
             ` : ''}
-            ${practiceStatusFilter === 'retake_new' ? `
+            ${!isWeightedActive && practiceStatusFilter === 'retake_new' ? `
               <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-600 text-white shadow-xs flex items-center gap-1">
                 <span>⚡</span> <span>40 New Retake Questions (Q501-Q540)</span>
               </span>
             ` : ''}
-            ${practiceStatusFilter === 'retake' ? `
+            ${!isWeightedActive && practiceStatusFilter === 'retake' ? `
               <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-900 border border-rose-300 flex items-center gap-1">
                 <span>🎯</span> <span>Retake Weakness Target (SAQs, Scope, PCIP ~120 Qs)</span>
               </span>
@@ -648,14 +1691,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
           <div class="flex items-center gap-2">
-            <button id="practice-prev-btn" ${(practiceIndex === 0 && !practiceShuffle) ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl text-sm font-semibold border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700">
+            <button id="practice-prev-btn" ${(practiceIndex === 0 && !practiceShuffle && !isWeightedActive) ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl text-sm font-semibold border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700">
               ← Prev
             </button>
             <button id="practice-random-btn" class="px-3.5 py-2 rounded-xl text-sm font-semibold border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 text-indigo-700 flex items-center gap-1.5 transition-colors shadow-xs">
               <span>🎲</span> Random
             </button>
-            <button id="practice-next-btn" ${(practiceFilteredList.length <= 1 || (!practiceShuffle && !isSubmitted && practiceIndex >= practiceFilteredList.length - 1)) ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl text-sm font-semibold border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700">
-              Next →
+            <button id="practice-next-btn" ${nextDisabled ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl text-sm font-semibold border ${isLastWeightedItem && isSubmitted ? 'border-indigo-600 bg-indigo-600 hover:bg-indigo-700 text-white' : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'} disabled:opacity-40 disabled:cursor-not-allowed">
+              ${nextBtnLabel}
             </button>
           </div>
 
@@ -679,7 +1722,10 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         if (isSubmitted) return;
         const idx = parseInt(btn.getAttribute('data-idx'));
-        let cur = userAnswers[q.id] ? [...userAnswers[q.id]] : [];
+        const baseArr = isWeightedActive
+          ? (weightedDrillSession.answers[q.id] || [])
+          : (userAnswers[q.id] || []);
+        let cur = [...baseArr];
 
         if (q.type === 'multiple') {
           if (cur.includes(idx)) {
@@ -690,8 +1736,13 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           cur = [idx];
         }
-        userAnswers[q.id] = cur;
-        localStorage.setItem('pcip_practice_answers', JSON.stringify(userAnswers));
+
+        if (isWeightedActive) {
+          weightedDrillSession.answers[q.id] = cur;
+        } else {
+          userAnswers[q.id] = cur;
+          localStorage.setItem('pcip_practice_answers', JSON.stringify(userAnswers));
+        }
         renderPracticeQuestion();
       });
     });
@@ -700,12 +1751,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const submitBtn = document.getElementById('practice-submit-btn');
     if (submitBtn) {
       submitBtn.addEventListener('click', () => {
-        const sel = userAnswers[q.id] || [];
+        const sel = isWeightedActive
+          ? (weightedDrillSession.answers[q.id] || [])
+          : (userAnswers[q.id] || []);
         if (!sel.length) {
           alert('Please select an option before submitting.');
           return;
         }
         justSubmittedQid = q.id;
+        userAnswers[q.id] = [...sel];
         userSubmitted[q.id] = true;
         completedQids.add(q.id);
         saveCompletedState();
@@ -713,6 +1767,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const correctSet = new Set(q.correct);
         const selSet = new Set(sel);
         const isPerfect = (correctSet.size === selSet.size) && [...correctSet].every(x => selSet.has(x));
+
+        if (isWeightedActive) {
+          weightedDrillSession.submitted[q.id] = true;
+          weightedDrillSession.results[q.id] = isPerfect;
+        }
 
         if (!isPerfect) {
           incorrectQids.add(q.id);
@@ -734,6 +1793,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (retryBtn) {
       retryBtn.addEventListener('click', () => {
         justSubmittedQid = null;
+        if (isWeightedActive) {
+          delete weightedDrillSession.submitted[q.id];
+          delete weightedDrillSession.answers[q.id];
+          delete weightedDrillSession.results[q.id];
+        }
         completedQids.delete(q.id);
         delete userSubmitted[q.id];
         delete userAnswers[q.id];
@@ -754,7 +1818,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
         justSubmittedQid = null;
-        if (practiceStatusFilter === 'unanswered') {
+        if (!isWeightedActive && practiceStatusFilter === 'unanswered') {
           updatePracticeList();
         }
         if (practiceIndex > 0) {
@@ -769,6 +1833,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const nextBtn = document.getElementById('practice-next-btn');
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
+        if (isWeightedActive) {
+          justSubmittedQid = null;
+          if (practiceIndex >= practiceFilteredList.length - 1 && isSubmitted) {
+            weightedDrillSession.showSummary = true;
+            renderActiveFocusSessionBanner();
+            renderPracticeQuestion();
+            return;
+          }
+          if (practiceIndex < practiceFilteredList.length - 1) {
+            practiceIndex++;
+          } else {
+            practiceIndex = 0;
+          }
+          renderPracticeQuestion();
+          return;
+        }
+
         const wasJustAnswered = completedQids.has(q.id);
         justSubmittedQid = null;
         if (practiceStatusFilter === 'unanswered') {
@@ -813,7 +1894,19 @@ document.addEventListener('DOMContentLoaded', () => {
   // Filter by Domain
   if (categoryFilterSelect) {
     categoryFilterSelect.addEventListener('change', (e) => {
+      weightedDrillSession = null;
+      justSubmittedQid = null;
       practiceFilter = e.target.value;
+      // If user picks a preset whose unanswered pool is empty while in 'unanswered' mode, switch to 'all' so items appear
+      if (practiceFilter.startsWith('preset:') && practiceStatusFilter === 'unanswered') {
+        const st = getPriorityLiveStats(practiceFilter);
+        if (st.unanswered === 0 && st.total > 0) {
+          practiceStatusFilter = 'all';
+          const statusSelect = document.getElementById('practice-status-filter');
+          if (statusSelect) statusSelect.value = 'all';
+          localStorage.setItem('pcip_practice_status_filter', 'all');
+        }
+      }
       practiceIndex = 0;
       updatePracticeList();
       renderPracticeQuestion();
@@ -825,6 +1918,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (practiceStatusSelect) {
     practiceStatusSelect.value = practiceStatusFilter;
     practiceStatusSelect.addEventListener('change', (e) => {
+      weightedDrillSession = null;
+      justSubmittedQid = null;
       practiceStatusFilter = e.target.value;
       localStorage.setItem('pcip_practice_status_filter', practiceStatusFilter);
       practiceIndex = 0;
@@ -852,8 +1947,12 @@ document.addEventListener('DOMContentLoaded', () => {
     shuffleToggle.addEventListener('change', (e) => {
       practiceShuffle = e.target.checked;
       localStorage.setItem('pcip_practice_shuffle', practiceShuffle ? 'true' : 'false');
+      if (weightedDrillSession && weightedDrillSession.active) {
+        weightedDrillSession.questions = shuffleArrayCopy(weightedDrillSession.questions);
+        practiceIndex = 0;
+      }
       updatePracticeList();
-      if (practiceShuffle && practiceFilteredList.length > 0) {
+      if (!weightedDrillSession && practiceShuffle && practiceFilteredList.length > 0) {
         practiceIndex = Math.floor(Math.random() * practiceFilteredList.length);
       } else {
         practiceIndex = 0;
@@ -866,6 +1965,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchInput = document.getElementById('search-questions');
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
+      weightedDrillSession = null;
+      justSubmittedQid = null;
       practiceSearch = e.target.value;
       practiceIndex = 0;
       updatePracticeList();
@@ -2446,6 +3547,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.jumpToPracticeMissed = function() {
+    weightedDrillSession = null;
     switchTab('practice');
     const statusSelect = document.getElementById('practice-status-filter');
     if (statusSelect) {
@@ -2469,6 +3571,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.activateEqualizerMode = function() {
+    weightedDrillSession = null;
     switchTab('practice');
     const catSelect = document.getElementById('category-filter');
     if (catSelect) {
@@ -2487,6 +3590,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.activateRetakeMode = function() {
+    weightedDrillSession = null;
     switchTab('practice');
     const catSelect = document.getElementById('category-filter');
     if (catSelect) {
@@ -2510,6 +3614,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.activateRetakeNewMode = function() {
+    weightedDrillSession = null;
     switchTab('practice');
     const catSelect = document.getElementById('category-filter');
     if (catSelect) {
@@ -2533,14 +3638,17 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.jumpToPracticeDomain = function(domainName, filterStatus = 'unanswered') {
+    weightedDrillSession = null;
     switchTab('practice');
     const catSelect = document.getElementById('category-filter');
     if (catSelect) {
       let found = false;
       for (let i = 0; i < catSelect.options.length; i++) {
-        if (catSelect.options[i].value === domainName || getCanonicalDomain(catSelect.options[i].value) === domainName) {
+        const optVal = catSelect.options[i].value;
+        if (optVal.startsWith('preset:') && !domainName.startsWith('preset:')) continue;
+        if (optVal === domainName || getCanonicalDomain(optVal) === domainName) {
           catSelect.selectedIndex = i;
-          practiceFilter = catSelect.options[i].value;
+          practiceFilter = optVal;
           found = true;
           break;
         }
@@ -4375,6 +5483,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Jump from Tell-Tale Card directly to matching questions in Practice Mode
   window.jumpToPracticeSearch = function(query) {
+    weightedDrillSession = null;
     switchTab('practice');
     const searchInput = document.getElementById('search-questions');
     if (searchInput) {

@@ -94,6 +94,31 @@
         window.activateRetakeNewMode();
       }
     }
+    function activatePriorityPreset(presetKey, statusOverride) {
+      if (typeof window.activatePriorityPreset === 'function') {
+        window.activatePriorityPreset(presetKey, statusOverride);
+      }
+    }
+    function startWeightedWeakAreaDrill(count) {
+      if (typeof window.startWeightedWeakAreaDrill === 'function') {
+        window.startWeightedWeakAreaDrill(count || 25);
+      }
+    }
+    function exitWeightedWeakAreaDrill() {
+      if (typeof window.exitWeightedWeakAreaDrill === 'function') {
+        window.exitWeightedWeakAreaDrill();
+      }
+    }
+    function clearPriorityFocusFilter() {
+      if (typeof window.clearPriorityFocusFilter === 'function') {
+        window.clearPriorityFocusFilter();
+      }
+    }
+    function togglePriorityFocusPlan() {
+      if (typeof window.togglePriorityFocusPlan === 'function') {
+        window.togglePriorityFocusPlan();
+      }
+    }
   </script>
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500 selection:text-white">
@@ -149,6 +174,58 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
 
     <!-- ========================================== -->
+    <!-- WEAK AREAS FOCUS MODE: PRIORITY FOCUS PLAN (23 OCT 2026 DIAGNOSTIC) -->
+    <!-- ========================================== -->
+    <section id="priority-focus-plan-section" class="mb-6 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-4 sm:p-6 text-white shadow-lg border border-indigo-500/30 relative overflow-hidden">
+      <div class="absolute -right-16 -top-16 w-64 h-64 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 space-y-4">
+        <!-- Header & Smart Weighted 25-Q Mix CTA -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30 text-[11px] font-extrabold uppercase tracking-wider">
+                <span>🎯</span> <span>Weak Areas Focus Mode</span>
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 text-[11px] font-bold">
+                23 Oct 2026 Exam Diagnostic · 75% Pass Target
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h2 class="text-lg sm:text-xl font-black tracking-tight text-white">Priority Focus Plan</h2>
+              <span id="focus-plan-collapsed-summary" class="hidden text-xs text-slate-300 font-medium"></span>
+            </div>
+            <p id="focus-plan-subtitle" class="text-xs text-slate-300 leading-relaxed">
+              One-click study presets mapped to your exact 23 October 2026 diagnostic gaps and live accuracy against the <strong>75% PCIP passing benchmark</strong>.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button id="start-weighted-drill-btn" type="button" onclick="startWeightedWeakAreaDrill(25)" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-rose-500 via-rose-600 to-amber-500 hover:from-rose-600 hover:via-rose-700 hover:to-amber-600 text-white shadow-lg shadow-rose-900/40 border border-white/15 transition-all cursor-pointer flex flex-col items-start text-left">
+              <span class="flex items-center gap-1.5">
+                <span>⚡</span>
+                <span>Start Weighted Weak-Area Drill (25 Qs)</span>
+              </span>
+              <span class="text-[10px] font-semibold text-rose-100/95 tracking-wide">
+                ~40% P1 (10Q) · ~35% P2 (9Q) · ~25% P3 (6Q) · Unanswered &amp; Missed First
+              </span>
+            </button>
+
+            <button id="toggle-focus-plan-btn" type="button" onclick="togglePriorityFocusPlan()" class="px-3 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 transition-all cursor-pointer whitespace-nowrap">
+              Collapse ▲
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Priority Quick-Launch Cards Grid (Populated dynamically with live accuracy vs 75% pass mark) -->
+        <div id="priority-focus-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5 pt-1">
+          <!-- Rendered by renderPriorityFocusPlan() in app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
     <!-- VIEW 1: PRACTICE MODE (INSTANT FEEDBACK) -->
     <!-- ========================================== -->
     <div id="view-practice" class="space-y-6">
@@ -157,9 +234,9 @@
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-3 flex-1">
             <div class="w-full sm:w-auto">
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Filter by Domain</label>
-              <select id="category-filter" class="w-full sm:w-56 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs md:text-sm text-slate-800 font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none">
-                <option value="all">All Domains & Categories</option>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Filter by Domain &amp; Priority</label>
+              <select id="category-filter" class="w-full sm:w-80 lg:w-96 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs md:text-sm text-slate-800 font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                <option value="all">All Domains &amp; Categories</option>
               </select>
             </div>
 
@@ -207,7 +284,10 @@
             </label>
           </div>
 
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="quick-weighted-drill-btn" type="button" onclick="startWeightedWeakAreaDrill(25)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold border border-indigo-500 bg-indigo-600 text-white hover:bg-indigo-700 transition-colors shadow-xs cursor-pointer" title="Build a 25-question drill weighted ~40% P1, ~35% P2, ~25% P3 (Unanswered & Missed First)">
+              <span>🎯</span> Weighted 25Q Drill
+            </button>
             <button id="quick-retake-new-btn" type="button" onclick="activateRetakeNewMode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold border border-rose-300 bg-rose-600 text-white hover:bg-rose-700 transition-colors shadow-xs cursor-pointer" title="Directly drill only the 40 new targeted questions (Q501-Q540)">
               <span>⚡</span> 40 New Retake Qs
             </button>
@@ -226,6 +306,9 @@
           </div>
         </div>
       </div>
+
+      <!-- Active Focus Preset / Weighted 25-Q Drill Status Banner -->
+      <div id="active-focus-session-banner" class="hidden"></div>
 
       <!-- Question Card Container -->
       <div id="practice-card-container">
@@ -1466,6 +1549,6 @@
 
   <!-- Scripts -->
   <script src="questions.js?v=4.1.0"></script>
-  <script src="app.js?v=4.6.0"></script>
+  <script src="app.js?v=4.7.0"></script>
 </body>
 </html>
