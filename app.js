@@ -1,9 +1,8 @@
-// PCIP Exam Prep Application Logic
-// Aligned with PCI DSS v4.0.1
-// Modes: Practice (Instant Feedback & Reasoning), Exam Simulator (75Q Timed), Flashcards, Bookmarks/Missed, Master Cheat Sheet
+// PCIP Exam Preparation Application Logic (PCI DSS v4.0.1)
+// Target Examination: PCIP_New_V4 — Tuesday 29 December 2026
+// Preserves all 540 questions, historical localStorage progress, flashcards, audio narration, tell-tales, backup/sync, and sandbox drill.
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Helper to ensure questions are retrieved reliably in any browser environment
   function getQuestions() {
     if (typeof window !== 'undefined' && Array.isArray(window.PCIP_QUESTIONS) && window.PCIP_QUESTIONS.length > 0) {
       return window.PCIP_QUESTIONS;
@@ -14,48 +13,283 @@ document.addEventListener('DOMContentLoaded', () => {
     return [];
   }
 
-  // Canonical Domain Taxonomy & Stratified Testing Quotas
-  const CANONICAL_DOMAINS = [
-    'Req 1 & 2: Network & Hardening',
-    'Req 3 & 4: Data Protection & Crypto',
-    'Req 5 & 6: Malware & Secure Systems',
-    'Req 7 & 8: Access Control & MFA',
-    'Req 9 & 10: Physical & Logging',
-    'Req 11 & 12: Testing, Monitoring & Policy',
-    'PCI Foundations & Brand Roles',
-    'Scoping & Network Segmentation',
-    'Compensating Controls & TRA',
-    'SAQs & Assessment Validation',
-    'Other Standards (PTS, P2PE, SSF)',
-    'CHD vs SAD & Account Data'
+  // ---------------------------------------------------------------------
+  // 1. OFFICIAL 7 EXAM REPORT CATEGORIES & SIMPLIFIED 5-GROUP TAXONOMY
+  // ---------------------------------------------------------------------
+  const EXAM_DATE_ISO = '2026-12-29T09:00:00';
+  const PERSONAL_READINESS_TARGET = 85;
+  const PERSONAL_CATEGORY_TARGET = 80;
+  const DEFAULT_PRACTICE_PASS_THRESHOLD = 75;
+
+  // Ordered by revision priority from 23 October 2026 exam report (section percentages only — never weighted into a fake exam score)
+  const OFFICIAL_CATEGORIES = [
+    {
+      id: 'PCI DSS Overview',
+      title: 'PCI DSS Overview',
+      prevExamPct: 50,
+      priority: 'Critical',
+      priorityBadge: 'bg-rose-100 text-rose-800 border-rose-300',
+      balancedWeight: 20,
+      dailyBaseCount: 10,
+      summary: 'Applicability, 6 goals & 12 requirements overview, CDE, CHD vs SAD, scope, segmentation & multi-tenant boundaries.'
+    },
+    {
+      id: 'SAQ Reporting',
+      title: 'SAQ Reporting',
+      prevExamPct: 57,
+      priority: 'Critical',
+      priorityBadge: 'bg-rose-100 text-rose-800 border-rose-300',
+      balancedWeight: 20,
+      dailyBaseCount: 10,
+      summary: 'SAQ A, A-EP, B, B-IP, C, C-VT, P2PE, SAQ D (Merchant & Service Provider) eligibility, disqualifiers & scenarios.'
+    },
+    {
+      id: 'Requirements',
+      title: 'Requirements',
+      prevExamPct: 60,
+      priority: 'Critical',
+      priorityBadge: 'bg-rose-100 text-rose-800 border-rose-300',
+      balancedWeight: 20,
+      dailyBaseCount: 10,
+      summary: 'PCI DSS Requirements 1–12 technical and operational controls, requirement numbers, testing frequencies & exceptions.'
+    },
+    {
+      id: 'PCI Welcome',
+      title: 'PCI Welcome',
+      prevExamPct: 66,
+      priority: 'High',
+      priorityBadge: 'bg-amber-100 text-amber-900 border-amber-300',
+      balancedWeight: 15,
+      dailyBaseCount: 5,
+      summary: 'PCIP credential rules, 3-year validity, CPE maintenance, Code of Professional Responsibility & PCI SSC assessor roles.'
+    },
+    {
+      id: 'PCI Essentials',
+      title: 'PCI Essentials',
+      prevExamPct: 80,
+      priority: 'Maintenance',
+      priorityBadge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+      balancedWeight: 10,
+      dailyBaseCount: 5,
+      summary: 'Payment card ecosystem (PCI SSC, Brands, Issuers, Acquirers), authorisation/clearing/settlement, 3- vs 4-party models & brand programmes.'
+    },
+    {
+      id: 'PCI Standard Overview',
+      title: 'PCI Standard Overview',
+      prevExamPct: 80,
+      priority: 'Maintenance',
+      priorityBadge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+      balancedWeight: 10,
+      dailyBaseCount: 5,
+      summary: 'Companion PCI SSC standards: PTS (POI/HSM/EPP), P2PE, Software Security Framework (SSF replacing PA-DSS), PIN, 3DS & MPoC.'
+    },
+    {
+      id: 'Reporting Fundamentals',
+      title: 'Reporting Fundamentals',
+      prevExamPct: 100,
+      priority: 'Maintenance',
+      priorityBadge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+      balancedWeight: 5,
+      dailyBaseCount: 5,
+      summary: 'ROC vs AOC vs SAQ reporting rules, AOC sections & signatures, sampling, Defined Approach/Compensating Controls vs Customised Approach & TRA.'
+    }
   ];
 
-  const DOMAIN_EXAM_QUOTAS_75 = {
-    'Req 1 & 2: Network & Hardening': 7,
-    'Req 3 & 4: Data Protection & Crypto': 8,
-    'Req 5 & 6: Malware & Secure Systems': 7,
-    'Req 7 & 8: Access Control & MFA': 8,
-    'Req 9 & 10: Physical & Logging': 9,
-    'Req 11 & 12: Testing, Monitoring & Policy': 12,
-    'PCI Foundations & Brand Roles': 8,
-    'Scoping & Network Segmentation': 5,
-    'Compensating Controls & TRA': 3,
-    'SAQs & Assessment Validation': 4,
-    'Other Standards (PTS, P2PE, SSF)': 2,
-    'CHD vs SAD & Account Data': 2
+  const OFFICIAL_CATEGORY_MAP = {};
+  OFFICIAL_CATEGORIES.forEach(c => { OFFICIAL_CATEGORY_MAP[c.id] = c; });
+
+  const SIMPLIFIED_GROUPS = [
+    {
+      id: 'PCI Fundamentals',
+      title: 'Group 1: PCI Fundamentals',
+      includesText: 'PCI Welcome · PCI Essentials · PCI Standard Overview',
+      summary: 'Payment ecosystem roles, transaction flow, PCI SSC vs payment brands, companion standards (PTS, P2PE, SSF) and PCIP ethics.'
+    },
+    {
+      id: 'PCI DSS Overview',
+      title: 'Group 2: PCI DSS Overview',
+      includesText: 'Applicability · CDE · CHD & SAD · Scope & Segmentation · 6 Goals & 12 Requirements',
+      summary: 'How PCI DSS applies, identifying CHD vs SAD, defining CDE boundaries, connected-to/security-impacting systems and scope reduction.'
+    },
+    {
+      id: 'PCI DSS Requirements',
+      title: 'Group 3: PCI DSS Requirements',
+      includesText: 'Requirements 1–12 · Technical Controls · Control Numbers · Frequencies · Exceptions',
+      summary: 'Detailed operational and technical requirements across Requirements 1 to 12, mandatory timeframes, TRAs and applicability rules.'
+    },
+    {
+      id: 'Compliance Reporting',
+      title: 'Group 4: Compliance Reporting',
+      includesText: 'SAQ Reporting · Reporting Fundamentals · ROC · AOC · QSA · ISA · ASV · Validation',
+      summary: 'Selecting the right SAQ, merchant vs service-provider validation rules, ROC/AOC mechanics, Compensating Controls and Customised Approach.'
+    },
+    {
+      id: 'Exam Scenarios',
+      title: 'Group 5: Exam Scenarios',
+      includesText: 'Mixed Practical Scenarios · Choosing the Right SAQ or Requirement · Close Distractors',
+      summary: 'Applied scenario questions drawn across the database without duplication — practise interpreting real-world merchant and service-provider cases.'
+    }
+  ];
+
+  // Plain-English British English Study Guides for Mode D (Learn and Practise)
+  const TOPIC_STUDY_GUIDES = {
+    'PCI DSS Overview': {
+      title: 'PCI DSS Overview — Core Study Guide',
+      intro: 'PCI DSS applies to every entity that stores, processes, or transmits cardholder data (CHD) or sensitive authentication data (SAD), as well as entities that can affect the security of the cardholder data environment (CDE).',
+      bullets: [
+        'Account Data = CHD (PAN, cardholder name, expiry date, service code) + SAD (full track data, CVV/CVC/CID, PIN/PIN block). Never store SAD after authorisation — even if encrypted (issuers with documented business need are the sole exception under Req 3.3.3).',
+        'Scope covers three groups of systems: (1) CDE systems handling CHD/SAD, (2) Connected-to systems, and (3) Security-impacting systems (such as Active Directory, firewalls, DNS/NTP, SIEM, and patch servers).',
+        'Network segmentation is not mandatory, but without it a flat network brings the entire corporate network into PCI DSS scope. Merchants test segmentation annually (Req 11.4.5); service providers test segmentation every 6 months (Req 11.4.6).',
+        'Masking (Req 3.4.1 — BIN + last 4 digits) applies only to visual displays/receipts. Stored PANs must be rendered unreadable via strong cryptography, keyed one-way hashes, truncation, or index tokens (Req 3.5.1).'
+      ],
+      trap: 'Outsourcing card processing or using tokenisation/P2PE reduces PCI DSS scope, but never completely eliminates an entity\'s responsibility to validate PCI DSS compliance (e.g. Req 12.8 TPSP oversight).'
+    },
+    'SAQ Reporting': {
+      title: 'SAQ Reporting — Core Study Guide',
+      intro: 'Self-Assessment Questionnaires (SAQs) allow eligible merchants and service providers to self-evaluate compliance. Selecting the right SAQ depends strictly on how card data enters the environment and whether any electronic storage exists.',
+      bullets: [
+        'SAQ A vs SAQ A-EP: SAQ A is for card-not-present merchants that 100% outsource payment pages via URL redirect or third-party hosted iframe. SAQ A-EP applies when the merchant\'s own web server delivers the checkout page, Direct Post form, or JavaScript affecting payment security.',
+        'SAQ B vs SAQ B-IP: SAQ B is strictly imprint or analogue dial-up phone-line terminals (no IP). SAQ B-IP is standalone PTS-approved IP terminals isolated from other systems.',
+        'SAQ C vs SAQ C-VT: SAQ C is payment application/POS software on an isolated Internet-connected network. SAQ C-VT is manual keyboard entry of single transactions into a third-party browser Virtual Terminal on an isolated PC with no card reader.',
+        'SAQ P2PE: Requires a PCI SSC-listed, validated hardware P2PE solution where the merchant has zero access to cleartext data or decryption keys.',
+        'Disqualifiers forcing SAQ D: Any electronic storage of CHD forces a merchant onto SAQ D for Merchants. Service providers are NEVER eligible for SAQs A–P2PE and must always use SAQ D for Service Providers.'
+      ],
+      trap: 'Entities completing an SAQ cannot use the PCI DSS v4.0 Customised Approach (which is restricted to ROC assessments), though they may use Compensating Controls (Appendix B/C) where a legitimate constraint exists.'
+    },
+    'Requirements': {
+      title: 'PCI DSS Requirements 1–12 — Core Study Guide',
+      intro: 'The 12 Requirements sit beneath 6 overarching control goals. High examination marks come from distinguishing closely related requirements and knowing exact PCI DSS v4.0.1 timeframes.',
+      bullets: [
+        'Network & Hardening (Reqs 1–2): Review NSC rulesets every 6 months (Req 1.2.7); block direct Internet-to-CDE traffic; change all vendor defaults and encrypt non-console admin access.',
+        'Data at Rest vs Transit (Reqs 3–4): Quarterly review/deletion of stored CHD exceeding retention policy (Req 3.2.1); TLS 1.2/1.3 over open, public networks (Req 4.2.1); never send unprotected PAN via email/SMS/chat.',
+        'Malware & Secure Systems (Reqs 5–6): Automated technical anti-phishing mechanisms (Req 5.4.1); critical/high patches within one month (Req 6.3.3); public web app WAF (Req 6.4.2); payment-page script inventory, justification & integrity (Req 6.4.3).',
+        'Access, Auth & Physical (Reqs 7–9): 6-monthly user privilege reviews (Req 7.2.4); unique IDs, 90-day inactive account disablement, 15-min idle lock, 12-char passwords (Req 8.3.6), and MFA for ALL access into the CDE (Req 8.4.2); 90-day CCTV & visitor log retention (Req 9).',
+        'Logging, Testing & Policy (Reqs 10–12): Daily automated log reviews (Req 10.4.1), 12-month log retention with 3 months immediately available (Req 10.5.1); quarterly rogue wireless, internal authenticated scans & external ASV scans (CVSS < 4.0); annual pen tests & IR plan tests; weekly FIM & payment-page tamper checks (Req 11.6.1).'
+      ],
+      trap: 'Watch Merchant vs Service Provider frequencies: merchants confirm scope and test segmentation annually (Reqs 12.5.2, 11.4.5); service providers must do both at least every 6 months (Reqs 12.5.2.1, 11.4.6).'
+    },
+    'PCI Welcome': {
+      title: 'PCI Welcome & PCIP Qualification — Core Study Guide',
+      intro: 'This section covers the PCIP credential lifecycle, the PCI SSC Code of Professional Responsibility, and how PCI SSC qualifications differ from one another.',
+      bullets: [
+        'PCIP Credential: Valid for 3 years and maintained via Continuing Professional Education (CPE) hours (retaining CPE evidence records). It is an individual, portable credential — if you change employers, your PCIP stays with you.',
+        'Authority Limits: A PCIP demonstrates foundational PCI knowledge, but is NOT authorised to sign third-party Reports on Compliance (ROCs) as a QSA or change an employer\'s merchant level.',
+        'QSA vs ISA: QSAs are independent third-party assessors employed by QSA Companies to audit clients and sign ROCs. ISAs are company-sponsored internal employees qualified to perform internal assessments for their own employer.',
+        'Code of Professional Responsibility: Requires integrity, confidentiality, disclosing conflicts of interest in writing, and resisting pressure to falsify compliance. Sanctions by the PCI SSC are: (1) Warning, (2) Suspension, or (3) Revocation.'
+      ],
+      trap: 'If management pressures a PCIP or assessor to overlook a missing control, you must refuse to falsify records and follow the Code of Professional Responsibility.'
+    },
+    'PCI Essentials': {
+      title: 'PCI Essentials & Payment Ecosystem — Core Study Guide',
+      intro: 'Understanding who does what across a card transaction — and who enforces compliance — eliminates some of the most common PCIP exam traps.',
+      bullets: [
+        'PCI SSC vs Payment Brands: The PCI SSC writes standards (PCI DSS, PTS, P2PE, SSF) and qualifies assessors. It has ZERO enforcement authority and levies NO fines. Payment Brands (Visa CISP, Mastercard SDP, Amex DSOP, Discover DISC) and Acquirers enforce compliance and set merchant/service-provider levels.',
+        'Issuer vs Acquirer: The Issuer is the cardholder\'s bank and is the ONLY entity that approves or declines a transaction during authorisation. The Acquirer is the merchant\'s bank that processes merchant settlements and enforces merchant compliance.',
+        'Transaction Phases (ACS): (1) Authorisation (real-time approval/decline by Issuer), (2) Clearing (exchange of transaction details), (3) Settlement (movement of funds to Merchant via Acquirer).',
+        'Open-Loop (4-Party) vs Closed-Loop (3-Party): Visa and Mastercard are 4-party open networks (separate Issuers and Acquirers); traditional American Express and Discover act directly as both Issuer and Acquirer (3-party).'
+      ],
+      trap: 'Deploying EMV chip terminals stops counterfeit magnetic-stripe cloning at the terminal, but does NOT exempt a merchant from PCI DSS compliance!'
+    },
+    'PCI Standard Overview': {
+      title: 'PCI Standard Overview — Core Study Guide',
+      intro: 'Beyond PCI DSS, the PCI SSC maintains specialised technical standards for payment hardware, commercial payment software, PIN handling, and mobile acceptance.',
+      bullets: [
+        'PCI PTS (PIN Transaction Security): Hardware security and tamper-resistance standard for POI terminals, Encrypting PIN Pads (EPPs), and Hardware Security Modules (HSMs). Evaluated by labs, not merchants.',
+        'PCI P2PE (Point-to-Point Encryption): Hardware-based encryption from a PTS-approved POI device directly to a validated P2PE decryption HSM environment so merchant networks never access cleartext card data or keys.',
+        'PCI SSF (Software Security Framework): Formally retired and replaced PA-DSS. Consists of two standards: (1) Secure Software Standard (product security) and (2) Secure Software Lifecycle / Secure SLC Standard (vendor secure development practices).',
+        'Other Standards: PCI PIN Security (PIN processing & Key Injection Facilities), PCI 3DS Core (Access Control Server / 3DS Server for e-commerce authentication), and PCI MPoC (Mobile Payments on COTS smartphones/tablets).'
+      ],
+      trap: 'PCI SSC Information Supplements and guidance documents clarify how to apply standards, but they never override or supersede mandatory PCI DSS requirements.'
+    },
+    'Reporting Fundamentals': {
+      title: 'Reporting Fundamentals — Core Study Guide',
+      intro: 'Covers how PCI DSS assessments are documented, signed, sampled, and validated using either the Defined Approach (with Compensating Controls) or the Customised Approach.',
+      bullets: [
+        'ROC vs SAQ vs AOC: Level 1 entities (and others required by brands/acquirers) undergo an on-site audit documented in a Report on Compliance (ROC). Eligible lower-volume entities complete an SAQ. Both culminate in a signed Attestation of Compliance (AOC).',
+        'ROC Findings: In Place, Not Applicable (N/A — requires documented verification that the control/data truly does not exist), Not Tested (only when explicitly permitted by brand/acquirer scope), or Not in Place (results in a Non-Compliant AOC).',
+        'Representative Sampling: Permitted only when populations share uniform, standardised configurations and automated controls; assessors must still test every distinct system type/function.',
+        'Compensating Controls (Appendix B & C) vs Customised Approach (Appendix D & E): Compensating controls require a legitimate technical or business constraint (financial cost/budget is NEVER valid!) and must meet 4 criteria on a CCW. The Customised Approach requires NO constraint, mandates a formal Targeted Risk Analysis (Req 12.3.2), requires the assessor to derive custom test procedures, and cannot be used on SAQs.'
+      ],
+      trap: 'Even a single unmet requirement ("Not in Place") without a valid compensating control prevents issuing a full "Compliant" AOC.'
+    },
+    'PCI Fundamentals': {
+      title: 'Group 1: PCI Fundamentals — Study Guide',
+      intro: 'Combines PCI Welcome, PCI Essentials, and PCI Standard Overview into one foundational module.',
+      bullets: [
+        'PCI SSC writes standards and certifies QSAs/ISAs/ASVs/PCIPs; Payment Brands and Acquirers enforce compliance and issue fines.',
+        'Issuers (cardholder banks) approve/decline transactions during Authorisation, followed by Clearing and Settlement via Acquirers (merchant banks).',
+        'PCIP is an individual 3-year portable credential maintained with CPEs and bound by the Code of Professional Responsibility (Warning, Suspension, Revocation).',
+        'Companion standards: PTS (tamper-resistant hardware), P2PE (point-to-point encryption), SSF (Secure Software + Secure SLC replacing PA-DSS), PIN, 3DS, and MPoC.'
+      ],
+      trap: 'Never confuse PCI SSC (standards body) with Payment Brands (enforcement) or PCIP (individual knowledge credential) with QSA/ISA (assessment roles).'
+    },
+    'PCI DSS Requirements': {
+      title: 'Group 3: PCI DSS Requirements 1–12 — Study Guide',
+      intro: 'Focuses on technical controls, exact requirement numbers, testing frequencies, and exceptions across Requirements 1 to 12.',
+      bullets: [
+        '1 month (30 days): critical/high patches (Req 6.3.3). Daily: automated log review (Req 10.4.1). Weekly: FIM & payment-page tamper alerts (Reqs 11.5.2, 11.6.1).',
+        '3 months (quarterly): internal authenticated scans, external ASV scans (CVSS < 4.0), rogue wireless checks, stored CHD disposal checks, 90-day inactive account disablement, 90-day visitor log/CCTV retention.',
+        '6 months: NSC ruleset reviews (Req 1.2.7), user access privilege reviews (Req 7.2.4), service-provider scope confirmation (Req 12.5.2.1) & service-provider segmentation pen tests (Req 11.4.6).',
+        '12 months: security policy review, TRAs (Req 12.3.1/12.3.2), internal/external pen tests, merchant segmentation pen tests, staff phishing/awareness training, TPSP compliance checks, IR plan test, and 12m log retention (3m immediately available).'
+      ],
+      trap: 'Req 5.4.1 anti-phishing = automated technical controls; Req 12.6.3 = human security awareness training.'
+    },
+    'Compliance Reporting': {
+      title: 'Group 4: Compliance Reporting — Study Guide',
+      intro: 'Combines SAQ Reporting and Reporting Fundamentals: choosing the right SAQ, ROC/AOC rules, Compensating Controls, and the Customised Approach.',
+      bullets: [
+        'Match SAQ to architecture: A (redirect/iframe), A-EP (merchant web page/JS/Direct Post), B (dial-up/imprint), B-IP (standalone IP PTS terminal), C (segmented POS app), C-VT (browser virtual terminal, no reader), P2PE (listed hardware P2PE), D (any electronic CHD storage or any service provider).',
+        'Compensating Controls (Appendix B/C) require a real technical/business constraint (never cost/budget).',
+        'Customised Approach (Appendix D/E) needs no constraint, requires a Req 12.3.2 TRA and assessor-built test procedures, and is forbidden on SAQs.'
+      ],
+      trap: 'Service providers can never use SAQ A, B, or C — even if they store no card data. They must use SAQ D for Service Providers (or a ROC).'
+    },
+    'Exam Scenarios': {
+      title: 'Group 5: Practical Exam Scenarios — Study Guide',
+      intro: 'Scenario questions test your ability to read a short case study and identify the governing requirement, scope boundary, ecosystem role, or eligible SAQ.',
+      bullets: [
+        'Step 1 — Identify the entity: Is it a Merchant or a Service Provider? (Service providers have 6-monthly scope/segmentation duties and can only use SAQ D for Service Providers.)',
+        'Step 2 — Check account data state: Is it SAD post-authorisation (always prohibited for merchants), PAN displayed on screen (masking Req 3.4.1), PAN stored at rest (Req 3.5.1 + forces SAQ D), or PAN in transit over public networks (Req 4.2.1)?',
+        'Step 3 — Spot the action verb: "Detect and protect" = technical control; "train/educate" = awareness programme; "exploit/simulate attacker" = penetration test; "identify known vulnerabilities" = vulnerability scan.'
+      ],
+      trap: 'Read every word of all four options before submitting — eliminate options that use financial cost as a constraint or allow encrypted SAD storage post-authorisation.'
+    }
   };
+
+  function getQuestionExamCategory(q) {
+    if (q && q.examCategory && OFFICIAL_CATEGORY_MAP[q.examCategory]) return q.examCategory;
+    const cat = (q && q.category) || '';
+    if (cat.startsWith('Req ')) return 'Requirements';
+    if (cat.includes('SAQ')) return 'SAQ Reporting';
+    if (cat.includes('Compensating') || cat.includes('Customized')) return 'Reporting Fundamentals';
+    if (cat.includes('Other') || cat.includes('P2PE') || cat.includes('PTS')) return 'PCI Standard Overview';
+    if (cat.includes('Scope') || cat.includes('Scoping') || cat.includes('CHD') || cat.includes('SAD')) return 'PCI DSS Overview';
+    return 'PCI Essentials';
+  }
+
+  function getQuestionStudyGroups(q) {
+    if (q && Array.isArray(q.studyGroups) && q.studyGroups.length > 0) return q.studyGroups;
+    const ec = getQuestionExamCategory(q);
+    const groups = [];
+    if (ec === 'PCI Welcome' || ec === 'PCI Essentials' || ec === 'PCI Standard Overview') groups.push('PCI Fundamentals');
+    else if (ec === 'PCI DSS Overview') groups.push('PCI DSS Overview');
+    else if (ec === 'Requirements') groups.push('PCI DSS Requirements');
+    else groups.push('Compliance Reporting');
+    if (q && q.isScenario) groups.push('Exam Scenarios');
+    return groups;
+  }
 
   function getCanonicalDomain(cat) {
     if (!cat) return 'General';
     if (cat.includes('CHD') || cat.includes('SAD')) return 'CHD vs SAD & Account Data';
     if (cat.includes('Foundations') || cat.includes('Roles')) return 'PCI Foundations & Brand Roles';
     if (cat.includes('Scope') || cat.includes('Scoping') || cat.includes('Segmentation')) return 'Scoping & Network Segmentation';
-    if (cat.includes('Req 1 & 2') || cat.includes('Req 1 &amp; 2')) return 'Req 1 & 2: Network & Hardening';
-    if (cat.includes('Req 3 & 4') || cat.includes('Req 3 &amp; 4')) return 'Req 3 & 4: Data Protection & Crypto';
-    if (cat.includes('Req 5 & 6') || cat.includes('Req 5 &amp; 6')) return 'Req 5 & 6: Malware & Secure Systems';
-    if (cat.includes('Req 7 & 8') || cat.includes('Req 7 &amp; 8')) return 'Req 7 & 8: Access Control & MFA';
-    if (cat.includes('Req 9 & 10') || cat.includes('Req 9 &amp; 10')) return 'Req 9 & 10: Physical & Logging';
-    if (cat.includes('Req 11 & 12') || cat.includes('Req 11 &amp; 12')) return 'Req 11 & 12: Testing, Monitoring & Policy';
+    if (cat.includes('Req 1 & 2')) return 'Req 1 & 2: Network & Hardening';
+    if (cat.includes('Req 3 & 4')) return 'Req 3 & 4: Data Protection & Crypto';
+    if (cat.includes('Req 5 & 6')) return 'Req 5 & 6: Malware & Secure Systems';
+    if (cat.includes('Req 7 & 8')) return 'Req 7 & 8: Access Control & MFA';
+    if (cat.includes('Req 9 & 10')) return 'Req 9 & 10: Physical & Logging';
+    if (cat.includes('Req 11 & 12')) return 'Req 11 & 12: Testing, Monitoring & Policy';
     if (cat.includes('Compensating') || cat.includes('Customized')) return 'Compensating Controls & TRA';
     if (cat.includes('SAQ')) return 'SAQs & Assessment Validation';
     if (cat.includes('Other') || cat.includes('P2PE') || cat.includes('PTS')) return 'Other Standards (PTS, P2PE, SSF)';
@@ -63,750 +297,97 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ---------------------------------------------------------------------
-  // WEAK AREAS FOCUS MODE TAXONOMY (23 OCTOBER 2026 EXAM DIAGNOSTIC)
+  // 2. STATE & NON-DESTRUCTIVE LOCALSTORAGE MIGRATION / PERSISTENCE
   // ---------------------------------------------------------------------
-  const PCIP_PASS_MARK = 75;
-
-  const PRIORITY_P1_CATEGORIES = [
-    'PCI DSS Foundations & Roles',
-    'PCI DSS Scoping & Network Segmentation',
-    'Scope & Segmentation',
-    'Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)'
-  ];
-
-  const PRIORITY_P2_CATEGORIES = [
-    'SAQs & Assessment Validation',
-    'Compensating Controls & v4.0 Customized Approach'
-  ];
-
-  const PRIORITY_P3_REQ_1_6_CATEGORIES = [
-    'Req 1 & 2: Network & Configurations',
-    'Req 1 & 2: Network Security & System Hardening',
-    'Req 3 & 4: Data Protection & Encryption',
-    'Req 5 & 6: Malware & Secure Systems',
-    'Req 5 & 6: Vulnerability & Secure Systems'
-  ];
-
-  const PRIORITY_P3_REQ_7_12_CATEGORIES = [
-    'Req 7 & 8: Access Control & Authentication',
-    'Req 9 & 10: Physical & Logging',
-    'Req 11 & 12: Testing, Monitoring & Policy'
-  ];
-
-  const PRIORITY_P3_CATEGORIES = [
-    ...PRIORITY_P3_REQ_1_6_CATEGORIES,
-    ...PRIORITY_P3_REQ_7_12_CATEGORIES
-  ];
-
-  const PRIORITY_P4_CATEGORIES = [
-    'Other PCI Standards (P2PE, PTS, SSF, PIN)'
-  ];
-
-  const PRIORITY_GROUP_DEFS = {
-    p1: {
-      id: 'p1',
-      presetValue: 'preset:p1',
-      order: 1,
-      tag: '[P1 Critical]',
-      shortTitle: 'Priority 1 — PCI DSS Overview',
-      diagnosticScore: '50% score | Critical',
-      diagnosticPct: 50,
-      severityLabel: 'Critical',
-      mappedSummary: 'Foundations & Roles · Scoping & Network Segmentation · Scope & Segmentation · CHD vs. SAD',
-      categories: PRIORITY_P1_CATEGORIES,
-      badgeClass: 'bg-rose-100 text-rose-800 border-rose-300'
-    },
-    p2: {
-      id: 'p2',
-      presetValue: 'preset:p2',
-      order: 2,
-      tag: '[P2 Critical]',
-      shortTitle: 'Priority 2 — SAQ Reporting',
-      diagnosticScore: '57% score | Critical',
-      diagnosticPct: 57,
-      severityLabel: 'Critical',
-      mappedSummary: 'SAQs & Assessment Validation · Compensating Controls & v4.0 Customized Approach',
-      categories: PRIORITY_P2_CATEGORIES,
-      badgeClass: 'bg-rose-100 text-rose-800 border-rose-300'
-    },
-    p3: {
-      id: 'p3',
-      presetValue: 'preset:p3',
-      order: 3,
-      tag: '[P3 High]',
-      shortTitle: 'Priority 3 — Requirements 1–12',
-      diagnosticScore: '60% score | High',
-      diagnosticPct: 60,
-      severityLabel: 'High',
-      mappedSummary: 'All Req 1 & 2, Req 3 & 4, Req 5 & 6, Req 7 & 8, Req 9 & 10, and Req 11 & 12 (+ Req 1–6 / 7–12 sub-filters)',
-      categories: PRIORITY_P3_CATEGORIES,
-      badgeClass: 'bg-amber-100 text-amber-900 border-amber-300'
-    },
-    p4: {
-      id: 'p4',
-      presetValue: 'preset:p4',
-      order: 4,
-      tag: '[P4 Maintain]',
-      shortTitle: 'Priority 4 — Quick Maintenance Review',
-      diagnosticScore: '80%+ score | Low',
-      diagnosticPct: 80,
-      severityLabel: 'Low',
-      mappedSummary: 'Other PCI Standards (P2PE, PTS, SSF, PIN)',
-      categories: PRIORITY_P4_CATEGORIES,
-      badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300'
-    }
-  };
-
-  function getCategoryPriorityMeta(cat) {
-    if (!cat) return PRIORITY_GROUP_DEFS.p3;
-    if (PRIORITY_P1_CATEGORIES.includes(cat)) return { ...PRIORITY_GROUP_DEFS.p1, subGroup: null };
-    if (PRIORITY_P2_CATEGORIES.includes(cat)) return { ...PRIORITY_GROUP_DEFS.p2, subGroup: null };
-    if (PRIORITY_P3_REQ_1_6_CATEGORIES.includes(cat)) return { ...PRIORITY_GROUP_DEFS.p3, subGroup: 'p3_1_6' };
-    if (PRIORITY_P3_REQ_7_12_CATEGORIES.includes(cat)) return { ...PRIORITY_GROUP_DEFS.p3, subGroup: 'p3_7_12' };
-    if (PRIORITY_P4_CATEGORIES.includes(cat)) return { ...PRIORITY_GROUP_DEFS.p4, subGroup: null };
-
-    // Resilient fallback matching for any custom/future category labels
-    if (cat.includes('Foundations') || cat.includes('Roles') || cat.includes('Scope') || cat.includes('Scoping') || cat.includes('Segmentation') || cat.includes('CHD') || cat.includes('SAD')) {
-      return { ...PRIORITY_GROUP_DEFS.p1, subGroup: null };
-    }
-    if (cat.includes('SAQ') || cat.includes('Compensating') || cat.includes('Customized')) {
-      return { ...PRIORITY_GROUP_DEFS.p2, subGroup: null };
-    }
-    if (cat.includes('Req 1 & 2') || cat.includes('Req 3 & 4') || cat.includes('Req 5 & 6')) {
-      return { ...PRIORITY_GROUP_DEFS.p3, subGroup: 'p3_1_6' };
-    }
-    if (cat.includes('Req 7 & 8') || cat.includes('Req 9 & 10') || cat.includes('Req 11 & 12')) {
-      return { ...PRIORITY_GROUP_DEFS.p3, subGroup: 'p3_7_12' };
-    }
-    if (cat.includes('Other') || cat.includes('P2PE') || cat.includes('PTS') || cat.includes('SSF')) {
-      return { ...PRIORITY_GROUP_DEFS.p4, subGroup: null };
-    }
-    return { ...PRIORITY_GROUP_DEFS.p3, subGroup: null };
-  }
-
-  function matchesPriorityFilterValue(cat, filterVal) {
-    if (!filterVal || filterVal === 'all') return true;
-    if (filterVal === 'preset:p1') return getCategoryPriorityMeta(cat).id === 'p1';
-    if (filterVal === 'preset:p2') return getCategoryPriorityMeta(cat).id === 'p2';
-    if (filterVal === 'preset:p3') return getCategoryPriorityMeta(cat).id === 'p3';
-    if (filterVal === 'preset:p3_1_6') return getCategoryPriorityMeta(cat).subGroup === 'p3_1_6';
-    if (filterVal === 'preset:p3_7_12') return getCategoryPriorityMeta(cat).subGroup === 'p3_7_12';
-    if (filterVal === 'preset:p4') return getCategoryPriorityMeta(cat).id === 'p4';
-    return (cat === filterVal) || (getCanonicalDomain(cat) === filterVal);
-  }
-
-  function getCategoryNaturalSortKey(cat) {
-    const reqMatch = cat && cat.match(/^Req\s+(\d+)/i);
-    if (reqMatch) {
-      return String(parseInt(reqMatch[1], 10)).padStart(3, '0') + '_' + cat;
-    }
-    return '500_' + (cat || '');
-  }
-
-  // State
   let allQuestions = getQuestions();
-  let currentTab = 'practice';
+  let currentTab = 'dashboard';
+  let dashboardCategoryView = localStorage.getItem('pcip_dash_cat_view') || 'official7'; // 'official7' | 'simplified5'
+
+  // Active Practice Mode: 'quick' | 'weak' | 'balanced' | 'learn' | 'browse'
+  let activePracticeMode = 'quick';
+  let quickConfig = { count: 10, target: 'all' };
+  let weakConfig = { count: 20 };
+  let balancedConfig = { count: 20, useAdaptive: false };
+  let learnConfig = { target: 'PCI DSS Overview', hideGuide: false };
+
   let practiceFilter = 'all';
   let practiceSearch = '';
-  // Practice mode strictly defaults to 'unanswered' so completed questions are never shown
   let practiceStatusFilter = 'unanswered';
-  localStorage.setItem('pcip_practice_status_filter', 'unanswered');
   let practiceShuffle = (localStorage.getItem('pcip_practice_shuffle') === 'true');
+  let randomiseOptionOrder = (localStorage.getItem('pcip_randomise_options') !== 'false'); // true by default
   let practiceIndex = 0;
   let practiceFilteredList = [];
-  let justSubmittedQid = null; // Tracks if a question was just submitted on screen to view its reasoning
-  let weightedDrillSession = null; // Active 25-Q Smart Weighted Weak-Area Mix session
-  let focusPlanCollapsed = (localStorage.getItem('pcip_focus_plan_collapsed') === 'true');
+  let justSubmittedQid = null;
+
+  // Structured Practice Session (used by Quick Practice, Weak Area Practice, Balanced Practice, Wrong Answers Session, Daily Plan)
+  let practiceSession = null;
+  // { mode, title, subtitle, questions: [...], answers: {}, submitted: {}, results: {}, optionPerms: {}, showSummary: false }
+
+  // Persistent option permutations for Browse / Learn mode so options don't jump while clicking an answer
+  let browseOptionPerms = {};
+
+  // Historical preserved localStorage keys
   let userAnswers = JSON.parse(localStorage.getItem('pcip_practice_answers') || '{}');
   let userSubmitted = JSON.parse(localStorage.getItem('pcip_practice_submitted') || '{}');
-
-  // Unified Completed Pool across both Practice and Exam Simulator
   const storedCompleted = JSON.parse(localStorage.getItem('pcip_completed_qids') || '[]');
   let completedQids = new Set(storedCompleted.map(Number));
 
-  // Seamlessly merge any existing questions already answered in Practice or previous sessions
   Object.keys(userSubmitted).forEach(qid => {
     if (userSubmitted[qid]) completedQids.add(Number(qid));
   });
   Object.keys(userAnswers).forEach(qid => {
-    if (userAnswers[qid] && userAnswers[qid].length > 0) completedQids.add(Number(qid));
+    if (Array.isArray(userAnswers[qid]) && userAnswers[qid].length > 0) completedQids.add(Number(qid));
   });
+  completedQids.forEach(qid => { userSubmitted[qid] = true; });
 
-  // Sync back so userSubmitted also reflects all completed questions
+  let bookmarks = new Set(JSON.parse(localStorage.getItem('pcip_bookmarks') || '[]').map(Number));
+  let incorrectQids = new Set(JSON.parse(localStorage.getItem('pcip_incorrect') || '[]').map(Number));
+  let everIncorrectQids = new Set(JSON.parse(localStorage.getItem('pcip_ever_incorrect') || '[]').map(Number));
+  incorrectQids.forEach(id => everIncorrectQids.add(Number(id)));
+
+  // Smart Revision & Spaced-Repetition Metadata
+  let revisionMeta = JSON.parse(localStorage.getItem('pcip_revision_meta') || '{}');
+  let activityLog = JSON.parse(localStorage.getItem('pcip_activity_log') || '[]');
+  let mockHistory = JSON.parse(localStorage.getItem('pcip_mock_history') || '[]');
+  let balancedRotationIdx = parseInt(localStorage.getItem('pcip_balanced_rotation_idx') || '0', 10) || 0;
+
+  // Safe migration: backfill revisionMeta for any pre-existing answered questions without overwriting existing records
   completedQids.forEach(qid => {
-    userSubmitted[qid] = true;
+    if (!revisionMeta[qid]) {
+      const isWrong = incorrectQids.has(qid);
+      const prevAns = userAnswers[qid] || null;
+      revisionMeta[qid] = {
+        attempts: 1,
+        correctCount: isWrong ? 0 : 1,
+        wrongCount: isWrong ? 1 : 0,
+        consecutiveCorrect: isWrong ? 0 : 1,
+        lastResult: !isWrong,
+        lastAnswer: prevAns,
+        previousWrongAnswer: isWrong ? prevAns : (everIncorrectQids.has(qid) ? prevAns : null),
+        confidence: null,
+        difficult: false,
+        understood: false,
+        lastAttemptAt: 0,
+        nextReviewAt: isWrong ? 0 : (Date.now() + 24 * 3600 * 1000),
+        intervalHours: isWrong ? 0.5 : 24,
+        recentResults: [!isWrong]
+      };
+    }
   });
 
-  function saveCompletedState() {
+  function saveAllState() {
     localStorage.setItem('pcip_completed_qids', JSON.stringify([...completedQids]));
     localStorage.setItem('pcip_practice_submitted', JSON.stringify(userSubmitted));
     localStorage.setItem('pcip_practice_answers', JSON.stringify(userAnswers));
+    localStorage.setItem('pcip_incorrect', JSON.stringify([...incorrectQids]));
+    localStorage.setItem('pcip_ever_incorrect', JSON.stringify([...everIncorrectQids]));
+    localStorage.setItem('pcip_bookmarks', JSON.stringify([...bookmarks]));
+    localStorage.setItem('pcip_revision_meta', JSON.stringify(revisionMeta));
+    localStorage.setItem('pcip_activity_log', JSON.stringify(activityLog.slice(-3000)));
+    localStorage.setItem('pcip_mock_history', JSON.stringify(mockHistory.slice(-50)));
   }
-  saveCompletedState();
+  saveAllState();
 
-  let bookmarks = new Set(JSON.parse(localStorage.getItem('pcip_bookmarks') || '[]'));
-  let incorrectQids = new Set(JSON.parse(localStorage.getItem('pcip_incorrect') || '[]'));
-  let everIncorrectQids = new Set(JSON.parse(localStorage.getItem('pcip_ever_incorrect') || '[]'));
-  // Ensure all currently incorrect questions are cataloged in everIncorrectQids
-  incorrectQids.forEach(id => everIncorrectQids.add(Number(id)));
-  localStorage.setItem('pcip_ever_incorrect', JSON.stringify([...everIncorrectQids]));
-
-  // Live Accuracy Helper for any Priority Preset or Category against the 75% PCIP Pass Mark
-  function computePoolAccuracyStats(predicateFn) {
-    if (!allQuestions.length) allQuestions = getQuestions();
-    const pool = allQuestions.filter(predicateFn);
-    const total = pool.length;
-    let answered = 0;
-    let wrong = 0;
-    let everMissed = 0;
-    pool.forEach(q => {
-      if (completedQids.has(q.id)) {
-        answered++;
-        if (incorrectQids.has(q.id)) wrong++;
-      }
-      if (everIncorrectQids.has(q.id)) everMissed++;
-    });
-    const correct = Math.max(0, answered - wrong);
-    const unanswered = Math.max(0, total - answered);
-    const accPct = answered > 0 ? Math.round((correct / answered) * 100) : null;
-    const passDelta = accPct !== null ? (accPct - PCIP_PASS_MARK) : null;
-    const meetsPass = accPct !== null && accPct >= PCIP_PASS_MARK;
-    return { total, answered, correct, wrong, unanswered, everMissed, accPct, passDelta, meetsPass };
-  }
-
-  function getPriorityLiveStats(filterVal) {
-    return computePoolAccuracyStats(q => matchesPriorityFilterValue(q.category, filterVal));
-  }
-
-  function formatDropdownPassComparison(stats) {
-    if (stats.answered === 0) {
-      return `Live: --% (0 ans vs ${PCIP_PASS_MARK}% pass)`;
-    }
-    const sign = stats.passDelta >= 0 ? `+${stats.passDelta}%` : `${stats.passDelta}%`;
-    const statusMark = stats.meetsPass ? '✓' : '⚠';
-    return `Live: ${stats.accPct}% (${stats.correct}/${stats.answered} · ${statusMark} ${sign} vs ${PCIP_PASS_MARK}% pass)`;
-  }
-
-  // Exam Simulator State
-  let examActive = false;
-  let examQuestions = [];
-  let examAnswers = {};
-  let examMarked = new Set();
-  let examCurrentIndex = 0;
-  let examTimeRemaining = 90 * 60; // 90 minutes in seconds
-  let examTimerInterval = null;
-  let examFinished = false;
-
-  // Flashcards State
-  let flashcardIndex = 0;
-  let flashcardFlipped = false;
-
-  // DOM Elements
-  const tabPracticeBtn = document.getElementById('tab-practice-btn');
-  const tabExamBtn = document.getElementById('tab-exam-btn');
-  const tabFlashcardsBtn = document.getElementById('tab-flashcards-btn');
-  const tabCheatsheetBtn = document.getElementById('tab-cheatsheet-btn');
-  const tabReviewBtn = document.getElementById('tab-review-btn');
-  const tabTelltalesBtn = document.getElementById('tab-telltales-btn');
-
-  const viewPractice = document.getElementById('view-practice');
-  const viewExam = document.getElementById('view-exam');
-  const viewFlashcards = document.getElementById('view-flashcards');
-  const viewCheatsheet = document.getElementById('view-cheatsheet');
-  const viewReview = document.getElementById('view-review');
-  const viewTelltales = document.getElementById('view-telltales');
-  const priorityFocusPlanSection = document.getElementById('priority-focus-plan-section');
-
-  // Populate Filter Categories grouped & badged with Priority Tags and Live Accuracy vs 75% PCIP Pass Mark
-  const categoryFilterSelect = document.getElementById('category-filter');
-  function populateCategories() {
-    if (!categoryFilterSelect) return;
-    if (!allQuestions.length) allQuestions = getQuestions();
-    const currentVal = practiceFilter || categoryFilterSelect.value || 'all';
-    const allCats = Array.from(new Set(allQuestions.map(q => q.category)));
-    const overallStats = computePoolAccuracyStats(() => true);
-
-    const p1Stats = getPriorityLiveStats('preset:p1');
-    const p2Stats = getPriorityLiveStats('preset:p2');
-    const p3Stats = getPriorityLiveStats('preset:p3');
-    const p3Req16Stats = getPriorityLiveStats('preset:p3_1_6');
-    const p3Req712Stats = getPriorityLiveStats('preset:p3_7_12');
-    const p4Stats = getPriorityLiveStats('preset:p4');
-
-    categoryFilterSelect.innerHTML = '';
-
-    // 1. All Domains Option
-    const allOpt = document.createElement('option');
-    allOpt.value = 'all';
-    allOpt.textContent = `All Domains & Categories (${overallStats.unanswered} left${overallStats.accPct !== null ? ' · Live: ' + overallStats.accPct + '% vs 75%' : ''})`;
-    categoryFilterSelect.appendChild(allOpt);
-
-    // 2. Quick Priority Group Presets Optgroup (with live accuracy vs 75% pass mark)
-    const presetGroup = document.createElement('optgroup');
-    presetGroup.label = `🎯 Priority Focus Group Filters (Target: ${PCIP_PASS_MARK}% PCIP Pass Mark)`;
-
-    const presetOptions = [
-      {
-        value: 'preset:p1',
-        text: `[P1 Critical] All PCI DSS Overview (50% Diag) — ${formatDropdownPassComparison(p1Stats)} · ${p1Stats.unanswered} left`
-      },
-      {
-        value: 'preset:p2',
-        text: `[P2 Critical] All SAQ Reporting (57% Diag) — ${formatDropdownPassComparison(p2Stats)} · ${p2Stats.unanswered} left`
-      },
-      {
-        value: 'preset:p3',
-        text: `[P3 High] All Requirements 1–12 (60% Diag) — ${formatDropdownPassComparison(p3Stats)} · ${p3Stats.unanswered} left`
-      },
-      {
-        value: 'preset:p3_1_6',
-        text: `[P3 High] Sub-Filter: Requirements 1–6 — ${formatDropdownPassComparison(p3Req16Stats)} · ${p3Req16Stats.unanswered} left`
-      },
-      {
-        value: 'preset:p3_7_12',
-        text: `[P3 High] Sub-Filter: Requirements 7–12 — ${formatDropdownPassComparison(p3Req712Stats)} · ${p3Req712Stats.unanswered} left`
-      },
-      {
-        value: 'preset:p4',
-        text: `[P4 Maintain] Quick Maintenance Review (80%+ Diag) — ${formatDropdownPassComparison(p4Stats)} · ${p4Stats.unanswered} left`
-      }
-    ];
-
-    presetOptions.forEach(po => {
-      const opt = document.createElement('option');
-      opt.value = po.value;
-      opt.textContent = po.text;
-      presetGroup.appendChild(opt);
-    });
-    categoryFilterSelect.appendChild(presetGroup);
-
-    // 3. Individual Categories Grouped & Badged by Priority Tier (P1 -> P2 -> P3 -> P4)
-    const groupConfigs = [
-      {
-        id: 'p1',
-        tag: '[P1 Critical]',
-        label: `🔴 [P1 Critical] PCI DSS Overview (50% Diag) — ${formatDropdownPassComparison(p1Stats)}`
-      },
-      {
-        id: 'p2',
-        tag: '[P2 Critical]',
-        label: `🔴 [P2 Critical] SAQ Reporting (57% Diag) — ${formatDropdownPassComparison(p2Stats)}`
-      },
-      {
-        id: 'p3',
-        tag: '[P3 High]',
-        label: `🟠 [P3 High] Requirements 1–12 (60% Diag) — ${formatDropdownPassComparison(p3Stats)}`
-      },
-      {
-        id: 'p4',
-        tag: '[P4 Maintain]',
-        label: `🟢 [P4 Maintain] Quick Maintenance Review (80%+ Diag) — ${formatDropdownPassComparison(p4Stats)}`
-      }
-    ];
-
-    groupConfigs.forEach(gc => {
-      const matchingCats = allCats
-        .filter(c => getCategoryPriorityMeta(c).id === gc.id)
-        .sort((a, b) => getCategoryNaturalSortKey(a).localeCompare(getCategoryNaturalSortKey(b)));
-      if (!matchingCats.length) return;
-
-      const optGroup = document.createElement('optgroup');
-      optGroup.label = gc.label;
-      matchingCats.forEach(cat => {
-        const cStats = computePoolAccuracyStats(q => q.category === cat);
-        const liveStr = cStats.accPct !== null
-          ? ` · Live: ${cStats.accPct}%/${PCIP_PASS_MARK}%`
-          : '';
-        const opt = document.createElement('option');
-        opt.value = cat;
-        opt.textContent = `${gc.tag} ${cat} (${cStats.unanswered} left${liveStr})`;
-        optGroup.appendChild(opt);
-      });
-      categoryFilterSelect.appendChild(optGroup);
-    });
-
-    if (currentVal && Array.from(categoryFilterSelect.options).some(o => o.value === currentVal)) {
-      categoryFilterSelect.value = currentVal;
-    } else {
-      categoryFilterSelect.value = 'all';
-    }
-  }
-
-  // Render Prominent "Priority Focus Plan" Banner & Quick-Launch Cards
-  function renderPriorityFocusPlan() {
-    const gridEl = document.getElementById('priority-focus-cards-grid');
-    const toggleBtn = document.getElementById('toggle-focus-plan-btn');
-    const subtitleEl = document.getElementById('focus-plan-subtitle');
-    const collapsedSummaryEl = document.getElementById('focus-plan-collapsed-summary');
-    const weightedBtn = document.getElementById('start-weighted-drill-btn');
-    if (!gridEl) return;
-
-    const p1Stats = getPriorityLiveStats('preset:p1');
-    const p2Stats = getPriorityLiveStats('preset:p2');
-    const p3Stats = getPriorityLiveStats('preset:p3');
-    const p3Req16Stats = getPriorityLiveStats('preset:p3_1_6');
-    const p3Req712Stats = getPriorityLiveStats('preset:p3_7_12');
-    const p4Stats = getPriorityLiveStats('preset:p4');
-
-    if (weightedBtn) {
-      const isWeightedActive = !!(weightedDrillSession && weightedDrillSession.active);
-      weightedBtn.className = isWeightedActive
-        ? 'px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-emerald-500 to-teal-600 text-white ring-2 ring-white shadow-lg transition-all cursor-pointer flex flex-col items-start text-left'
-        : 'px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-rose-500 via-rose-600 to-amber-500 hover:from-rose-600 hover:via-rose-700 hover:to-amber-600 text-white shadow-lg shadow-rose-900/40 border border-white/15 transition-all cursor-pointer flex flex-col items-start text-left';
-    }
-
-    if (focusPlanCollapsed) {
-      gridEl.classList.add('hidden');
-      if (subtitleEl) subtitleEl.classList.add('hidden');
-      if (toggleBtn) toggleBtn.textContent = 'Expand Plan ▼';
-      if (collapsedSummaryEl) {
-        collapsedSummaryEl.classList.remove('hidden');
-        const fmtShort = (lbl, st) => `${lbl}: ${st.accPct !== null ? st.accPct + '%' : '--%'}`;
-        collapsedSummaryEl.textContent = `(${fmtShort('P1', p1Stats)} · ${fmtShort('P2', p2Stats)} · ${fmtShort('P3', p3Stats)} · ${fmtShort('P4', p4Stats)} vs 75% Pass)`;
-      }
-      return;
-    }
-
-    gridEl.classList.remove('hidden');
-    if (subtitleEl) subtitleEl.classList.remove('hidden');
-    if (collapsedSummaryEl) collapsedSummaryEl.classList.add('hidden');
-    if (toggleBtn) toggleBtn.textContent = 'Collapse ▲';
-
-    function buildLiveMeterHtml(stats) {
-      const hasAns = stats.answered > 0;
-      const barWidth = hasAns ? Math.min(100, Math.max(4, stats.accPct)) : 0;
-      const barColor = !hasAns
-        ? 'bg-slate-600'
-        : (stats.meetsPass ? 'bg-emerald-400' : (stats.accPct >= 60 ? 'bg-amber-400' : 'bg-rose-400'));
-      const liveTextClass = !hasAns
-        ? 'text-slate-300'
-        : (stats.meetsPass ? 'text-emerald-300' : 'text-rose-300');
-      const deltaBadge = !hasAns
-        ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-slate-300">Target ${PCIP_PASS_MARK}%</span>`
-        : (stats.meetsPass
-          ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 border border-emerald-400/30">✓ +${stats.passDelta}% vs 75%</span>`
-          : `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-200 border border-rose-400/30">${stats.passDelta}% vs 75%</span>`);
-
-      return `
-        <div class="space-y-1.5 pt-1">
-          <div class="flex items-center justify-between gap-1 text-[11px]">
-            <span class="font-bold ${liveTextClass}">
-              Live: ${hasAns ? `${stats.accPct}% (${stats.correct}/${stats.answered})` : '--% (0 ans)'}
-            </span>
-            ${deltaBadge}
-          </div>
-          <div class="relative w-full h-2 bg-slate-800/90 rounded-full overflow-hidden border border-white/10" title="Live Accuracy vs ${PCIP_PASS_MARK}% PCIP Pass Mark">
-            <div class="${barColor} h-full rounded-full transition-all duration-300" style="width: ${barWidth}%"></div>
-            <div class="absolute top-0 bottom-0 w-0.5 bg-white/80" style="left: ${PCIP_PASS_MARK}%" title="75% PCIP Pass Mark"></div>
-          </div>
-          <div class="flex items-center justify-between text-[10px] text-slate-300/90">
-            <span><strong>${stats.unanswered}</strong> left of ${stats.total} Qs</span>
-            ${stats.wrong > 0
-              ? `<span class="text-rose-300 font-bold">${stats.wrong} missed</span>`
-              : `<span class="text-slate-400">75% pass line</span>`}
-          </div>
-        </div>
-      `;
-    }
-
-    const isWeighted = !!(weightedDrillSession && weightedDrillSession.active);
-    const activePreset = (!isWeighted && currentTab === 'practice') ? practiceFilter : '';
-
-    const p1Active = activePreset === 'preset:p1';
-    const p2Active = activePreset === 'preset:p2';
-    const p3AllActive = activePreset === 'preset:p3';
-    const p3Sub16Active = activePreset === 'preset:p3_1_6';
-    const p3Sub712Active = activePreset === 'preset:p3_7_12';
-    const p3AnyActive = p3AllActive || p3Sub16Active || p3Sub712Active;
-    const p4Active = activePreset === 'preset:p4';
-
-    gridEl.innerHTML = `
-      <!-- Card 1: Priority 1 (PCI DSS Overview - 50% Critical) -->
-      <div class="rounded-2xl p-4 bg-white/10 backdrop-blur-xs border ${p1Active ? 'border-rose-400 ring-2 ring-rose-400/70 bg-white/15' : 'border-white/15 hover:border-rose-400/50'} transition-all flex flex-col justify-between gap-3">
-        <div class="space-y-2">
-          <div class="flex items-center justify-between gap-1.5">
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-rose-500/30 text-rose-200 border border-rose-400/40">
-              [P1 Critical]
-            </span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-950/80 text-rose-200 border border-rose-500/40">
-              50% Diag · Critical
-            </span>
-          </div>
-          <div>
-            <h3 class="text-sm font-black text-white leading-snug">Priority 1 — PCI DSS Overview</h3>
-            <p class="text-[11px] text-slate-300 leading-snug mt-1">
-              Foundations &amp; Roles · PCI DSS Scoping &amp; Network Segmentation · Scope &amp; Segmentation · CHD vs. SAD
-            </p>
-          </div>
-          ${buildLiveMeterHtml(p1Stats)}
-        </div>
-        <div class="flex items-center gap-1.5 pt-1">
-          <button type="button" onclick="activatePriorityPreset('p1')" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold ${p1Active ? 'bg-rose-500 text-white shadow-md' : 'bg-rose-600/90 hover:bg-rose-500 text-white'} transition-all cursor-pointer">
-            ${p1Active ? '✓ Active P1 Session' : `Study P1 (${p1Stats.unanswered || p1Stats.total} Qs)`}
-          </button>
-          ${p1Stats.wrong > 0 ? `
-            <button type="button" onclick="activatePriorityPreset('p1', 'incorrect')" class="py-2 px-2.5 rounded-xl text-[11px] font-bold bg-white/10 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 transition-all cursor-pointer" title="Drill ${p1Stats.wrong} missed Priority 1 questions">
-              ${p1Stats.wrong} Missed
-            </button>
-          ` : ''}
-        </div>
-      </div>
-
-      <!-- Card 2: Priority 2 (SAQ Reporting - 57% Critical) -->
-      <div class="rounded-2xl p-4 bg-white/10 backdrop-blur-xs border ${p2Active ? 'border-rose-400 ring-2 ring-rose-400/70 bg-white/15' : 'border-white/15 hover:border-rose-400/50'} transition-all flex flex-col justify-between gap-3">
-        <div class="space-y-2">
-          <div class="flex items-center justify-between gap-1.5">
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-rose-500/30 text-rose-200 border border-rose-400/40">
-              [P2 Critical]
-            </span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-950/80 text-rose-200 border border-rose-500/40">
-              57% Diag · Critical
-            </span>
-          </div>
-          <div>
-            <h3 class="text-sm font-black text-white leading-snug">Priority 2 — SAQ Reporting</h3>
-            <p class="text-[11px] text-slate-300 leading-snug mt-1">
-              SAQs &amp; Assessment Validation · Compensating Controls &amp; v4.0 Customized Approach
-            </p>
-          </div>
-          ${buildLiveMeterHtml(p2Stats)}
-        </div>
-        <div class="flex items-center gap-1.5 pt-1">
-          <button type="button" onclick="activatePriorityPreset('p2')" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold ${p2Active ? 'bg-rose-500 text-white shadow-md' : 'bg-rose-600/90 hover:bg-rose-500 text-white'} transition-all cursor-pointer">
-            ${p2Active ? '✓ Active P2 Session' : `Study P2 (${p2Stats.unanswered || p2Stats.total} Qs)`}
-          </button>
-          ${p2Stats.wrong > 0 ? `
-            <button type="button" onclick="activatePriorityPreset('p2', 'incorrect')" class="py-2 px-2.5 rounded-xl text-[11px] font-bold bg-white/10 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 transition-all cursor-pointer" title="Drill ${p2Stats.wrong} missed Priority 2 questions">
-              ${p2Stats.wrong} Missed
-            </button>
-          ` : ''}
-        </div>
-      </div>
-
-      <!-- Card 3: Priority 3 (Requirements 1-12 - 60% High + Sub-filters Req 1-6 & Req 7-12) -->
-      <div class="rounded-2xl p-4 bg-white/10 backdrop-blur-xs border ${p3AnyActive ? 'border-amber-400 ring-2 ring-amber-400/70 bg-white/15' : 'border-white/15 hover:border-amber-400/50'} transition-all flex flex-col justify-between gap-3">
-        <div class="space-y-2">
-          <div class="flex items-center justify-between gap-1.5">
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-amber-500/30 text-amber-200 border border-amber-400/40">
-              [P3 High]
-            </span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-950/80 text-amber-200 border border-amber-500/40">
-              60% Diag · High
-            </span>
-          </div>
-          <div>
-            <h3 class="text-sm font-black text-white leading-snug">Priority 3 — Requirements 1–12</h3>
-            <p class="text-[11px] text-slate-300 leading-snug mt-1">
-              All Req 1&amp;2, 3&amp;4, 5&amp;6, 7&amp;8, 9&amp;10, 11&amp;12 categories + sub-filters
-            </p>
-          </div>
-          ${buildLiveMeterHtml(p3Stats)}
-        </div>
-        <div class="space-y-1.5 pt-1">
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="activatePriorityPreset('p3')" class="flex-1 py-1.5 px-2.5 rounded-xl text-xs font-extrabold ${p3AllActive ? 'bg-amber-400 text-slate-950 shadow-md' : 'bg-amber-500 hover:bg-amber-400 text-slate-950'} transition-all cursor-pointer">
-              ${p3AllActive ? '✓ All Req 1–12' : `All Req 1–12 (${p3Stats.unanswered || p3Stats.total})`}
-            </button>
-            ${p3Stats.wrong > 0 ? `
-              <button type="button" onclick="activatePriorityPreset('p3', 'incorrect')" class="py-1.5 px-2 rounded-xl text-[11px] font-bold bg-white/10 hover:bg-amber-500/30 text-amber-200 border border-amber-400/30 transition-all cursor-pointer" title="Drill ${p3Stats.wrong} missed Priority 3 questions">
-                ${p3Stats.wrong} Missed
-              </button>
-            ` : ''}
-          </div>
-          <div class="grid grid-cols-2 gap-1.5">
-            <button type="button" onclick="activatePriorityPreset('p3_1_6')" class="py-1 px-2 rounded-lg text-[11px] font-bold ${p3Sub16Active ? 'bg-amber-300 text-slate-950 ring-1 ring-white' : 'bg-white/10 hover:bg-white/20 text-amber-100 border border-white/15'} transition-all cursor-pointer" title="Sub-filter: Req 1 & 2, Req 3 & 4, Req 5 & 6">
-              ${p3Sub16Active ? '✓ ' : ''}Req 1–6 (${p3Req16Stats.unanswered || p3Req16Stats.total})
-            </button>
-            <button type="button" onclick="activatePriorityPreset('p3_7_12')" class="py-1 px-2 rounded-lg text-[11px] font-bold ${p3Sub712Active ? 'bg-amber-300 text-slate-950 ring-1 ring-white' : 'bg-white/10 hover:bg-white/20 text-amber-100 border border-white/15'} transition-all cursor-pointer" title="Sub-filter: Req 7 & 8, Req 9 & 10, Req 11 & 12">
-              ${p3Sub712Active ? '✓ ' : ''}Req 7–12 (${p3Req712Stats.unanswered || p3Req712Stats.total})
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 4: Priority 4 (Quick Maintenance Review - 80%+ Low) -->
-      <div class="rounded-2xl p-4 bg-white/10 backdrop-blur-xs border ${p4Active ? 'border-emerald-400 ring-2 ring-emerald-400/70 bg-white/15' : 'border-white/15 hover:border-emerald-400/50'} transition-all flex flex-col justify-between gap-3">
-        <div class="space-y-2">
-          <div class="flex items-center justify-between gap-1.5">
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-emerald-500/30 text-emerald-200 border border-emerald-400/40">
-              [P4 Maintain]
-            </span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-950/80 text-emerald-200 border border-emerald-500/40">
-              80%+ Diag · Low
-            </span>
-          </div>
-          <div>
-            <h3 class="text-sm font-black text-white leading-snug">Priority 4 — Quick Maintenance</h3>
-            <p class="text-[11px] text-slate-300 leading-snug mt-1">
-              Other PCI Standards (P2PE, PTS, SSF, PIN) — keep sharp without over-investing
-            </p>
-          </div>
-          ${buildLiveMeterHtml(p4Stats)}
-        </div>
-        <div class="flex items-center gap-1.5 pt-1">
-          <button type="button" onclick="activatePriorityPreset('p4')" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold ${p4Active ? 'bg-emerald-500 text-slate-950 shadow-md' : 'bg-emerald-500/90 hover:bg-emerald-400 text-slate-950'} transition-all cursor-pointer">
-            ${p4Active ? '✓ Active P4 Session' : `Review P4 (${p4Stats.unanswered || p4Stats.total} Qs)`}
-          </button>
-          ${p4Stats.wrong > 0 ? `
-            <button type="button" onclick="activatePriorityPreset('p4', 'incorrect')" class="py-2 px-2.5 rounded-xl text-[11px] font-bold bg-white/10 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 transition-all cursor-pointer" title="Drill ${p4Stats.wrong} missed Priority 4 questions">
-              ${p4Stats.wrong} Missed
-            </button>
-          ` : ''}
-        </div>
-      </div>
-    `;
-  }
-
-  window.togglePriorityFocusPlan = function() {
-    focusPlanCollapsed = !focusPlanCollapsed;
-    localStorage.setItem('pcip_focus_plan_collapsed', focusPlanCollapsed ? 'true' : 'false');
-    renderPriorityFocusPlan();
-  };
-
-  populateCategories();
-  renderPriorityFocusPlan();
-
-  // Tab Navigation Handling
-  function switchTab(tab) {
-    currentTab = tab;
-    [tabPracticeBtn, tabExamBtn, tabFlashcardsBtn, tabCheatsheetBtn, tabReviewBtn, tabTelltalesBtn].forEach(btn => {
-      if (btn) {
-        btn.classList.remove('active-tab', 'bg-indigo-600', 'text-white', 'shadow-sm');
-        btn.classList.add('bg-slate-800', 'text-slate-300', 'hover:bg-slate-700', 'hover:text-white');
-      }
-    });
-
-    [viewPractice, viewExam, viewFlashcards, viewCheatsheet, viewReview, viewTelltales].forEach(v => {
-      if (v) v.classList.add('hidden');
-    });
-    if (tab !== 'cheatsheet' && typeof stopAudioNarration === 'function') {
-      stopAudioNarration();
-    }
-
-    // Show Priority Focus Plan prominently on Practice & Weak Areas views; hide during Exam Simulator & Reference tabs
-    if (priorityFocusPlanSection) {
-      if (tab === 'practice' || tab === 'review') {
-        priorityFocusPlanSection.classList.remove('hidden');
-        renderPriorityFocusPlan();
-      } else {
-        priorityFocusPlanSection.classList.add('hidden');
-      }
-    }
-
-    if (tab === 'practice') {
-      justSubmittedQid = null;
-      if (tabPracticeBtn) {
-        tabPracticeBtn.classList.add('active-tab', 'bg-indigo-600', 'text-white', 'shadow-sm');
-        tabPracticeBtn.classList.remove('bg-slate-800', 'text-slate-300', 'hover:bg-slate-700');
-      }
-      if (viewPractice) viewPractice.classList.remove('hidden');
-      updatePracticeList();
-      if (!weightedDrillSession && practiceShuffle && practiceFilteredList.length > 0) {
-        practiceIndex = Math.floor(Math.random() * practiceFilteredList.length);
-      }
-      renderPracticeQuestion();
-    } else if (tab === 'exam') {
-      if (tabExamBtn) {
-        tabExamBtn.classList.add('active-tab', 'bg-indigo-600', 'text-white', 'shadow-sm');
-        tabExamBtn.classList.remove('bg-slate-800', 'text-slate-300', 'hover:bg-slate-700');
-      }
-      if (viewExam) viewExam.classList.remove('hidden');
-      renderExamView();
-    } else if (tab === 'flashcards') {
-      if (tabFlashcardsBtn) {
-        tabFlashcardsBtn.classList.add('active-tab', 'bg-indigo-600', 'text-white', 'shadow-sm');
-        tabFlashcardsBtn.classList.remove('bg-slate-800', 'text-slate-300', 'hover:bg-slate-700');
-      }
-      if (viewFlashcards) viewFlashcards.classList.remove('hidden');
-      renderFlashcard();
-    } else if (tab === 'cheatsheet') {
-      if (tabCheatsheetBtn) {
-        tabCheatsheetBtn.classList.add('active-tab', 'bg-indigo-600', 'text-white', 'shadow-sm');
-        tabCheatsheetBtn.classList.remove('bg-slate-800', 'text-slate-300', 'hover:bg-slate-700');
-      }
-      if (viewCheatsheet) viewCheatsheet.classList.remove('hidden');
-      if (typeof renderCheatsheetWeakAreas === 'function') {
-        renderCheatsheetWeakAreas();
-      }
-    } else if (tab === 'review') {
-      if (tabReviewBtn) {
-        tabReviewBtn.classList.add('active-tab', 'bg-indigo-600', 'text-white', 'shadow-sm');
-        tabReviewBtn.classList.remove('bg-slate-800', 'text-slate-300', 'hover:bg-slate-700');
-      }
-      if (viewReview) viewReview.classList.remove('hidden');
-      renderReviewView();
-    } else if (tab === 'telltales') {
-      if (tabTelltalesBtn) {
-        tabTelltalesBtn.classList.add('active-tab', 'bg-indigo-600', 'text-white', 'shadow-sm');
-        tabTelltalesBtn.classList.remove('bg-slate-800', 'text-slate-300', 'hover:bg-slate-700');
-      }
-      if (viewTelltales) viewTelltales.classList.remove('hidden');
-      renderTelltalesView();
-    }
-  }
-
-  if (tabPracticeBtn) tabPracticeBtn.addEventListener('click', () => switchTab('practice'));
-  if (tabExamBtn) tabExamBtn.addEventListener('click', () => switchTab('exam'));
-  if (tabFlashcardsBtn) tabFlashcardsBtn.addEventListener('click', () => switchTab('flashcards'));
-  if (tabCheatsheetBtn) tabCheatsheetBtn.addEventListener('click', () => switchTab('cheatsheet'));
-  if (tabReviewBtn) tabReviewBtn.addEventListener('click', () => switchTab('review'));
-  if (tabTelltalesBtn) tabTelltalesBtn.addEventListener('click', () => switchTab('telltales'));
-
-  // ---------------------------------------------------------------------
-  // PRACTICE MODE (INSTANT FEEDBACK & REASONING WITH PERSISTENCE)
-  // ---------------------------------------------------------------------
-  function updatePracticeStats() {
-    const answeredCount = completedQids.size;
-    const totalCount = allQuestions.length || 500;
-    const pct = totalCount > 0 ? Math.round((answeredCount / totalCount) * 100) : 0;
-
-    const ansEl = document.getElementById('practice-answered-count');
-    const totEl = document.getElementById('practice-total-available');
-    const pctEl = document.getElementById('practice-progress-pct');
-    if (ansEl) ansEl.textContent = answeredCount;
-    if (totEl) totEl.textContent = totalCount;
-    if (pctEl) pctEl.textContent = `${pct}%`;
-
-    // Running Score & Accuracy Metrics (Passing threshold is 75%)
-    let wrongCount = 0;
-    completedQids.forEach(qid => {
-      if (incorrectQids.has(qid)) wrongCount++;
-    });
-    const correctCount = Math.max(0, answeredCount - wrongCount);
-    const accuracyPct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
-
-    const accBadge = document.getElementById('practice-accuracy-badge');
-    const accPctEl = document.getElementById('practice-accuracy-pct');
-    const accCountsEl = document.getElementById('practice-accuracy-counts');
-
-    if (accPctEl && accCountsEl && accBadge) {
-      if (answeredCount === 0) {
-        accPctEl.textContent = '--%';
-        accPctEl.className = 'font-black text-slate-700';
-        accCountsEl.textContent = '(0 answered)';
-        accBadge.className = 'font-bold text-slate-600 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-900 px-2.5 py-1 rounded-lg border border-slate-200 inline-flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer group';
-      } else {
-        accPctEl.textContent = `${accuracyPct}%`;
-        accCountsEl.textContent = `(${correctCount}/${answeredCount} Correct)`;
-        if (accuracyPct >= 75) {
-          accPctEl.className = 'font-black text-emerald-800';
-          accBadge.className = 'font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 hover:border-emerald-400 px-2.5 py-1 rounded-lg border border-emerald-300 inline-flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer group';
-        } else {
-          accPctEl.className = 'font-black text-amber-800';
-          accBadge.className = 'font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 hover:border-amber-400 px-2.5 py-1 rounded-lg border border-amber-300 inline-flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer group';
-        }
-      }
-    }
-    // Refresh Domain Dropdown live accuracy & priority badges, Priority Focus Plan cards, and Active Session Banner
-    populateCategories();
-    renderPriorityFocusPlan();
-    renderActiveFocusSessionBanner();
-  }
-
-  // ---------------------------------------------------------------------
-  // WEIGHTED "SMART WEAK-AREA MIX" (25 Qs: ~40% P1, ~35% P2, ~25% P3)
-  // & ONE-CLICK PRIORITY FOCUS PRESETS
-  // ---------------------------------------------------------------------
   function shuffleArrayCopy(arr) {
     const copy = [...arr];
     for (let i = copy.length - 1; i > 0; i--) {
@@ -816,356 +397,1588 @@ document.addEventListener('DOMContentLoaded', () => {
     return copy;
   }
 
-  function pickPrioritizedWeakQuestions(pool, quota, usedIds, originMap) {
-    if (quota <= 0) return [];
-    const available = pool.filter(q => !usedIds.has(q.id));
+  function getIdentityPerm(n) {
+    return Array.from({ length: n }, (_, i) => i);
+  }
 
-    // Prioritise unanswered and previously missed questions ahead of already-mastered questions:
-    // Tier 1: Currently missed (active unresolved errors)
-    // Tier 2: Unanswered (fresh unattempted items)
-    // Tier 3: Remediated (historically missed, later answered correct)
-    // Tier 4: Mastered (answered correct, never missed — fallback only if Tiers 1-3 exhausted)
-    const tierMissed = [];
-    const tierUnanswered = [];
-    const tierRemediated = [];
-    const tierMastered = [];
+  function getPracticeOptionPerm(q) {
+    const n = (q && Array.isArray(q.options)) ? q.options.length : 4;
+    if (!randomiseOptionOrder) return getIdentityPerm(n);
+    if (practiceSession && practiceSession.optionPerms) {
+      if (!practiceSession.optionPerms[q.id]) {
+        practiceSession.optionPerms[q.id] = shuffleArrayCopy(getIdentityPerm(n));
+      }
+      return practiceSession.optionPerms[q.id];
+    }
+    if (!browseOptionPerms[q.id]) {
+      browseOptionPerms[q.id] = shuffleArrayCopy(getIdentityPerm(n));
+    }
+    return browseOptionPerms[q.id];
+  }
 
-    available.forEach(q => {
-      if (incorrectQids.has(q.id)) {
-        tierMissed.push(q);
-      } else if (!completedQids.has(q.id)) {
-        tierUnanswered.push(q);
-      } else if (everIncorrectQids.has(q.id)) {
-        tierRemediated.push(q);
-      } else {
-        tierMastered.push(q);
+  function ensureRevisionEntry(qid) {
+    if (!revisionMeta[qid]) {
+      revisionMeta[qid] = {
+        attempts: 0,
+        correctCount: 0,
+        wrongCount: 0,
+        consecutiveCorrect: 0,
+        lastResult: null,
+        lastAnswer: null,
+        previousWrongAnswer: null,
+        confidence: null,
+        difficult: false,
+        understood: false,
+        lastAttemptAt: 0,
+        nextReviewAt: 0,
+        intervalHours: 0,
+        recentResults: []
+      };
+    }
+    return revisionMeta[qid];
+  }
+
+  function computeNextIntervalHours(entry, isCorrect, confidence) {
+    if (!isCorrect) return 0.5; // Return soon (30 mins)
+    if (confidence === 'guessed') return 4; // Guessed correct answers return quickly for verification
+    if (confidence === 'unsure') return 16; // Unsure correct answers return within a day
+    if (entry.difficult) return 24;
+    const streak = Math.max(1, entry.consecutiveCorrect || 1);
+    if (streak === 1) return 36;
+    if (streak === 2) return 96;
+    if (streak === 3) return 192;
+    return 336; // 14 days cap — never permanently removed from revision
+  }
+
+  function recordQuestionAttempt(q, selectedOrigIndices, isCorrect, modeName) {
+    const now = Date.now();
+    const qid = Number(q.id);
+    const entry = ensureRevisionEntry(qid);
+
+    userAnswers[qid] = [...selectedOrigIndices];
+    userSubmitted[qid] = true;
+    completedQids.add(qid);
+
+    entry.attempts = (entry.attempts || 0) + 1;
+    entry.lastResult = isCorrect;
+    entry.lastAnswer = [...selectedOrigIndices];
+    entry.lastAttemptAt = now;
+    entry.recentResults = [...(entry.recentResults || []), isCorrect].slice(-6);
+
+    if (!isCorrect) {
+      entry.wrongCount = (entry.wrongCount || 0) + 1;
+      entry.consecutiveCorrect = 0;
+      entry.previousWrongAnswer = [...selectedOrigIndices];
+      entry.understood = false;
+      incorrectQids.add(qid);
+      everIncorrectQids.add(qid);
+    } else {
+      entry.correctCount = (entry.correctCount || 0) + 1;
+      entry.consecutiveCorrect = (entry.consecutiveCorrect || 0) + 1;
+      if (incorrectQids.has(qid) && !entry.previousWrongAnswer && userAnswers[qid]) {
+        entry.previousWrongAnswer = [...selectedOrigIndices];
+      }
+      incorrectQids.delete(qid);
+    }
+
+    const hrs = computeNextIntervalHours(entry, isCorrect, entry.confidence);
+    entry.intervalHours = hrs;
+    entry.nextReviewAt = now + hrs * 3600 * 1000;
+
+    activityLog.push({
+      qid,
+      ts: now,
+      correct: isCorrect,
+      examCategory: getQuestionExamCategory(q),
+      mode: modeName || 'practice'
+    });
+
+    saveAllState();
+  }
+
+  window.setQuestionConfidence = function(qid, confLevel) {
+    qid = Number(qid);
+    const entry = ensureRevisionEntry(qid);
+    entry.confidence = (entry.confidence === confLevel) ? null : confLevel;
+    const isCorr = entry.lastResult !== false && !incorrectQids.has(qid);
+    const hrs = computeNextIntervalHours(entry, isCorr, entry.confidence);
+    entry.intervalHours = hrs;
+    entry.nextReviewAt = Date.now() + hrs * 3600 * 1000;
+    if (confLevel === 'guessed' || confLevel === 'unsure') {
+      entry.understood = false;
+    }
+    saveAllState();
+    updatePracticeStats();
+    if (currentTab === 'practice') renderPracticeQuestion();
+    if (currentTab === 'review') renderReviewView();
+    if (currentTab === 'dashboard') renderDashboard();
+  };
+
+  window.toggleQuestionDifficult = function(qid) {
+    qid = Number(qid);
+    const entry = ensureRevisionEntry(qid);
+    entry.difficult = !entry.difficult;
+    if (entry.difficult) {
+      entry.understood = false;
+      entry.nextReviewAt = Math.min(entry.nextReviewAt || Date.now(), Date.now() + 6 * 3600 * 1000);
+    }
+    saveAllState();
+    updatePracticeStats();
+    if (currentTab === 'practice') renderPracticeQuestion();
+    if (currentTab === 'review') renderReviewView();
+    if (currentTab === 'dashboard') renderDashboard();
+  };
+
+  window.markQuestionUnderstood = function(qid) {
+    qid = Number(qid);
+    const entry = ensureRevisionEntry(qid);
+    entry.understood = true;
+    entry.difficult = false;
+    if (entry.confidence === 'guessed' || entry.confidence === 'unsure') {
+      entry.confidence = 'confident';
+    }
+    incorrectQids.delete(qid);
+    // Keep in everIncorrectQids and schedule spaced-repetition retest in 3 days (never permanently deleted!)
+    entry.intervalHours = 72;
+    entry.nextReviewAt = Date.now() + 72 * 3600 * 1000;
+    saveAllState();
+    updatePracticeStats();
+    if (currentTab === 'review') renderReviewView();
+    if (currentTab === 'dashboard') renderDashboard();
+    if (typeof window.renderCheatsheetWeakAreas === 'function') window.renderCheatsheetWeakAreas();
+  };
+
+  window.scheduleQuestionRetestNow = function(qid) {
+    qid = Number(qid);
+    const entry = ensureRevisionEntry(qid);
+    entry.understood = false;
+    entry.nextReviewAt = Date.now() - 1000; // Immediately due in spaced repetition
+    entry.intervalHours = 0.25;
+    saveAllState();
+    updatePracticeStats();
+    if (currentTab === 'review') renderReviewView();
+    if (currentTab === 'dashboard') renderDashboard();
+  };
+
+  // ---------------------------------------------------------------------
+  // 3. CATEGORY ANALYTICS, READINESS BANDS & SMART ADAPTIVE WEIGHTING
+  // ---------------------------------------------------------------------
+  function isQuestionRequiringRevision(q) {
+    const qid = q.id;
+    const m = revisionMeta[qid];
+    if (incorrectQids.has(qid)) return true;
+    if (!m) return false;
+    if (m.understood) {
+      return (m.nextReviewAt && m.nextReviewAt <= Date.now());
+    }
+    if (m.difficult || m.confidence === 'guessed' || m.confidence === 'unsure') return true;
+    if ((m.wrongCount || 0) >= 2 && (m.consecutiveCorrect || 0) < 2) return true;
+    if (everIncorrectQids.has(qid) && (m.consecutiveCorrect || 0) < 2) return true;
+    return false;
+  }
+
+  function getPerformanceBand(accPct, attemptedCount) {
+    if (attemptedCount === 0 || accPct === null) {
+      return {
+        label: 'Not yet assessed.',
+        shortBand: 'Not yet assessed',
+        readinessNote: 'Not yet assessed.',
+        colorText: 'text-slate-600',
+        colorBg: 'bg-slate-100 text-slate-700 border-slate-200',
+        barColor: 'bg-slate-300'
+      };
+    }
+    const needMore = attemptedCount < 5;
+    if (accPct < 70) {
+      return {
+        label: 'Needs improvement',
+        shortBand: 'Below 70%',
+        readinessNote: needMore ? 'More questions needed to assess readiness.' : 'Needs improvement (<70%)',
+        colorText: 'text-rose-700',
+        colorBg: 'bg-rose-100 text-rose-800 border-rose-300',
+        barColor: 'bg-rose-500'
+      };
+    }
+    if (accPct < 85) {
+      return {
+        label: 'Developing',
+        shortBand: '70%–84%',
+        readinessNote: needMore ? 'More questions needed to assess readiness.' : 'Developing (70% to <85%)',
+        colorText: 'text-amber-700',
+        colorBg: 'bg-amber-100 text-amber-900 border-amber-300',
+        barColor: 'bg-amber-500'
+      };
+    }
+    return {
+      label: 'Practice target achieved',
+      shortBand: '≥85%',
+      readinessNote: needMore ? 'More questions needed to assess readiness.' : 'Practice target achieved (≥85%)',
+      colorText: 'text-emerald-700',
+      colorBg: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+      barColor: 'bg-emerald-500'
+    };
+  }
+
+  function computePoolDetailedStats(pool, prevExamPct = null, catId = null) {
+    const total = pool.length;
+    let attempted = 0;
+    let correct = 0;
+    let incorrect = 0;
+    let revisionCount = 0;
+    let confRated = 0;
+    let confScoreSum = 0;
+
+    pool.forEach(q => {
+      const m = revisionMeta[q.id];
+      if (completedQids.has(q.id)) {
+        attempted++;
+        if (incorrectQids.has(q.id)) incorrect++;
+        else correct++;
+      }
+      if (isQuestionRequiringRevision(q)) revisionCount++;
+      if (m && m.confidence) {
+        confRated++;
+        if (m.confidence === 'confident') confScoreSum += 100;
+        else if (m.confidence === 'unsure') confScoreSum += 50;
+        else if (m.confidence === 'guessed') confScoreSum += 15;
       }
     });
 
-    const ordered = [
-      ...shuffleArrayCopy(tierMissed),
-      ...shuffleArrayCopy(tierUnanswered),
-      ...shuffleArrayCopy(tierRemediated),
-      ...shuffleArrayCopy(tierMastered)
-    ];
+    const accPct = attempted > 0 ? Math.round((correct / attempted) * 100) : null;
+    const improvement = (accPct !== null && prevExamPct !== null && attempted >= 3)
+      ? (accPct - prevExamPct)
+      : null;
 
-    const picked = [];
-    for (const q of ordered) {
-      if (picked.length >= quota) break;
-      if (!usedIds.has(q.id)) {
-        usedIds.add(q.id);
-        picked.push(q);
-        if (originMap) {
-          if (incorrectQids.has(q.id)) {
-            originMap[q.id] = 'missed';
-          } else if (!completedQids.has(q.id)) {
-            originMap[q.id] = 'unanswered';
-          } else if (everIncorrectQids.has(q.id)) {
-            originMap[q.id] = 'remediated';
-          } else {
-            originMap[q.id] = 'review';
-          }
+    // Confidence summary
+    let confidenceLabel = 'Not yet rated';
+    if (confRated > 0) {
+      const avgConf = Math.round(confScoreSum / confRated);
+      if (avgConf >= 75) confidenceLabel = `High (${confRated} rated)`;
+      else if (avgConf >= 45) confidenceLabel = `Moderate (${confRated} rated)`;
+      else confidenceLabel = `Low / Guessing (${confRated} rated)`;
+    }
+
+    // Recent trend from activityLog for this category (requiring >= 4 logged attempts so 1-2 questions don't skew)
+    let trendLabel = 'More questions needed';
+    let recentAcc = accPct;
+    let declinedFromStrong = false;
+    if (catId) {
+      const catEvents = activityLog.filter(e => e.examCategory === catId);
+      if (catEvents.length >= 4) {
+        const lastWindow = catEvents.slice(-5);
+        recentAcc = Math.round((lastWindow.filter(e => e.correct).length / lastWindow.length) * 100);
+        if (catEvents.length >= 6) {
+          const prevWindow = catEvents.slice(-10, -5);
+          const prevWinAcc = Math.round((prevWindow.filter(e => e.correct).length / prevWindow.length) * 100);
+          if (recentAcc >= prevWinAcc + 8) trendLabel = `↑ Improving (${recentAcc}% recent)`;
+          else if (recentAcc <= prevWinAcc - 8) trendLabel = `↓ Declining (${recentAcc}% recent)`;
+          else trendLabel = `→ Steady (${recentAcc}% recent)`;
+        } else if (prevExamPct !== null) {
+          if (recentAcc >= prevExamPct + 8) trendLabel = `↑ Up vs Oct exam (${recentAcc}% recent)`;
+          else if (recentAcc <= prevExamPct - 8) trendLabel = `↓ Down vs Oct exam (${recentAcc}% recent)`;
+          else trendLabel = `→ Steady (${recentAcc}% recent)`;
+        }
+        if (prevExamPct !== null && prevExamPct >= 80 && recentAcc < 78) {
+          declinedFromStrong = true;
         }
       }
+    }
+
+    const band = getPerformanceBand(accPct, attempted);
+    return {
+      total,
+      attempted,
+      unanswered: Math.max(0, total - attempted),
+      correct,
+      incorrect,
+      revisionCount,
+      accPct,
+      recentAcc,
+      improvement,
+      confidenceLabel,
+      trendLabel,
+      declinedFromStrong,
+      band
+    };
+  }
+
+  function getOfficialCategoryStats(catId) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const def = OFFICIAL_CATEGORY_MAP[catId];
+    const pool = allQuestions.filter(q => getQuestionExamCategory(q) === catId);
+    return computePoolDetailedStats(pool, def ? def.prevExamPct : null, catId);
+  }
+
+  function getSimplifiedGroupStats(groupId) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const pool = allQuestions.filter(q => getQuestionStudyGroups(q).includes(groupId));
+    return computePoolDetailedStats(pool, null, null);
+  }
+
+  // Smart Adaptive Category Weights across all 7 categories (Addition 4)
+  // Avoids knee-jerk changes on 1-2 questions (requires >= 4 attempts before adapting), boosts any declining strong category,
+  // tapers extra boost when a weak category stays >= 85% across >= 8 attempts, and never drops any category below 6%.
+  function computeAdaptiveCategoryWeights(useAdaptive = true) {
+    const rawWeights = {};
+    OFFICIAL_CATEGORIES.forEach(c => {
+      let w = c.balancedWeight;
+      if (useAdaptive) {
+        const st = getOfficialCategoryStats(c.id);
+        if (st.attempted >= 4 && st.accPct !== null) {
+          const effAcc = st.recentAcc !== null ? Math.round((st.accPct + st.recentAcc) / 2) : st.accPct;
+          if (effAcc < 70) {
+            w += Math.min(14, Math.round((78 - effAcc) * 0.55));
+          } else if (effAcc < 80) {
+            w += Math.min(8, Math.round((84 - effAcc) * 0.4));
+          } else if (effAcc >= 85 && st.attempted >= 8 && st.revisionCount <= 1) {
+            // Gradually taper excess boost while keeping regular maintenance coverage (min floor 6)
+            w = Math.max(6, Math.round(w * 0.72));
+          }
+          if (st.declinedFromStrong) {
+            w += 8; // Immediately reinforce previously strong category showing practice decline
+          }
+        }
+        if (st.revisionCount >= 3) {
+          w += Math.min(6, st.revisionCount);
+        }
+      }
+      rawWeights[c.id] = Math.max(5, w);
+    });
+
+    const sum = Object.values(rawWeights).reduce((a, b) => a + b, 0) || 100;
+    const pctMap = {};
+    OFFICIAL_CATEGORIES.forEach(c => {
+      pctMap[c.id] = (rawWeights[c.id] / sum) * 100;
+    });
+    return pctMap;
+  }
+
+  // Allocate `totalCount` questions across all 7 categories with largest-remainder + cross-session rotation
+  // so small sessions (10Q, 20Q) rotate remainders fairly and never exclude a 5% category by rounding!
+  function allocateBalancedCategoryQuotas(totalCount, useAdaptive = false, advanceRotation = true) {
+    const weightsPct = computeAdaptiveCategoryWeights(useAdaptive);
+    const nCats = OFFICIAL_CATEGORIES.length;
+    const rot = balancedRotationIdx % nCats;
+    if (advanceRotation) {
+      balancedRotationIdx = (balancedRotationIdx + 1) % nCats;
+      localStorage.setItem('pcip_balanced_rotation_idx', String(balancedRotationIdx));
+    }
+
+    const quotas = {};
+    const remainders = [];
+    let assigned = 0;
+
+    OFFICIAL_CATEGORIES.forEach((c, idx) => {
+      const exact = (totalCount * weightsPct[c.id]) / 100;
+      let base = Math.floor(exact);
+      // For sessions >= 14 questions, guarantee at least 1 question from every single one of the 7 categories
+      if (totalCount >= 14 && base === 0) {
+        base = 1;
+      }
+      const maxAvail = allQuestions.filter(q => getQuestionExamCategory(q) === c.id).length;
+      base = Math.min(base, maxAvail);
+      quotas[c.id] = base;
+      assigned += base;
+      // Rotated tie-break priority so 0.5 remainders alternate across sessions
+      const rotOrder = (idx - rot + nCats) % nCats;
+      remainders.push({ id: c.id, rem: exact - Math.floor(exact), rotOrder, maxAvail });
+    });
+
+    // If minimum-1 rule pushed assigned > totalCount (unlikely), trim from highest quota
+    while (assigned > totalCount) {
+      const largest = Object.keys(quotas).sort((a, b) => quotas[b] - quotas[a])[0];
+      if (quotas[largest] <= 1) break;
+      quotas[largest]--;
+      assigned--;
+    }
+
+    // Distribute remaining slots by fractional remainder + rotated tie-breaker
+    // Special rotation safeguard for 10-question sessions: ensure categories with 0 base still rotate in regularly!
+    remainders.sort((a, b) => {
+      if (Math.abs(b.rem - a.rem) > 0.12) return b.rem - a.rem;
+      return a.rotOrder - b.rotOrder;
+    });
+
+    for (const r of remainders) {
+      if (assigned >= totalCount) break;
+      if (quotas[r.id] < r.maxAvail) {
+        quotas[r.id]++;
+        assigned++;
+      }
+    }
+
+    // Any final shortfall (e.g. if a small category hit maxAvail) overflows into remaining categories
+    let guard = 0;
+    while (assigned < totalCount && guard < 100) {
+      guard++;
+      for (const r of remainders) {
+        if (assigned >= totalCount) break;
+        if (quotas[r.id] < r.maxAvail) {
+          quotas[r.id]++;
+          assigned++;
+        }
+      }
+    }
+    return quotas;
+  }
+
+  // Score & select questions within a pool using spaced repetition, uncertainty, difficulty, and anti-repeat recency
+  function selectPrioritisedQuestionsFromPool(pool, count, usedIds, modeHint = 'balanced') {
+    if (count <= 0 || !pool.length) return [];
+    const now = Date.now();
+    const RECENT_COOLDOWN_MS = 15 * 60 * 1000; // Avoid re-showing questions answered in the last 15 mins unless no alternatives exist
+
+    const scored = pool
+      .filter(q => !usedIds.has(q.id))
+      .map(q => {
+        const m = revisionMeta[q.id];
+        const isWrong = incorrectQids.has(q.id);
+        const isUnans = !completedQids.has(q.id);
+        const lastTs = (m && m.lastAttemptAt) ? m.lastAttemptAt : 0;
+        const recentlySeen = lastTs > 0 && (now - lastTs) < RECENT_COOLDOWN_MS;
+        const dueSr = m && m.nextReviewAt && m.nextReviewAt <= now;
+        const isUncertain = m && (m.confidence === 'guessed' || m.confidence === 'unsure' || m.difficult);
+
+        let priorityScore = Math.random() * 6; // Jitter so equal-tier questions vary naturally
+
+        if (modeHint === 'weak') {
+          if (isWrong) priorityScore += 100;
+          else if (isUncertain && !m.understood) priorityScore += 82;
+          else if (dueSr) priorityScore += 70;
+          else if (isUnans) priorityScore += 55;
+          else if (everIncorrectQids.has(q.id)) priorityScore += 40;
+          else priorityScore += Math.min(25, (now - lastTs) / (24 * 3600 * 1000));
+        } else if (modeHint === 'fresh_exam') {
+          // Mock exams prefer fresh unattempted & scenario questions while still keeping due revision items eligible
+          if (isUnans) priorityScore += 75;
+          else if (isWrong || dueSr) priorityScore += 55;
+          else priorityScore += Math.min(35, (now - lastTs) / (12 * 3600 * 1000));
+          if (q.isScenario) priorityScore += 8;
+        } else {
+          // Quick / Balanced: blend of due wrong/uncertain + fresh unattempted
+          if (isWrong && dueSr) priorityScore += 85;
+          else if (isUncertain && dueSr) priorityScore += 75;
+          else if (isUnans) priorityScore += 70;
+          else if (isWrong) priorityScore += 62;
+          else if (dueSr) priorityScore += 50;
+          else priorityScore += Math.min(30, (now - lastTs) / (12 * 3600 * 1000));
+        }
+
+        if (recentlySeen) priorityScore -= 65; // Strong anti-repeat penalty
+        return { q, priorityScore };
+      })
+      .sort((a, b) => b.priorityScore - a.priorityScore);
+
+    const picked = [];
+    for (const item of scored) {
+      if (picked.length >= count) break;
+      usedIds.add(item.q.id);
+      picked.push(item.q);
     }
     return picked;
   }
 
-  function buildWeightedWeakAreaDrill(targetCount = 25) {
-    if (!allQuestions.length) allQuestions = getQuestions();
-    const p1Quota = Math.round(targetCount * 0.40); // 10 of 25 (40%)
-    const p2Quota = Math.round(targetCount * 0.35); // 9 of 25 (36%, ~35%)
-    const p3Quota = Math.max(1, targetCount - p1Quota - p2Quota); // 6 of 25 (24%, ~25%)
+  // ---------------------------------------------------------------------
+  // 4. STANDARDISED BRITISH ENGLISH EXPLANATION RENDERER (SECTION 5)
+  // ---------------------------------------------------------------------
+  function renderStructuredExplanationHtml(q, perm, selectedOrigIndices, opts = {}) {
+    const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+    const correctOrigSet = new Set(q.correct || [0]);
+    const selOrigSet = new Set(selectedOrigIndices || []);
+    const isCorrect = (correctOrigSet.size === selOrigSet.size) && [...correctOrigSet].every(x => selOrigSet.has(x));
 
-    const usedIds = new Set();
-    const originMap = {};
+    const correctDisplayParts = [];
+    perm.forEach((origIdx, dispIdx) => {
+      if (correctOrigSet.has(origIdx)) {
+        correctDisplayParts.push(`${letters[dispIdx]}. ${q.options[origIdx]}`);
+      }
+    });
 
-    const p1Pool = allQuestions.filter(q => getCategoryPriorityMeta(q.category).id === 'p1');
-    const p2Pool = allQuestions.filter(q => getCategoryPriorityMeta(q.category).id === 'p2');
-    const p3Pool = allQuestions.filter(q => getCategoryPriorityMeta(q.category).id === 'p3');
+    const whyCorrectText = q.whyCorrect || q.explanation || '';
+    const tipText = q.memoryTip || q.tip || '';
+    const refText = q.pciReference || q.v4_ref || 'PCI DSS v4.0.1';
 
-    const p1Picked = pickPrioritizedWeakQuestions(p1Pool, p1Quota, usedIds, originMap);
-    const p2Picked = pickPrioritizedWeakQuestions(p2Pool, p2Quota, usedIds, originMap);
+    const otherReasonsHtml = perm.map((origIdx, dispIdx) => {
+      const letter = letters[dispIdx];
+      const isOptCorrect = correctOrigSet.has(origIdx);
+      const wasChosenWrong = !isOptCorrect && selOrigSet.has(origIdx);
+      const rawReason = (Array.isArray(q.optionReasons) && q.optionReasons[origIdx])
+        ? q.optionReasons[origIdx]
+        : (isOptCorrect ? 'Correct option under PCI DSS v4.0.1.' : 'Does not satisfy the applicable PCI DSS v4.0.1 requirement.');
+      const cleanReason = rawReason.replace(/^Correct:\s*/i, '');
 
-    // Stratify P3 across the 6 Requirement pairs (Req 1&2, 3&4, 5&6, 7&8, 9&10, 11&12) so all 12 Requirements get balanced representation
-    const p3ReqDomains = shuffleArrayCopy([
-      'Req 1 & 2: Network & Hardening',
-      'Req 3 & 4: Data Protection & Crypto',
-      'Req 5 & 6: Malware & Secure Systems',
-      'Req 7 & 8: Access Control & MFA',
-      'Req 9 & 10: Physical & Logging',
-      'Req 11 & 12: Testing, Monitoring & Policy'
-    ]);
+      if (isOptCorrect) {
+        return `
+          <div class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs text-emerald-950">
+            <strong class="font-extrabold text-emerald-800">${letter} (Correct Answer):</strong> ${cleanReason}
+          </div>
+        `;
+      }
+      return `
+        <div class="p-2.5 rounded-xl ${wasChosenWrong ? 'bg-rose-50 border border-rose-300 text-rose-950' : 'bg-white border border-slate-200 text-slate-700'} text-xs">
+          <strong class="font-extrabold ${wasChosenWrong ? 'text-rose-800' : 'text-slate-900'}">${letter}${wasChosenWrong ? ' (Your Selection)' : ''}:</strong> ${cleanReason}
+        </div>
+      `;
+    }).join('');
 
-    const p3Picked = [];
-    for (const reqDom of p3ReqDomains) {
-      if (p3Picked.length >= p3Quota) break;
-      const subPool = p3Pool.filter(q => getCanonicalDomain(q.category) === reqDom);
-      const subPick = pickPrioritizedWeakQuestions(subPool, 1, usedIds, originMap);
-      p3Picked.push(...subPick);
+    const reviewFlagHtml = q.reviewFlag ? `
+      <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 space-y-0.5">
+        <span class="font-extrabold uppercase tracking-wider text-[11px] text-amber-900 block">🚩 Manual Review &amp; PCI DSS v4.0.1 Clause Note</span>
+        <p class="leading-relaxed">${q.reviewReason || 'Flagged for manual verification of PCI DSS v4.0.1 clause numbering or wording.'}</p>
+      </div>
+    ` : '';
+
+    const hideHeaderVerdict = !!opts.hideHeaderVerdict;
+
+    return `
+      <div class="mt-5 p-5 rounded-2xl border ${hideHeaderVerdict ? 'bg-slate-50 border-slate-200' : (isCorrect ? 'bg-emerald-50/50 border-emerald-300' : 'bg-rose-50/50 border-rose-300')} space-y-4 text-left">
+        ${!hideHeaderVerdict ? `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+              ${isCorrect ? '✓ Correct Answer' : '✕ Incorrect Answer'}
+            </span>
+            <span class="text-xs font-bold text-slate-600">Question #${q.id} · ${getQuestionExamCategory(q)}</span>
+          </div>
+        ` : ''}
+
+        <div class="p-3.5 rounded-xl bg-white border border-emerald-200 space-y-1">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 block">CORRECT ANSWER:</span>
+          <p class="text-xs sm:text-sm font-bold text-slate-900">${correctDisplayParts.join(' | ')}</p>
+        </div>
+
+        <div class="space-y-1">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 block">WHY THIS IS CORRECT:</span>
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${whyCorrectText}</p>
+        </div>
+
+        <div class="space-y-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 block">WHY THE OTHERS ARE WRONG:</span>
+          <div class="space-y-1.5">
+            ${otherReasonsHtml}
+          </div>
+        </div>
+
+        ${tipText ? `
+          <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-950 space-y-0.5">
+            <span class="font-extrabold uppercase tracking-wider text-[11px] text-indigo-800 block">EXAM TIP:</span>
+            <p class="leading-relaxed">${tipText}</p>
+          </div>
+        ` : ''}
+
+        <div class="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+          <div><strong class="font-extrabold text-slate-800 uppercase text-[11px]">PCI DSS REFERENCE:</strong> <span>${refText}</span></div>
+          ${q.difficulty ? `<span class="px-2 py-0.5 rounded bg-slate-200/70 text-slate-700 font-semibold text-[11px]">Difficulty: ${q.difficulty}</span>` : ''}
+        </div>
+
+        ${reviewFlagHtml}
+      </div>
+    `;
+  }
+
+  // ---------------------------------------------------------------------
+  // 5. DASHBOARD & EXAM READINESS TRACKER (SECTIONS 3, 9, 10 & ADDITIONS 5-7)
+  // ---------------------------------------------------------------------
+  function getDaysRemainingUntilExam() {
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const examStart = new Date(2026, 11, 29); // Month is 0-indexed: 11 = December
+    const diffDays = Math.round((examStart - todayStart) / (24 * 3600 * 1000));
+    return diffDays;
+  }
+
+  function computeDailyRecommendedPlan() {
+    // Base total ~45 questions covering BOTH weak and strong areas (Addition 6), adapted gently by live performance
+    const plan = OFFICIAL_CATEGORIES.map(c => {
+      const st = getOfficialCategoryStats(c.id);
+      let count = c.dailyBaseCount; // Default: 10, 10, 10, 5, 5, 5, 5 = 45
+      if (st.attempted >= 5 && st.accPct !== null) {
+        if (st.accPct < 70 || st.declinedFromStrong) {
+          count = Math.max(count, 10);
+        } else if (st.accPct >= 88 && st.attempted >= 10 && st.revisionCount === 0) {
+          count = Math.max(5, count - 3);
+        }
+      }
+      return { id: c.id, title: c.title, count, stats: st, priority: c.priority };
+    });
+    const total = plan.reduce((s, p) => s + p.count, 0);
+    return { items: plan, total };
+  }
+
+  function computeActionableRecommendation(catStatsMap) {
+    const totalAttempted = completedQids.size;
+    if (totalAttempted === 0) {
+      return {
+        headline: 'Not yet assessed.',
+        detail: 'Complete a 20-question Balanced Practice session across all seven examination categories to establish your starting practice baseline.',
+        ctaLabel: 'Start 20-Question Balanced Practice',
+        ctaFn: "window.startBalancedSession(20, false)"
+      };
     }
-    if (p3Picked.length < p3Quota) {
-      p3Picked.push(...pickPrioritizedWeakQuestions(p3Pool, p3Quota - p3Picked.length, usedIds, originMap));
+
+    // 1. Check if any previously strong category has declined in recent practice (Addition 4)
+    const declinedStrong = OFFICIAL_CATEGORIES.find(c => catStatsMap[c.id].declinedFromStrong);
+    if (declinedStrong) {
+      const st = catStatsMap[declinedStrong.id];
+      return {
+        headline: `Your ${declinedStrong.title} recent accuracy has dipped to ${st.recentAcc}%.`,
+        detail: `You scored ${declinedStrong.prevExamPct}% on your previous exam, so complete 10 ${declinedStrong.title} questions now to restore retention before moving on.`,
+        ctaLabel: `Practise 10 ${declinedStrong.title} Questions`,
+        ctaFn: `window.startCategoryQuickSession('${declinedStrong.id}', 10)`
+      };
     }
 
-    let combined = [...p1Picked, ...p2Picked, ...p3Picked];
-    if (combined.length < targetCount) {
-      const fallbackPool = [...p1Pool, ...p2Pool, ...p3Pool];
-      combined.push(...pickPrioritizedWeakQuestions(fallbackPool, targetCount - combined.length, usedIds, originMap));
+    // 2. Check lowest-performing category with at least 3 attempts below 80%
+    const assessedCats = OFFICIAL_CATEGORIES
+      .filter(c => catStatsMap[c.id].attempted >= 3 && catStatsMap[c.id].accPct !== null)
+      .sort((a, b) => catStatsMap[a.id].accPct - catStatsMap[b.id].accPct);
+
+    if (assessedCats.length > 0 && catStatsMap[assessedCats[0].id].accPct < 80) {
+      const weakest = assessedCats[0];
+      const st = catStatsMap[weakest.id];
+      const suggestedCount = st.accPct < 70 ? 15 : 10;
+      return {
+        headline: `Your ${weakest.title} accuracy is currently ${st.accPct}%.`,
+        detail: `Complete ${suggestedCount} ${weakest.title} questions before moving to another topic (personal category target: ≥${PERSONAL_CATEGORY_TARGET}%).`,
+        ctaLabel: `Complete ${suggestedCount} ${weakest.title} Questions`,
+        ctaFn: `window.startCategoryQuickSession('${weakest.id}', ${suggestedCount})`
+      };
     }
 
-    // Shuffle final 25 questions so P1, P2, and P3 items are interleaved naturally
-    const mixedQuestions = shuffleArrayCopy(combined.slice(0, targetCount));
+    // 3. Check unassessed categories so none of the 7 categories get neglected
+    const unassessed = OFFICIAL_CATEGORIES.find(c => catStatsMap[c.id].attempted < 3);
+    if (unassessed) {
+      return {
+        headline: `${unassessed.title} needs more practice data (${catStatsMap[unassessed.id].attempted} attempted).`,
+        detail: `Complete 10 ${unassessed.title} questions so all seven examination categories are properly assessed.`,
+        ctaLabel: `Practise 10 ${unassessed.title} Questions`,
+        ctaFn: `window.startCategoryQuickSession('${unassessed.id}', 10)`
+      };
+    }
+
+    // 4. Check unresolved wrong answers
+    if (incorrectQids.size > 0) {
+      return {
+        headline: `You have ${incorrectQids.size} active wrong answer(s) awaiting remediation.`,
+        detail: 'Review and retry your previously incorrect questions to eliminate persistent topic weaknesses.',
+        ctaLabel: 'Practise Wrong Answers Now',
+        ctaFn: 'window.startWrongAnswersPracticeSession()'
+      };
+    }
 
     return {
-      active: true,
-      targetCount: mixedQuestions.length,
-      questions: mixedQuestions,
-      originMap,
-      quotas: {
-        p1: mixedQuestions.filter(q => getCategoryPriorityMeta(q.category).id === 'p1').length,
-        p2: mixedQuestions.filter(q => getCategoryPriorityMeta(q.category).id === 'p2').length,
-        p3: mixedQuestions.filter(q => getCategoryPriorityMeta(q.category).id === 'p3').length
-      },
-      answers: {},
-      submitted: {},
-      results: {},
-      showSummary: false
+      headline: 'All assessed categories are currently at or above 80% in practice.',
+      detail: 'Take a full 75-question timed Mock Exam across all seven categories to test towards your 85% personal target.',
+      ctaLabel: 'Open Full 75-Question Mock Exam',
+      ctaFn: "window.switchAppTab('exam')"
     };
   }
 
-  window.startWeightedWeakAreaDrill = function(count = 25) {
+  window.setDashboardCategoryView = function(viewMode) {
+    dashboardCategoryView = viewMode === 'simplified5' ? 'simplified5' : 'official7';
+    localStorage.setItem('pcip_dash_cat_view', dashboardCategoryView);
+    renderDashboard();
+  };
+
+  function renderDashboard() {
     if (!allQuestions.length) allQuestions = getQuestions();
-    weightedDrillSession = buildWeightedWeakAreaDrill(count);
-    justSubmittedQid = null;
-    practiceIndex = 0;
+    const bankCountEl = document.getElementById('dash-total-bank-count');
+    if (bankCountEl) bankCountEl.textContent = `${allQuestions.length} Questions`;
 
-    if (currentTab !== 'practice') {
-      switchTab('practice');
-    } else {
-      updatePracticeList();
-      renderPracticeQuestion();
+    const daysRem = getDaysRemainingUntilExam();
+    const countdownPill = document.getElementById('dash-countdown-pill');
+    let daysText = '';
+    if (daysRem > 1) daysText = `${daysRem} days remaining`;
+    else if (daysRem === 1) daysText = '1 day remaining (Tomorrow)';
+    else if (daysRem === 0) daysText = 'Exam Day — Today';
+    else daysText = `Exam date: 29 Dec 2026`;
+    if (countdownPill) countdownPill.textContent = `${daysText} · Tue 29 Dec 2026`;
+
+    // Activity metrics: Today & Last 7 Days
+    const now = new Date();
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const sevenDaysAgo = Date.now() - (7 * 24 * 3600 * 1000);
+
+    const todayEvents = activityLog.filter(e => e.ts >= startOfToday);
+    const weekEvents = activityLog.filter(e => e.ts >= sevenDaysAgo);
+
+    const todayCount = todayEvents.length;
+    const todayAccText = todayCount > 0
+      ? `${Math.round((todayEvents.filter(e => e.correct).length / todayCount) * 100)}% (${todayEvents.filter(e => e.correct).length}/${todayCount})`
+      : 'Not yet assessed.';
+
+    const weekAccText = weekEvents.length > 0
+      ? `${Math.round((weekEvents.filter(e => e.correct).length / weekEvents.length) * 100)}% (${weekEvents.filter(e => e.correct).length}/${weekEvents.length})`
+      : (completedQids.size > 0
+        ? `${Math.round(((completedQids.size - incorrectQids.size) / completedQids.size) * 100)}% (${completedQids.size - incorrectQids.size}/${completedQids.size})`
+        : 'Not yet assessed.');
+
+    const catStatsMap = {};
+    OFFICIAL_CATEGORIES.forEach(c => { catStatsMap[c.id] = getOfficialCategoryStats(c.id); });
+
+    const assessedList = OFFICIAL_CATEGORIES.filter(c => catStatsMap[c.id].attempted >= 3 && catStatsMap[c.id].accPct !== null);
+    const strongestCatText = assessedList.length > 0
+      ? (() => {
+          const top = [...assessedList].sort((a, b) => catStatsMap[b.id].accPct - catStatsMap[a.id].accPct)[0];
+          return `${top.title} (${catStatsMap[top.id].accPct}%)`;
+        })()
+      : 'Not yet assessed.';
+    const weakestCatText = assessedList.length > 0
+      ? (() => {
+          const low = [...assessedList].sort((a, b) => catStatsMap[a.id].accPct - catStatsMap[b.id].accPct)[0];
+          return `${low.title} (${catStatsMap[low.id].accPct}%)`;
+        })()
+      : 'Not yet assessed.';
+
+    const totalRevisionNeeded = allQuestions.filter(q => isQuestionRequiringRevision(q)).length;
+    const latestMock = mockHistory.length > 0 ? mockHistory[mockHistory.length - 1] : null;
+    const latestMockText = latestMock
+      ? `${latestMock.pct}% (${latestMock.correct}/${latestMock.total})`
+      : 'Not yet assessed.';
+
+    const rec = computeActionableRecommendation(catStatsMap);
+    const dailyPlan = computeDailyRecommendedPlan();
+
+    const readinessContainer = document.getElementById('dashboard-readiness-container');
+    if (readinessContainer) {
+      readinessContainer.innerHTML = `
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-5 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-slate-900">Exam Readiness Dashboard</h3>
+              <p class="text-xs text-slate-500">Based strictly on your actual practice history · Personal target: 85% overall, ≥80% per category</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-100 text-slate-800 border border-slate-200">
+              Personal Target: ${PERSONAL_READINESS_TARGET}%
+            </span>
+          </div>
+
+          <!-- 8 Readiness Stat Tiles -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 font-semibold block">Days Until Exam</span>
+              <strong class="text-base sm:text-lg font-black text-slate-900 mt-0.5 block">${daysRem >= 0 ? `${daysRem} day${daysRem === 1 ? '' : 's'}` : '29 Dec 2026'}</strong>
+              <span class="text-[11px] text-slate-400">Tue 29 Dec 2026</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 font-semibold block">Completed Today</span>
+              <strong class="text-base sm:text-lg font-black text-slate-900 mt-0.5 block">${todayCount}</strong>
+              <span class="text-[11px] text-slate-400">Accuracy today: ${todayAccText}</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 font-semibold block">Last 7 Days Accuracy</span>
+              <strong class="text-sm sm:text-base font-black text-slate-900 mt-0.5 block">${weekAccText}</strong>
+              <span class="text-[11px] text-slate-400">Total bank attempted: ${completedQids.size}/${allQuestions.length}</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 font-semibold block">Latest Mock Exam</span>
+              <strong class="text-sm sm:text-base font-black text-slate-900 mt-0.5 block">${latestMockText}</strong>
+              <span class="text-[11px] text-slate-400">Personal target: ≥${PERSONAL_READINESS_TARGET}%</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 font-semibold block">Strongest Category</span>
+              <strong class="text-xs sm:text-sm font-black text-emerald-800 mt-0.5 block">${strongestCatText}</strong>
+              <span class="text-[11px] text-slate-400">Min 3 questions attempted</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 font-semibold block">Weakest Category</span>
+              <strong class="text-xs sm:text-sm font-black text-rose-800 mt-0.5 block">${weakestCatText}</strong>
+              <span class="text-[11px] text-slate-400">Min 3 questions attempted</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 font-semibold block">Requiring Revision</span>
+              <strong class="text-base sm:text-lg font-black text-amber-800 mt-0.5 block">${totalRevisionNeeded}</strong>
+              <span class="text-[11px] text-slate-400">${incorrectQids.size} wrong · ${Math.max(0, totalRevisionNeeded - incorrectQids.size)} unsure/due</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 font-semibold block">Quality Review Flags</span>
+              <strong class="text-base sm:text-lg font-black text-slate-800 mt-0.5 block">${allQuestions.filter(q => q.reviewFlag).length}</strong>
+              <button type="button" onclick="window.openFlaggedQuestionsReview()" class="text-[11px] text-indigo-600 hover:underline font-semibold cursor-pointer">Inspect v4.0.1 notes →</button>
+            </div>
+          </div>
+
+          <!-- Recommended Activity Callout -->
+          <div class="p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 block">Recommended Next Activity</span>
+              <p class="text-sm font-black text-slate-900">${rec.headline}</p>
+              <p class="text-xs text-slate-700">${rec.detail}</p>
+            </div>
+            <button type="button" onclick="${rec.ctaFn}" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white whitespace-nowrap cursor-pointer self-start md:self-center">
+              ${rec.ctaLabel} →
+            </button>
+          </div>
+
+          <!-- Today's Recommended Practice Plan Covering All 7 Categories (Addition 6) -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-black text-slate-900 block">Today's Recommended Practice Plan (${dailyPlan.total} Questions Across All 7 Categories)</span>
+                <span class="text-[11px] text-slate-500">Balances weak-area remediation with maintenance of your stronger 80%–100% categories (includes wrong, new &amp; scenario items).</span>
+              </div>
+              <button type="button" onclick="window.startDailyRecommendedSession()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white whitespace-nowrap cursor-pointer self-start sm:self-center">
+                ▶ Start Full ${dailyPlan.total}-Q Daily Plan
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${dailyPlan.items.map(item => `
+                <button type="button" onclick="window.startCategoryQuickSession('${item.id}', ${item.count})" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-indigo-50 text-slate-800 border border-slate-200 hover:border-indigo-300 cursor-pointer flex items-center gap-1.5" title="Practise ${item.count} ${item.title} questions">
+                  <span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-extrabold text-[11px]">${item.count}</span>
+                  <span>${item.title}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
     }
 
-    const bannerEl = document.getElementById('active-focus-session-banner');
-    if (bannerEl) {
-      bannerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    // Toggle button active styles
+    const btn7 = document.getElementById('dash-view-7cat-btn');
+    const btn5 = document.getElementById('dash-view-5grp-btn');
+    if (btn7 && btn5) {
+      if (dashboardCategoryView === 'official7') {
+        btn7.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs cursor-pointer';
+        btn5.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer';
+      } else {
+        btn5.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-2xs cursor-pointer';
+        btn7.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer';
+      }
     }
-  };
 
-  window.exitWeightedWeakAreaDrill = function() {
-    weightedDrillSession = null;
-    justSubmittedQid = null;
-    practiceIndex = 0;
-    updatePracticeList();
-    renderPracticeQuestion();
-  };
+    const catsContainer = document.getElementById('dashboard-categories-container');
+    if (!catsContainer) return;
 
-  window.activatePriorityPreset = function(presetKey, statusOverride = null) {
+    if (dashboardCategoryView === 'simplified5') {
+      catsContainer.innerHTML = SIMPLIFIED_GROUPS.map(grp => {
+        const st = getSimplifiedGroupStats(grp.id);
+        const barWidth = st.accPct !== null ? Math.max(4, st.accPct) : 0;
+        return `
+          <div class="p-5 rounded-2xl border border-slate-200 bg-white space-y-3.5 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-50 text-indigo-800 border border-indigo-200">Simplified View</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${st.band.colorBg}">${st.band.readinessNote}</span>
+              </div>
+              <div>
+                <h4 class="text-base font-black text-slate-900">${grp.title}</h4>
+                <p class="text-[11px] font-semibold text-indigo-700 mt-0.5">${grp.includesText}</p>
+                <p class="text-xs text-slate-600 mt-1">${grp.summary}</p>
+              </div>
+              <div class="space-y-1.5 pt-1">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-slate-700">Current Practice: <strong class="${st.band.colorText}">${st.accPct !== null ? `${st.accPct}%` : 'Not yet assessed.'}</strong></span>
+                  <span class="text-slate-500">${st.attempted} / ${st.total} attempted (${st.correct} ✓ · ${st.incorrect} ✕)</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                  <div class="${st.band.barColor} h-full rounded-full" style="width: ${barWidth}%"></div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between text-[11px] text-slate-500">
+                  <span>Requiring revision: <strong class="text-slate-800">${st.revisionCount}</strong></span>
+                  <span>Confidence: <strong class="text-slate-800">${st.confidenceLabel}</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-1.5">
+              <button type="button" onclick="window.startGroupQuickSession('${grp.id}', 10)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
+                Quick Practice (10)
+              </button>
+              <button type="button" onclick="window.startLearnAndPractise('group:${grp.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+                Learn &amp; Practise
+              </button>
+              ${st.incorrect > 0 ? `
+                <button type="button" onclick="window.startGroupWrongSession('${grp.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 cursor-pointer">
+                  Wrong Only (${st.incorrect})
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+      return;
+    }
+
+    // Default: 7 Official Exam Categories View
+    catsContainer.innerHTML = OFFICIAL_CATEGORIES.map(c => {
+      const st = catStatsMap[c.id];
+      const barWidth = st.accPct !== null ? Math.max(4, st.accPct) : 0;
+      const impStr = st.improvement !== null
+        ? (st.improvement >= 0 ? `+${st.improvement}% vs Oct exam` : `${st.improvement}% vs Oct exam`)
+        : 'Need ≥3 Qs for comparison';
+
+      return `
+        <div class="p-5 rounded-2xl border ${st.declinedFromStrong ? 'border-rose-300 bg-rose-50/20' : 'border-slate-200 bg-white'} space-y-3.5 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${c.priorityBadge}">
+                  ${c.priority} Priority
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                  Prev Exam: ${c.prevExamPct}%
+                </span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${st.band.colorBg}">
+                ${st.band.readinessNote}
+              </span>
+            </div>
+
+            <div>
+              <h4 class="text-base font-black text-slate-900">${c.title}</h4>
+              <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${c.summary}</p>
+            </div>
+
+            <!-- Progress Indicator & Metrics -->
+            <div class="space-y-1.5 pt-1">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-slate-700">
+                  Practice Score: <strong class="text-sm ${st.band.colorText}">${st.accPct !== null ? `${st.accPct}%` : 'Not yet assessed.'}</strong>
+                  <span class="text-[11px] text-slate-500 font-normal ml-1">(${impStr})</span>
+                </span>
+                <span class="text-xs text-slate-600 font-semibold">${st.attempted} / ${st.total} attempted</span>
+              </div>
+
+              <div class="relative w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                <div class="${st.band.barColor} h-full rounded-full transition-all" style="width: ${barWidth}%"></div>
+                <div class="absolute top-0 bottom-0 w-0.5 bg-slate-900/50" style="left: 85%" title="85% Personal Target"></div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-[11px] text-slate-600">
+                <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                  Correct: <strong class="text-emerald-700">${st.correct}</strong>
+                </div>
+                <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                  Incorrect: <strong class="text-rose-700">${st.incorrect}</strong>
+                </div>
+                <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                  Need Revision: <strong class="text-amber-800">${st.revisionCount}</strong>
+                </div>
+                <div class="bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                  Confidence: <strong class="text-slate-800">${st.confidenceLabel}</strong>
+                </div>
+              </div>
+
+              <div class="text-[11px] text-slate-500 flex items-center justify-between pt-0.5">
+                <span>Trend: <strong class="text-slate-700">${st.trendLabel}</strong></span>
+                <span>Target: ≥${PERSONAL_CATEGORY_TARGET}%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Category-Specific Action Buttons (Addition 3) -->
+          <div class="pt-2.5 border-t border-slate-100 flex flex-wrap gap-1.5">
+            <button type="button" onclick="window.startCategoryQuickSession('${c.id}', 10)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
+              Quick Practice
+            </button>
+            <button type="button" onclick="window.startLearnAndPractise('${c.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 cursor-pointer">
+              Learn &amp; Practise
+            </button>
+            <button type="button" onclick="window.startCategorySpecialSession('${c.id}', 'difficult')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 cursor-pointer">
+              Difficult
+            </button>
+            <button type="button" onclick="window.startCategorySpecialSession('${c.id}', 'incorrect')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 cursor-pointer">
+              Previously Incorrect (${st.incorrect})
+            </button>
+            <button type="button" onclick="window.startTimedCategoryTest('${c.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white cursor-pointer">
+              Timed Test
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ---------------------------------------------------------------------
+  // 6. PRACTICE MODES ENGINE (QUICK, WEAK AREA, BALANCED, LEARN, BROWSE)
+  // ---------------------------------------------------------------------
+  const categoryFilterSelect = document.getElementById('category-filter');
+
+  function matchesFilterSelection(q, filterVal) {
+    if (!filterVal || filterVal === 'all') return true;
+    if (filterVal.startsWith('official:')) {
+      return getQuestionExamCategory(q) === filterVal.slice('official:'.length);
+    }
+    if (filterVal.startsWith('group:')) {
+      return getQuestionStudyGroups(q).includes(filterVal.slice('group:'.length));
+    }
+    if (OFFICIAL_CATEGORY_MAP[filterVal]) {
+      return getQuestionExamCategory(q) === filterVal;
+    }
+    return (q.category === filterVal) || (getCanonicalDomain(q.category) === filterVal);
+  }
+
+  function populateCategories() {
+    if (!categoryFilterSelect) return;
     if (!allQuestions.length) allQuestions = getQuestions();
-    weightedDrillSession = null;
-    justSubmittedQid = null;
+    const currentVal = practiceFilter || categoryFilterSelect.value || 'all';
+    categoryFilterSelect.innerHTML = '';
 
-    const filterValue = presetKey.startsWith('preset:') ? presetKey : `preset:${presetKey}`;
-    practiceFilter = filterValue;
-    practiceSearch = '';
+    const unansAll = allQuestions.filter(q => !completedQids.has(q.id)).length;
+    const allOpt = document.createElement('option');
+    allOpt.value = 'all';
+    allOpt.textContent = `All 7 Exam Categories (${allQuestions.length} Qs · ${unansAll} unanswered)`;
+    categoryFilterSelect.appendChild(allOpt);
 
-    const sInput = document.getElementById('search-questions');
-    if (sInput) sInput.value = '';
+    // Optgroup 1: 7 Official PCIP Exam Categories
+    const ogOfficial = document.createElement('optgroup');
+    ogOfficial.label = '1. Seven Official PCIP Examination Categories';
+    OFFICIAL_CATEGORIES.forEach(c => {
+      const st = getOfficialCategoryStats(c.id);
+      const accStr = st.accPct !== null ? `Practice: ${st.accPct}%` : 'Not yet assessed';
+      const opt = document.createElement('option');
+      opt.value = `official:${c.id}`;
+      opt.textContent = `[${c.priority} · Prev ${c.prevExamPct}%] ${c.title} — ${accStr} (${st.unanswered}/${st.total} left)`;
+      ogOfficial.appendChild(opt);
+    });
+    categoryFilterSelect.appendChild(ogOfficial);
 
-    const presetStats = getPriorityLiveStats(filterValue);
-    let nextStatus = statusOverride;
-    if (!nextStatus) {
-      nextStatus = presetStats.unanswered > 0 ? 'unanswered' : 'all';
-    }
-    practiceStatusFilter = nextStatus;
-    localStorage.setItem('pcip_practice_status_filter', practiceStatusFilter);
+    // Optgroup 2: 5 Simplified Learning View Groups
+    const ogGroups = document.createElement('optgroup');
+    ogGroups.label = '2. Simplified Five-Category Learning View';
+    SIMPLIFIED_GROUPS.forEach(g => {
+      const st = getSimplifiedGroupStats(g.id);
+      const accStr = st.accPct !== null ? `Practice: ${st.accPct}%` : 'Not yet assessed';
+      const opt = document.createElement('option');
+      opt.value = `group:${g.id}`;
+      opt.textContent = `${g.title} — ${accStr} (${st.unanswered}/${st.total} left)`;
+      ogGroups.appendChild(opt);
+    });
+    categoryFilterSelect.appendChild(ogGroups);
 
-    const statusSelect = document.getElementById('practice-status-filter');
-    if (statusSelect) statusSelect.value = practiceStatusFilter;
+    // Optgroup 3: Granular Sub-Topics & Requirement Pairs (Preserved)
+    const ogGranular = document.createElement('optgroup');
+    ogGranular.label = '3. Granular Requirement Pairs & Sub-Topics';
+    const rawCats = Array.from(new Set(allQuestions.map(q => q.category))).sort((a, b) => {
+      const ma = a.match(/^Req\s+(\d+)/i);
+      const mb = b.match(/^Req\s+(\d+)/i);
+      const ka = ma ? String(parseInt(ma[1], 10)).padStart(3, '0') + a : '500' + a;
+      const kb = mb ? String(parseInt(mb[1], 10)).padStart(3, '0') + b : '500' + b;
+      return ka.localeCompare(kb);
+    });
+    rawCats.forEach(cat => {
+      const pool = allQuestions.filter(q => q.category === cat);
+      const left = pool.filter(q => !completedQids.has(q.id)).length;
+      const opt = document.createElement('option');
+      opt.value = cat;
+      opt.textContent = `${cat} (${left}/${pool.length} left)`;
+      ogGranular.appendChild(opt);
+    });
+    categoryFilterSelect.appendChild(ogGranular);
 
-    populateCategories();
-    if (categoryFilterSelect) categoryFilterSelect.value = filterValue;
-
-    practiceIndex = 0;
-    if (currentTab !== 'practice') {
-      switchTab('practice');
+    if (currentVal && Array.from(categoryFilterSelect.options).some(o => o.value === currentVal)) {
+      categoryFilterSelect.value = currentVal;
     } else {
-      updatePracticeList();
-      renderPracticeQuestion();
-    }
-  };
-
-  window.clearPriorityFocusFilter = function() {
-    weightedDrillSession = null;
-    justSubmittedQid = null;
-    practiceFilter = 'all';
-    practiceSearch = '';
-    practiceStatusFilter = 'unanswered';
-    localStorage.setItem('pcip_practice_status_filter', 'unanswered');
-
-    if (categoryFilterSelect) categoryFilterSelect.value = 'all';
-    const statusSelect = document.getElementById('practice-status-filter');
-    if (statusSelect) statusSelect.value = 'unanswered';
-    const sInput = document.getElementById('search-questions');
-    if (sInput) sInput.value = '';
-
-    practiceIndex = 0;
-    updatePracticeList();
-    renderPracticeQuestion();
-  };
-
-  function getPresetDescriptor(filterVal) {
-    switch (filterVal) {
-      case 'preset:p1':
-        return {
-          tag: '[P1 Critical]',
-          title: 'Priority 1 — PCI DSS Overview (50% Diag | Critical)',
-          desc: 'Foundations & Roles · PCI DSS Scoping & Network Segmentation · Scope & Segmentation · CHD vs. SAD',
-          theme: 'bg-rose-50 border-rose-300 text-rose-950',
-          pillTheme: 'bg-rose-600 text-white'
-        };
-      case 'preset:p2':
-        return {
-          tag: '[P2 Critical]',
-          title: 'Priority 2 — SAQ Reporting (57% Diag | Critical)',
-          desc: 'SAQs & Assessment Validation · Compensating Controls & v4.0 Customized Approach',
-          theme: 'bg-rose-50 border-rose-300 text-rose-950',
-          pillTheme: 'bg-rose-600 text-white'
-        };
-      case 'preset:p3':
-        return {
-          tag: '[P3 High]',
-          title: 'Priority 3 — All Requirements 1–12 (60% Diag | High)',
-          desc: 'All Req 1 & 2, Req 3 & 4, Req 5 & 6, Req 7 & 8, Req 9 & 10, and Req 11 & 12 categories',
-          theme: 'bg-amber-50 border-amber-300 text-amber-950',
-          pillTheme: 'bg-amber-500 text-slate-950',
-          isP3: true
-        };
-      case 'preset:p3_1_6':
-        return {
-          tag: '[P3 High · Req 1–6]',
-          title: 'Priority 3 Sub-Filter — Requirements 1–6 (60% Diag | High)',
-          desc: 'Req 1 & 2 (Network & Hardening) · Req 3 & 4 (Data Protection & Crypto) · Req 5 & 6 (Malware & Secure Systems)',
-          theme: 'bg-amber-50 border-amber-300 text-amber-950',
-          pillTheme: 'bg-amber-500 text-slate-950',
-          isP3: true
-        };
-      case 'preset:p3_7_12':
-        return {
-          tag: '[P3 High · Req 7–12]',
-          title: 'Priority 3 Sub-Filter — Requirements 7–12 (60% Diag | High)',
-          desc: 'Req 7 & 8 (Access Control & MFA) · Req 9 & 10 (Physical & Logging) · Req 11 & 12 (Testing, Monitoring & Policy)',
-          theme: 'bg-amber-50 border-amber-300 text-amber-950',
-          pillTheme: 'bg-amber-500 text-slate-950',
-          isP3: true
-        };
-      case 'preset:p4':
-        return {
-          tag: '[P4 Maintain]',
-          title: 'Priority 4 — Quick Maintenance Review (80%+ Diag | Low)',
-          desc: 'Other PCI Standards (P2PE, PTS, SSF, PIN)',
-          theme: 'bg-emerald-50 border-emerald-300 text-emerald-950',
-          pillTheme: 'bg-emerald-600 text-white'
-        };
-      default:
-        return null;
+      categoryFilterSelect.value = 'all';
     }
   }
+
+  function startStructuredSession(mode, title, subtitle, questions) {
+    if (!questions || !questions.length) {
+      alert('No matching questions found for this selection. Try choosing All Categories or clearing filters.');
+      return;
+    }
+    const optionPerms = {};
+    questions.forEach(q => {
+      const n = (q.options || []).length || 4;
+      optionPerms[q.id] = randomiseOptionOrder ? shuffleArrayCopy(getIdentityPerm(n)) : getIdentityPerm(n);
+    });
+
+    practiceSession = {
+      active: true,
+      mode,
+      title,
+      subtitle,
+      questions: [...questions],
+      answers: {},
+      submitted: {},
+      results: {},
+      optionPerms,
+      showSummary: false
+    };
+    activePracticeMode = (mode === 'quick' || mode === 'weak' || mode === 'balanced' || mode === 'learn') ? mode : 'quick';
+    justSubmittedQid = null;
+    practiceIndex = 0;
+
+    if (currentTab !== 'practice') {
+      switchTab('practice');
+    } else {
+      renderPracticeModeControls();
+      updatePracticeList();
+      renderPracticeQuestion();
+    }
+  }
+
+  // Mode A: Quick Practice (5, 10, 15, 20 questions)
+  window.startQuickSession = function(count, targetVal) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const n = Number(count) || quickConfig.count || 10;
+    const target = targetVal || quickConfig.target || 'all';
+    quickConfig.count = n;
+    quickConfig.target = target;
+
+    const pool = allQuestions.filter(q => matchesFilterSelection(q, target));
+    const used = new Set();
+    const picked = shuffleArrayCopy(selectPrioritisedQuestionsFromPool(pool, Math.min(n, pool.length), used, 'balanced'));
+    const label = target === 'all'
+      ? 'All 7 Categories'
+      : target.replace(/^official:|^group:/, '');
+    startStructuredSession('quick', `Quick Practice — ${label} (${picked.length} Questions)`, 'Immediate British English feedback and per-option explanations after every question.', picked);
+  };
+
+  window.startCategoryQuickSession = function(catId, count = 10) {
+    quickConfig.target = `official:${catId}`;
+    quickConfig.count = count;
+    window.startQuickSession(count, `official:${catId}`);
+  };
+
+  window.startGroupQuickSession = function(groupId, count = 10) {
+    quickConfig.target = `group:${groupId}`;
+    quickConfig.count = count;
+    window.startQuickSession(count, `group:${groupId}`);
+  };
+
+  window.startCategorySpecialSession = function(catId, kind) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const catPool = allQuestions.filter(q => getQuestionExamCategory(q) === catId);
+    let filtered = [];
+    let title = '';
+    if (kind === 'incorrect') {
+      filtered = catPool.filter(q => incorrectQids.has(q.id) || everIncorrectQids.has(q.id));
+      title = `${catId} — Previously Incorrect Questions`;
+      if (!filtered.length) {
+        alert(`You have no previously incorrect questions recorded in ${catId} yet! Starting a 10-question Quick Practice session in ${catId} instead.`);
+        window.startCategoryQuickSession(catId, 10);
+        return;
+      }
+    } else if (kind === 'difficult') {
+      filtered = catPool.filter(q => {
+        const m = revisionMeta[q.id];
+        return (m && (m.difficult || m.confidence === 'guessed' || m.confidence === 'unsure')) || q.difficulty === 'Exam-Level';
+      });
+      title = `${catId} — Difficult & Uncertain Questions`;
+      if (!filtered.length) {
+        filtered = [...catPool].slice(0, 10);
+      }
+    }
+    const picked = shuffleArrayCopy(filtered).slice(0, 20);
+    startStructuredSession('quick', `${title} (${picked.length} Qs)`, 'Targeted category revision with immediate structured explanations.', picked);
+  };
+
+  window.startGroupWrongSession = function(groupId) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const pool = allQuestions.filter(q => getQuestionStudyGroups(q).includes(groupId) && (incorrectQids.has(q.id) || everIncorrectQids.has(q.id)));
+    if (!pool.length) {
+      window.startGroupQuickSession(groupId, 10);
+      return;
+    }
+    startStructuredSession('weak', `${groupId} — Wrong Answers Drill (${pool.length} Qs)`, 'Targeted review of previously incorrect items.', shuffleArrayCopy(pool));
+  };
+
+  // Mode B: Adaptive Weak Area Practice (Section 4 Mode B & Addition 4)
+  window.startAdaptiveWeakAreaSession = function(count = 20) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    weakConfig.count = Number(count) || 20;
+    const targetCount = weakConfig.count;
+    const quotas = allocateBalancedCategoryQuotas(targetCount, true, true);
+    const used = new Set();
+    let picked = [];
+
+    // First pull overdue wrong & uncertain items weighted towards weak/declining categories
+    OFFICIAL_CATEGORIES.forEach(c => {
+      const qCount = quotas[c.id] || 0;
+      if (qCount > 0) {
+        const catPool = allQuestions.filter(q => getQuestionExamCategory(q) === c.id);
+        picked.push(...selectPrioritisedQuestionsFromPool(catPool, qCount, used, 'weak'));
+      }
+    });
+
+    if (picked.length < targetCount) {
+      picked.push(...selectPrioritisedQuestionsFromPool(allQuestions, targetCount - picked.length, used, 'weak'));
+    }
+
+    picked = shuffleArrayCopy(picked.slice(0, targetCount));
+    startStructuredSession(
+      'weak',
+      `Weak Area & Smart Adaptive Practice (${picked.length} Questions)`,
+      'Prioritises: (1) previously incorrect, (2) unsure/guessed/difficult, (3) low-accuracy or declining categories, and (4) least-recently attempted items.',
+      picked
+    );
+  };
+
+  // Balanced Practice Across All 7 Categories (Addition 1: 10, 20, 30, 50, 75 Qs)
+  window.startBalancedSession = function(count = 20, useAdaptive = false) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    balancedConfig.count = Number(count) || 20;
+    balancedConfig.useAdaptive = !!useAdaptive;
+    const targetCount = balancedConfig.count;
+
+    const quotas = allocateBalancedCategoryQuotas(targetCount, balancedConfig.useAdaptive, true);
+    const used = new Set();
+    const picked = [];
+
+    OFFICIAL_CATEGORIES.forEach(c => {
+      const qCount = quotas[c.id] || 0;
+      if (qCount > 0) {
+        const catPool = allQuestions.filter(q => getQuestionExamCategory(q) === c.id);
+        picked.push(...selectPrioritisedQuestionsFromPool(catPool, qCount, used, 'balanced'));
+      }
+    });
+
+    if (picked.length < targetCount) {
+      picked.push(...selectPrioritisedQuestionsFromPool(allQuestions, targetCount - picked.length, used, 'balanced'));
+    }
+
+    const breakdownStr = OFFICIAL_CATEGORIES
+      .filter(c => (quotas[c.id] || 0) > 0)
+      .map(c => `${c.title}: ${quotas[c.id]}`)
+      .join(' · ');
+
+    startStructuredSession(
+      'balanced',
+      `Balanced 7-Category Practice (${picked.length} Questions${useAdaptive ? ' · Smart Adaptive' : ''})`,
+      `Distribution: ${breakdownStr}`,
+      shuffleArrayCopy(picked.slice(0, targetCount))
+    );
+  };
+
+  // Daily Recommended 45-Question Practice Session (Addition 6)
+  window.startDailyRecommendedSession = function() {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const plan = computeDailyRecommendedPlan();
+    const used = new Set();
+    const picked = [];
+    plan.items.forEach(item => {
+      const catPool = allQuestions.filter(q => getQuestionExamCategory(q) === item.id);
+      picked.push(...selectPrioritisedQuestionsFromPool(catPool, item.count, used, 'weak'));
+    });
+    const breakdownStr = plan.items.map(i => `${i.title}: ${i.count}`).join(' · ');
+    startStructuredSession(
+      'balanced',
+      `Today's Recommended Practice Plan (${picked.length} Questions)`,
+      `Complete coverage across weak & strong areas: ${breakdownStr}`,
+      shuffleArrayCopy(picked)
+    );
+  };
+
+  // Wrong Answers Practice Session (Mode E interactive session)
+  window.startWrongAnswersPracticeSession = function() {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    let pool = allQuestions.filter(q => incorrectQids.has(q.id));
+    if (!pool.length) {
+      pool = allQuestions.filter(q => everIncorrectQids.has(q.id));
+    }
+    if (!pool.length) {
+      alert('You have no previously incorrect questions yet! Start a Quick or Balanced Practice session first.');
+      return;
+    }
+    const picked = shuffleArrayCopy(pool);
+    startStructuredSession(
+      'weak',
+      `Wrong Answers Practice (${picked.length} Questions)`,
+      'Retry questions you previously answered incorrectly with full British English explanations.',
+      picked
+    );
+  };
+
+  // Mode D: Learn and Practise
+  window.startLearnAndPractise = function(targetKey) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const cleanTarget = targetKey || learnConfig.target || 'PCI DSS Overview';
+    learnConfig.target = cleanTarget;
+    learnConfig.hideGuide = false;
+    activePracticeMode = 'learn';
+    practiceSession = null;
+
+    if (cleanTarget.startsWith('group:')) {
+      practiceFilter = cleanTarget;
+    } else if (OFFICIAL_CATEGORY_MAP[cleanTarget]) {
+      practiceFilter = `official:${cleanTarget}`;
+    } else {
+      practiceFilter = cleanTarget;
+    }
+
+    const pool = allQuestions.filter(q => matchesFilterSelection(q, practiceFilter));
+    const hasUnans = pool.some(q => !completedQids.has(q.id));
+    practiceStatusFilter = hasUnans ? 'unanswered' : 'all';
+    const statSel = document.getElementById('practice-status-filter');
+    if (statSel) statSel.value = practiceStatusFilter;
+
+    populateCategories();
+    if (categoryFilterSelect) categoryFilterSelect.value = practiceFilter;
+
+    practiceIndex = 0;
+    if (currentTab !== 'practice') {
+      switchTab('practice');
+    } else {
+      renderPracticeModeControls();
+      updatePracticeList();
+      renderPracticeQuestion();
+    }
+  };
+
+  window.openPracticeMode = function(modeName) {
+    activePracticeMode = modeName || 'quick';
+    if (modeName === 'browse') {
+      practiceSession = null;
+    } else if (modeName === 'learn') {
+      window.startLearnAndPractise(learnConfig.target);
+      return;
+    }
+    if (currentTab !== 'practice') {
+      switchTab('practice');
+    } else {
+      renderPracticeModeControls();
+      updatePracticeList();
+      renderPracticeQuestion();
+    }
+  };
+
+  window.exitPracticeSession = function() {
+    practiceSession = null;
+    justSubmittedQid = null;
+    practiceIndex = 0;
+    renderPracticeModeControls();
+    updatePracticeList();
+    renderPracticeQuestion();
+  };
+
+  window.toggleSessionSummary = function() {
+    if (!practiceSession || !practiceSession.active) return;
+    practiceSession.showSummary = !practiceSession.showSummary;
+    renderActiveFocusSessionBanner();
+    renderPracticeQuestion();
+  };
+
+  function renderPracticeModeControls() {
+    const pills = document.querySelectorAll('.pmode-tab');
+    pills.forEach(btn => {
+      const m = btn.getAttribute('data-pmode');
+      if (m === activePracticeMode) {
+        btn.className = 'pmode-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white cursor-pointer';
+      } else {
+        btn.className = 'pmode-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer';
+      }
+    });
+
+    const panel = document.getElementById('practice-mode-controls-panel');
+    const browseBar = document.getElementById('practice-browse-filter-bar');
+    const learnBriefing = document.getElementById('learn-topic-briefing-container');
+    if (!panel) return;
+
+    if (browseBar) {
+      if (activePracticeMode === 'browse' || activePracticeMode === 'learn') {
+        browseBar.classList.remove('hidden');
+      } else {
+        browseBar.classList.add('hidden');
+      }
+    }
+
+    // Topic Study Briefing in Learn & Practise Mode
+    if (learnBriefing) {
+      if (activePracticeMode === 'learn') {
+        const guideKey = learnConfig.target.replace(/^official:|^group:/, '');
+        const guide = TOPIC_STUDY_GUIDES[guideKey] || TOPIC_STUDY_GUIDES['PCI DSS Overview'];
+        learnBriefing.classList.remove('hidden');
+        learnBriefing.innerHTML = `
+          <div class="bg-white rounded-3xl border border-indigo-200 shadow-xs p-5 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-800 uppercase">Mode D · Topic Study Guide</span>
+                <h3 class="text-lg font-black text-slate-900 mt-1">${guide.title}</h3>
+              </div>
+              <button type="button" onclick="window.toggleLearnGuideBody()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+                ${learnConfig.hideGuide ? 'Show Topic Guide ▼' : 'Hide Guide ▲'}
+              </button>
+            </div>
+            ${!learnConfig.hideGuide ? `
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${guide.intro}</p>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-800">
+                ${guide.bullets.map(b => `<li class="flex items-start gap-2"><span class="text-indigo-600 font-black mt-0.5">•</span><span class="leading-relaxed">${b}</span></li>`).join('')}
+              </ul>
+              <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-950">
+                <strong class="font-extrabold text-rose-800">⚠️ Key Exam Trap to Watch:</strong> ${guide.trap}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else {
+        learnBriefing.classList.add('hidden');
+        learnBriefing.innerHTML = '';
+      }
+    }
+
+    const catOptionsHtml = [
+      `<option value="all" ${quickConfig.target === 'all' ? 'selected' : ''}>All 7 Exam Categories</option>`,
+      `<optgroup label="7 Official Exam Categories">` +
+        OFFICIAL_CATEGORIES.map(c => `<option value="official:${c.id}" ${quickConfig.target === `official:${c.id}` ? 'selected' : ''}>${c.title} (Prev: ${c.prevExamPct}%)</option>`).join('') +
+      `</optgroup>`,
+      `<optgroup label="5 Simplified Learning Groups">` +
+        SIMPLIFIED_GROUPS.map(g => `<option value="group:${g.id}" ${quickConfig.target === `group:${g.id}` ? 'selected' : ''}>${g.title}</option>`).join('') +
+      `</optgroup>`
+    ].join('');
+
+    if (activePracticeMode === 'quick') {
+      panel.innerHTML = `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-2">
+            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500">1. Choose Number of Questions (Mode A: Quick Practice)</span>
+            <div class="flex flex-wrap gap-1.5">
+              ${[5, 10, 15, 20].map(n => `
+                <button type="button" onclick="window.setQuickCount(${n})" class="px-3.5 py-2 rounded-xl text-xs font-extrabold ${quickConfig.count === n ? 'bg-indigo-600 text-white' : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'} cursor-pointer">
+                  ${n} Questions
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex-1 min-w-[220px]">
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">2. Choose Exam Category or Group</label>
+            <select id="quick-mode-cat-select" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800">
+              ${catOptionsHtml}
+            </select>
+          </div>
+
+          <button type="button" onclick="window.launchQuickFromPanel()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
+            ▶ Start ${quickConfig.count}-Question Practice
+          </button>
+        </div>
+      `;
+      const sel = document.getElementById('quick-mode-cat-select');
+      if (sel) sel.addEventListener('change', e => { quickConfig.target = e.target.value; });
+    } else if (activePracticeMode === 'weak') {
+      panel.innerHTML = `
+        <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1 max-w-2xl">
+            <span class="text-xs font-black text-rose-950 block">Mode B · Smart Weak Area &amp; Spaced-Repetition Practice</span>
+            <p class="text-xs text-rose-900/90">Automatically prioritises: (1) previously incorrect questions, (2) unsure/guessed/difficult items, (3) low-accuracy or declining categories, and (4) questions not attempted recently.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            ${[10, 20, 30].map(n => `
+              <button type="button" onclick="window.startAdaptiveWeakAreaSession(${n})" class="px-3.5 py-2 rounded-xl text-xs font-extrabold ${weakConfig.count === n ? 'bg-rose-600 text-white' : 'bg-white hover:bg-rose-100 text-rose-900 border border-rose-300'} cursor-pointer">
+                ▶ Practise ${n} Weak Qs
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else if (activePracticeMode === 'balanced') {
+      const weights = computeAdaptiveCategoryWeights(balancedConfig.useAdaptive);
+      const weightPills = OFFICIAL_CATEGORIES.map(c => `${c.title}: ${Math.round(weights[c.id])}%`).join(' · ');
+      panel.innerHTML = `
+        <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-black text-emerald-950 block">Balanced 7-Category Practice (Complete Exam Coverage)</span>
+              <p class="text-[11px] text-emerald-900/90 mt-0.5">${weightPills}</p>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-emerald-950 bg-white px-3 py-1.5 rounded-xl border border-emerald-300 cursor-pointer">
+              <input type="checkbox" id="balanced-adaptive-toggle" ${balancedConfig.useAdaptive ? 'checked' : ''} class="rounded text-emerald-600">
+              <span>Smart Adaptive Weighting</span>
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-600 mr-1">Session Length:</span>
+            ${[10, 20, 30, 50, 75].map(n => `
+              <button type="button" onclick="window.startBalancedSession(${n}, document.getElementById('balanced-adaptive-toggle')?.checked)" class="px-3.5 py-2 rounded-xl text-xs font-extrabold ${balancedConfig.count === n ? 'bg-emerald-600 text-white' : 'bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300'} cursor-pointer">
+                ${n} Questions
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      const adTog = document.getElementById('balanced-adaptive-toggle');
+      if (adTog) {
+        adTog.addEventListener('change', e => {
+          balancedConfig.useAdaptive = e.target.checked;
+          renderPracticeModeControls();
+        });
+      }
+    } else if (activePracticeMode === 'learn') {
+      const learnTopics = [
+        ...OFFICIAL_CATEGORIES.map(c => ({ key: c.id, label: `${c.title} (Official Exam Category)` })),
+        ...SIMPLIFIED_GROUPS.map(g => ({ key: `group:${g.id}`, label: g.title }))
+      ];
+      panel.innerHTML = `
+        <div class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <span class="text-xs font-black text-indigo-950 block">Mode D · Learn and Practise</span>
+            <p class="text-xs text-indigo-900/80">Read the plain-English topic guide below, then answer related questions with full per-option reasoning.</p>
+          </div>
+          <select id="learn-topic-select" class="bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-slate-800">
+            ${learnTopics.map(t => `<option value="${t.key}" ${learnConfig.target === t.key ? 'selected' : ''}>${t.label}</option>`).join('')}
+          </select>
+        </div>
+      `;
+      const lSel = document.getElementById('learn-topic-select');
+      if (lSel) {
+        lSel.addEventListener('change', e => window.startLearnAndPractise(e.target.value));
+      }
+    } else {
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200">
+          <span><strong>Browse &amp; Search All 540 Questions:</strong> Filter by any of the 7 official categories, 5 simplified groups, status, or keyword below.</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="activateRetakeNewMode()" class="px-2.5 py-1 rounded-lg font-bold bg-rose-50 text-rose-800 border border-rose-200 cursor-pointer">⚡ Q501–Q540 Retake Qs</button>
+            <button type="button" onclick="activateEqualizerMode()" class="px-2.5 py-1 rounded-lg font-bold bg-amber-50 text-amber-900 border border-amber-200 cursor-pointer">⚖️ Equalise Categories</button>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  window.setQuickCount = function(n) {
+    quickConfig.count = n;
+    renderPracticeModeControls();
+  };
+
+  window.launchQuickFromPanel = function() {
+    const sel = document.getElementById('quick-mode-cat-select');
+    if (sel) quickConfig.target = sel.value;
+    window.startQuickSession(quickConfig.count, quickConfig.target);
+  };
+
+  window.toggleLearnGuideBody = function() {
+    learnConfig.hideGuide = !learnConfig.hideGuide;
+    renderPracticeModeControls();
+  };
 
   function renderActiveFocusSessionBanner() {
     const bannerEl = document.getElementById('active-focus-session-banner');
     if (!bannerEl) return;
 
-    // Case 1: Active 25-Question Smart Weighted Weak-Area Drill
-    if (weightedDrillSession && weightedDrillSession.active) {
-      const totalQ = weightedDrillSession.questions.length;
-      const submittedIds = Object.keys(weightedDrillSession.submitted).filter(id => weightedDrillSession.submitted[id]);
-      const ansCount = submittedIds.length;
-      const corrCount = submittedIds.filter(id => weightedDrillSession.results[id]).length;
-      const drillAcc = ansCount > 0 ? Math.round((corrCount / ansCount) * 100) : null;
-      const unansOriginCount = weightedDrillSession.questions.filter(q => weightedDrillSession.originMap[q.id] === 'unanswered').length;
-      const missedOriginCount = weightedDrillSession.questions.filter(q => weightedDrillSession.originMap[q.id] === 'missed' || weightedDrillSession.originMap[q.id] === 'remediated').length;
+    if (practiceSession && practiceSession.active) {
+      const totalQ = practiceSession.questions.length;
+      const subIds = Object.keys(practiceSession.submitted).filter(k => practiceSession.submitted[k]);
+      const ansCount = subIds.length;
+      const corrCount = subIds.filter(k => practiceSession.results[k]).length;
+      const acc = ansCount > 0 ? Math.round((corrCount / ansCount) * 100) : null;
+      const band = getPerformanceBand(acc, ansCount);
 
       bannerEl.classList.remove('hidden');
       bannerEl.innerHTML = `
-        <div class="rounded-2xl p-4 bg-gradient-to-r from-indigo-950 via-slate-900 to-rose-950 text-white border border-indigo-400/30 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="rounded-2xl p-4 bg-slate-900 text-white border border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-rose-500 text-white">
-                ⚡ Smart Weak-Area Mix (${totalQ} Qs)
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 uppercase">
+                Active Practice Session
               </span>
-              <span class="text-xs font-bold text-indigo-200">
-                ${weightedDrillSession.quotas.p1} P1 (${Math.round((weightedDrillSession.quotas.p1 / totalQ) * 100)}%) ·
-                ${weightedDrillSession.quotas.p2} P2 (${Math.round((weightedDrillSession.quotas.p2 / totalQ) * 100)}%) ·
-                ${weightedDrillSession.quotas.p3} P3 (${Math.round((weightedDrillSession.quotas.p3 / totalQ) * 100)}%)
-              </span>
-              <span class="text-[11px] text-slate-300">
-                (${unansOriginCount} unanswered · ${missedOriginCount} previously missed)
-              </span>
+              <span class="text-xs sm:text-sm font-black text-white">${practiceSession.title}</span>
             </div>
-            <div class="flex flex-wrap items-center gap-3 text-xs text-slate-200">
-              <span>Drill Progress: <strong>${ansCount} / ${totalQ}</strong> answered</span>
-              <span>Session Score: <strong class="${drillAcc === null ? 'text-slate-300' : (drillAcc >= PCIP_PASS_MARK ? 'text-emerald-300' : 'text-amber-300')}">${drillAcc !== null ? `${drillAcc}% (${corrCount}/${ansCount}) vs ${PCIP_PASS_MARK}% Pass` : '--%'}</strong></span>
+            <p class="text-xs text-slate-300">${practiceSession.subtitle}</p>
+            <div class="flex flex-wrap items-center gap-4 text-xs pt-0.5">
+              <span>Progress: <strong>${ansCount} / ${totalQ}</strong> answered</span>
+              <span>Session Accuracy: <strong class="${acc === null ? 'text-slate-300' : (acc >= 85 ? 'text-emerald-300' : (acc >= 70 ? 'text-amber-300' : 'text-rose-300'))}">${acc !== null ? `${acc}% (${corrCount}/${ansCount}) — ${band.label}` : 'Not yet assessed'}</strong></span>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             ${ansCount > 0 ? `
-              <button type="button" onclick="window.toggleWeightedDrillSummary()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-500 hover:bg-indigo-400 text-white transition-all cursor-pointer">
-                ${weightedDrillSession.showSummary ? '← Back to Questions' : '📊 Drill Breakdown'}
+              <button type="button" onclick="window.toggleSessionSummary()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer">
+                ${practiceSession.showSummary ? '← Back to Questions' : '📊 Session Summary'}
               </button>
             ` : ''}
-            <button type="button" onclick="startWeightedWeakAreaDrill(25)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all cursor-pointer">
-              ↻ New 25Q Mix
-            </button>
-            <button type="button" onclick="exitWeightedWeakAreaDrill()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/20 hover:bg-rose-500/40 text-rose-200 border border-rose-400/30 transition-all cursor-pointer">
-              ✕ Exit Drill
-            </button>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
-    // Case 2: Active Priority Focus Preset (P1, P2, P3, Req 1-6, Req 7-12, P4)
-    const desc = getPresetDescriptor(practiceFilter);
-    if (desc) {
-      const st = getPriorityLiveStats(practiceFilter);
-      const liveBadge = st.accPct !== null
-        ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${st.meetsPass ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-rose-100 text-rose-800 border border-rose-300'}">Live: ${st.accPct}% (${st.correct}/${st.answered}) · ${st.passDelta >= 0 ? '+' + st.passDelta : st.passDelta}% vs ${PCIP_PASS_MARK}% Pass</span>`
-        : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/80 text-slate-700 border border-slate-300">Live: --% (0 answered · ${PCIP_PASS_MARK}% Pass Target)</span>`;
-
-      bannerEl.classList.remove('hidden');
-      bannerEl.innerHTML = `
-        <div class="rounded-2xl p-4 border shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3 ${desc.theme}">
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider ${desc.pillTheme}">
-                ${desc.tag}
-              </span>
-              <span class="text-xs sm:text-sm font-black">${desc.title}</span>
-              ${liveBadge}
-            </div>
-            <p class="text-xs opacity-85">
-              ${desc.desc} · <strong>${st.unanswered}</strong> unanswered remaining of <strong>${st.total}</strong> total questions${st.wrong > 0 ? ` · <strong>${st.wrong}</strong> currently missed` : ''}
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-            ${desc.isP3 ? `
-              <button type="button" onclick="activatePriorityPreset('p3')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${practiceFilter === 'preset:p3' ? 'bg-amber-600 text-white' : 'bg-white/80 hover:bg-white text-amber-950 border border-amber-300'} transition-all cursor-pointer">
-                All 1–12
-              </button>
-              <button type="button" onclick="activatePriorityPreset('p3_1_6')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${practiceFilter === 'preset:p3_1_6' ? 'bg-amber-600 text-white' : 'bg-white/80 hover:bg-white text-amber-950 border border-amber-300'} transition-all cursor-pointer">
-                Req 1–6
-              </button>
-              <button type="button" onclick="activatePriorityPreset('p3_7_12')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${practiceFilter === 'preset:p3_7_12' ? 'bg-amber-600 text-white' : 'bg-white/80 hover:bg-white text-amber-950 border border-amber-300'} transition-all cursor-pointer">
-                Req 7–12
-              </button>
-            ` : ''}
-            <button type="button" onclick="clearPriorityFocusFilter()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 transition-all cursor-pointer">
-              ✕ All Domains
+            <button type="button" onclick="window.exitPracticeSession()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 cursor-pointer">
+              ✕ End Session
             </button>
           </div>
         </div>
@@ -1177,19 +1990,53 @@ document.addEventListener('DOMContentLoaded', () => {
     bannerEl.innerHTML = '';
   }
 
-  window.toggleWeightedDrillSummary = function() {
-    if (!weightedDrillSession || !weightedDrillSession.active) return;
-    weightedDrillSession.showSummary = !weightedDrillSession.showSummary;
+  function updatePracticeStats() {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const answeredCount = completedQids.size;
+    const totalCount = allQuestions.length || 540;
+    const pct = totalCount > 0 ? Math.round((answeredCount / totalCount) * 100) : 0;
+
+    const ansEl = document.getElementById('practice-answered-count');
+    const totEl = document.getElementById('practice-total-available');
+    const pctEl = document.getElementById('practice-progress-pct');
+    if (ansEl) ansEl.textContent = answeredCount;
+    if (totEl) totEl.textContent = totalCount;
+    if (pctEl) pctEl.textContent = `${pct}%`;
+
+    let wrongCount = 0;
+    completedQids.forEach(qid => { if (incorrectQids.has(qid)) wrongCount++; });
+    const correctCount = Math.max(0, answeredCount - wrongCount);
+    const accuracyPct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : null;
+
+    const accPctEl = document.getElementById('practice-accuracy-pct');
+    const accCountsEl = document.getElementById('practice-accuracy-counts');
+    const accBadge = document.getElementById('practice-accuracy-badge');
+
+    if (accPctEl && accCountsEl && accBadge) {
+      if (answeredCount === 0) {
+        accPctEl.textContent = '--%';
+        accCountsEl.textContent = '(Not yet assessed)';
+        accBadge.className = 'font-bold text-slate-700 bg-slate-50 hover:bg-indigo-50 px-2.5 py-1 rounded-lg border border-slate-200 inline-flex items-center gap-1.5 cursor-pointer';
+      } else {
+        accPctEl.textContent = `${accuracyPct}%`;
+        accCountsEl.textContent = `(${correctCount}/${answeredCount} correct)`;
+        const tone = accuracyPct >= 85
+          ? 'text-emerald-800 bg-emerald-50 border-emerald-300'
+          : (accuracyPct >= 70 ? 'text-amber-900 bg-amber-50 border-amber-300' : 'text-rose-800 bg-rose-50 border-rose-300');
+        accBadge.className = `font-bold ${tone} px-2.5 py-1 rounded-lg border inline-flex items-center gap-1.5 cursor-pointer`;
+      }
+    }
+
+    populateCategories();
     renderActiveFocusSessionBanner();
-    renderPracticeQuestion();
-  };
+    if (currentTab === 'dashboard') renderDashboard();
+  }
 
   function updatePracticeList() {
     if (!allQuestions.length) allQuestions = getQuestions();
 
-    // When 25-Q Smart Weighted Weak-Area Drill is active, lock list to the 25 selected drill questions
-    if (weightedDrillSession && weightedDrillSession.active) {
-      practiceFilteredList = [...weightedDrillSession.questions];
+    if (practiceSession && practiceSession.active) {
+      practiceFilteredList = [...practiceSession.questions];
       if (practiceIndex >= practiceFilteredList.length) {
         practiceIndex = Math.max(0, practiceFilteredList.length - 1);
       }
@@ -1199,110 +2046,55 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    const now = Date.now();
     practiceFilteredList = allQuestions.filter(q => {
-      const matchCat = matchesPriorityFilterValue(q.category, practiceFilter);
-      const matchSearch = !practiceSearch || 
-        q.question.toLowerCase().includes(practiceSearch.toLowerCase()) || 
-        q.explanation.toLowerCase().includes(practiceSearch.toLowerCase());
-      
+      const matchCat = matchesFilterSelection(q, practiceFilter);
+      const qSearchBlob = (q.question + ' ' + (q.explanation || '') + ' ' + (q.whyCorrect || '') + ' ' + (q.pciReference || '')).toLowerCase();
+      const matchSearch = !practiceSearch || qSearchBlob.includes(practiceSearch.toLowerCase());
+
       let matchStatus = true;
       const isCompleted = completedQids.has(q.id);
+      const m = revisionMeta[q.id];
+
       if (practiceStatusFilter === 'unanswered') {
         matchStatus = !isCompleted;
       } else if (practiceStatusFilter === 'answered') {
         matchStatus = isCompleted;
       } else if (practiceStatusFilter === 'incorrect') {
         matchStatus = incorrectQids.has(q.id);
-      } else if (practiceStatusFilter === 'equalize') {
-        matchStatus = true;
+      } else if (practiceStatusFilter === 'difficult') {
+        matchStatus = !!(m && (m.difficult || m.confidence === 'guessed' || m.confidence === 'unsure'));
+      } else if (practiceStatusFilter === 'due_sr') {
+        matchStatus = isQuestionRequiringRevision(q) || !!(m && m.nextReviewAt && m.nextReviewAt <= now);
+      } else if (practiceStatusFilter === 'scenarios') {
+        matchStatus = !!q.isScenario;
+      } else if (practiceStatusFilter === 'flagged_review') {
+        matchStatus = !!q.reviewFlag;
       } else if (practiceStatusFilter === 'retake_new') {
         matchStatus = (q.id >= 501);
-      } else if (practiceStatusFilter === 'retake') {
-        const cat = q.category || '';
-        const qText = (q.question + ' ' + (q.explanation || '')).toLowerCase();
-        const isRetakeTarget = (
-          q.id >= 501 || 
-          cat.includes('SAQ') || 
-          cat.includes('Scope') || 
-          cat.includes('Segmentation') ||
-          cat.includes('Compensating') ||
-          qText.includes('pcip') || 
-          qText.includes('cpe ') || 
-          qText.includes('qualification') ||
-          incorrectQids.has(q.id)
-        );
-        matchStatus = isRetakeTarget;
+      } else if (practiceStatusFilter === 'equalize') {
+        matchStatus = true;
       }
       return matchCat && matchSearch && matchStatus;
     });
 
-    if (practiceStatusFilter === 'retake_new') {
-      practiceFilteredList.sort((a, b) => a.id - b.id);
-    } else if (practiceStatusFilter === 'retake') {
-      // Prioritize:
-      // 1. New targeted questions (IDs >= 501)
-      // 2. Uncompleted questions
-      // 3. Questions currently marked incorrect
+    if (practiceStatusFilter === 'equalize') {
+      const catCounts = {};
+      OFFICIAL_CATEGORIES.forEach(c => {
+        const st = getOfficialCategoryStats(c.id);
+        catCounts[c.id] = st.total > 0 ? (st.attempted / st.total) : 0;
+      });
       practiceFilteredList.sort((a, b) => {
-        const aNew = a.id >= 501 ? 1 : 0;
-        const bNew = b.id >= 501 ? 1 : 0;
-        if (aNew !== bNew) return bNew - aNew;
-
-        const aCompleted = completedQids.has(a.id);
-        const bCompleted = completedQids.has(b.id);
-        if (aCompleted !== bCompleted) return aCompleted ? 1 : -1;
-
-        const aMissed = incorrectQids.has(a.id);
-        const bMissed = incorrectQids.has(b.id);
-        if (aMissed !== bMissed) return aMissed ? -1 : 1;
-
+        const aComp = completedQids.has(a.id) ? 1 : 0;
+        const bComp = completedQids.has(b.id) ? 1 : 0;
+        if (aComp !== bComp) return aComp - bComp;
+        const ca = catCounts[getQuestionExamCategory(a)] || 0;
+        const cb = catCounts[getQuestionExamCategory(b)] || 0;
+        if (ca !== cb) return ca - cb;
         return a.id - b.id;
-      });
-    } else if (practiceStatusFilter === 'equalize') {
-      // Calculate coverage per canonical domain
-      const domainCoverage = {};
-      CANONICAL_DOMAINS.forEach(dom => {
-        domainCoverage[dom] = { total: 0, completed: 0 };
-      });
-      allQuestions.forEach(q => {
-        const dom = getCanonicalDomain(q.category);
-        if (!domainCoverage[dom]) domainCoverage[dom] = { total: 0, completed: 0 };
-        domainCoverage[dom].total++;
-        if (completedQids.has(q.id)) domainCoverage[dom].completed++;
-      });
-
-      // Sort practice list:
-      // 1. Unanswered questions before answered questions
-      // 2. Domains with lowest curriculum coverage percentage first
-      // 3. Pseudo-random interleave within same domain
-      practiceFilteredList.sort((a, b) => {
-        const aCompleted = completedQids.has(a.id);
-        const bCompleted = completedQids.has(b.id);
-        if (aCompleted !== bCompleted) return aCompleted ? 1 : -1;
-        const domA = getCanonicalDomain(a.category);
-        const domB = getCanonicalDomain(b.category);
-        const covA = (domainCoverage[domA]?.completed || 0) / (domainCoverage[domA]?.total || 1);
-        const covB = (domainCoverage[domB]?.completed || 0) / (domainCoverage[domB]?.total || 1);
-        if (covA !== covB) return covA - covB;
-        return ((a.id * 31) % 103) - ((b.id * 31) % 103);
       });
     } else if (practiceShuffle) {
-      // Fisher-Yates shuffle for practice list
-      for (let i = practiceFilteredList.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [practiceFilteredList[i], practiceFilteredList[j]] = [practiceFilteredList[j], practiceFilteredList[i]];
-      }
-    } else if (practiceFilter && practiceFilter.startsWith('preset:') && practiceStatusFilter === 'all') {
-      // In preset 'all' review mode, surface unanswered & missed questions first
-      practiceFilteredList.sort((a, b) => {
-        const aMissed = incorrectQids.has(a.id) ? 1 : 0;
-        const bMissed = incorrectQids.has(b.id) ? 1 : 0;
-        if (aMissed !== bMissed) return bMissed - aMissed;
-        const aUnans = !completedQids.has(a.id) ? 1 : 0;
-        const bUnans = !completedQids.has(b.id) ? 1 : 0;
-        if (aUnans !== bUnans) return bUnans - aUnans;
-        return a.id - b.id;
-      });
+      practiceFilteredList = shuffleArrayCopy(practiceFilteredList);
     }
 
     if (practiceIndex >= practiceFilteredList.length) {
@@ -1313,146 +2105,58 @@ document.addEventListener('DOMContentLoaded', () => {
     updatePracticeStats();
   }
 
-  function jumpToRandomQuestion() {
-    justSubmittedQid = null;
-    if (weightedDrillSession && weightedDrillSession.active) {
-      weightedDrillSession.showSummary = false;
-      const unansIndices = practiceFilteredList
-        .map((item, idx) => (!weightedDrillSession.submitted[item.id] ? idx : -1))
-        .filter(idx => idx !== -1 && idx !== practiceIndex);
-      if (unansIndices.length > 0) {
-        practiceIndex = unansIndices[Math.floor(Math.random() * unansIndices.length)];
-      } else if (practiceFilteredList.length > 1) {
-        let newIdx = practiceIndex;
-        let attempts = 0;
-        while (newIdx === practiceIndex && attempts < 10) {
-          newIdx = Math.floor(Math.random() * practiceFilteredList.length);
-          attempts++;
-        }
-        practiceIndex = newIdx;
-      }
-      renderPracticeQuestion();
-      return;
-    }
+  function renderSessionSummaryCard(container) {
+    const qs = practiceSession.questions;
+    const subIds = Object.keys(practiceSession.submitted).filter(k => practiceSession.submitted[k]);
+    const ansCount = subIds.length;
+    const corrCount = subIds.filter(k => practiceSession.results[k]).length;
+    const pct = ansCount > 0 ? Math.round((corrCount / ansCount) * 100) : null;
+    const band = getPerformanceBand(pct, ansCount);
 
-    if (practiceStatusFilter === 'unanswered') {
-      updatePracticeList();
-    }
-    if (!practiceFilteredList.length) {
-      renderPracticeQuestion();
-      return;
-    }
-    if (practiceFilteredList.length === 1) {
-      practiceIndex = 0;
-    } else {
-      let newIdx = practiceIndex;
-      let attempts = 0;
-      while (newIdx === practiceIndex && attempts < 10) {
-        newIdx = Math.floor(Math.random() * practiceFilteredList.length);
-        attempts++;
-      }
-      practiceIndex = newIdx;
-    }
-    renderPracticeQuestion();
-  }
-
-  function resetAllProgress() {
-    const answeredCount = completedQids.size;
-    const msg = `Are you sure you want to reset all progress?\n\nThis will clear all ${answeredCount} completed questions across both Practice Mode and the Exam Simulator, making all ${allQuestions.length || 540} questions fresh and available again.`;
-    if (!confirm(msg)) return;
-
-    completedQids.clear();
-    userAnswers = {};
-    userSubmitted = {};
-    incorrectQids.clear();
-    everIncorrectQids.clear();
-    if (weightedDrillSession && weightedDrillSession.active) {
-      weightedDrillSession.answers = {};
-      weightedDrillSession.submitted = {};
-      weightedDrillSession.results = {};
-      weightedDrillSession.showSummary = false;
-    }
-    localStorage.removeItem('pcip_completed_qids');
-    localStorage.removeItem('pcip_practice_answers');
-    localStorage.removeItem('pcip_practice_submitted');
-    localStorage.removeItem('pcip_incorrect');
-    localStorage.removeItem('pcip_ever_incorrect');
-    practiceIndex = 0;
-    updatePracticeStats();
-    updatePracticeList();
-    renderPracticeQuestion();
-    if (currentTab === 'exam') {
-      renderExamView();
-    }
-  }
-
-  function resetPracticeProgress() {
-    resetAllProgress();
-  }
-
-  function renderWeightedDrillSummaryCard(container) {
-    const qs = weightedDrillSession.questions;
-    const submittedIds = Object.keys(weightedDrillSession.submitted).filter(id => weightedDrillSession.submitted[id]);
-    const ansCount = submittedIds.length;
-    const corrCount = submittedIds.filter(id => weightedDrillSession.results[id]).length;
-    const pct = ansCount > 0 ? Math.round((corrCount / ansCount) * 100) : 0;
-    const passed = ansCount > 0 && pct >= PCIP_PASS_MARK;
-
-    const bucketStats = ['p1', 'p2', 'p3'].map(pid => {
-      const def = PRIORITY_GROUP_DEFS[pid];
-      const bQs = qs.filter(q => getCategoryPriorityMeta(q.category).id === pid);
-      const bAns = bQs.filter(q => weightedDrillSession.submitted[q.id]);
-      const bCorr = bAns.filter(q => weightedDrillSession.results[q.id]);
-      const bPct = bAns.length > 0 ? Math.round((bCorr.length / bAns.length) * 100) : null;
-      return { def, total: bQs.length, answered: bAns.length, correct: bCorr.length, pct: bPct };
-    });
+    const byCat = OFFICIAL_CATEGORIES.map(c => {
+      const cQs = qs.filter(q => getQuestionExamCategory(q) === c.id);
+      const cAns = cQs.filter(q => practiceSession.submitted[q.id]);
+      const cCorr = cAns.filter(q => practiceSession.results[q.id]);
+      const cPct = cAns.length > 0 ? Math.round((cCorr.length / cAns.length) * 100) : null;
+      return { def: c, total: cQs.length, answered: cAns.length, correct: cCorr.length, pct: cPct, band: getPerformanceBand(cPct, cAns.length) };
+    }).filter(x => x.total > 0);
 
     container.innerHTML = `
-      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-10 space-y-6 animate-fade-in">
+      <div class="bg-white rounded-3xl shadow-xs border border-slate-200 p-6 sm:p-8 space-y-6">
         <div class="text-center space-y-2 max-w-xl mx-auto">
-          <div class="w-16 h-16 mx-auto rounded-2xl ${passed ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' : 'bg-amber-50 text-amber-600 border border-amber-200'} flex items-center justify-center text-3xl font-bold">
-            ${passed ? '🏆' : '🎯'}
-          </div>
-          <span class="inline-block px-3 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider ${passed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">
-            ${ansCount < qs.length ? `In Progress (${ansCount}/${qs.length} Answered)` : (passed ? `≥${PCIP_PASS_MARK}% PCIP Pass Benchmark Met` : `Below ${PCIP_PASS_MARK}% Pass Benchmark`)}
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold border ${band.colorBg}">
+            ${band.label}
           </span>
-          <h3 class="text-2xl font-black text-slate-900">Weighted Weak-Area Drill Summary</h3>
+          <h3 class="text-2xl font-black text-slate-900">${practiceSession.title} — Summary</h3>
           <p class="text-sm text-slate-600">
-            Session Score: <strong class="text-slate-900">${ansCount > 0 ? `${pct}% (${corrCount}/${ansCount} correct)` : '0 answered'}</strong> against the <strong>${PCIP_PASS_MARK}% PCIP pass mark</strong>. All submitted answers have been saved to your progress tracker.
+            Session Accuracy: <strong class="text-slate-900">${pct !== null ? `${pct}% (${corrCount}/${ansCount} correct)` : '0 answered'}</strong> · Personal Readiness Target: <strong>${PERSONAL_READINESS_TARGET}%</strong> (practice indicator only).
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          ${bucketStats.map(bs => {
-            const bPass = bs.pct !== null && bs.pct >= PCIP_PASS_MARK;
-            return `
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-2 py-0.5 rounded text-[11px] font-extrabold border ${bs.def.badgeClass}">${bs.def.tag}</span>
-                  <span class="text-xs font-bold text-slate-500">${bs.total} Qs in Mix</span>
-                </div>
-                <h4 class="text-sm font-black text-slate-900">${bs.def.shortTitle}</h4>
-                <div class="text-xl font-black ${bs.pct === null ? 'text-slate-400' : (bPass ? 'text-emerald-700' : 'text-rose-700')}">
-                  ${bs.pct !== null ? `${bs.pct}%` : '--%'}
-                  <span class="text-xs font-semibold text-slate-500">(${bs.correct}/${bs.answered} correct)</span>
-                </div>
-                <p class="text-[11px] text-slate-500">
-                  ${bs.pct === null ? 'No questions answered in this tier yet' : (bPass ? `✓ Meets ${PCIP_PASS_MARK}% pass target` : `${bs.pct - PCIP_PASS_MARK}% below ${PCIP_PASS_MARK}% target`)}
-                </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${byCat.map(bc => `
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-black text-slate-900">${bc.def.title}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${bc.band.colorBg}">${bc.pct !== null ? `${bc.pct}%` : '--%'}</span>
               </div>
-            `;
-          }).join('')}
+              <p class="text-xs text-slate-600">${bc.correct} / ${bc.answered} correct (${bc.total} in session)</p>
+            </div>
+          `).join('')}
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <button type="button" onclick="window.toggleWeightedDrillSummary()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-all cursor-pointer">
-            ← Review Drill Questions
+          <button type="button" onclick="window.toggleSessionSummary()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+            ← Review Session Questions
           </button>
-          <button type="button" onclick="startWeightedWeakAreaDrill(25)" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-all cursor-pointer">
-            ⚡ Start Fresh 25-Q Weighted Drill
+          <button type="button" onclick="window.startAdaptiveWeakAreaSession(20)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">
+            🎯 Practise Weak Areas (20 Qs)
           </button>
-          <button type="button" onclick="exitWeightedWeakAreaDrill()" class="px-5 py-2.5 rounded-xl text-sm font-bold border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition-all cursor-pointer">
-            Exit to Standard Practice
+          <button type="button" onclick="window.startBalancedSession(20, false)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
+            ⚖️ New Balanced Session (20 Qs)
+          </button>
+          <button type="button" onclick="window.switchAppTab('dashboard')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer">
+            🏠 Back to Dashboard
           </button>
         </div>
       </div>
@@ -1461,85 +2165,54 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderPracticeQuestion() {
     const container = document.getElementById('practice-card-container');
-    const isWeightedActive = !!(weightedDrillSession && weightedDrillSession.active);
+    if (!container) return;
+    const inSession = !!(practiceSession && practiceSession.active);
 
-    if (isWeightedActive && weightedDrillSession.showSummary) {
-      renderWeightedDrillSummaryCard(container);
+    if (inSession && practiceSession.showSummary) {
+      renderSessionSummaryCard(container);
       return;
     }
 
     if (!practiceFilteredList.length) {
       const isUnansweredFilter = (practiceStatusFilter === 'unanswered');
       container.innerHTML = `
-        <div class="p-8 md:p-12 text-center bg-white rounded-3xl shadow-sm border border-slate-200 max-w-xl mx-auto space-y-5 animate-fade-in">
-          <div class="w-16 h-16 mx-auto rounded-2xl ${isUnansweredFilter ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' : 'bg-slate-100 text-slate-500'} flex items-center justify-center text-3xl font-bold">
-            ${isUnansweredFilter ? '✓' : '🔍'}
-          </div>
+        <div class="p-8 sm:p-10 text-center bg-white rounded-3xl shadow-xs border border-slate-200 max-w-xl mx-auto space-y-4">
           <h3 class="text-xl font-black text-slate-900">
-            ${isUnansweredFilter ? 'All Questions Answered in This View!' : 'No Matching Questions Found'}
+            ${isUnansweredFilter ? 'All Unanswered Questions Completed in This Filter!' : 'No Matching Questions Found'}
           </h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            ${isUnansweredFilter 
-              ? 'Awesome job! You have answered all available questions under this filter. You can review your submitted answers, launch a 25-question Weighted Weak-Area Drill, or switch priority categories.' 
-              : 'No questions match your current category, search keyword, or status filter. Try clearing your search query or switching filters.'}
+          <p class="text-slate-600 text-sm">
+            ${isUnansweredFilter
+              ? 'Switch Question Filter to "All Questions" to revise answered items, or launch a Balanced 7-Category or Weak Area session.'
+              : 'Try clearing your search keyword or selecting "All 7 Exam Categories".'}
           </p>
-          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-            ${isUnansweredFilter ? `
-              <button id="show-all-practice-btn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition-colors cursor-pointer">
-                Review Answered Questions
-              </button>
-            ` : `
-              <button id="clear-practice-filters-btn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition-colors cursor-pointer">
-                Reset Filters
-              </button>
-            `}
-            <button type="button" onclick="startWeightedWeakAreaDrill(25)" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 shadow-sm transition-colors cursor-pointer">
-              ⚡ Weighted 25Q Drill
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            <button id="show-all-practice-btn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer">
+              Show All Questions in Category
             </button>
-            <button id="reset-practice-btn-empty" class="px-5 py-2.5 rounded-xl text-sm font-bold border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors cursor-pointer">
-              ↺ Reset Practice Answers
+            <button type="button" onclick="window.startBalancedSession(20, false)" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer">
+              ⚖️ Balanced 20-Q Session
             </button>
           </div>
-        </div>`;
-
+        </div>
+      `;
       const showAllBtn = document.getElementById('show-all-practice-btn');
       if (showAllBtn) {
         showAllBtn.addEventListener('click', () => {
           practiceStatusFilter = 'all';
           const statSelect = document.getElementById('practice-status-filter');
           if (statSelect) statSelect.value = 'all';
-          localStorage.setItem('pcip_practice_status_filter', 'all');
           practiceIndex = 0;
           updatePracticeList();
           renderPracticeQuestion();
         });
       }
-
-      const clearFiltersBtn = document.getElementById('clear-practice-filters-btn');
-      if (clearFiltersBtn) {
-        clearFiltersBtn.addEventListener('click', () => {
-          window.clearPriorityFocusFilter();
-        });
-      }
-
-      const resetEmptyBtn = document.getElementById('reset-practice-btn-empty');
-      if (resetEmptyBtn) {
-        resetEmptyBtn.addEventListener('click', resetPracticeProgress);
-      }
       return;
     }
 
     const q = practiceFilteredList[practiceIndex];
-    if (!q) {
-      updatePracticeList();
-      if (!practiceFilteredList.length) {
-        renderPracticeQuestion();
-        return;
-      }
-    }
+    if (!q) return;
 
-    // Strict Guard (standard unanswered mode only): if completed in another view, advance cleanly
-    if (!isWeightedActive && practiceStatusFilter === 'unanswered' && completedQids.has(q.id) && justSubmittedQid !== q.id) {
+    if (!inSession && practiceStatusFilter === 'unanswered' && completedQids.has(q.id) && justSubmittedQid !== q.id) {
       updatePracticeList();
       if (practiceFilteredList.length > 0) {
         if (practiceIndex >= practiceFilteredList.length) practiceIndex = 0;
@@ -1550,166 +2223,136 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const isSubmitted = isWeightedActive
-      ? (!!weightedDrillSession.submitted[q.id])
-      : (userSubmitted[q.id] || false);
-    const selected = isWeightedActive
-      ? (weightedDrillSession.answers[q.id] || [])
-      : (userAnswers[q.id] || []);
+    const perm = getPracticeOptionPerm(q);
+    const isSubmitted = inSession ? !!practiceSession.submitted[q.id] : !!userSubmitted[q.id];
+    const selectedOrig = inSession ? (practiceSession.answers[q.id] || []) : (userAnswers[q.id] || []);
     const isBookmarked = bookmarks.has(q.id);
+    const revEntry = revisionMeta[q.id] || {};
+    const examCat = getQuestionExamCategory(q);
+    const catDef = OFFICIAL_CATEGORY_MAP[examCat] || OFFICIAL_CATEGORIES[0];
+    const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
 
     const idxEl = document.getElementById('practice-current-index');
     if (idxEl) idxEl.textContent = practiceIndex + 1;
 
-    let optionsHtml = q.options.map((opt, idx) => {
-      const isChecked = selected.includes(idx);
-      let btnClass = "border-slate-200 hover:border-indigo-400 bg-white text-slate-800";
-      let iconHtml = `<span class="w-6 h-6 rounded-md border flex items-center justify-center mr-3 font-semibold text-xs ${q.type === 'multiple' ? 'rounded-md' : 'rounded-full'} border-slate-300 text-slate-600">${String.fromCharCode(65 + idx)}</span>`;
+    const optionsHtml = perm.map((origIdx, dispIdx) => {
+      const optText = q.options[origIdx];
+      const letter = letters[dispIdx];
+      const isChecked = selectedOrig.includes(origIdx);
+      let btnClass = 'border-slate-200 hover:border-indigo-400 bg-white text-slate-800';
+      let badgeHtml = `<span class="w-7 h-7 rounded-full border border-slate-300 text-slate-700 flex items-center justify-center mr-3 font-bold text-xs shrink-0">${letter}</span>`;
 
       if (isSubmitted) {
-        const isCorrect = q.correct.includes(idx);
-        if (isCorrect) {
-          btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-medium ring-2 ring-emerald-400";
-          iconHtml = `<span class="w-6 h-6 rounded-md bg-emerald-600 text-white flex items-center justify-center mr-3 font-bold text-xs">✓</span>`;
-        } else if (isChecked && !isCorrect) {
-          btnClass = "border-rose-400 bg-rose-50 text-rose-900 ring-2 ring-rose-400";
-          iconHtml = `<span class="w-6 h-6 rounded-md bg-rose-600 text-white flex items-center justify-center mr-3 font-bold text-xs">✕</span>`;
+        const isCorrectOpt = q.correct.includes(origIdx);
+        if (isCorrectOpt) {
+          btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold ring-2 ring-emerald-400';
+          badgeHtml = `<span class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center mr-3 font-bold text-xs shrink-0">${letter}</span>`;
+        } else if (isChecked && !isCorrectOpt) {
+          btnClass = 'border-rose-400 bg-rose-50 text-rose-950 ring-2 ring-rose-400';
+          badgeHtml = `<span class="w-7 h-7 rounded-full bg-rose-600 text-white flex items-center justify-center mr-3 font-bold text-xs shrink-0">${letter}</span>`;
         } else {
-          btnClass = "border-slate-200 bg-slate-50 text-slate-400 opacity-60";
+          btnClass = 'border-slate-200 bg-slate-50 text-slate-500 opacity-75';
         }
       } else if (isChecked) {
-        btnClass = "border-indigo-600 bg-indigo-50 text-indigo-900 ring-2 ring-indigo-500";
-        iconHtml = `<span class="w-6 h-6 rounded-md bg-indigo-600 text-white flex items-center justify-center mr-3 font-bold text-xs">${String.fromCharCode(65 + idx)}</span>`;
+        btnClass = 'border-indigo-600 bg-indigo-50 text-indigo-950 ring-2 ring-indigo-500 font-medium';
+        badgeHtml = `<span class="w-7 h-7 rounded-full bg-indigo-600 text-white flex items-center justify-center mr-3 font-bold text-xs shrink-0">${letter}</span>`;
       }
 
       return `
-        <button type="button" data-idx="${idx}" class="practice-opt-btn w-full text-left p-4 rounded-xl border flex items-start transition-all ${btnClass} ${isSubmitted ? 'cursor-default' : 'cursor-pointer'}">
-          ${iconHtml}
-          <div class="flex-1 text-sm md:text-base leading-relaxed">${opt}</div>
+        <button type="button" data-orig-idx="${origIdx}" class="practice-opt-btn w-full text-left p-4 rounded-2xl border flex items-start transition-colors ${btnClass} ${isSubmitted ? 'cursor-default' : 'cursor-pointer'}">
+          ${badgeHtml}
+          <div class="flex-1 text-sm sm:text-base leading-relaxed"><strong class="mr-1">${letter}.</strong> ${optText}</div>
         </button>
       `;
     }).join('');
 
-    let resultBanner = '';
-    if (isSubmitted) {
-      const correctSet = new Set(q.correct);
-      const selSet = new Set(selected);
-      const isPerfect = (correctSet.size === selSet.size) && [...correctSet].every(x => selSet.has(x));
-
-      resultBanner = `
-        <div class="mt-6 p-5 rounded-2xl ${isPerfect ? 'bg-emerald-50 border border-emerald-300' : 'bg-rose-50 border border-rose-300'} animate-fade-in">
-          <div class="flex items-center gap-3 mb-2">
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${isPerfect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
-              ${isPerfect ? 'Correct Answer' : 'Incorrect'}
-            </span>
-            <span class="text-xs text-slate-500 font-medium">Ref: ${q.v4_ref || 'PCI DSS v4.0.1'}</span>
-          </div>
-          <div class="text-slate-800 text-sm md:text-base leading-relaxed mt-2">
-            <p class="font-bold text-slate-900 mb-1">Official Reasoning & Standard Context:</p>
-            ${q.explanation}
-          </div>
-          ${q.tip ? `
-            <div class="mt-3 pt-3 border-t border-slate-200/80 flex items-start gap-2 text-xs md:text-sm text-indigo-900 bg-indigo-50/70 p-3 rounded-xl">
-              <span class="font-bold text-indigo-700">💡 Exam Tip:</span>
-              <span>${q.tip}</span>
-            </div>
-          ` : ''}
+    // Smart Revision Confidence Controls (Section 6: Confident / Unsure / Guessed)
+    const confidenceBarHtml = isSubmitted ? `
+      <div class="mt-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="font-bold text-slate-700">
+          How confident were you? <span class="font-normal text-slate-500">(Adjusts spaced-repetition review timing)</span>
         </div>
-      `;
-    }
-
-    const catOutstanding = allQuestions.filter(x => x.category === q.category && !completedQids.has(x.id)).length;
-    const catTotal = allQuestions.filter(x => x.category === q.category).length;
-    const priorityMeta = getCategoryPriorityMeta(q.category);
-
-    let weightedOriginPill = '';
-    if (isWeightedActive) {
-      const orig = weightedDrillSession.originMap[q.id];
-      if (orig === 'missed') {
-        weightedOriginPill = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300">🎯 Previously Missed</span>`;
-      } else if (orig === 'remediated') {
-        weightedOriginPill = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">🔄 Remediated Check</span>`;
-      } else if (orig === 'unanswered') {
-        weightedOriginPill = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-300">✨ Unanswered Priority</span>`;
-      }
-    }
-
-    const isLastWeightedItem = isWeightedActive && (practiceIndex >= practiceFilteredList.length - 1);
-    const nextDisabled = isWeightedActive
-      ? (practiceFilteredList.length <= 1 && !isSubmitted)
-      : (practiceFilteredList.length <= 1 || (!practiceShuffle && !isSubmitted && practiceIndex >= practiceFilteredList.length - 1));
-    const nextBtnLabel = (isLastWeightedItem && isSubmitted) ? 'Finish 25Q Drill →' : 'Next →';
-
-    container.innerHTML = `
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold border ${priorityMeta.badgeClass}" title="${priorityMeta.shortTitle} (${priorityMeta.diagnosticScore})">
-              ${priorityMeta.tag}
-            </span>
-            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100 flex items-center gap-1.5" title="${catOutstanding} outstanding of ${catTotal} total questions in this category">
-              <span>${q.category}</span>
-              <span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${catOutstanding === 0 ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-indigo-100 text-indigo-800 border border-indigo-200'}">${catOutstanding} left</span>
-            </span>
-            <span class="px-2.5 py-1 rounded-full text-xs font-medium ${q.type === 'multiple' ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-slate-100 text-slate-600'}">
-              ${q.type === 'multiple' ? 'Select All That Apply' : 'Single Correct Answer'}
-            </span>
-            ${weightedOriginPill}
-            ${!isWeightedActive && practiceStatusFilter === 'equalize' ? `
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-1">
-                <span>⚡</span> <span>Equalizing Under-Tested Domain</span>
-              </span>
-            ` : ''}
-            ${!isWeightedActive && practiceStatusFilter === 'retake_new' ? `
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-600 text-white shadow-xs flex items-center gap-1">
-                <span>⚡</span> <span>40 New Retake Questions (Q501-Q540)</span>
-              </span>
-            ` : ''}
-            ${!isWeightedActive && practiceStatusFilter === 'retake' ? `
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-900 border border-rose-300 flex items-center gap-1">
-                <span>🎯</span> <span>Retake Weakness Target (SAQs, Scope, PCIP ~120 Qs)</span>
-              </span>
-            ` : ''}
-          </div>
-          <button id="bookmark-btn" class="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border transition-all ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-700' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}">
-            <span>${isBookmarked ? '★' : '☆'}</span>
-            <span>${isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="window.setQuestionConfidence(${q.id}, 'confident')" class="px-3 py-1.5 rounded-xl font-bold border cursor-pointer ${revEntry.confidence === 'confident' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white hover:bg-emerald-50 text-slate-700 border-slate-200'}">
+            ✓ Confident
+          </button>
+          <button type="button" onclick="window.setQuestionConfidence(${q.id}, 'unsure')" class="px-3 py-1.5 rounded-xl font-bold border cursor-pointer ${revEntry.confidence === 'unsure' ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-white hover:bg-amber-50 text-slate-700 border-slate-200'}">
+            ? Unsure (Review Again)
+          </button>
+          <button type="button" onclick="window.setQuestionConfidence(${q.id}, 'guessed')" class="px-3 py-1.5 rounded-xl font-bold border cursor-pointer ${revEntry.confidence === 'guessed' ? 'bg-rose-600 text-white border-rose-600' : 'bg-white hover:bg-rose-50 text-slate-700 border-slate-200'}">
+            🎲 Guessed (Bring Back Soon)
           </button>
         </div>
+      </div>
+    ` : '';
 
-        <div class="my-6">
-          <h2 class="text-lg md:text-xl font-bold text-slate-900 leading-snug">
-            <span class="text-indigo-600 mr-2">Q${practiceIndex + 1}.</span>${q.question}
+    const explanationBlockHtml = isSubmitted
+      ? renderStructuredExplanationHtml(q, perm, selectedOrig)
+      : '';
+
+    const isLastInSession = inSession && (practiceIndex >= practiceFilteredList.length - 1);
+    const nextBtnLabel = (isLastInSession && isSubmitted) ? 'Finish Session & Summary →' : 'Next →';
+    const secTags = (q.secondaryTags || []).filter(t => t !== examCat).slice(0, 2);
+
+    container.innerHTML = `
+      <div class="bg-white rounded-3xl shadow-xs border border-slate-200 p-5 sm:p-8">
+        <!-- Question Metadata Header -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold border ${catDef.priorityBadge}">
+              ${examCat} (Prev: ${catDef.prevExamPct}%)
+            </span>
+            ${secTags.map(t => `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">${t}</span>`).join('')}
+            ${q.isScenario ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">Scenario</span>` : ''}
+            ${q.difficulty ? `<span class="px-2 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${q.difficulty}</span>` : ''}
+            ${q.reviewFlag ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300" title="Contains a PCI DSS v4.0.1 manual-review note shown after submission">🚩 v4.0.1 Note</span>` : ''}
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="window.toggleQuestionDifficult(${q.id})" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${revEntry.difficult ? 'bg-rose-100 border-rose-300 text-rose-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}">
+              ${revEntry.difficult ? '⚑ Difficult' : '⚐ Mark Difficult'}
+            </button>
+            <button id="bookmark-btn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}">
+              ${isBookmarked ? '★ Saved' : '☆ Save'}
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Stem -->
+        <div class="my-6 space-y-1.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 block">QUESTION ${practiceIndex + 1} OF ${practiceFilteredList.length} (#${q.id}):</span>
+          <h2 class="text-base sm:text-xl font-bold text-slate-900 leading-snug">
+            ${q.question}
           </h2>
         </div>
 
+        <!-- Options A-D -->
         <div class="space-y-3">
           ${optionsHtml}
         </div>
 
-        ${resultBanner}
+        ${confidenceBarHtml}
+        ${explanationBlockHtml}
 
-        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+        <!-- Footer Controls -->
+        <div class="mt-7 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2">
-            <button id="practice-prev-btn" ${(practiceIndex === 0 && !practiceShuffle && !isWeightedActive) ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl text-sm font-semibold border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700">
-              ← Prev
+            <button id="practice-prev-btn" type="button" ${(practiceIndex === 0 && !practiceShuffle && !inSession) ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-slate-700 cursor-pointer">
+              ← Previous
             </button>
-            <button id="practice-random-btn" class="px-3.5 py-2 rounded-xl text-sm font-semibold border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 text-indigo-700 flex items-center gap-1.5 transition-colors shadow-xs">
-              <span>🎲</span> Random
-            </button>
-            <button id="practice-next-btn" ${nextDisabled ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl text-sm font-semibold border ${isLastWeightedItem && isSubmitted ? 'border-indigo-600 bg-indigo-600 hover:bg-indigo-700 text-white' : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'} disabled:opacity-40 disabled:cursor-not-allowed">
+            <button id="practice-next-btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border ${isLastInSession && isSubmitted ? 'border-indigo-600 bg-indigo-600 hover:bg-indigo-700 text-white' : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'} cursor-pointer">
               ${nextBtnLabel}
             </button>
           </div>
 
           <div class="flex items-center gap-2">
             ${isSubmitted ? `
-              <button id="practice-retry-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">
-                ↺ Try Again
+              <button id="practice-retry-btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+                ↺ Retry Question
               </button>
             ` : `
-              <button id="practice-submit-btn" class="px-6 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-200">
-                Submit Answer
+              <button id="practice-submit-btn" type="button" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs cursor-pointer">
+                Check Answer
               </button>
             `}
           </div>
@@ -1717,30 +2360,22 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `;
 
-    // Hook up option buttons
+    // Option clicks
     container.querySelectorAll('.practice-opt-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         if (isSubmitted) return;
-        const idx = parseInt(btn.getAttribute('data-idx'));
-        const baseArr = isWeightedActive
-          ? (weightedDrillSession.answers[q.id] || [])
-          : (userAnswers[q.id] || []);
-        let cur = [...baseArr];
-
+        const origIdx = parseInt(btn.getAttribute('data-orig-idx'), 10);
+        const curBase = inSession ? (practiceSession.answers[q.id] || []) : (userAnswers[q.id] || []);
+        let nextSel = [...curBase];
         if (q.type === 'multiple') {
-          if (cur.includes(idx)) {
-            cur = cur.filter(x => x !== idx);
-          } else {
-            cur.push(idx);
-          }
+          nextSel = nextSel.includes(origIdx) ? nextSel.filter(x => x !== origIdx) : [...nextSel, origIdx];
         } else {
-          cur = [idx];
+          nextSel = [origIdx];
         }
-
-        if (isWeightedActive) {
-          weightedDrillSession.answers[q.id] = cur;
+        if (inSession) {
+          practiceSession.answers[q.id] = nextSel;
         } else {
-          userAnswers[q.id] = cur;
+          userAnswers[q.id] = nextSel;
           localStorage.setItem('pcip_practice_answers', JSON.stringify(userAnswers));
         }
         renderPracticeQuestion();
@@ -1751,81 +2386,61 @@ document.addEventListener('DOMContentLoaded', () => {
     const submitBtn = document.getElementById('practice-submit-btn');
     if (submitBtn) {
       submitBtn.addEventListener('click', () => {
-        const sel = isWeightedActive
-          ? (weightedDrillSession.answers[q.id] || [])
-          : (userAnswers[q.id] || []);
+        const sel = inSession ? (practiceSession.answers[q.id] || []) : (userAnswers[q.id] || []);
         if (!sel.length) {
-          alert('Please select an option before submitting.');
+          alert('Please select an option before checking your answer.');
           return;
         }
         justSubmittedQid = q.id;
-        userAnswers[q.id] = [...sel];
-        userSubmitted[q.id] = true;
-        completedQids.add(q.id);
-        saveCompletedState();
-
         const correctSet = new Set(q.correct);
         const selSet = new Set(sel);
         const isPerfect = (correctSet.size === selSet.size) && [...correctSet].every(x => selSet.has(x));
 
-        if (isWeightedActive) {
-          weightedDrillSession.submitted[q.id] = true;
-          weightedDrillSession.results[q.id] = isPerfect;
+        if (inSession) {
+          practiceSession.submitted[q.id] = true;
+          practiceSession.results[q.id] = isPerfect;
         }
 
-        if (!isPerfect) {
-          incorrectQids.add(q.id);
-          everIncorrectQids.add(q.id);
-        } else {
-          incorrectQids.delete(q.id);
-          // Note: We deliberately do NOT remove from everIncorrectQids so remediated questions can be drilled separately!
-        }
-        localStorage.setItem('pcip_incorrect', JSON.stringify([...incorrectQids]));
-        localStorage.setItem('pcip_ever_incorrect', JSON.stringify([...everIncorrectQids]));
-
+        recordQuestionAttempt(q, sel, isPerfect, inSession ? practiceSession.mode : activePracticeMode);
         updatePracticeStats();
         renderPracticeQuestion();
       });
     }
 
-    // Retry Answer
+    // Retry Question
     const retryBtn = document.getElementById('practice-retry-btn');
     if (retryBtn) {
       retryBtn.addEventListener('click', () => {
         justSubmittedQid = null;
-        if (isWeightedActive) {
-          delete weightedDrillSession.submitted[q.id];
-          delete weightedDrillSession.answers[q.id];
-          delete weightedDrillSession.results[q.id];
+        if (inSession) {
+          delete practiceSession.submitted[q.id];
+          delete practiceSession.answers[q.id];
+          delete practiceSession.results[q.id];
+          if (randomiseOptionOrder) {
+            practiceSession.optionPerms[q.id] = shuffleArrayCopy(getIdentityPerm((q.options || []).length || 4));
+          }
+        } else {
+          delete userSubmitted[q.id];
+          delete userAnswers[q.id];
+          completedQids.delete(q.id);
+          if (randomiseOptionOrder) {
+            browseOptionPerms[q.id] = shuffleArrayCopy(getIdentityPerm((q.options || []).length || 4));
+          }
+          saveAllState();
         }
-        completedQids.delete(q.id);
-        delete userSubmitted[q.id];
-        delete userAnswers[q.id];
-        saveCompletedState();
         updatePracticeStats();
         renderPracticeQuestion();
       });
     }
 
-    // Random button on card
-    const cardRandomBtn = document.getElementById('practice-random-btn');
-    if (cardRandomBtn) {
-      cardRandomBtn.addEventListener('click', jumpToRandomQuestion);
-    }
-
-    // Prev / Next Navigation
+    // Previous / Next
     const prevBtn = document.getElementById('practice-prev-btn');
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
         justSubmittedQid = null;
-        if (!isWeightedActive && practiceStatusFilter === 'unanswered') {
-          updatePracticeList();
-        }
-        if (practiceIndex > 0) {
-          practiceIndex--;
-        } else if (practiceFilteredList.length > 0) {
-          practiceIndex = practiceFilteredList.length - 1;
-        }
+        if (!inSession && practiceStatusFilter === 'unanswered') updatePracticeList();
+        if (practiceIndex > 0) practiceIndex--;
+        else if (practiceFilteredList.length > 0) practiceIndex = practiceFilteredList.length - 1;
         renderPracticeQuestion();
       });
     }
@@ -1833,139 +2448,106 @@ document.addEventListener('DOMContentLoaded', () => {
     const nextBtn = document.getElementById('practice-next-btn');
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
-        if (isWeightedActive) {
+        if (inSession) {
           justSubmittedQid = null;
           if (practiceIndex >= practiceFilteredList.length - 1 && isSubmitted) {
-            weightedDrillSession.showSummary = true;
+            practiceSession.showSummary = true;
             renderActiveFocusSessionBanner();
             renderPracticeQuestion();
             return;
           }
-          if (practiceIndex < practiceFilteredList.length - 1) {
-            practiceIndex++;
-          } else {
-            practiceIndex = 0;
-          }
+          practiceIndex = (practiceIndex < practiceFilteredList.length - 1) ? practiceIndex + 1 : 0;
           renderPracticeQuestion();
           return;
         }
 
         const wasJustAnswered = completedQids.has(q.id);
         justSubmittedQid = null;
-        if (practiceStatusFilter === 'unanswered') {
-          updatePracticeList();
+        if (practiceStatusFilter === 'unanswered') updatePracticeList();
+        if (practiceShuffle && practiceFilteredList.length > 1) {
+          practiceIndex = Math.floor(Math.random() * practiceFilteredList.length);
+        } else if (!wasJustAnswered) {
+          practiceIndex = (practiceIndex < practiceFilteredList.length - 1) ? practiceIndex + 1 : 0;
+        } else if (practiceIndex >= practiceFilteredList.length) {
+          practiceIndex = 0;
         }
-        if (practiceShuffle) {
-          jumpToRandomQuestion();
-        } else {
-          if (!wasJustAnswered) {
-            // User skipped without answering, advance to next
-            if (practiceIndex < practiceFilteredList.length - 1) {
-              practiceIndex++;
-            } else {
-              practiceIndex = 0;
-            }
-          } else {
-            // Question was answered and removed; current practiceIndex already points to next item
-            if (practiceIndex >= practiceFilteredList.length) {
-              practiceIndex = 0;
-            }
-          }
-          renderPracticeQuestion();
-        }
+        renderPracticeQuestion();
       });
     }
 
-    // Bookmark Toggle
     const bkmkBtn = document.getElementById('bookmark-btn');
     if (bkmkBtn) {
       bkmkBtn.addEventListener('click', () => {
-        if (bookmarks.has(q.id)) {
-          bookmarks.delete(q.id);
-        } else {
-          bookmarks.add(q.id);
-        }
-        localStorage.setItem('pcip_bookmarks', JSON.stringify([...bookmarks]));
+        if (bookmarks.has(q.id)) bookmarks.delete(q.id);
+        else bookmarks.add(q.id);
+        saveAllState();
         renderPracticeQuestion();
       });
     }
   }
 
-  // Filter by Domain
+  function jumpToRandomQuestion() {
+    justSubmittedQid = null;
+    if (!practiceFilteredList.length) return;
+    if (practiceFilteredList.length > 1) {
+      let next = practiceIndex;
+      let tries = 0;
+      while (next === practiceIndex && tries < 10) {
+        next = Math.floor(Math.random() * practiceFilteredList.length);
+        tries++;
+      }
+      practiceIndex = next;
+    }
+    renderPracticeQuestion();
+  }
+
+  function resetAllProgress() {
+    const msg = `Are you sure you want to reset your practice history (${completedQids.size} attempted questions)?\n\nTip: You can download a JSON backup first via the Backup button in the top bar.`;
+    if (!confirm(msg)) return;
+    completedQids.clear();
+    userAnswers = {};
+    userSubmitted = {};
+    incorrectQids.clear();
+    everIncorrectQids.clear();
+    revisionMeta = {};
+    activityLog = [];
+    mockHistory = [];
+    practiceSession = null;
+    saveAllState();
+    practiceIndex = 0;
+    updatePracticeList();
+    renderPracticeQuestion();
+    renderDashboard();
+  }
+
+  // Filter / Control Event Listeners
   if (categoryFilterSelect) {
-    categoryFilterSelect.addEventListener('change', (e) => {
-      weightedDrillSession = null;
+    categoryFilterSelect.addEventListener('change', e => {
+      practiceSession = null;
       justSubmittedQid = null;
       practiceFilter = e.target.value;
-      // If user picks a preset whose unanswered pool is empty while in 'unanswered' mode, switch to 'all' so items appear
-      if (practiceFilter.startsWith('preset:') && practiceStatusFilter === 'unanswered') {
-        const st = getPriorityLiveStats(practiceFilter);
-        if (st.unanswered === 0 && st.total > 0) {
-          practiceStatusFilter = 'all';
-          const statusSelect = document.getElementById('practice-status-filter');
-          if (statusSelect) statusSelect.value = 'all';
-          localStorage.setItem('pcip_practice_status_filter', 'all');
-        }
-      }
       practiceIndex = 0;
       updatePracticeList();
       renderPracticeQuestion();
     });
   }
 
-  // Filter by Status (Unanswered / All / Answered / Incorrect)
   const practiceStatusSelect = document.getElementById('practice-status-filter');
   if (practiceStatusSelect) {
-    practiceStatusSelect.value = practiceStatusFilter;
-    practiceStatusSelect.addEventListener('change', (e) => {
-      weightedDrillSession = null;
+    practiceStatusSelect.addEventListener('change', e => {
+      practiceSession = null;
       justSubmittedQid = null;
       practiceStatusFilter = e.target.value;
-      localStorage.setItem('pcip_practice_status_filter', practiceStatusFilter);
       practiceIndex = 0;
       updatePracticeList();
       renderPracticeQuestion();
     });
   }
 
-  // Reset Practice Button
-  const resetPracticeBtn = document.getElementById('reset-practice-btn');
-  if (resetPracticeBtn) {
-    resetPracticeBtn.addEventListener('click', resetPracticeProgress);
-  }
-
-  // Top Jump to Random Button
-  const topRandomBtn = document.getElementById('top-practice-random-btn');
-  if (topRandomBtn) {
-    topRandomBtn.addEventListener('click', jumpToRandomQuestion);
-  }
-
-  // Shuffle Toggle
-  const shuffleToggle = document.getElementById('practice-shuffle-toggle');
-  if (shuffleToggle) {
-    shuffleToggle.checked = practiceShuffle;
-    shuffleToggle.addEventListener('change', (e) => {
-      practiceShuffle = e.target.checked;
-      localStorage.setItem('pcip_practice_shuffle', practiceShuffle ? 'true' : 'false');
-      if (weightedDrillSession && weightedDrillSession.active) {
-        weightedDrillSession.questions = shuffleArrayCopy(weightedDrillSession.questions);
-        practiceIndex = 0;
-      }
-      updatePracticeList();
-      if (!weightedDrillSession && practiceShuffle && practiceFilteredList.length > 0) {
-        practiceIndex = Math.floor(Math.random() * practiceFilteredList.length);
-      } else {
-        practiceIndex = 0;
-      }
-      renderPracticeQuestion();
-    });
-  }
-
-  // Search input
   const searchInput = document.getElementById('search-questions');
   if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      weightedDrillSession = null;
+    searchInput.addEventListener('input', e => {
+      practiceSession = null;
       justSubmittedQid = null;
       practiceSearch = e.target.value;
       practiceIndex = 0;
@@ -1973,104 +2555,187 @@ document.addEventListener('DOMContentLoaded', () => {
       renderPracticeQuestion();
     });
   }
-  // ---------------------------------------------------------------------
-  // EXAM SIMULATOR (75 QUESTIONS, 90 MINUTES, PEARSON VUE FORMAT)
-  // ---------------------------------------------------------------------
-  function buildStratifiedExamPool(count = 75) {
-    if (!allQuestions.length) allQuestions = getQuestions();
-    const pool = [];
-    const usedIds = new Set();
 
-    // Group questions by canonical domain
-    const domainBuckets = {};
-    CANONICAL_DOMAINS.forEach(dom => {
-      domainBuckets[dom] = { fresh: [], completed: [] };
+  const shuffleToggle = document.getElementById('practice-shuffle-toggle');
+  if (shuffleToggle) {
+    shuffleToggle.checked = practiceShuffle;
+    shuffleToggle.addEventListener('change', e => {
+      practiceShuffle = e.target.checked;
+      localStorage.setItem('pcip_practice_shuffle', practiceShuffle ? 'true' : 'false');
+      updatePracticeList();
+      renderPracticeQuestion();
     });
-
-    allQuestions.forEach(q => {
-      const dom = getCanonicalDomain(q.category);
-      if (!domainBuckets[dom]) {
-        domainBuckets[dom] = { fresh: [], completed: [] };
-      }
-      if (completedQids.has(q.id)) {
-        domainBuckets[dom].completed.push(q);
-      } else {
-        domainBuckets[dom].fresh.push(q);
-      }
-    });
-
-    // Stratified domain draw based on official PCIP domain weights
-    const is75 = (count === 75);
-    CANONICAL_DOMAINS.forEach(dom => {
-      const b = domainBuckets[dom];
-      if (!b) return;
-      let quota = DOMAIN_EXAM_QUOTAS_75[dom] || 6;
-      if (!is75) {
-        quota = Math.max(1, Math.round(quota * count / 75));
-      }
-
-      const freshShuffled = [...b.fresh].sort(() => 0.5 - Math.random());
-      const compShuffled = [...b.completed].sort(() => 0.5 - Math.random());
-
-      let taken = 0;
-      // 1. Draw fresh questions first to maximize curriculum coverage
-      for (const q of freshShuffled) {
-        if (taken < quota && !usedIds.has(q.id)) {
-          pool.push(q);
-          usedIds.add(q.id);
-          taken++;
-        }
-      }
-      // 2. Fill remainder with completed questions from the same domain
-      for (const q of compShuffled) {
-        if (taken < quota && !usedIds.has(q.id)) {
-          pool.push(q);
-          usedIds.add(q.id);
-          taken++;
-        }
-      }
-    });
-
-    // If pool has fewer than count (e.g. edge cases), fill with remaining questions
-    if (pool.length < count) {
-      const remainingFresh = allQuestions.filter(q => !usedIds.has(q.id) && !completedQids.has(q.id)).sort(() => 0.5 - Math.random());
-      const remainingComp = allQuestions.filter(q => !usedIds.has(q.id)).sort(() => 0.5 - Math.random());
-      const leftovers = [...remainingFresh, ...remainingComp];
-      for (const q of leftovers) {
-        if (pool.length >= count) break;
-        if (!usedIds.has(q.id)) {
-          pool.push(q);
-          usedIds.add(q.id);
-        }
-      }
-    }
-
-    const finalPool = pool.slice(0, count);
-
-    // Shuffle final pool so questions from different domains appear mixed naturally
-    for (let i = finalPool.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [finalPool[i], finalPool[j]] = [finalPool[j], finalPool[i]];
-    }
-
-    return finalPool;
   }
 
-  function startExam(count = 75) {
+  const randOptToggle = document.getElementById('practice-randomise-options-toggle');
+  if (randOptToggle) {
+    randOptToggle.checked = randomiseOptionOrder;
+    randOptToggle.addEventListener('change', e => {
+      randomiseOptionOrder = e.target.checked;
+      localStorage.setItem('pcip_randomise_options', randomiseOptionOrder ? 'true' : 'false');
+      browseOptionPerms = {};
+      if (practiceSession && practiceSession.active) {
+        practiceSession.questions.forEach(q => {
+          const n = (q.options || []).length || 4;
+          practiceSession.optionPerms[q.id] = randomiseOptionOrder ? shuffleArrayCopy(getIdentityPerm(n)) : getIdentityPerm(n);
+        });
+      }
+      renderPracticeQuestion();
+    });
+  }
+
+  const resetPracticeBtn = document.getElementById('reset-practice-btn');
+  if (resetPracticeBtn) resetPracticeBtn.addEventListener('click', resetAllProgress);
+  const topRandomBtn = document.getElementById('top-practice-random-btn');
+  if (topRandomBtn) topRandomBtn.addEventListener('click', jumpToRandomQuestion);
+
+  // ---------------------------------------------------------------------
+  // 7. CONFIGURABLE MOCK EXAM & TIMED CATEGORY TEST (MODE C & ADDITION 2)
+  // ---------------------------------------------------------------------
+  const savedExamCfg = JSON.parse(localStorage.getItem('pcip_exam_config') || '{}');
+  let examConfig = {
+    questionCount: savedExamCfg.questionCount || 75,
+    durationMins: savedExamCfg.durationMins || 90,
+    passThreshold: savedExamCfg.passThreshold || DEFAULT_PRACTICE_PASS_THRESHOLD,
+    distributionMode: savedExamCfg.distributionMode || 'balanced7', // 'balanced7' | 'broad7' | 'adaptive7' | 'single_cat'
+    singleCategory: savedExamCfg.singleCategory || 'PCI DSS Overview',
+    randomiseOptions: savedExamCfg.randomiseOptions !== false
+  };
+
+  let examActive = false;
+  const viewExam = document.getElementById('view-exam');
+  let examFinished = false;
+  let examQuestions = [];
+  let examOptionPerms = {};
+  let examAnswers = {}; // qid -> array of original option indices
+  let examMarked = new Set();
+  let examCurrentIndex = 0;
+  let examTotalDurationSec = 90 * 60;
+  let examTimeRemaining = 90 * 60;
+  let examTimerInterval = null;
+  let examReviewFilter = 'incorrect'; // 'incorrect' | 'all'
+
+  function buildFullExamQuestionSet(cfg) {
     if (!allQuestions.length) allQuestions = getQuestions();
-    if (!allQuestions.length) {
-      alert("Error: Questions could not be loaded. Please ensure questions.js is accessible.");
+    const count = Math.min(allQuestions.length, Math.max(5, Number(cfg.questionCount) || 75));
+    const used = new Set();
+    let pool = [];
+
+    if (cfg.distributionMode === 'single_cat') {
+      const catPool = allQuestions.filter(q => getQuestionExamCategory(q) === cfg.singleCategory);
+      const cap = Math.min(count, catPool.length);
+      pool = selectPrioritisedQuestionsFromPool(catPool, cap, used, 'fresh_exam');
+      return shuffleArrayCopy(pool);
+    }
+
+    // Full Mock Exam: ALWAYS cover all 7 official examination categories (never excluding 80%/100% categories!)
+    let quotas = {};
+    if (cfg.distributionMode === 'broad7') {
+      // Broad coverage: guarantees minimum representation in all 7 categories + strong Requirements 1-12 share
+      const broadWeights = {
+        'Requirements': 40,
+        'PCI DSS Overview': 15,
+        'SAQ Reporting': 13,
+        'Reporting Fundamentals': 8,
+        'PCI Welcome': 8,
+        'PCI Essentials': 8,
+        'PCI Standard Overview': 8
+      };
+      let assigned = 0;
+      OFFICIAL_CATEGORIES.forEach(c => {
+        const avail = allQuestions.filter(q => getQuestionExamCategory(q) === c.id).length;
+        const qn = Math.min(avail, Math.max(1, Math.round((count * broadWeights[c.id]) / 100)));
+        quotas[c.id] = qn;
+        assigned += qn;
+      });
+      while (assigned > count) {
+        quotas['Requirements'] = Math.max(1, quotas['Requirements'] - 1);
+        assigned--;
+      }
+      while (assigned < count) {
+        quotas['Requirements']++;
+        assigned++;
+      }
+    } else {
+      const useAd = (cfg.distributionMode === 'adaptive7');
+      quotas = allocateBalancedCategoryQuotas(count, useAd, true);
+      // Guarantee every one of the 7 categories has >= 1 item whenever count >= 7
+      if (count >= 7) {
+        OFFICIAL_CATEGORIES.forEach(c => {
+          if (!quotas[c.id] || quotas[c.id] < 1) {
+            const donor = OFFICIAL_CATEGORIES.find(d => quotas[d.id] > 2);
+            if (donor) {
+              quotas[donor.id]--;
+              quotas[c.id] = 1;
+            }
+          }
+        });
+      }
+    }
+
+    OFFICIAL_CATEGORIES.forEach(c => {
+      const qCount = quotas[c.id] || 0;
+      if (qCount <= 0) return;
+      const catPool = allQuestions.filter(q => getQuestionExamCategory(q) === c.id);
+      if (c.id === 'Requirements' && qCount >= 6) {
+        // Stratify across all 6 Requirement pairs (1&2, 3&4, 5&6, 7&8, 9&10, 11&12)
+        const reqDomains = [
+          'Req 1 & 2: Network & Hardening',
+          'Req 3 & 4: Data Protection & Crypto',
+          'Req 5 & 6: Malware & Secure Systems',
+          'Req 7 & 8: Access Control & MFA',
+          'Req 9 & 10: Physical & Logging',
+          'Req 11 & 12: Testing, Monitoring & Policy'
+        ];
+        const perPair = Math.floor(qCount / reqDomains.length);
+        let takenReq = 0;
+        reqDomains.forEach(rd => {
+          const sub = catPool.filter(q => getCanonicalDomain(q.category) === rd);
+          const pick = selectPrioritisedQuestionsFromPool(sub, perPair, used, 'fresh_exam');
+          pool.push(...pick);
+          takenReq += pick.length;
+        });
+        if (takenReq < qCount) {
+          pool.push(...selectPrioritisedQuestionsFromPool(catPool, qCount - takenReq, used, 'fresh_exam'));
+        }
+      } else {
+        pool.push(...selectPrioritisedQuestionsFromPool(catPool, qCount, used, 'fresh_exam'));
+      }
+    });
+
+    if (pool.length < count) {
+      pool.push(...selectPrioritisedQuestionsFromPool(allQuestions, count - pool.length, used, 'fresh_exam'));
+    }
+
+    return shuffleArrayCopy(pool.slice(0, count));
+  }
+
+  function startConfiguredExam(customOverrides = null) {
+    if (customOverrides) {
+      examConfig = { ...examConfig, ...customOverrides };
+    }
+    localStorage.setItem('pcip_exam_config', JSON.stringify(examConfig));
+
+    examQuestions = buildFullExamQuestionSet(examConfig);
+    if (!examQuestions.length) {
+      alert('Unable to load examination questions.');
       return;
     }
 
-    // Stratified Proportional Sampling across all 11-12 domains
-    examQuestions = buildStratifiedExamPool(count);
+    examOptionPerms = {};
+    examQuestions.forEach(q => {
+      const n = (q.options || []).length || 4;
+      examOptionPerms[q.id] = examConfig.randomiseOptions ? shuffleArrayCopy(getIdentityPerm(n)) : getIdentityPerm(n);
+    });
+
     examAnswers = {};
     examMarked = new Set();
     examCurrentIndex = 0;
-    examTimeRemaining = 90 * 60; // 90 minutes
+    examTotalDurationSec = Math.max(5, Number(examConfig.durationMins) || 90) * 60;
+    examTimeRemaining = examTotalDurationSec;
     examActive = true;
     examFinished = false;
+    examReviewFilter = 'incorrect';
 
     if (examTimerInterval) clearInterval(examTimerInterval);
     examTimerInterval = setInterval(() => {
@@ -2078,7 +2743,7 @@ document.addEventListener('DOMContentLoaded', () => {
       updateExamTimerDisplay();
       if (examTimeRemaining <= 0) {
         clearInterval(examTimerInterval);
-        alert("Time is up! Submitting your exam now.");
+        alert('Time has expired. Submitting your examination now.');
         finishExam();
       }
     }, 1000);
@@ -2086,290 +2751,308 @@ document.addEventListener('DOMContentLoaded', () => {
     renderExamInterface();
   }
 
+  window.startExam = function(count = 75) {
+    startConfiguredExam({ questionCount: count, durationMins: count === 75 ? 90 : Math.max(20, Math.round(count * 1.2)), distributionMode: 'balanced7' });
+  };
+
+  window.startTimedCategoryTest = function(catId) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const catAvail = allQuestions.filter(q => getQuestionExamCategory(q) === catId).length;
+    const count = Math.min(20, catAvail);
+    const mins = Math.max(15, Math.round(count * 1.2));
+    switchTab('exam');
+    startConfiguredExam({
+      distributionMode: 'single_cat',
+      singleCategory: catId,
+      questionCount: count,
+      durationMins: mins
+    });
+  };
+
   function updateExamTimerDisplay() {
     const el = document.getElementById('exam-timer');
     const headerTimer = document.getElementById('exam-timer-header');
-    const mins = Math.floor(examTimeRemaining / 60);
-    const secs = examTimeRemaining % 60;
+    const mins = Math.floor(Math.max(0, examTimeRemaining) / 60);
+    const secs = Math.max(0, examTimeRemaining) % 60;
     const timeStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    
-    if (el) {
-      el.textContent = timeStr;
-      if (examTimeRemaining < 300) {
-        el.classList.add('text-rose-600', 'animate-pulse');
-      } else {
-        el.classList.remove('text-rose-600', 'animate-pulse');
-      }
-    }
-    if (headerTimer) {
-      headerTimer.textContent = timeStr;
-    }
+    if (el) el.textContent = timeStr;
+    if (headerTimer) headerTimer.textContent = timeStr;
   }
 
   function finishExam() {
     if (examTimerInterval) clearInterval(examTimerInterval);
     examActive = false;
     examFinished = true;
+
+    let correctCount = 0;
+    const catBreakdown = {};
+    OFFICIAL_CATEGORIES.forEach(c => { catBreakdown[c.id] = { total: 0, correct: 0, incorrect: 0 }; });
+
+    examQuestions.forEach(q => {
+      const sel = examAnswers[q.id] || [];
+      const correctSet = new Set(q.correct);
+      const selSet = new Set(sel);
+      const isPerfect = (sel.length > 0) && (correctSet.size === selSet.size) && [...correctSet].every(x => selSet.has(x));
+      const ec = getQuestionExamCategory(q);
+      if (!catBreakdown[ec]) catBreakdown[ec] = { total: 0, correct: 0, incorrect: 0 };
+      catBreakdown[ec].total++;
+
+      if (isPerfect) {
+        correctCount++;
+        catBreakdown[ec].correct++;
+      } else {
+        catBreakdown[ec].incorrect++;
+      }
+
+      recordQuestionAttempt(q, sel, isPerfect, 'mock_exam');
+    });
+
+    const total = examQuestions.length;
+    const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+    const durationSec = Math.max(1, examTotalDurationSec - Math.max(0, examTimeRemaining));
+
+    mockHistory.push({
+      ts: Date.now(),
+      dateIso: new Date().toISOString(),
+      mode: examConfig.distributionMode,
+      singleCategory: examConfig.distributionMode === 'single_cat' ? examConfig.singleCategory : null,
+      total,
+      correct: correctCount,
+      incorrect: total - correctCount,
+      pct,
+      durationSec,
+      passThreshold: examConfig.passThreshold,
+      categoryBreakdown: catBreakdown
+    });
+    saveAllState();
+    updatePracticeStats();
     renderExamResults();
   }
 
   function finishExamWithPrompt() {
-    const answeredCount = Object.keys(examAnswers).filter(k => examAnswers[k]?.length).length;
+    const answeredCount = Object.keys(examAnswers).filter(k => examAnswers[k] && examAnswers[k].length > 0).length;
     const unanswered = examQuestions.length - answeredCount;
-    if (unanswered > 0) {
-      if (!confirm(`You have ${unanswered} unanswered question(s). Are you sure you want to finish and submit your exam?`)) {
-        return;
-      }
-    } else {
-      if (!confirm('Are you ready to submit your exam and view your score report?')) return;
-    }
+    const msg = unanswered > 0
+      ? `You have ${unanswered} unanswered question(s). Submit examination and view your results now?`
+      : 'Submit your examination and view your full category breakdown?';
+    if (!confirm(msg)) return;
     finishExam();
   }
 
   function renderExamView() {
-    if (examFinished) {
-      renderExamResults();
-    } else if (examActive) {
-      renderExamInterface();
-    } else {
-      renderExamStartScreen();
-    }
+    if (examFinished) renderExamResults();
+    else if (examActive) renderExamInterface();
+    else renderExamStartScreen();
   }
 
   function renderExamStartScreen() {
-    viewExam.innerHTML = `
-      <div class="max-w-2xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm p-8 md:p-10 text-center animate-fade-in">
-        <div class="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto text-3xl font-bold mb-4 shadow-sm border border-indigo-100">
-          ⏱️
-        </div>
-        <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-2">PCIP Exam Simulator</h2>
-        <p class="text-slate-600 text-sm md:text-base mb-8 leading-relaxed max-w-lg mx-auto">
-          Simulate the official Pearson VUE Payment Card Industry Professional (PCIP v4.0.1) exam format under authentic timed conditions.
-        </p>
+    if (!viewExam) return;
+    const freshCount = allQuestions.filter(q => !completedQids.has(q.id)).length;
+    const lastMock = mockHistory.length > 0 ? mockHistory[mockHistory.length - 1] : null;
 
-        <!-- Live Pool Counter & Stratified Proportional Sampling Status -->
-        <div class="mb-6 p-4 rounded-2xl bg-indigo-50/90 border border-indigo-200 flex flex-wrap items-center justify-between gap-3 text-xs md:text-sm shadow-xs">
-          <div class="flex items-center gap-2.5 text-left">
-            <span class="text-xl">⚖️</span>
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <p class="font-extrabold text-indigo-950">Stratified Proportional Sampling: Active</p>
-                <span class="px-2 py-0.5 text-[10px] font-extrabold bg-emerald-100 text-emerald-800 rounded-full border border-emerald-200">11-Domain Balanced</span>
-              </div>
-              <p class="text-indigo-700 text-xs font-semibold mt-0.5">
-                ${allQuestions.filter(q => !completedQids.has(q.id)).length} fresh questions available • Every exam draws balanced quotas across all domains so your testing is never lopsided!
-              </p>
-            </div>
+    viewExam.innerHTML = `
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div class="space-y-1">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase bg-indigo-100 text-indigo-800">Mode C · Timed Examination Simulation</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Full Mock Examination</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Tests all seven PCIP examination categories with randomised questions and randomised answer positions (A–D). No answers are shown until submission.</p>
           </div>
-          ${completedQids.size > 0 ? `
-            <button id="exam-reset-completed-btn" class="text-xs font-bold text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-xl transition-colors cursor-pointer shadow-xs">
-              ↺ Reset All Progress
-            </button>
+          ${lastMock ? `
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs shrink-0">
+              <span class="text-slate-500 block">Latest Mock Result</span>
+              <strong class="text-base font-black ${lastMock.pct >= PERSONAL_READINESS_TARGET ? 'text-emerald-700' : (lastMock.pct >= 75 ? 'text-amber-700' : 'text-rose-700')}">${lastMock.pct}% (${lastMock.correct}/${lastMock.total})</strong>
+            </div>
           ` : ''}
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-left">
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Item Count</p>
-            <p class="text-xl font-black text-slate-900 mt-1">75 Questions</p>
-            <p class="text-xs text-slate-500 mt-0.5">Single & Multi-Select</p>
+        <!-- Configurable Examination Settings -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="space-y-1.5">
+            <label for="cfg-exam-dist" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500">Category Coverage Strategy</label>
+            <select id="cfg-exam-dist" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-semibold text-slate-800">
+              <option value="balanced7" ${examConfig.distributionMode === 'balanced7' ? 'selected' : ''}>All 7 Categories — Personal Strategy (20/20/20/15/10/10/5%)</option>
+              <option value="broad7" ${examConfig.distributionMode === 'broad7' ? 'selected' : ''}>All 7 Categories — Broad Requirements-Weighted Mix</option>
+              <option value="adaptive7" ${examConfig.distributionMode === 'adaptive7' ? 'selected' : ''}>All 7 Categories — Smart Adaptive Readiness Mix</option>
+              <option value="single_cat" ${examConfig.distributionMode === 'single_cat' ? 'selected' : ''}>Single Category Timed Test</option>
+            </select>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Time Limit</p>
-            <p class="text-xl font-black text-slate-900 mt-1">90 Minutes</p>
-            <p class="text-xs text-slate-500 mt-0.5">~1.2 min / question</p>
+
+          <div id="cfg-single-cat-wrap" class="space-y-1.5 ${examConfig.distributionMode === 'single_cat' ? '' : 'hidden'}">
+            <label for="cfg-exam-cat" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500">Selected Category</label>
+            <select id="cfg-exam-cat" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-semibold text-slate-800">
+              ${OFFICIAL_CATEGORIES.map(c => `<option value="${c.id}" ${examConfig.singleCategory === c.id ? 'selected' : ''}>${c.title}</option>`).join('')}
+            </select>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Passing Standard</p>
-            <p class="text-xl font-black text-emerald-600 mt-1">75%</p>
-            <p class="text-xs text-slate-500 mt-0.5">~57 / 75 correct</p>
+
+          <div class="space-y-1.5">
+            <label for="cfg-exam-count" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500">Number of Questions</label>
+            <select id="cfg-exam-count" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-semibold text-slate-800">
+              ${[75, 50, 30, 20, 15].map(n => `<option value="${n}" ${Number(examConfig.questionCount) === n ? 'selected' : ''}>${n} Questions${n === 75 ? ' (Default Full Mock)' : ''}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="cfg-exam-mins" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500">Time Limit (Minutes)</label>
+            <select id="cfg-exam-mins" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-semibold text-slate-800">
+              ${[90, 75, 60, 45, 30, 20].map(m => `<option value="${m}" ${Number(examConfig.durationMins) === m ? 'selected' : ''}>${m} Minutes${m === 90 ? ' (Default 75Q Timing)' : ''}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="cfg-exam-pass" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500">Practice Pass Threshold (%)</label>
+            <select id="cfg-exam-pass" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-semibold text-slate-800">
+              ${[70, 75, 80, 85].map(p => `<option value="${p}" ${Number(examConfig.passThreshold) === p ? 'selected' : ''}>${p}%${p === 75 ? ' (Default Practice Pass Threshold)' : (p === 85 ? ' (Personal Readiness Target)' : '')}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="flex items-center pt-5">
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer">
+              <input type="checkbox" id="cfg-exam-rand-opts" ${examConfig.randomiseOptions ? 'checked' : ''} class="rounded text-indigo-600 w-4 h-4">
+              <span>Randomise Question Order &amp; Answer Positions (A–D)</span>
+            </label>
           </div>
         </div>
 
-        <div class="p-4 bg-amber-50/80 border border-amber-200 rounded-2xl text-left text-xs md:text-sm text-amber-900 mb-8 space-y-1.5">
-          <p class="font-bold flex items-center gap-1.5"><span>⚠️</span> Pearson VUE Simulator Rules:</p>
-          <ul class="list-disc list-inside space-y-1 text-xs text-amber-800">
-            <li>Answers are not revealed during the exam to simulate actual test conditions.</li>
-            <li>You can "Mark for Review" questions and jump freely via the question grid.</li>
-            <li>Upon submission, you receive an immediate pass/fail verdict, domain proficiency breakdown, and an item review with official explanations.</li>
-          </ul>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
+          <p><strong>Coverage &amp; Disclaimers:</strong> Every full mock exam draws across all seven categories (including your 80%–100% maintenance subjects, PCI DSS v4.0.1 updates, and scenario items), prioritising your ${freshCount} unattempted questions first to avoid repetition.</p>
+          <p>Category distributions, the ${examConfig.passThreshold}% practice pass threshold, and your ${PERSONAL_READINESS_TARGET}% personal readiness target are revision benchmarks — not official PCI SSC exam weighting or score predictions.</p>
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-4">
-          <button id="start-exam-75-btn" class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-md shadow-indigo-200 transition-all text-base cursor-pointer">
-            Start Full Exam (75 Questions)
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button type="button" onclick="window.switchAppTab('dashboard')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+            ← Back to Dashboard
           </button>
-          <button id="start-exam-30-btn" class="px-6 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition-all text-sm cursor-pointer">
-            Quick Practice (30 Questions)
+          <button id="launch-configured-exam-btn" type="button" class="px-7 py-3.5 rounded-2xl text-sm sm:text-base font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm cursor-pointer">
+            ▶ Start Timed Examination
           </button>
         </div>
       </div>
     `;
 
-    document.getElementById('start-exam-75-btn').addEventListener('click', () => startExam(75));
-    document.getElementById('start-exam-30-btn').addEventListener('click', () => startExam(30));
+    const distSel = document.getElementById('cfg-exam-dist');
+    const singleWrap = document.getElementById('cfg-single-cat-wrap');
+    if (distSel && singleWrap) {
+      distSel.addEventListener('change', e => {
+        if (e.target.value === 'single_cat') singleWrap.classList.remove('hidden');
+        else singleWrap.classList.add('hidden');
+      });
+    }
 
-    const examResetBtn = document.getElementById('exam-reset-completed-btn');
-    if (examResetBtn) {
-      examResetBtn.addEventListener('click', resetAllProgress);
+    const launchBtn = document.getElementById('launch-configured-exam-btn');
+    if (launchBtn) {
+      launchBtn.addEventListener('click', () => {
+        startConfiguredExam({
+          distributionMode: document.getElementById('cfg-exam-dist').value,
+          singleCategory: document.getElementById('cfg-exam-cat').value,
+          questionCount: parseInt(document.getElementById('cfg-exam-count').value, 10) || 75,
+          durationMins: parseInt(document.getElementById('cfg-exam-mins').value, 10) || 90,
+          passThreshold: parseInt(document.getElementById('cfg-exam-pass').value, 10) || 75,
+          randomiseOptions: document.getElementById('cfg-exam-rand-opts').checked
+        });
+      });
     }
   }
 
   function renderExamInterface() {
-    if (!examQuestions || examQuestions.length === 0) {
+    if (!examQuestions.length) {
       renderExamStartScreen();
       return;
     }
-    if (examCurrentIndex >= examQuestions.length) {
-      examCurrentIndex = 0;
-    }
-
-    const q = examQuestions[examCurrentIndex];
-    if (!q) {
-      renderExamStartScreen();
-      return;
-    }
-
-    const selected = examAnswers[q.id] || [];
+    const q = examQuestions[examCurrentIndex] || examQuestions[0];
+    const perm = examOptionPerms[q.id] || getIdentityPerm((q.options || []).length || 4);
+    const selectedOrig = examAnswers[q.id] || [];
     const isMarked = examMarked.has(q.id);
-    const isLastQuestion = (examCurrentIndex === examQuestions.length - 1);
-    const answeredCount = Object.keys(examAnswers).filter(k => examAnswers[k]?.length).length;
+    const isLast = (examCurrentIndex === examQuestions.length - 1);
+    const answeredCount = Object.keys(examAnswers).filter(k => examAnswers[k] && examAnswers[k].length > 0).length;
+    const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
 
-    // Build question grid (1 to total)
     const gridHtml = examQuestions.map((eq, i) => {
       const isAns = examAnswers[eq.id] && examAnswers[eq.id].length > 0;
       const isCur = (i === examCurrentIndex);
       const isM = examMarked.has(eq.id);
-
-      let color = 'bg-white text-slate-700 border-slate-200 hover:border-slate-400';
-      if (isCur) {
-        color = 'bg-indigo-600 text-white border-indigo-600 ring-2 ring-indigo-400 font-bold';
-      } else if (isM) {
-        color = 'bg-amber-100 text-amber-900 border-amber-400 font-bold';
-      } else if (isAns) {
-        color = 'bg-slate-700 text-white border-slate-700 font-semibold';
-      }
-
+      let cls = 'bg-white text-slate-700 border-slate-200 hover:border-slate-400';
+      if (isCur) cls = 'bg-indigo-600 text-white border-indigo-600 ring-2 ring-indigo-300 font-bold';
+      else if (isM) cls = 'bg-amber-100 text-amber-900 border-amber-400 font-bold';
+      else if (isAns) cls = 'bg-slate-800 text-white border-slate-800 font-semibold';
       return `
-        <button data-exam-idx="${i}" class="exam-grid-btn w-8 h-8 rounded-lg border text-xs font-semibold flex items-center justify-center relative transition-all ${color}">
+        <button type="button" data-exam-idx="${i}" class="exam-grid-btn w-8 h-8 rounded-lg border text-xs flex items-center justify-center relative cursor-pointer ${cls}">
           ${i + 1}
           ${isM ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-amber-500 rounded-full border border-white"></span>' : ''}
         </button>
       `;
     }).join('');
 
-    // Build options
-    const optionsHtml = q.options.map((opt, idx) => {
-      const isChecked = selected.includes(idx);
+    const optionsHtml = perm.map((origIdx, dispIdx) => {
+      const isChecked = selectedOrig.includes(origIdx);
+      const letter = letters[dispIdx];
       return `
-        <button type="button" data-exam-opt="${idx}" class="exam-opt-btn w-full text-left p-4 rounded-xl border flex items-start transition-all cursor-pointer ${isChecked ? 'border-indigo-600 bg-indigo-50 text-indigo-900 ring-2 ring-indigo-500' : 'border-slate-200 hover:border-slate-300 bg-white text-slate-800'}">
-          <span class="w-6 h-6 rounded-md ${q.type === 'multiple' ? 'rounded-md' : 'rounded-full'} border flex items-center justify-center mr-3 font-semibold text-xs ${isChecked ? 'bg-indigo-600 text-white border-indigo-600' : 'border-slate-300 text-slate-600'}">
-            ${String.fromCharCode(65 + idx)}
+        <button type="button" data-exam-orig="${origIdx}" class="exam-opt-btn w-full text-left p-4 rounded-2xl border flex items-start transition-colors cursor-pointer ${isChecked ? 'border-indigo-600 bg-indigo-50 text-indigo-950 ring-2 ring-indigo-500 font-medium' : 'border-slate-200 hover:border-slate-300 bg-white text-slate-800'}">
+          <span class="w-7 h-7 rounded-full border flex items-center justify-center mr-3 font-bold text-xs shrink-0 ${isChecked ? 'bg-indigo-600 text-white border-indigo-600' : 'border-slate-300 text-slate-700'}">
+            ${letter}
           </span>
-          <span class="flex-1 text-sm md:text-base leading-relaxed">${opt}</span>
+          <span class="flex-1 text-sm sm:text-base leading-relaxed"><strong class="mr-1">${letter}.</strong> ${q.options[origIdx]}</span>
         </button>
       `;
     }).join('');
 
     viewExam.innerHTML = `
       <div class="space-y-4">
-        <!-- Top Sticky Action Bar on mobile/desktop -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Time Remaining:</span>
-            <span id="exam-timer-header" class="font-mono text-lg font-black text-indigo-600">--:--</span>
+            <span id="exam-timer-header" class="font-mono text-lg font-black text-indigo-700">--:--</span>
           </div>
           <div class="flex items-center gap-3">
-            <span class="text-xs text-slate-500">Answered: <strong>${answeredCount}/${examQuestions.length}</strong></span>
-            <button id="exam-top-submit-btn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs md:text-sm font-bold rounded-xl transition-all cursor-pointer shadow-sm">
-              Submit Exam
+            <span class="text-xs text-slate-600">Answered: <strong>${answeredCount} / ${examQuestions.length}</strong> · Flagged: <strong>${examMarked.size}</strong></span>
+            <button id="exam-top-submit-btn" type="button" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold rounded-xl cursor-pointer">
+              Submit Examination
             </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
-          <!-- Main Question Card -->
-          <div class="lg:col-span-3 space-y-4">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
-              <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
-                <div class="flex items-center gap-3">
-                  <span class="font-mono text-sm font-bold text-slate-700">Question ${examCurrentIndex + 1} of ${examQuestions.length}</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-medium ${q.type === 'multiple' ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-slate-100 text-slate-600'}">
-                    ${q.type === 'multiple' ? 'Select All That Apply' : 'Single Correct Answer'}
-                  </span>
-                </div>
-                <div class="flex items-center gap-3">
-                  <button id="exam-mark-btn" class="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${isMarked ? 'bg-amber-100 border-amber-400 text-amber-900' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}">
-                    <span>${isMarked ? '🚩 Flagged' : '⚐ Mark for Review'}</span>
-                  </button>
-                </div>
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-5">
+          <div class="lg:col-span-3">
+            <div class="bg-white rounded-3xl shadow-xs border border-slate-200 p-6 sm:p-8">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                <span class="font-mono text-sm font-bold text-slate-700">Question ${examCurrentIndex + 1} of ${examQuestions.length}</span>
+                <button id="exam-mark-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${isMarked ? 'bg-amber-100 border-amber-400 text-amber-900' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}">
+                  ${isMarked ? '🚩 Flagged for Review' : '⚐ Flag for Review'}
+                </button>
               </div>
 
               <div class="my-6">
-                <h2 class="text-lg md:text-xl font-bold text-slate-900 leading-snug">
-                  ${q.question}
-                </h2>
+                <h2 class="text-base sm:text-xl font-bold text-slate-900 leading-snug">${q.question}</h2>
               </div>
 
-              <div class="space-y-3">
-                ${optionsHtml}
-              </div>
+              <div class="space-y-3">${optionsHtml}</div>
 
-              <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+              <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2">
-                  <button id="exam-prev-btn" ${examCurrentIndex === 0 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 cursor-pointer">
+                  <button id="exam-prev-btn" type="button" ${examCurrentIndex === 0 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-slate-700 cursor-pointer">
                     ← Previous
                   </button>
-                  <button id="exam-next-btn" ${isLastQuestion ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                  <button id="exam-next-btn" type="button" ${isLast ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 cursor-pointer">
                     Next →
                   </button>
                 </div>
-
-                <div>
-                  ${isLastQuestion ? `
-                    <button id="exam-card-submit-btn" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer transition-all">
-                      Review & Submit Exam ✓
-                    </button>
-                  ` : `
-                    <button id="exam-quick-finish-btn" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-50 border border-slate-200 cursor-pointer">
-                      Finish Early
-                    </button>
-                  `}
-                </div>
+                <button id="exam-card-submit-btn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold ${isLast ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'} cursor-pointer">
+                  Submit Examination
+                </button>
               </div>
             </div>
           </div>
 
-          <!-- Sidebar / Navigation Grid -->
-          <div class="space-y-4">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
-              <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-                <span class="text-xs font-bold uppercase text-slate-400">Timer</span>
-                <span id="exam-timer" class="font-mono text-xl font-black text-indigo-600">--:--</span>
-              </div>
-
-              <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Question Map</p>
-              <div class="grid grid-cols-5 gap-1.5 max-h-72 overflow-y-auto p-1 border rounded-xl border-slate-100 custom-scrollbar">
-                ${gridHtml}
-              </div>
-
-              <div class="mt-4 pt-3 border-t border-slate-100 space-y-2 text-xs">
-                <div class="flex items-center justify-between text-slate-600">
-                  <span>Answered:</span>
-                  <span class="font-bold text-slate-900">${answeredCount} / ${examQuestions.length}</span>
-                </div>
-                <div class="flex items-center justify-between text-slate-600">
-                  <span>Marked for review:</span>
-                  <span class="font-bold text-amber-700">${examMarked.size}</span>
-                </div>
-              </div>
-
-              <div class="mt-5">
-                <button id="exam-finish-btn" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition-all text-sm cursor-pointer">
-                  Submit & Grade Exam
-                </button>
-              </div>
+          <div class="bg-white rounded-3xl shadow-xs border border-slate-200 p-5 space-y-4 self-start">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <span class="text-xs font-bold uppercase text-slate-400">Timer</span>
+              <span id="exam-timer" class="font-mono text-xl font-black text-indigo-700">--:--</span>
             </div>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Question Navigator</p>
+            <div class="grid grid-cols-5 gap-1.5 max-h-72 overflow-y-auto p-1 custom-scrollbar">${gridHtml}</div>
+            <button id="exam-finish-btn" type="button" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl text-xs sm:text-sm cursor-pointer">
+              Submit Examination
+            </button>
           </div>
         </div>
       </div>
@@ -2377,238 +3060,224 @@ document.addEventListener('DOMContentLoaded', () => {
 
     updateExamTimerDisplay();
 
-    // Option selection
     viewExam.querySelectorAll('.exam-opt-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const idx = parseInt(btn.getAttribute('data-exam-opt'));
+        const origIdx = parseInt(btn.getAttribute('data-exam-orig'), 10);
         let cur = examAnswers[q.id] ? [...examAnswers[q.id]] : [];
-
         if (q.type === 'multiple') {
-          if (cur.includes(idx)) {
-            cur = cur.filter(x => x !== idx);
-          } else {
-            cur.push(idx);
-          }
+          cur = cur.includes(origIdx) ? cur.filter(x => x !== origIdx) : [...cur, origIdx];
         } else {
-          cur = [idx];
+          cur = [origIdx];
         }
         examAnswers[q.id] = cur;
         renderExamInterface();
       });
     });
 
-    // Grid button click
     viewExam.querySelectorAll('.exam-grid-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const idx = parseInt(btn.getAttribute('data-exam-idx'));
-        examCurrentIndex = idx;
+        examCurrentIndex = parseInt(btn.getAttribute('data-exam-idx'), 10);
         renderExamInterface();
       });
     });
 
-    // Mark for review
     document.getElementById('exam-mark-btn').addEventListener('click', () => {
-      if (examMarked.has(q.id)) {
-        examMarked.delete(q.id);
-      } else {
-        examMarked.add(q.id);
-      }
+      if (examMarked.has(q.id)) examMarked.delete(q.id);
+      else examMarked.add(q.id);
       renderExamInterface();
     });
-
-    // Prev / Next
     document.getElementById('exam-prev-btn').addEventListener('click', () => {
-      if (examCurrentIndex > 0) {
-        examCurrentIndex--;
-        renderExamInterface();
-      }
+      if (examCurrentIndex > 0) { examCurrentIndex--; renderExamInterface(); }
     });
-
-    const nextBtn = document.getElementById('exam-next-btn');
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        if (examCurrentIndex < examQuestions.length - 1) {
-          examCurrentIndex++;
-          renderExamInterface();
-        }
-      });
-    }
-
-    // Submit buttons
-    const submitBtn = document.getElementById('exam-finish-btn');
-    if (submitBtn) submitBtn.addEventListener('click', finishExamWithPrompt);
-
-    const topSubmitBtn = document.getElementById('exam-top-submit-btn');
-    if (topSubmitBtn) topSubmitBtn.addEventListener('click', finishExamWithPrompt);
-
-    const cardSubmitBtn = document.getElementById('exam-card-submit-btn');
-    if (cardSubmitBtn) cardSubmitBtn.addEventListener('click', finishExamWithPrompt);
-
-    const quickFinishBtn = document.getElementById('exam-quick-finish-btn');
-    if (quickFinishBtn) quickFinishBtn.addEventListener('click', finishExamWithPrompt);
+    document.getElementById('exam-next-btn').addEventListener('click', () => {
+      if (examCurrentIndex < examQuestions.length - 1) { examCurrentIndex++; renderExamInterface(); }
+    });
+    document.getElementById('exam-top-submit-btn').addEventListener('click', finishExamWithPrompt);
+    document.getElementById('exam-card-submit-btn').addEventListener('click', finishExamWithPrompt);
+    document.getElementById('exam-finish-btn').addEventListener('click', finishExamWithPrompt);
   }
 
   function renderExamResults() {
+    const latest = mockHistory[mockHistory.length - 1];
+    const total = examQuestions.length;
     let correctCount = 0;
-    const categoryStats = {};
+    const catMap = {};
+    OFFICIAL_CATEGORIES.forEach(c => { catMap[c.id] = { total: 0, correct: 0, incorrect: 0 }; });
 
-    examQuestions.forEach(q => {
+    const evaluatedItems = examQuestions.map((q, idx) => {
       const sel = examAnswers[q.id] || [];
-      const hasAnswer = (sel.length > 0);
-
-      // Mark this exam question as completed across the entire application!
-      if (hasAnswer) {
-        completedQids.add(q.id);
-        userSubmitted[q.id] = true;
-        userAnswers[q.id] = sel;
-      }
-
       const correctSet = new Set(q.correct);
       const selSet = new Set(sel);
-      const isPerfect = (correctSet.size === selSet.size) && [...correctSet].every(x => selSet.has(x));
-
-      if (!categoryStats[q.category]) {
-        categoryStats[q.category] = { total: 0, correct: 0 };
-      }
-      categoryStats[q.category].total++;
-
-      if (isPerfect) {
-        correctCount++;
-        categoryStats[q.category].correct++;
-      } else {
-        incorrectQids.add(q.id);
-        everIncorrectQids.add(q.id);
-      }
+      const isPerfect = (sel.length > 0) && (correctSet.size === selSet.size) && [...correctSet].every(x => selSet.has(x));
+      if (isPerfect) correctCount++;
+      const ec = getQuestionExamCategory(q);
+      catMap[ec].total++;
+      if (isPerfect) catMap[ec].correct++;
+      else catMap[ec].incorrect++;
+      return { q, idx, sel, isPerfect };
     });
 
-    saveCompletedState();
-    localStorage.setItem('pcip_incorrect', JSON.stringify([...incorrectQids]));
-    localStorage.setItem('pcip_ever_incorrect', JSON.stringify([...everIncorrectQids]));
-    updatePracticeStats();
+    const incorrectCount = total - correctCount;
+    const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+    const passThreshold = examConfig.passThreshold || 75;
+    const metPracticePass = pct >= passThreshold;
+    const metPersonalTarget = pct >= PERSONAL_READINESS_TARGET;
 
-    const pct = Math.round((correctCount / examQuestions.length) * 100);
-    const passed = (pct >= 75);
+    const spentSec = latest ? latest.durationSec : Math.max(0, examTotalDurationSec - examTimeRemaining);
+    const spentMins = Math.floor(spentSec / 60);
+    const spentRemSec = spentSec % 60;
 
-    let catBreakdownHtml = Object.keys(categoryStats).map(cat => {
-      const stat = categoryStats[cat];
-      const catPct = Math.round((stat.correct / stat.total) * 100);
-      return `
-        <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-          <div class="flex-1 mr-4">
-            <p class="text-sm font-semibold text-slate-800">${cat}</p>
-            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mt-1.5">
-              <div class="h-full ${catPct >= 75 ? 'bg-emerald-500' : 'bg-amber-500'}" style="width: ${catPct}%"></div>
-            </div>
-          </div>
-          <div class="text-right">
-            <span class="text-sm font-bold text-slate-900">${stat.correct}/${stat.total}</span>
-            <span class="text-xs text-slate-500 ml-1">(${catPct}%)</span>
-          </div>
-        </div>
-      `;
-    }).join('');
+    const activeCats = OFFICIAL_CATEGORIES.filter(c => catMap[c.id].total > 0);
+    const recommendedCats = activeCats
+      .filter(c => Math.round((catMap[c.id].correct / catMap[c.id].total) * 100) < PERSONAL_CATEGORY_TARGET)
+      .sort((a, b) => (catMap[a.id].correct / catMap[a.id].total) - (catMap[b.id].correct / catMap[b.id].total));
 
-    let reviewListHtml = examQuestions.map((q, i) => {
-      const sel = examAnswers[q.id] || [];
-      const correctSet = new Set(q.correct);
-      const selSet = new Set(sel);
-      const isPerfect = (correctSet.size === selSet.size) && [...correctSet].every(x => selSet.has(x));
+    const displayedReviewItems = examReviewFilter === 'incorrect'
+      ? evaluatedItems.filter(item => !item.isPerfect)
+      : evaluatedItems;
 
-      const optsHtml = q.options.map((opt, oIdx) => {
-        const wasChosen = sel.includes(oIdx);
-        const shouldBe = q.correct.includes(oIdx);
-        let border = 'border-slate-200 text-slate-600 bg-white';
-        let badge = '';
-
-        if (shouldBe) {
-          border = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-medium';
-          badge = '<span class="ml-2 text-xs font-bold text-emerald-700">(Correct)</span>';
-        } else if (wasChosen && !shouldBe) {
-          border = 'border-rose-400 bg-rose-50 text-rose-900 line-through';
-          badge = '<span class="ml-2 text-xs font-bold text-rose-700">(Your Answer)</span>';
-        }
-
-        return `
-          <div class="p-3 rounded-lg border text-xs md:text-sm ${border} flex items-center justify-between">
-            <span><strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}</span>
-            ${badge}
-          </div>
-        `;
-      }).join('');
-
-      return `
-        <div class="p-5 rounded-2xl border ${isPerfect ? 'border-slate-200 bg-white' : 'border-rose-200 bg-rose-50/30'} space-y-3">
-          <div class="flex items-center justify-between gap-3">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${isPerfect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
-              Q${i + 1}: ${isPerfect ? 'Correct' : 'Incorrect'}
-            </span>
-            <span class="text-xs text-slate-400 font-medium">${q.category}</span>
-          </div>
-          <h4 class="font-bold text-slate-900 text-sm md:text-base">${q.question}</h4>
-          <div class="space-y-1.5">${optsHtml}</div>
-          <div class="text-xs md:text-sm text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-200 mt-2">
-            <p class="font-bold text-slate-900 mb-1">Official Reasoning & Reference:</p>
-            ${q.explanation}
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    const timeSpentSeconds = Math.max(0, 90 * 60 - examTimeRemaining);
-    const spentMins = Math.floor(timeSpentSeconds / 60);
-    const spentSecs = timeSpentSeconds % 60;
+    const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
 
     viewExam.innerHTML = `
-      <div class="max-w-4xl mx-auto space-y-8 animate-fade-in">
-        <!-- Score Card -->
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 md:p-10 text-center">
-          <div class="inline-flex items-center justify-center w-24 h-24 rounded-full ${passed ? 'bg-emerald-100 text-emerald-600 ring-8 ring-emerald-50' : 'bg-rose-100 text-rose-600 ring-8 ring-rose-50'} text-3xl font-black mb-4">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <!-- Overall Score Summary -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-10 text-center space-y-5">
+          <div class="inline-flex items-center justify-center w-24 h-24 rounded-full ${metPersonalTarget ? 'bg-emerald-100 text-emerald-700' : (metPracticePass ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700')} text-3xl font-black">
             ${pct}%
           </div>
-          <h2 class="text-2xl md:text-3xl font-black text-slate-900">${passed ? '🎉 Congratulations! You Passed!' : 'Needs Further Review'}</h2>
-          <p class="text-slate-600 mt-2 max-w-md mx-auto text-sm md:text-base">
-            ${passed 
-              ? `You scored ${pct}%, exceeding the required passing score of 75%. You are well-prepared for the Pearson VUE examination!` 
-              : `You scored ${pct}%. A minimum of 75% is required to pass the PCIP examination. Review the missed items below and drill the Master Cheat Sheet.`}
-          </p>
+          <div class="space-y-1.5">
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
+              ${metPersonalTarget
+                ? `Personal Readiness Target Achieved (≥${PERSONAL_READINESS_TARGET}%)`
+                : (metPracticePass ? `Met ${passThreshold}% Practice Pass Threshold — Working Towards ${PERSONAL_READINESS_TARGET}% Target` : `Below ${passThreshold}% Practice Pass Threshold`)}
+            </h2>
+            <p class="text-xs text-slate-500">Practice examination score only — not an official PCI SSC examination prediction.</p>
+          </div>
 
-          <div class="flex flex-wrap justify-center gap-6 mt-6 pt-6 border-t border-slate-100">
-            <div>
-              <p class="text-xs text-slate-400 uppercase font-semibold">Total Correct</p>
-              <p class="text-xl font-bold text-slate-900 mt-0.5">${correctCount} / ${examQuestions.length}</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-100 text-xs">
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 block">Correct</span>
+              <strong class="text-lg font-black text-emerald-700">${correctCount}</strong>
             </div>
-            <div>
-              <p class="text-xs text-slate-400 uppercase font-semibold">Passing Standard</p>
-              <p class="text-xl font-bold text-slate-900 mt-0.5">75% Required</p>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 block">Incorrect / Unanswered</span>
+              <strong class="text-lg font-black text-rose-700">${incorrectCount}</strong>
             </div>
-            <div>
-              <p class="text-xs text-slate-400 uppercase font-semibold">Time Elapsed</p>
-              <p class="text-xl font-bold text-slate-900 mt-0.5">${spentMins} min ${spentSecs} sec</p>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 block">Time Taken</span>
+              <strong class="text-lg font-black text-slate-900">${spentMins}m ${spentRemSec}s</strong>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 block">Benchmarks</span>
+              <strong class="text-sm font-black text-slate-900">${passThreshold}% Pass · ${PERSONAL_READINESS_TARGET}% Target</strong>
             </div>
           </div>
 
-          <div class="flex flex-wrap justify-center gap-4 mt-8">
-            <button id="retake-exam-btn" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm transition-all text-sm cursor-pointer">
-              Retake Exam Simulation
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button id="retake-exam-btn" type="button" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs sm:text-sm cursor-pointer">
+              Configure New Mock Exam
             </button>
-            <button id="study-missed-btn" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl transition-all text-sm cursor-pointer">
-              Study Missed Questions
+            <button id="study-missed-btn" type="button" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs sm:text-sm cursor-pointer">
+              Open Wrong Answers Queue
+            </button>
+            <button type="button" onclick="window.switchAppTab('dashboard')" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl text-xs sm:text-sm cursor-pointer">
+              Back to Dashboard
             </button>
           </div>
         </div>
 
-        <!-- Domain Breakdown -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
-          <h3 class="text-lg font-bold text-slate-900 mb-4">Domain Proficiency Breakdown</h3>
+        <!-- Category Breakdown Across All Tested Categories -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-8 space-y-4">
+          <h3 class="text-lg font-black text-slate-900">Category Breakdown</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            ${catBreakdownHtml}
+            ${activeCats.map(c => {
+              const st = catMap[c.id];
+              const cPct = Math.round((st.correct / st.total) * 100);
+              const band = getPerformanceBand(cPct, st.total);
+              return `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-extrabold text-slate-900">${c.title}</span>
+                    <span class="font-bold ${band.colorText}">${st.correct}/${st.total} (${cPct}%)</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="${band.barColor} h-full rounded-full" style="width: ${Math.max(4, cPct)}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Recommended Revision Areas -->
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs space-y-2">
+            <strong class="font-extrabold text-indigo-950 block uppercase tracking-wider">Recommended Revision Areas from This Exam:</strong>
+            ${recommendedCats.length > 0 ? `
+              <p class="text-slate-700">Focus next on categories below your ${PERSONAL_CATEGORY_TARGET}% personal category target:</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                ${recommendedCats.map(c => {
+                  const st = catMap[c.id];
+                  const cPct = Math.round((st.correct / st.total) * 100);
+                  return `<button type="button" onclick="window.startCategoryQuickSession('${c.id}', 15)" class="px-3 py-1.5 rounded-xl font-bold bg-white hover:bg-indigo-100 text-indigo-900 border border-indigo-300 cursor-pointer">${c.title} (${cPct}%) — Practise 15 Qs →</button>`;
+                }).join('')}
+              </div>
+            ` : `<p class="text-emerald-800 font-semibold">Every tested category scored at least ${PERSONAL_CATEGORY_TARGET}% in this mock session. Keep maintaining all seven categories with Balanced Practice.</p>`}
           </div>
         </div>
 
-        <!-- Comprehensive Item Review -->
+        <!-- Question Review (Incorrect Only or All Questions) -->
         <div class="space-y-4">
-          <h3 class="text-xl font-bold text-slate-900">Comprehensive Item Review (${examQuestions.length} Questions)</h3>
-          ${reviewListHtml}
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-lg font-black text-slate-900">Detailed Answer Review</h3>
+            <div class="inline-flex rounded-xl bg-white p-1 border border-slate-200 text-xs font-bold">
+              <button id="exam-rev-inc-btn" type="button" class="px-3 py-1.5 rounded-lg cursor-pointer ${examReviewFilter === 'incorrect' ? 'bg-rose-600 text-white' : 'text-slate-600'}">
+                Incorrect Answers (${incorrectCount})
+              </button>
+              <button id="exam-rev-all-btn" type="button" class="px-3 py-1.5 rounded-lg cursor-pointer ${examReviewFilter === 'all' ? 'bg-indigo-600 text-white' : 'text-slate-600'}">
+                All Questions (${total})
+              </button>
+            </div>
+          </div>
+
+          ${displayedReviewItems.length === 0 ? `
+            <div class="p-8 bg-white rounded-3xl border border-slate-200 text-center text-sm font-bold text-emerald-700">
+              Zero incorrect answers in this examination! Switch to "All Questions" to review your full paper.
+            </div>
+          ` : displayedReviewItems.map(({ q, idx, sel, isPerfect }) => {
+            const perm = examOptionPerms[q.id] || getIdentityPerm((q.options || []).length || 4);
+            const optsHtml = perm.map((origIdx, dispIdx) => {
+              const wasChosen = sel.includes(origIdx);
+              const isCorr = q.correct.includes(origIdx);
+              let cls = 'border-slate-200 bg-white text-slate-700';
+              let tag = '';
+              if (isCorr) {
+                cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+                tag = '<span class="text-xs font-bold text-emerald-700 shrink-0">✓ Correct</span>';
+              } else if (wasChosen) {
+                cls = 'border-rose-400 bg-rose-50 text-rose-950';
+                tag = '<span class="text-xs font-bold text-rose-700 shrink-0">✕ Your Answer</span>';
+              }
+              return `
+                <div class="p-3 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 ${cls}">
+                  <span><strong>${letters[dispIdx]}.</strong> ${q.options[origIdx]}</span>
+                  ${tag}
+                </div>
+              `;
+            }).join('');
+
+            return `
+              <div class="bg-white p-6 rounded-3xl border ${isPerfect ? 'border-slate-200' : 'border-rose-200'} space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${isPerfect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                    Exam Q${idx + 1} (#${q.id}): ${isPerfect ? 'Correct' : (sel.length ? 'Incorrect' : 'Unanswered')}
+                  </span>
+                  <span class="text-xs font-bold text-slate-500">${getQuestionExamCategory(q)}</span>
+                </div>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">${q.question}</h4>
+                <div class="space-y-1.5">${optsHtml}</div>
+                ${renderStructuredExplanationHtml(q, perm, sel, { hideHeaderVerdict: true })}
+              </div>
+            `;
+          }).join('')}
         </div>
       </div>
     `;
@@ -2618,15 +3287,289 @@ document.addEventListener('DOMContentLoaded', () => {
       examFinished = false;
       renderExamStartScreen();
     });
+    document.getElementById('study-missed-btn').addEventListener('click', () => switchTab('review'));
+    document.getElementById('exam-rev-inc-btn').addEventListener('click', () => { examReviewFilter = 'incorrect'; renderExamResults(); });
+    document.getElementById('exam-rev-all-btn').addEventListener('click', () => { examReviewFilter = 'all'; renderExamResults(); });
+  }
 
-    document.getElementById('study-missed-btn').addEventListener('click', () => {
-      switchTab('review');
+  // ---------------------------------------------------------------------
+  // 8. WRONG ANSWERS ONLY & SMART REVISION VIEW (MODE E & SECTION 8)
+  // ---------------------------------------------------------------------
+  let reviewFilter = 'incorrect'; // 'incorrect' | 'all' | 'uncertain' | 'remediated' | 'bookmarks' | 'flagged'
+  let reviewCategoryFilter = 'all';
+
+  window.openFlaggedQuestionsReview = function() {
+    reviewFilter = 'flagged';
+    reviewCategoryFilter = 'all';
+    switchTab('review');
+  };
+
+  function renderReviewView() {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const revCatSel = document.getElementById('review-category-select');
+    if (revCatSel && revCatSel.options.length <= 1) {
+      OFFICIAL_CATEGORIES.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = c.title;
+        revCatSel.appendChild(opt);
+      });
+      revCatSel.addEventListener('change', e => {
+        reviewCategoryFilter = e.target.value;
+        renderReviewView();
+      });
+    }
+    if (revCatSel) revCatSel.value = reviewCategoryFilter;
+
+    const incorrectList = allQuestions.filter(q => incorrectQids.has(q.id));
+    const allWeakList = allQuestions.filter(q => everIncorrectQids.has(q.id));
+    const uncertainList = allQuestions.filter(q => {
+      const m = revisionMeta[q.id];
+      return !!(m && !m.understood && (m.difficult || m.confidence === 'guessed' || m.confidence === 'unsure'));
+    });
+    const remediatedList = allQuestions.filter(q => {
+      const m = revisionMeta[q.id];
+      return (everIncorrectQids.has(q.id) && !incorrectQids.has(q.id)) || !!(m && m.understood);
+    });
+    const bookmarkedList = allQuestions.filter(q => bookmarks.has(q.id));
+    const flaggedList = allQuestions.filter(q => q.reviewFlag);
+
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setTxt('incorrect-count', incorrectList.length);
+    setTxt('uncertain-count', uncertainList.length);
+    setTxt('remediated-count', remediatedList.length);
+    setTxt('total-weak-count', allWeakList.length);
+    setTxt('bookmarked-count', bookmarkedList.length);
+
+    setTxt('tab-incorrect-count', incorrectList.length);
+    setTxt('tab-all-weak-count', allWeakList.length);
+    setTxt('tab-uncertain-count', uncertainList.length);
+    setTxt('tab-remediated-count', remediatedList.length);
+    setTxt('tab-bookmarks-count', bookmarkedList.length);
+    setTxt('tab-flagged-count', flaggedList.length);
+
+    const filterBtns = {
+      incorrect: document.getElementById('filter-incorrect-btn'),
+      all: document.getElementById('filter-all-weak-btn'),
+      uncertain: document.getElementById('filter-uncertain-btn'),
+      remediated: document.getElementById('filter-remediated-btn'),
+      bookmarks: document.getElementById('filter-bookmarks-btn'),
+      flagged: document.getElementById('filter-flagged-btn')
+    };
+
+    Object.entries(filterBtns).forEach(([key, btn]) => {
+      if (!btn) return;
+      btn.className = (key === reviewFilter)
+        ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white cursor-pointer'
+        : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer';
+      btn.onclick = () => { reviewFilter = key; renderReviewView(); };
+    });
+
+    let displayQuestions = [];
+    if (reviewFilter === 'incorrect') displayQuestions = incorrectList;
+    else if (reviewFilter === 'all') displayQuestions = allWeakList;
+    else if (reviewFilter === 'uncertain') displayQuestions = uncertainList;
+    else if (reviewFilter === 'remediated') displayQuestions = remediatedList;
+    else if (reviewFilter === 'bookmarks') displayQuestions = bookmarkedList;
+    else if (reviewFilter === 'flagged') displayQuestions = flaggedList;
+
+    if (reviewCategoryFilter !== 'all') {
+      displayQuestions = displayQuestions.filter(q => getQuestionExamCategory(q) === reviewCategoryFilter);
+    }
+
+    const listContainer = document.getElementById('review-items-container');
+    if (!listContainer) return;
+
+    if (!displayQuestions.length) {
+      listContainer.innerHTML = `
+        <div class="p-10 text-center bg-white rounded-3xl border border-slate-200 space-y-2">
+          <p class="text-slate-900 font-black text-base">No questions in this filter</p>
+          <p class="text-slate-500 text-xs max-w-md mx-auto">Questions you answer incorrectly or mark as unsure, guessed, difficult, or bookmarked appear here automatically.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+    listContainer.innerHTML = displayQuestions.map(q => {
+      const m = revisionMeta[q.id] || {};
+      const prevWrongOrig = m.previousWrongAnswer || (incorrectQids.has(q.id) ? userAnswers[q.id] : null);
+      const prevWrongText = (Array.isArray(prevWrongOrig) && prevWrongOrig.length > 0)
+        ? prevWrongOrig.map(idx => `${letters[idx]}. ${q.options[idx]}`).join(' | ')
+        : null;
+
+      const isActiveWrong = incorrectQids.has(q.id);
+      const isUnderstood = !!m.understood;
+      const perm = getIdentityPerm((q.options || []).length || 4);
+
+      const optsHtml = q.options.map((opt, idx) => {
+        const isC = q.correct.includes(idx);
+        const wasPrevWrong = Array.isArray(prevWrongOrig) && prevWrongOrig.includes(idx) && !isC;
+        let cls = 'border-slate-200 bg-white text-slate-700';
+        if (isC) cls = 'border-emerald-400 bg-emerald-50 text-emerald-950 font-semibold';
+        else if (wasPrevWrong) cls = 'border-rose-300 bg-rose-50 text-rose-950';
+        return `
+          <div class="p-3 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 ${cls}">
+            <span><strong>${letters[idx]}.</strong> ${opt}</span>
+            ${isC ? '<span class="text-xs font-bold text-emerald-700 shrink-0">✓ Correct</span>' : (wasPrevWrong ? '<span class="text-xs font-bold text-rose-700 shrink-0">✕ Previous Answer</span>' : '')}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-800">#${q.id} · ${getQuestionExamCategory(q)}</span>
+              ${isActiveWrong ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">✕ Active Wrong</span>' : ''}
+              ${isUnderstood ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✓ Understood (Scheduled Retest)</span>' : ''}
+              ${m.confidence ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900">Confidence: ${m.confidence}</span>` : ''}
+              ${m.difficult ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">⚑ Difficult</span>' : ''}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="window.drillSingleQuestion(${q.id})" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
+                🔁 Retry Question
+              </button>
+              <button type="button" onclick="window.markQuestionUnderstood(${q.id})" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 cursor-pointer">
+                ✓ Mark Understood
+              </button>
+              <button type="button" onclick="window.scheduleQuestionRetestNow(${q.id})" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+                ⏰ Retest Soon
+              </button>
+            </div>
+          </div>
+
+          ${prevWrongText ? `
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-950">
+              <strong class="font-extrabold text-rose-800">Your Previous Incorrect Answer:</strong> ${prevWrongText}
+            </div>
+          ` : ''}
+
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${q.question}</h4>
+          <div class="space-y-1.5">${optsHtml}</div>
+          ${renderStructuredExplanationHtml(q, perm, prevWrongOrig || [], { hideHeaderVerdict: true })}
+        </div>
+      `;
+    }).join('');
+  }
+
+  const clearBmBtn = document.getElementById('clear-bookmarks-btn');
+  if (clearBmBtn) {
+    clearBmBtn.addEventListener('click', () => {
+      if (!bookmarks.size) return;
+      if (confirm(`Clear all ${bookmarks.size} bookmarked questions?`)) {
+        bookmarks.clear();
+        saveAllState();
+        renderReviewView();
+      }
     });
   }
 
   // ---------------------------------------------------------------------
-  // FLASHCARDS (HIGH YIELD CRAMMING)
+  // 9. COMPLETE PROGRESS & PERSONAL READINESS MODAL (NO PASS PROBABILITY!)
   // ---------------------------------------------------------------------
+  function renderScoreAnalytics() {
+    const body = document.getElementById('progress-modal-body');
+    if (!body) return;
+    if (!allQuestions.length) allQuestions = getQuestions();
+
+    const totalAttempted = completedQids.size;
+    const totalWrong = Array.from(completedQids).filter(id => incorrectQids.has(id)).length;
+    const totalCorrect = Math.max(0, totalAttempted - totalWrong);
+    const overallAcc = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : null;
+    const latestMock = mockHistory.length > 0 ? mockHistory[mockHistory.length - 1] : null;
+
+    const catRows = OFFICIAL_CATEGORIES.map(c => ({ def: c, st: getOfficialCategoryStats(c.id) }));
+    const allCatsAt80 = catRows.every(r => r.st.attempted >= 5 && r.st.accPct !== null && r.st.accPct >= PERSONAL_CATEGORY_TARGET);
+    const mockAt85 = !!(latestMock && latestMock.pct >= PERSONAL_READINESS_TARGET);
+
+    body.innerHTML = `
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-2">
+        <div class="font-extrabold text-slate-900 text-sm">Personal Readiness Checklist (Targets for Tuesday 29 December 2026)</div>
+        <ul class="space-y-1.5">
+          <li>${mockAt85 ? '✅' : '⬜'} <strong>At least 85% overall in fresh mock examinations:</strong> ${latestMock ? `Latest mock ${latestMock.pct}% (${latestMock.correct}/${latestMock.total})` : 'Not yet assessed.'}</li>
+          <li>${allCatsAt80 ? '✅' : '⬜'} <strong>At least 80% in every individual category (min 5 Qs attempted):</strong> ${catRows.filter(r => r.st.attempted >= 5 && r.st.accPct >= 80).length} of 7 categories currently at target</li>
+          <li>${incorrectQids.size === 0 && totalAttempted > 0 ? '✅' : '⬜'} <strong>No persistent weaknesses in previously incorrect topics:</strong> ${incorrectQids.size} active wrong question(s)</li>
+        </ul>
+        <p class="text-[11px] text-slate-500 pt-1">Note: These are personal revision targets to guide your study — they are not official PCI SSC passing grades and do not guarantee or predict an official exam result.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="text-slate-500 block">Overall Practice Accuracy</span>
+          <strong class="text-xl font-black text-slate-900">${overallAcc !== null ? `${overallAcc}%` : 'Not yet assessed.'}</strong>
+          <span class="block text-slate-500 mt-0.5">${totalCorrect} / ${totalAttempted} correct</span>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="text-slate-500 block">Bank Coverage</span>
+          <strong class="text-xl font-black text-slate-900">${totalAttempted} / ${allQuestions.length}</strong>
+          <span class="block text-slate-500 mt-0.5">${Math.round((totalAttempted / (allQuestions.length || 1)) * 100)}% attempted</span>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="text-slate-500 block">Mock Exams Completed</span>
+          <strong class="text-xl font-black text-slate-900">${mockHistory.length}</strong>
+          <span class="block text-slate-500 mt-0.5">${latestMock ? `Latest: ${latestMock.pct}%` : 'None completed yet'}</span>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Seven Official Examination Categories</h4>
+        <div class="space-y-2">
+          ${catRows.map(({ def, st }) => `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <strong class="font-extrabold text-slate-900">${def.title}</strong>
+                <span class="text-slate-500 ml-1">(Prev Exam: ${def.prevExamPct}% · Bank: ${st.total} Qs)</span>
+                <div class="text-[11px] text-slate-500 mt-0.5">Attempted: ${st.attempted} · Correct: ${st.correct} · Incorrect: ${st.incorrect} · Need Revision: ${st.revisionCount}</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full font-bold border ${st.band.colorBg}">
+                  ${st.accPct !== null ? `${st.accPct}% — ${st.band.readinessNote}` : 'Not yet assessed.'}
+                </span>
+                <button type="button" onclick="closeScoreAnalyticsModal(); window.startCategoryQuickSession('${def.id}', 10);" class="px-2.5 py-1 rounded-lg font-bold bg-indigo-600 text-white cursor-pointer">
+                  Practise →
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+  window.renderScoreAnalytics = renderScoreAnalytics;
+
+  // Legacy quick helpers preserved for compatibility
+  window.activateEqualizerMode = function() {
+    practiceSession = null;
+    activePracticeMode = 'browse';
+    practiceFilter = 'all';
+    practiceStatusFilter = 'equalize';
+    const statSel = document.getElementById('practice-status-filter');
+    if (statSel) statSel.value = 'equalize';
+    switchTab('practice');
+  };
+
+  window.activateRetakeNewMode = function() {
+    practiceSession = null;
+    activePracticeMode = 'browse';
+    practiceFilter = 'all';
+    practiceStatusFilter = 'retake_new';
+    const statSel = document.getElementById('practice-status-filter');
+    if (statSel) statSel.value = 'retake_new';
+    switchTab('practice');
+  };
+
+  window.activateRetakeMode = function() {
+    window.startAdaptiveWeakAreaSession(25);
+  };
+
+  // ---------------------------------------------------------------------
+  // 10. FLASHCARDS ENGINE (PRESERVED + STRUCTURED BACKS)
+  // ---------------------------------------------------------------------
+  let flashcardIndex = 0;
+  let flashcardFlipped = false;
+
   const CORE_FLASHCARDS = [
     {
         "cat": "Account Data",
@@ -2880,68 +3823,48 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 ];
 
-  let activeFlashcardDeck = 'core'; // 'core', 'questions', 'missed'
+
+
+  let activeFlashcardDeck = 'core';
   let activeFlashcards = [...CORE_FLASHCARDS];
 
   function getDeckCards(deckType) {
+    if (!allQuestions.length) allQuestions = getQuestions();
     if (deckType === 'questions') {
       return allQuestions.map(q => {
-        const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
-        const optionsList = q.options.map((opt, i) => `${letters[i] || i + 1}) ${opt}`).join('\n');
-        const correctAnswers = q.correct.map(idx => `${letters[idx] || idx + 1}) ${q.options[idx]}`).join('\n');
+        const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+        const correctAnswers = q.correct.map(idx => `${letters[idx]}. ${q.options[idx]}`).join('\n');
         return {
-          cat: q.category,
-          front: `[${q.category}]\n\n${q.question}\n\nOptions:\n${optionsList}`,
-          back: `CORRECT ANSWER:\n${correctAnswers}\n\nEXPLANATION:\n${q.explanation}\n\nEXAM TIP:\n${q.tip}\n\nREF: ${q.v4_ref}`
+          cat: `${getQuestionExamCategory(q)} (#${q.id})`,
+          front: `Q${q.id}. ${q.question}\n\n` + q.options.map((o, idx) => `${letters[idx]}. ${o}`).join('\n'),
+          back: `CORRECT ANSWER:\n${correctAnswers}\n\nWHY THIS IS CORRECT:\n${q.whyCorrect || q.explanation}\n\nEXAM TIP:\n${q.memoryTip || q.tip}\n\nREFERENCE: ${q.pciReference || q.v4_ref}`
         };
       });
     } else if (deckType === 'missed') {
-      const missed = allQuestions.filter(q => incorrectQids.has(q.id));
-      if (missed.length === 0) {
+      const missed = allQuestions.filter(q => incorrectQids.has(q.id) || everIncorrectQids.has(q.id));
+      if (!missed.length) {
         return [{
-          cat: "Weak Areas Queue",
-          front: "Great news! You have no recorded incorrect answers yet.",
-          back: "Answer questions in Practice Mode or Exam Simulator. Any questions you answer incorrectly will automatically appear here as flashcards!"
+          cat: 'Wrong Answers Deck',
+          front: 'You have no previously incorrect questions recorded yet.',
+          back: 'Complete questions in Practise or Mock Exam mode — any wrong answers will automatically appear here as revision flashcards.'
         }];
       }
       return missed.map(q => {
-        const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
-        const correctAnswers = q.correct.map(idx => `${letters[idx] || idx + 1}) ${q.options[idx]}`).join('\n');
+        const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+        const correctAnswers = q.correct.map(idx => `${letters[idx]}. ${q.options[idx]}`).join('\n');
         return {
-          cat: q.category,
-          front: `[MISSED QUESTION • ${q.category}]\n\n${q.question}`,
-          back: `CORRECT ANSWER:\n${correctAnswers}\n\nEXPLANATION:\n${q.explanation}\n\nEXAM TIP:\n${q.tip}`
+          cat: `Previously Wrong · ${getQuestionExamCategory(q)}`,
+          front: `${q.question}\n\n` + q.options.map((o, idx) => `${letters[idx]}. ${o}`).join('\n'),
+          back: `CORRECT ANSWER:\n${correctAnswers}\n\nWHY THIS IS CORRECT:\n${q.whyCorrect || q.explanation}\n\nEXAM TIP:\n${q.memoryTip || q.tip}`
         };
       });
     }
     return [...CORE_FLASHCARDS];
   }
 
-  function setFlashcardDeck(deckType) {
-    activeFlashcardDeck = deckType;
-    activeFlashcards = getDeckCards(deckType);
-    flashcardIndex = 0;
-    flashcardFlipped = false;
-    renderFlashcard();
-  }
-
-  function shuffleActiveFlashcards() {
-    for (let i = activeFlashcards.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [activeFlashcards[i], activeFlashcards[j]] = [activeFlashcards[j], activeFlashcards[i]];
-    }
-    flashcardIndex = 0;
-    flashcardFlipped = false;
-    renderFlashcard();
-  }
-
   function renderFlashcard() {
-    if (!activeFlashcards || activeFlashcards.length === 0) {
-      activeFlashcards = [...CORE_FLASHCARDS];
-    }
-    if (flashcardIndex >= activeFlashcards.length) {
-      flashcardIndex = 0;
-    }
+    if (!activeFlashcards.length) activeFlashcards = [...CORE_FLASHCARDS];
+    if (flashcardIndex >= activeFlashcards.length) flashcardIndex = 0;
     const card = activeFlashcards[flashcardIndex];
     const curEl = document.getElementById('flashcard-current');
     const totEl = document.getElementById('flashcard-total');
@@ -2951,1530 +3874,209 @@ document.addEventListener('DOMContentLoaded', () => {
     const cardInner = document.getElementById('flashcard-inner');
     if (!cardInner) return;
     cardInner.innerHTML = `
-      <div class="relative w-full min-h-[22rem] rounded-3xl border border-slate-200 bg-white shadow-md p-6 md:p-8 flex flex-col justify-between cursor-pointer transition-all hover:shadow-lg ${flashcardFlipped ? 'bg-indigo-50/60 border-indigo-200' : ''}">
+      <div class="w-full min-h-[20rem] rounded-3xl border border-slate-200 bg-white shadow-xs p-6 sm:p-8 flex flex-col justify-between cursor-pointer ${flashcardFlipped ? 'bg-indigo-50/50 border-indigo-200' : ''}">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md ${flashcardFlipped ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-100 text-slate-700'}">
-            ${card.cat || (flashcardFlipped ? 'Official Standard Answer' : 'Concept / Question')}
-          </span>
-          <span class="text-xs font-semibold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-lg hover:bg-slate-200">
-            Tap to ${flashcardFlipped ? 'see front ↩' : 'flip answer ↪'}
-          </span>
+          <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">${card.cat || 'PCIP Concept'}</span>
+          <span class="text-xs font-semibold text-indigo-600">Click to ${flashcardFlipped ? 'show question ↩' : 'reveal answer ↪'}</span>
         </div>
-
         <div class="my-auto py-6 text-left">
-          <div class="text-sm md:text-base font-medium ${flashcardFlipped ? 'text-indigo-950 whitespace-pre-line leading-relaxed' : 'text-slate-900 leading-relaxed font-semibold'}">
-            ${flashcardFlipped ? card.back : card.front}
-          </div>
+          <div class="text-sm sm:text-base whitespace-pre-line leading-relaxed ${flashcardFlipped ? 'text-slate-800' : 'text-slate-900 font-semibold'}">${flashcardFlipped ? card.back : card.front}</div>
         </div>
-
-        <div class="flex items-center justify-between text-xs text-slate-400 border-t border-slate-100 pt-3 mt-2">
-          <span>Deck: <strong class="text-slate-600 uppercase font-mono">${activeFlashcardDeck}</strong></span>
-          <span>Card ${flashcardIndex + 1} of ${activeFlashcards.length}</span>
+        <div class="text-xs text-slate-400 border-t border-slate-100 pt-3 flex justify-between">
+          <span>Deck: ${activeFlashcardDeck}</span>
+          <span>${flashcardIndex + 1} / ${activeFlashcards.length}</span>
         </div>
       </div>
     `;
-
-    cardInner.onclick = () => {
-      flashcardFlipped = !flashcardFlipped;
-      renderFlashcard();
-    };
-
+    cardInner.onclick = () => { flashcardFlipped = !flashcardFlipped; renderFlashcard(); };
     const prevBtn = document.getElementById('flashcard-prev-btn');
     const nextBtn = document.getElementById('flashcard-next-btn');
     if (prevBtn) prevBtn.disabled = (flashcardIndex === 0);
     if (nextBtn) nextBtn.disabled = (flashcardIndex === activeFlashcards.length - 1);
   }
 
-  // Deck selector change listener
   const deckSelect = document.getElementById('flashcard-deck-select');
   if (deckSelect) {
-    deckSelect.addEventListener('change', (e) => {
-      setFlashcardDeck(e.target.value);
+    deckSelect.addEventListener('change', e => {
+      activeFlashcardDeck = e.target.value;
+      activeFlashcards = getDeckCards(activeFlashcardDeck);
+      flashcardIndex = 0;
+      flashcardFlipped = false;
+      renderFlashcard();
     });
   }
-
-  // Shuffle button listener
-  const shuffleBtn = document.getElementById('flashcard-shuffle-btn');
-  if (shuffleBtn) {
-    shuffleBtn.addEventListener('click', () => {
-      shuffleActiveFlashcards();
+  const fcShuffle = document.getElementById('flashcard-shuffle-btn');
+  if (fcShuffle) {
+    fcShuffle.addEventListener('click', () => {
+      activeFlashcards = shuffleArrayCopy(activeFlashcards);
+      flashcardIndex = 0;
+      flashcardFlipped = false;
+      renderFlashcard();
     });
   }
-
   const fcPrev = document.getElementById('flashcard-prev-btn');
-  if (fcPrev) {
-    fcPrev.addEventListener('click', () => {
-      if (flashcardIndex > 0) {
-        flashcardIndex--;
-        flashcardFlipped = false;
-        renderFlashcard();
-      }
-    });
-  }
-
+  if (fcPrev) fcPrev.addEventListener('click', () => { if (flashcardIndex > 0) { flashcardIndex--; flashcardFlipped = false; renderFlashcard(); } });
   const fcNext = document.getElementById('flashcard-next-btn');
-  if (fcNext) {
-    fcNext.addEventListener('click', () => {
-      if (flashcardIndex < activeFlashcards.length - 1) {
-        flashcardIndex++;
-        flashcardFlipped = false;
-        renderFlashcard();
-      }
-    });
-  }
+  if (fcNext) fcNext.addEventListener('click', () => { if (flashcardIndex < activeFlashcards.length - 1) { flashcardIndex++; flashcardFlipped = false; renderFlashcard(); } });
 
   // ---------------------------------------------------------------------
-  // FOCUS REVIEW / WEAK AREAS & REMEDIATION QUEUE
+  // 11. CHEAT SHEET AUDIO NARRATION & DYNAMIC WEAK NOTES (PRESERVED)
   // ---------------------------------------------------------------------
-  let reviewFilter = 'all'; // 'all', 'remediated', 'incorrect', 'bookmarks'
+  window.renderCheatsheetWeakAreas = function() {
+    const container = document.getElementById('cheatsheet-weak-areas-container');
+    const badge = document.getElementById('cheatsheet-weak-count-badge');
+    const drillBtn = document.getElementById('cheatsheet-jump-practice-btn');
+    const clearBtn = document.getElementById('cheatsheet-clear-weak-btn');
+    if (!container) return;
 
-  function renderReviewView() {
-    const bookmarkedList = allQuestions.filter(q => bookmarks.has(q.id));
-    const incorrectList = allQuestions.filter(q => incorrectQids.has(q.id));
-    const remediatedList = allQuestions.filter(q => everIncorrectQids.has(q.id) && !incorrectQids.has(q.id));
-    const allWeakList = allQuestions.filter(q => everIncorrectQids.has(q.id));
-
-    // Update Counter Elements in Header
-    const bookmarkedCountEl = document.getElementById('bookmarked-count');
-    const incorrectCountEl = document.getElementById('incorrect-count');
-    const remediatedCountEl = document.getElementById('remediated-count');
-    const totalWeakCountEl = document.getElementById('total-weak-count');
-    if (bookmarkedCountEl) bookmarkedCountEl.textContent = bookmarkedList.length;
-    if (incorrectCountEl) incorrectCountEl.textContent = incorrectList.length;
-    if (remediatedCountEl) remediatedCountEl.textContent = remediatedList.length;
-    if (totalWeakCountEl) totalWeakCountEl.textContent = allWeakList.length;
-
-    // Update Tab Counts
-    const tabAllWeakCount = document.getElementById('tab-all-weak-count');
-    const tabRemediatedCount = document.getElementById('tab-remediated-count');
-    const tabIncorrectCount = document.getElementById('tab-incorrect-count');
-    const tabBookmarksCount = document.getElementById('tab-bookmarks-count');
-    if (tabAllWeakCount) tabAllWeakCount.textContent = allWeakList.length;
-    if (tabRemediatedCount) tabRemediatedCount.textContent = remediatedList.length;
-    if (tabIncorrectCount) tabIncorrectCount.textContent = incorrectList.length;
-    if (tabBookmarksCount) tabBookmarksCount.textContent = bookmarkedList.length;
-
-    // Filter button styling and listeners
-    const filterBtns = {
-      'all': document.getElementById('filter-all-weak-btn'),
-      'remediated': document.getElementById('filter-remediated-btn'),
-      'incorrect': document.getElementById('filter-incorrect-btn'),
-      'bookmarks': document.getElementById('filter-bookmarks-btn')
-    };
-
-    Object.entries(filterBtns).forEach(([key, btn]) => {
-      if (!btn) return;
-      if (key === reviewFilter) {
-        btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-xs cursor-pointer';
-      } else {
-        btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all cursor-pointer';
-      }
-      btn.onclick = () => {
-        reviewFilter = key;
-        renderReviewView();
+    const weakQs = allQuestions.filter(q => incorrectQids.has(q.id) || everIncorrectQids.has(q.id));
+    if (badge) badge.textContent = `${incorrectQids.size} Active Wrong · ${weakQs.length} Total History`;
+    if (drillBtn) drillBtn.onclick = () => window.openRemediationDrill('all');
+    if (clearBtn) {
+      clearBtn.onclick = () => {
+        if (!weakQs.length) return;
+        if (confirm('Mark all weak-history questions as understood (scheduled for later spaced-repetition retest)?')) {
+          weakQs.forEach(q => window.markQuestionUnderstood(q.id));
+          window.renderCheatsheetWeakAreas();
+        }
       };
-    });
-
-    const listContainer = document.getElementById('review-items-container');
-    if (!listContainer) return;
-
-    // Determine questions to show based on reviewFilter
-    let displayQuestions = [];
-    if (reviewFilter === 'remediated') {
-      displayQuestions = remediatedList;
-    } else if (reviewFilter === 'incorrect') {
-      displayQuestions = incorrectList;
-    } else if (reviewFilter === 'bookmarks') {
-      displayQuestions = bookmarkedList;
-    } else {
-      // 'all': all weak history + bookmarks
-      const combined = new Map();
-      allWeakList.forEach(q => combined.set(q.id, q));
-      bookmarkedList.forEach(q => combined.set(q.id, q));
-      displayQuestions = Array.from(combined.values());
     }
 
-    if (!displayQuestions.length) {
-      let emptyMsg = 'No questions found in this view!';
-      let emptySub = 'As you practice questions or complete mock exams, items will automatically populate this queue.';
-      if (reviewFilter === 'remediated') {
-        emptyMsg = 'No Remediated Questions Yet';
-        emptySub = 'Questions that you answered incorrectly and subsequently changed to the correct answer will automatically appear here so you can verify long-term retention!';
-      } else if (reviewFilter === 'incorrect') {
-        emptyMsg = 'Zero Active Missed Questions';
-        emptySub = 'Great job! You have no currently unresolved missed questions.';
-      } else if (reviewFilter === 'bookmarks') {
-        emptyMsg = 'No Bookmarked Questions';
-        emptySub = 'Star questions during Practice Mode to save them here for rapid review.';
-      }
-
-      listContainer.innerHTML = `
-        <div class="p-8 sm:p-12 text-center bg-white rounded-3xl border border-slate-200 shadow-sm space-y-3">
-          <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center text-3xl font-bold">
-            ✨
-          </div>
-          <p class="text-slate-800 font-extrabold text-base">${emptyMsg}</p>
-          <p class="text-slate-500 text-xs sm:text-sm max-w-md mx-auto leading-relaxed">${emptySub}</p>
-        </div>
-      `;
+    if (!weakQs.length) {
+      container.innerHTML = `<div class="p-6 bg-white rounded-2xl border border-slate-200 text-xs text-slate-600 text-center">No previously wrong questions recorded yet.</div>`;
       return;
     }
 
-    listContainer.innerHTML = displayQuestions.map(q => {
-      const isIncorrect = incorrectQids.has(q.id);
-      const isRemediated = everIncorrectQids.has(q.id) && !isIncorrect;
-      const isBookmarked = bookmarks.has(q.id);
-
-      let tagBadges = [];
-      if (isRemediated) {
-        tagBadges.push(`<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 flex items-center gap-1"><span>🔄</span> <span>Remediated (Originally Missed, Now Correct)</span></span>`);
-      } else if (isIncorrect) {
-        tagBadges.push(`<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-200 flex items-center gap-1"><span>✕</span> <span>Missed in Quiz (Active)</span></span>`);
-      }
-      if (isBookmarked) {
-        tagBadges.push(`<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200 flex items-center gap-1"><span>★</span> <span>Bookmarked</span></span>`);
-      }
-
-      const opts = q.options.map((opt, idx) => {
-        const isC = q.correct.includes(idx);
-        return `
-          <div class="p-3 rounded-xl border text-xs md:text-sm ${isC ? 'border-emerald-300 bg-emerald-50 text-emerald-950 font-medium' : 'border-slate-200 text-slate-600 bg-white'}">
-            <strong>${String.fromCharCode(65 + idx)}.</strong> ${opt} ${isC ? '<span class="text-emerald-700 font-bold ml-1">✓ (Correct Answer)</span>' : ''}
-          </div>
-        `;
-      }).join('');
-
+    container.innerHTML = weakQs.slice(0, 15).map(q => {
+      const letters = ['A', 'B', 'C', 'D'];
+      const corr = q.correct.map(i => `${letters[i]}. ${q.options[i]}`).join(' | ');
       return `
-        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2">
-              ${tagBadges.join('')}
-              <span class="text-xs text-slate-400 font-mono font-bold">#${q.id} · ${q.category}</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="window.drillSingleQuestion(${q.id})" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs">
-                <span>🔁</span> <span>Drill (Sandbox)</span>
-              </button>
-              <button onclick="window.markQuestionMasteredFromCheatsheet(${q.id})" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-50 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300 transition-all cursor-pointer flex items-center gap-1" title="Mark completely mastered and remove from weak list">
-                <span>✓</span> <span>Mark Mastered</span>
-              </button>
-            </div>
+        <div class="p-4 bg-white rounded-2xl border border-slate-200 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-slate-800">#${q.id} · ${getQuestionExamCategory(q)}</span>
+            <button type="button" onclick="window.drillSingleQuestion(${q.id})" class="px-2.5 py-1 rounded-lg font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 cursor-pointer">🔁 Retry</button>
           </div>
-
-          ${isRemediated ? `
-            <div class="p-3 bg-emerald-50/70 border border-emerald-200 rounded-2xl text-xs text-emerald-950 flex items-start gap-2">
-              <span class="text-sm">💡</span>
-              <div class="leading-relaxed">
-                <strong>Remediation History:</strong> You originally answered this incorrectly, and then changed it to correct. Click <strong>"Drill (Sandbox)"</strong> to re-test it with zero impact on your running stats!
-              </div>
-            </div>
-          ` : ''}
-
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${q.question}</h4>
-          <div class="space-y-1.5">${opts}</div>
-          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 text-xs md:text-sm text-slate-700 space-y-1.5">
-            <p class="font-bold text-slate-900 mb-1">Reasoning & Standard Reference (${q.v4_ref || 'PCI DSS v4.0.1'}):</p>
-            <p class="leading-relaxed">${q.explanation}</p>
-            ${q.tip ? `<p class="mt-2 text-indigo-900 font-semibold bg-indigo-50/80 p-2.5 rounded-xl border border-indigo-100 text-xs"><span class="font-bold">🎯 Exam Trap Clue:</span> ${q.tip}</p>` : ''}
-          </div>
+          <p class="font-bold text-slate-900">${q.question}</p>
+          <p class="text-emerald-800 font-semibold"><strong>Correct Answer:</strong> ${corr}</p>
+          <p class="text-slate-700">${q.whyCorrect || q.explanation}</p>
         </div>
       `;
     }).join('');
-  }
-
-  const clearBmBtn = document.getElementById('clear-bookmarks-btn');
-  if (clearBmBtn) {
-    clearBmBtn.addEventListener('click', () => {
-      if (!bookmarks.size) {
-        alert('You have no bookmarks to clear.');
-        return;
-      }
-      if (confirm(`Clear all ${bookmarks.size} bookmarks?`)) {
-        bookmarks.clear();
-        localStorage.removeItem('pcip_bookmarks');
-        renderReviewView();
-      }
-    });
-  }
-
-  const clearIncBtn = document.getElementById('clear-incorrect-btn');
-  if (clearIncBtn) {
-    clearIncBtn.addEventListener('click', () => {
-      if (!incorrectQids.size) {
-        alert('You have no active missed questions to clear.');
-        return;
-      }
-      if (confirm(`Clear all ${incorrectQids.size} currently missed questions?`)) {
-        incorrectQids.clear();
-        localStorage.setItem('pcip_incorrect', JSON.stringify([]));
-        renderReviewView();
-        if (typeof renderCheatsheetWeakAreas === 'function') renderCheatsheetWeakAreas();
-        updatePracticeStats();
-      }
-    });
-  }
-
-  const clearRemBtn = document.getElementById('clear-remediated-btn');
-  if (clearRemBtn) {
-    clearRemBtn.addEventListener('click', () => {
-      const remediatedIds = Array.from(everIncorrectQids).filter(id => !incorrectQids.has(id));
-      if (!remediatedIds.length) {
-        alert('You have no remediated questions to clear.');
-        return;
-      }
-      if (confirm(`Clear all ${remediatedIds.length} remediated questions from your weak areas queue?`)) {
-        remediatedIds.forEach(id => everIncorrectQids.delete(id));
-        localStorage.setItem('pcip_ever_incorrect', JSON.stringify([...everIncorrectQids]));
-        renderReviewView();
-        if (typeof renderCheatsheetWeakAreas === 'function') renderCheatsheetWeakAreas();
-      }
-    });
-  }
-
-  // ---------------------------------------------------------------------
-  // SECTION 8: DYNAMIC WEAK AREAS & PRIORITY REVISION FOR MASTER CHEAT SHEET
-  // ---------------------------------------------------------------------
-  const domainRulesMap = {
-    'req 1': {
-      title: 'Req 1: Network Security Controls (NSCs)',
-      rules: [
-        'Review firewall & router configuration rule sets at least once every six months (semi-annually).',
-        'Inbound and outbound traffic must be restricted strictly to traffic necessary for the CDE; all other traffic explicitly denied.',
-        'Anti-spoofing controls must be implemented at network perimeter boundaries to detect and block forged internal source IP addresses.'
-      ]
-    },
-    'req 2': {
-      title: 'Req 2: Secure Configurations & Default Passwords',
-      rules: [
-        'Change all vendor default passwords and remove unnecessary default accounts before deploying any system component to production.',
-        'One primary function per system: Configure only one primary function per system component (or isolate using virtualization/containers).',
-        'Disable all unnecessary services, protocols, daemons, and insecure functions; document business justification for all enabled services.'
-      ]
-    },
-    'req 3': {
-      title: 'Req 3: Protect Stored Account Data & SAD',
-      rules: [
-        'SAD Storage Prohibition: Sensitive Authentication Data (full track, CVV2/CVC2/CID, PIN block) must NEVER be retained post-authorization, even if encrypted!',
-        'Render PAN unreadable anywhere stored: Strong cryptography (AES-256), keyed one-way hash, index tokens, or truncation. Masking alone does NOT satisfy storage!',
-        'Masking on Display: Maximum first 6 and last 4 digits (or BIN + last 4) may be displayed without documented business need (Req 3.3.1).',
-        'Live PAN Forbidden: Live production PANs are strictly forbidden in development, test, and staging environments (Req 6.5.3).'
-      ]
-    },
-    'req 4': {
-      title: 'Req 4: Protect Cardholder Data in Transit',
-      rules: [
-        'Strong cryptography (TLS 1.2 or TLS 1.3 with secure ciphers) is mandatory whenever cardholder data traverses open, public networks.',
-        'End-user messaging prohibition: PANs must never be sent unprotected via email, instant messaging, SMS, or chat applications.'
-      ]
-    },
-    'req 5': {
-      title: 'Req 5: Malware & Phishing Defense',
-      rules: [
-        'Req 5.4.1 Phishing: Mandates AUTOMATED TECHNICAL mechanisms (anti-spoofing SPF, DKIM, DMARC, and email filtering) to detect & defend personnel against phishing.',
-        'Administrative Training is Req 12.6.3 — do NOT confuse employee awareness training with automated 5.4.1 technical email defenses!',
-        'Anti-malware must be actively deployed on all systems commonly affected by malware; systems deemed not affected require a formal annual Targeted Risk Analysis (TRA).'
-      ]
-    },
-    'req 6': {
-      title: 'Req 6: Secure Systems & Software Development',
-      rules: [
-        'Critical Security Patches: Must be installed within 30 calendar days of vendor release (Req 6.3.3). Non-critical patches installed per TRA.',
-        'Payment Page Scripts (Req 6.4.3 & 11.6.1): Inventory, written justification, and integrity monitoring for ALL scripts executing in browser on payment pages; weekly tamper detection.',
-        'Public-Facing Web Applications: Automated technical solution (such as a WAF) required to continuously detect and prevent web-based attacks.'
-      ]
-    },
-    'req 7': {
-      title: 'Req 7: Restrict Access to Need-to-Know',
-      rules: [
-        'Principle of Least Privilege: Access must be strictly restricted to the minimum required for an individual\'s job function (Role-Based Access Control).',
-        'Default deny-all access privilege model required across all systems and user groups.'
-      ]
-    },
-    'req 8': {
-      title: 'Req 8: Identification & Authentication (MFA & Passwords)',
-      rules: [
-        'MFA Scope: MFA is mandatory for ALL individuals with non-console administrative access into CDE, AND for ALL access into the CDE (Req 8.4.2).',
-        'Password Length: Minimum 12 characters (or at least 8 if system cannot support 12 and documented via TRA), containing alphabetic and numeric characters (Req 8.3.6).',
-        'Unique IDs: Shared, generic, or group user accounts are strictly forbidden for individual accountability.'
-      ]
-    },
-    'req 9': {
-      title: 'Req 9: Physical Security of Systems & Devices',
-      rules: [
-        'Visitor logs and video surveillance camera footage must be retained for at least 90 calendar days.',
-        'POI Device Tamper Inspection: Periodically inspect Point of Interaction (POI) card-reading devices for physical tampering or unauthorized substitution.'
-      ]
-    },
-    'req 10': {
-      title: 'Req 10: Log Monitoring & NTP Time Sync',
-      rules: [
-        'Daily Log Review: Mandatory once daily for all CDE system components, servers performing security functions (firewalls, IDS/IPS, authentication/RADIUS), and critical servers.',
-        'Log Retention: Retain audit logs for at least 1 year total, with the most recent 3 months immediately accessible online.',
-        'Network Time Protocol (NTP): All system clocks must synchronize with central designated time sources to ensure chronological accuracy for forensics.'
-      ]
-    },
-    'req 11': {
-      title: 'Req 11: Security Testing & Penetration Testing',
-      rules: [
-        'External ASV Scans: Quarterly by a PCI SSC Approved Scanning Vendor; passing scan requires ZERO vulnerabilities scored CVSS 4.0 or higher.',
-        'Penetration Testing: Conducted at least annually (every 12 months) and after any significant infrastructure change; must include active exploitation.',
-        'Segmentation Testing: Merchants test annually (12 months); Service Providers must test semi-annually (every 6 months) and after changes to segmentation controls.',
-        'File Integrity Monitoring (FIM): Change-detection mechanism deployed to alert personnel to unauthorized modifications of critical system/binary files at least weekly.'
-      ]
-    },
-    'req 12': {
-      title: 'Req 12: Information Security Governance & Scoping',
-      rules: [
-        'Scope Confirmation: Merchants confirm annually (Req 12.5.2); Service Providers must confirm at least once every 6 months (semi-annually) under Req 12.5.2.1.',
-        'Incident Response Plan: Tested at least once every 12 months (annually), including simulated breach scenarios and lessons learned.',
-        'Third-Party Service Providers (TPSPs): Entity must maintain TPSP inventory, monitor PCI DSS compliance status at least annually, and execute written agreements.',
-        'Targeted Risk Analysis (TRA): Any entity-defined control frequency must be documented in a TRA reviewed at least once every 12 months.'
-      ]
-    },
-    'saq': {
-      title: 'SAQ Eligibility & Scoping Architecture',
-      rules: [
-        'SAQ A: 100% of cardholder data functions outsourced to validated third party (URL redirect or iframe). No card data touches merchant server.',
-        'SAQ A-EP: Merchant website delivers payment page, JavaScript, or uses Direct Post / APIs (merchant server impacts payment security).',
-        'SAQ C-VT: Manual keyboard entry of single card transactions into web-based virtual terminal hosted by processor, on isolated PC with no card reader.',
-        'SAQ D for Service Providers: Service providers can NEVER use SAQ A, B, or C. They must ALWAYS use SAQ D for Service Providers.',
-        'Electronic Storage Disqualification: Storing cardholder data electronically anywhere immediately disqualifies from SAQs A, B, B-IP, C-VT, C, P2PE and mandates SAQ D.'
-      ]
-    },
-    'scoping': {
-      title: 'PCI DSS Scoping & Payment Flow',
-      rules: [
-        'Authorization Decision: ONLY the Card Issuer (the consumer\'s issuing bank) has the authority to approve or decline a transaction in real-time.',
-        'Compensating Controls: Permitted ONLY for legitimate technical constraints or legal/regulatory limitations. Financial cost is NEVER an acceptable justification!',
-        'Customized Approach: Entity meets the Stated Customized Objective and documents a Targeted Risk Analysis (TRA) in Appendix D (no CCW needed).'
-      ]
-    }
   };
 
-  window.renderCheatsheetWeakAreas = function() {
-    const cheatsheetWeakContainer = document.getElementById('cheatsheet-weak-areas-container');
-    const cheatsheetWeakCountBadge = document.getElementById('cheatsheet-weak-count-badge');
-    const cheatsheetJumpPracticeBtn = document.getElementById('cheatsheet-jump-practice-btn');
-    const cheatsheetClearWeakBtn = document.getElementById('cheatsheet-clear-weak-btn');
-
-    if (!cheatsheetWeakContainer) return;
-
-    const incorrectList = allQuestions.filter(q => incorrectQids.has(q.id));
-    const remediatedList = allQuestions.filter(q => everIncorrectQids.has(q.id) && !incorrectQids.has(q.id));
-    const allWeakList = allQuestions.filter(q => everIncorrectQids.has(q.id));
-
-    // Connect top header buttons
-    if (cheatsheetJumpPracticeBtn) {
-      cheatsheetJumpPracticeBtn.onclick = () => window.openRemediationDrill('all');
-      cheatsheetJumpPracticeBtn.innerHTML = '<span>🔁</span> <span>Launch Isolated Drill</span>';
-    }
-    if (cheatsheetClearWeakBtn) {
-      cheatsheetClearWeakBtn.onclick = () => window.clearAllMissedFromCheatsheet();
-    }
-
-    // Zero Weak Areas State
-    if (!allWeakList.length) {
-      if (cheatsheetWeakCountBadge) {
-        cheatsheetWeakCountBadge.textContent = '0 Weak Areas (100% Mastery)';
-        cheatsheetWeakCountBadge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold';
-      }
-
-      cheatsheetWeakContainer.innerHTML = `
-        <div class="bg-white rounded-3xl p-8 sm:p-10 text-center border border-slate-200 shadow-sm space-y-4">
-          <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center text-3xl font-bold">
-            🏆
-          </div>
-          <div class="space-y-1">
-            <h4 class="text-lg font-black text-slate-900">Zero Weak Areas Active — 100% Mastery!</h4>
-            <p class="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto leading-relaxed">
-              You currently have 0 missed or remediated questions in your queue. As you complete questions in <strong>Practice Mode</strong> or take the <strong>75-Question Exam Simulator</strong>, any missed concepts will automatically generate customized cheat sheet revision notes right here!
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button onclick="switchTab('practice')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition-all shadow-sm cursor-pointer">
-              💡 Open Practice Mode
-            </button>
-            <button onclick="switchTab('exam')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white transition-all shadow-sm cursor-pointer">
-              ⏱️ Launch 75Q Exam Simulator
-            </button>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
-    // Active Weak Areas State
-    if (cheatsheetWeakCountBadge) {
-      cheatsheetWeakCountBadge.textContent = `${incorrectList.length} Missed · ${remediatedList.length} Remediated`;
-      cheatsheetWeakCountBadge.className = 'px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[11px] font-bold';
-    }
-
-    // Group by category to find weak domains across all weak questions
-    const domainCounts = {};
-    allWeakList.forEach(q => {
-      const cat = q.category || 'General';
-      domainCounts[cat] = (domainCounts[cat] || 0) + 1;
-    });
-
-    const sortedDomains = Object.entries(domainCounts).sort((a, b) => b[1] - a[1]);
-
-    // Find relevant domain rules
-    const matchedRulesSections = [];
-    const matchedKeys = new Set();
-
-    sortedDomains.forEach(([cat]) => {
-      const lower = cat.toLowerCase();
-      Object.keys(domainRulesMap).forEach(key => {
-        if (!matchedKeys.has(key) && lower.includes(key)) {
-          matchedKeys.add(key);
-          matchedRulesSections.push(domainRulesMap[key]);
-        }
-      });
-    });
-
-    if (!matchedRulesSections.length) {
-      matchedRulesSections.push(domainRulesMap['req 3'], domainRulesMap['req 5']);
-    }
-
-    cheatsheetWeakContainer.innerHTML = `
-      <!-- Domain Diagnostic Pill Bar -->
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
-        <div class="flex items-center justify-between flex-wrap gap-2 text-xs">
-          <span class="font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-            <span>🎯</span> <span>Weak Domain Diagnostics:</span>
-          </span>
-          <span class="text-slate-400 font-medium">Click any domain to launch an isolated sandbox drill</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          ${sortedDomains.map(([cat, count]) => `
-            <button onclick="window.openRemediationDrill('all')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
-              <span>${cat}</span>
-              <span class="px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px]">${count} in weak queue</span>
-            </button>
-          `).join('')}
-        </div>
-      </div>
-
-      <!-- Priority Cram Rules Tailored to Weak Areas -->
-      <div class="bg-amber-50/70 rounded-2xl p-6 border border-amber-200/80 shadow-xs space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="text-amber-800 font-black text-sm uppercase tracking-wide">
-              ⚡ Targeted Priority Rules For Your Missed & Remediated Questions:
-            </span>
-          </div>
-          <span class="text-xs font-bold text-amber-700 bg-amber-100/80 px-2.5 py-0.5 rounded-full border border-amber-300">
-            High-Yield Focus
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          ${matchedRulesSections.map(sec => `
-            <div class="bg-white rounded-xl p-4 border border-amber-200/60 shadow-2xs space-y-2">
-              <h5 class="text-xs font-extrabold text-amber-950 uppercase tracking-wider flex items-center gap-1.5">
-                <span>📌</span> <span>${sec.title}</span>
-              </h5>
-              <ul class="text-xs text-slate-700 space-y-1.5 pl-1 leading-relaxed">
-                ${sec.rules.map(r => `
-                  <li class="flex items-start gap-1.5">
-                    <span class="text-amber-600 font-bold shrink-0">•</span>
-                    <span>${r}</span>
-                  </li>
-                `).join('')}
-              </ul>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-
-      <!-- Weak Questions Instant Review List -->
-      <div class="space-y-3">
-        <div class="flex items-center justify-between px-1 text-xs">
-          <span class="font-extrabold text-slate-700 uppercase tracking-wider">
-            Weak & Remediated Queue (${allWeakList.length} total · ${remediatedList.length} corrected)
-          </span>
-          <button onclick="window.openRemediationDrill('all')" class="text-indigo-600 hover:text-indigo-800 font-bold underline cursor-pointer">
-            🔁 Launch Sandbox Re-Test Drill
-          </button>
-        </div>
-
-        ${allWeakList.map(q => {
-          const isRemediated = !incorrectQids.has(q.id);
-          const correctLetters = q.correct.map(idx => String.fromCharCode(65 + idx)).join(', ');
-          const correctText = q.correct.map(idx => q.options[idx]).join(' / ');
-
-          return `
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full ${isRemediated ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} text-[11px] font-bold">
-                    ${isRemediated ? '🔄 Remediated (Fixed)' : '✕ Missed in Quiz'}
-                  </span>
-                  <span class="text-xs font-medium text-slate-400 font-mono">
-                    #${q.id} · ${q.category}
-                  </span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button onclick="window.drillSingleQuestion(${q.id})" class="px-3 py-1 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition-all cursor-pointer flex items-center gap-1">
-                    <span>🔁</span> <span>Drill (Sandbox)</span>
-                  </button>
-                  <button onclick="window.markQuestionMasteredFromCheatsheet(${q.id})" class="px-3 py-1 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 transition-all cursor-pointer flex items-center gap-1">
-                    <span>✓</span> <span>Mark Mastered</span>
-                  </button>
-                </div>
-              </div>
-
-              <h4 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
-                ${q.question}
-              </h4>
-
-              <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-xs sm:text-sm text-emerald-950 font-medium space-y-1">
-                <span class="font-bold text-emerald-800 block text-[11px] uppercase tracking-wide">
-                  ✅ Correct Answer: Option ${correctLetters}
-                </span>
-                <p class="leading-relaxed">${correctText}</p>
-              </div>
-
-              <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed">
-                <strong class="text-slate-900 font-bold block mb-1">Official Reasoning & Standard Reference:</strong>
-                ${q.explanation}
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    `;
-  };
-
-  window.jumpToPracticeMissed = function() {
-    weightedDrillSession = null;
-    switchTab('practice');
-    const statusSelect = document.getElementById('practice-status-filter');
-    if (statusSelect) {
-      statusSelect.value = 'incorrect';
-      practiceStatusFilter = 'incorrect';
-      localStorage.setItem('pcip_practice_status_filter', 'incorrect');
-    }
-    const searchInput = document.getElementById('search-questions');
-    if (searchInput) {
-      searchInput.value = '';
-      practiceSearch = '';
-    }
-    const catSelect = document.getElementById('category-filter');
-    if (catSelect) {
-      catSelect.value = 'all';
-      practiceFilter = 'all';
-    }
-    updatePracticeList();
-    practiceIndex = 0;
-    renderPracticeQuestion();
-  };
-
-  window.activateEqualizerMode = function() {
-    weightedDrillSession = null;
-    switchTab('practice');
-    const catSelect = document.getElementById('category-filter');
-    if (catSelect) {
-      catSelect.value = 'all';
-      practiceFilter = 'all';
-    }
-    const statusSelect = document.getElementById('practice-status-filter');
-    if (statusSelect) {
-      statusSelect.value = 'equalize';
-      practiceStatusFilter = 'equalize';
-      localStorage.setItem('pcip_practice_status_filter', 'equalize');
-    }
-    updatePracticeList();
-    practiceIndex = 0;
-    renderPracticeQuestion();
-  };
-
-  window.activateRetakeMode = function() {
-    weightedDrillSession = null;
-    switchTab('practice');
-    const catSelect = document.getElementById('category-filter');
-    if (catSelect) {
-      catSelect.value = 'all';
-      practiceFilter = 'all';
-    }
-    const statusSelect = document.getElementById('practice-status-filter');
-    if (statusSelect) {
-      statusSelect.value = 'retake';
-      practiceStatusFilter = 'retake';
-      localStorage.setItem('pcip_practice_status_filter', 'retake');
-    }
-    const searchInput = document.getElementById('search-questions');
-    if (searchInput) {
-      searchInput.value = '';
-      practiceSearch = '';
-    }
-    updatePracticeList();
-    practiceIndex = 0;
-    renderPracticeQuestion();
-  };
-
-  window.activateRetakeNewMode = function() {
-    weightedDrillSession = null;
-    switchTab('practice');
-    const catSelect = document.getElementById('category-filter');
-    if (catSelect) {
-      catSelect.value = 'all';
-      practiceFilter = 'all';
-    }
-    const statusSelect = document.getElementById('practice-status-filter');
-    if (statusSelect) {
-      statusSelect.value = 'retake_new';
-      practiceStatusFilter = 'retake_new';
-      localStorage.setItem('pcip_practice_status_filter', 'retake_new');
-    }
-    const searchInput = document.getElementById('search-questions');
-    if (searchInput) {
-      searchInput.value = '';
-      practiceSearch = '';
-    }
-    updatePracticeList();
-    practiceIndex = 0;
-    renderPracticeQuestion();
-  };
-
-  window.jumpToPracticeDomain = function(domainName, filterStatus = 'unanswered') {
-    weightedDrillSession = null;
-    switchTab('practice');
-    const catSelect = document.getElementById('category-filter');
-    if (catSelect) {
-      let found = false;
-      for (let i = 0; i < catSelect.options.length; i++) {
-        const optVal = catSelect.options[i].value;
-        if (optVal.startsWith('preset:') && !domainName.startsWith('preset:')) continue;
-        if (optVal === domainName || getCanonicalDomain(optVal) === domainName) {
-          catSelect.selectedIndex = i;
-          practiceFilter = optVal;
-          found = true;
-          break;
-        }
-      }
-      if (!found) {
-        practiceFilter = domainName;
-      }
-    }
-    const statusSelect = document.getElementById('practice-status-filter');
-    if (statusSelect) {
-      statusSelect.value = filterStatus;
-      practiceStatusFilter = filterStatus;
-      localStorage.setItem('pcip_practice_status_filter', filterStatus);
-    }
-    updatePracticeList();
-    practiceIndex = 0;
-    renderPracticeQuestion();
-  };
-
-  window.markQuestionMasteredFromCheatsheet = function(qid) {
-    qid = Number(qid);
-    incorrectQids.delete(qid);
-    everIncorrectQids.delete(qid);
-    localStorage.setItem('pcip_incorrect', JSON.stringify([...incorrectQids]));
-    localStorage.setItem('pcip_ever_incorrect', JSON.stringify([...everIncorrectQids]));
-    renderCheatsheetWeakAreas();
-    if (currentTab === 'review') renderReviewView();
-    updatePracticeStats();
-  };
-
-  window.clearAllMissedFromCheatsheet = function() {
-    const totalWeak = everIncorrectQids.size;
-    if (!totalWeak) {
-      alert('You have no weak area or missed questions to clear!');
-      return;
-    }
-    if (confirm(`Mark all ${totalWeak} weak/remediated questions as mastered and clear your weak areas queue?`)) {
-      incorrectQids.clear();
-      everIncorrectQids.clear();
-      localStorage.setItem('pcip_incorrect', JSON.stringify([]));
-      localStorage.setItem('pcip_ever_incorrect', JSON.stringify([]));
-      renderCheatsheetWeakAreas();
-      if (currentTab === 'review') renderReviewView();
-      updatePracticeStats();
-    }
-  };
-
-
-  // ---------------------------------------------------------------------
-  // TEXT-TO-SPEECH (READ ALOUD) ENGINE FOR MASTER CHEAT SHEET
-  // ---------------------------------------------------------------------
   let ttsSentences = [];
   let ttsSentenceIndex = 0;
   let ttsIsSpeaking = false;
   let ttsIsPaused = false;
-  let ttsCurrentSectionEl = null;
 
+  const ttsSectionSelect = document.getElementById('tts-section-select');
+  const ttsSpeedSelect = document.getElementById('tts-speed-select');
   const ttsPlayBtn = document.getElementById('tts-play-btn');
   const ttsPauseBtn = document.getElementById('tts-pause-btn');
   const ttsStopBtn = document.getElementById('tts-stop-btn');
-  const ttsSectionSelect = document.getElementById('tts-section-select');
-  const ttsSpeedSelect = document.getElementById('tts-speed-select');
   const ttsStatusText = document.getElementById('tts-status-text');
-  const ttsProgressBar = document.getElementById('tts-progress-bar');
   const ttsProgressContainer = document.getElementById('tts-progress-container');
-
-  function cleanTextForSpeech(text) {
-    if (!text) return '';
-    return text
-      .replace(/[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '')
-      .replace(/\bv4\.0\.1\b/gi, 'version 4 point 0 point 1')
-      .replace(/\bv4\.0\b/gi, 'version 4 point 0')
-      .replace(/\bv3\.2\.1\b/gi, 'version 3 point 2 point 1')
-      .replace(/\bReq\s*(\d+(\.\d+)*)/gi, 'Requirement $1')
-      .replace(/\bSAD\b/g, 'Sensitive Authentication Data')
-      .replace(/\bCHD\b/g, 'Cardholder Data')
-      .replace(/\bCDE\b/g, 'Cardholder Data Environment')
-      .replace(/\bPAN\b/g, 'Primary Account Number')
-      .replace(/\bMFA\b/g, 'Multi-Factor Authentication')
-      .replace(/\bPCI\s*SSC\b/gi, 'P C I Security Standards Council')
-      .replace(/\bPCI\s*DSS\b/gi, 'P C I D S S')
-      .replace(/\bQSA\b/g, 'Qualified Security Assessor')
-      .replace(/\bISA\b/g, 'Internal Security Assessor')
-      .replace(/\bASV\b/g, 'Approved Scanning Vendor')
-      .replace(/\bPCIP\b/g, 'P C I P')
-      .replace(/\bFIM\b/g, 'File Integrity Monitoring')
-      .replace(/\bWAF\b/g, 'Web Application Firewall')
-      .replace(/\bIDS\/IPS\b/gi, 'Intrusion Detection and Prevention Systems')
-      .replace(/\bTPSP\b/g, 'Third Party Service Provider')
-      .replace(/\bDESV\b/g, 'Designated Entities Supplemental Validation')
-      .replace(/\bTRA\b/g, 'Targeted Risk Analysis')
-      .replace(/\bP2PE\b/g, 'Point to Point Encryption')
-      .replace(/\bPOI\b/g, 'Point of Interaction')
-      .replace(/\bPTS\b/g, 'PIN Transaction Security')
-      .replace(/\bSSF\b/g, 'Software Security Framework')
-      .replace(/\b3DS\b/g, '3 D Secure')
-      .replace(/\bMPoC\b/g, 'Mobile Payments on Commercial Off the Shelf')
-      .replace(/\bNTP\b/g, 'Network Time Protocol')
-      .replace(/\bCVV2\/CVC2\b/gi, 'card verification code')
-      .replace(/\bCVV\b/gi, 'card verification code')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
-  function getSectionSpeechItems(targetId) {
-    let sections = [];
-    if (targetId === 'all') {
-      sections = Array.from(document.querySelectorAll('.cheat-section'));
-    } else {
-      const el = document.getElementById(targetId);
-      if (el) sections = [el];
-    }
-
-    const items = [];
-    sections.forEach(sec => {
-      const clone = sec.cloneNode(true);
-      clone.querySelectorAll('.section-audio-btn').forEach(b => b.remove());
-
-      const blocks = clone.querySelectorAll('h3, h4, p, li, tr');
-      blocks.forEach(block => {
-        const raw = block.innerText || block.textContent || '';
-        const cleaned = cleanTextForSpeech(raw);
-        if (cleaned.length > 5) {
-          const sentences = cleaned.match(/[^.!?]+[.!?]+|\S[^.!?]*$/g) || [cleaned];
-          sentences.forEach(s => {
-            const sTrim = s.trim();
-            if (sTrim.length > 3) {
-              items.push({
-                text: sTrim,
-                sectionEl: sec
-              });
-            }
-          });
-        }
-      });
-    });
-    return items;
-  }
+  const ttsProgressBar = document.getElementById('tts-progress-bar');
 
   function stopAudioNarration() {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     ttsIsSpeaking = false;
     ttsIsPaused = false;
-    ttsSentences = [];
-    ttsSentenceIndex = 0;
-
-    if (ttsCurrentSectionEl) {
-      ttsCurrentSectionEl.classList.remove('ring-4', 'ring-indigo-400', 'bg-indigo-50/40');
-      ttsCurrentSectionEl = null;
-    }
-
     if (ttsPlayBtn) ttsPlayBtn.classList.remove('hidden');
     if (ttsPauseBtn) ttsPauseBtn.classList.add('hidden');
-    if (ttsStatusText) ttsStatusText.textContent = 'Audio stopped · Ready to read aloud';
     if (ttsProgressContainer) ttsProgressContainer.classList.add('hidden');
-    if (ttsProgressBar) ttsProgressBar.style.width = '0%';
-  }
-
-  function pauseAudioNarration() {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window && ttsIsSpeaking) {
-      window.speechSynthesis.pause();
-      ttsIsPaused = true;
-      if (ttsPlayBtn) ttsPlayBtn.classList.remove('hidden');
-      if (ttsPauseBtn) ttsPauseBtn.classList.add('hidden');
-      if (ttsStatusText) ttsStatusText.textContent = '⏸ Paused · Click Play to resume';
-    }
+    if (ttsStatusText) ttsStatusText.textContent = 'Ready to read aloud';
   }
 
   function playNextSentence() {
-    if (!ttsIsSpeaking || ttsSentenceIndex >= ttsSentences.length) {
+    if (!ttsIsSpeaking || ttsIsPaused) return;
+    if (ttsSentenceIndex >= ttsSentences.length) {
       stopAudioNarration();
-      if (ttsStatusText) ttsStatusText.textContent = '✓ Finished reading cheat sheet!';
       return;
     }
-
-    const currentItem = ttsSentences[ttsSentenceIndex];
-
-    if (ttsCurrentSectionEl !== currentItem.sectionEl) {
-      if (ttsCurrentSectionEl) {
-        ttsCurrentSectionEl.classList.remove('ring-4', 'ring-indigo-400', 'bg-indigo-50/40');
-      }
-      ttsCurrentSectionEl = currentItem.sectionEl;
-      if (ttsCurrentSectionEl) {
-        ttsCurrentSectionEl.classList.add('ring-4', 'ring-indigo-400', 'bg-indigo-50/40', 'transition-all');
-        ttsCurrentSectionEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+    const u = new SpeechSynthesisUtterance(ttsSentences[ttsSentenceIndex]);
+    u.lang = 'en-GB';
+    u.rate = parseFloat((ttsSpeedSelect && ttsSpeedSelect.value) || '1.0');
+    if (ttsProgressBar) {
+      ttsProgressBar.style.width = `${Math.round(((ttsSentenceIndex + 1) / ttsSentences.length) * 100)}%`;
     }
-
-    const pct = Math.round(((ttsSentenceIndex + 1) / ttsSentences.length) * 100);
-    if (ttsProgressBar) ttsProgressBar.style.width = `${pct}%`;
-    if (ttsStatusText) {
-      const h3 = ttsCurrentSectionEl ? ttsCurrentSectionEl.querySelector('h3') : null;
-      const title = h3 ? h3.innerText.replace(/[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '').trim() : 'Cheat Sheet';
-      ttsStatusText.textContent = `🔊 Reading: ${title} (${pct}%)`;
-    }
-
-    const rate = parseFloat(ttsSpeedSelect ? ttsSpeedSelect.value : '1.0') || 1.0;
-    const utterance = new SpeechSynthesisUtterance(currentItem.text);
-    utterance.rate = rate;
-    utterance.lang = 'en-US';
-
-    const voices = window.speechSynthesis.getVoices();
-    const preferredVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Samantha') || v.name.includes('Daniel') || v.name.includes('Natural') || v.name.includes('Google') || v.name.includes('Alex')));
-    if (preferredVoice) utterance.voice = preferredVoice;
-
-    utterance.onend = () => {
-      if (ttsIsSpeaking && !ttsIsPaused) {
-        ttsSentenceIndex++;
-        playNextSentence();
-      }
+    u.onend = () => {
+      ttsSentenceIndex++;
+      playNextSentence();
     };
-
-    utterance.onerror = () => {
-      if (ttsIsSpeaking && !ttsIsPaused) {
-        ttsSentenceIndex++;
-        playNextSentence();
-      }
-    };
-
-    window.speechSynthesis.speak(utterance);
+    u.onerror = () => stopAudioNarration();
+    window.speechSynthesis.speak(u);
   }
 
-  function startAudioNarration(sectionId) {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      alert('Your browser does not support Web Speech synthesis. Please use Chrome, Safari, or Edge.');
+  function startAudioNarration(sectionOverride) {
+    if (!('speechSynthesis' in window)) {
+      alert('Speech synthesis is not supported in this browser.');
       return;
     }
-
     if (ttsIsPaused) {
       window.speechSynthesis.resume();
       ttsIsPaused = false;
-      ttsIsSpeaking = true;
       if (ttsPlayBtn) ttsPlayBtn.classList.add('hidden');
       if (ttsPauseBtn) ttsPauseBtn.classList.remove('hidden');
-      if (ttsStatusText) ttsStatusText.textContent = '🔊 Resuming audio playback...';
       return;
     }
-
     stopAudioNarration();
-
-    const targetSection = sectionId || (ttsSectionSelect ? ttsSectionSelect.value : 'all');
-    ttsSentences = getSectionSpeechItems(targetSection);
-
-    if (!ttsSentences.length) {
-      alert('Could not find text for this section.');
-      return;
-    }
-
+    const target = sectionOverride || (ttsSectionSelect && ttsSectionSelect.value) || 'all';
+    const rootEl = target === 'all' ? document.getElementById('view-cheatsheet') : document.getElementById(target);
+    if (!rootEl) return;
+    const rawText = rootEl.innerText || '';
+    ttsSentences = rawText.split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(s => s.length > 3);
+    if (!ttsSentences.length) return;
     ttsSentenceIndex = 0;
     ttsIsSpeaking = true;
-    ttsIsPaused = false;
-
     if (ttsPlayBtn) ttsPlayBtn.classList.add('hidden');
     if (ttsPauseBtn) ttsPauseBtn.classList.remove('hidden');
     if (ttsProgressContainer) ttsProgressContainer.classList.remove('hidden');
-
+    if (ttsStatusText) ttsStatusText.textContent = 'Reading aloud in British English...';
     playNextSentence();
   }
 
-  // Hook up TTS buttons
-  if (ttsPlayBtn) {
-    ttsPlayBtn.addEventListener('click', () => {
-      startAudioNarration();
-    });
-  }
-
+  if (ttsPlayBtn) ttsPlayBtn.addEventListener('click', () => startAudioNarration());
   if (ttsPauseBtn) {
     ttsPauseBtn.addEventListener('click', () => {
-      pauseAudioNarration();
+      if ('speechSynthesis' in window && ttsIsSpeaking) {
+        window.speechSynthesis.pause();
+        ttsIsPaused = true;
+        ttsPauseBtn.classList.add('hidden');
+        if (ttsPlayBtn) ttsPlayBtn.classList.remove('hidden');
+      }
     });
   }
-
-  if (ttsStopBtn) {
-    ttsStopBtn.addEventListener('click', () => {
-      stopAudioNarration();
-    });
-  }
-
-  // Section quick audio buttons
+  if (ttsStopBtn) ttsStopBtn.addEventListener('click', stopAudioNarration);
   document.querySelectorAll('.section-audio-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
+    btn.addEventListener('click', e => {
       e.preventDefault();
-      const targetId = btn.getAttribute('data-target');
-      if (ttsSectionSelect) ttsSectionSelect.value = targetId;
-      startAudioNarration(targetId);
+      const tid = btn.getAttribute('data-target');
+      if (ttsSectionSelect) ttsSectionSelect.value = tid;
+      startAudioNarration(tid);
     });
   });
 
   // ---------------------------------------------------------------------
-  // BACKUP / SYNC & TRANSFER PROGRESS (LOCAL <-> GITHUB PAGES)
+  // 12. ISOLATED SANDBOX REMEDIATION DRILL & BACKUP/SYNC (PRESERVED)
   // ---------------------------------------------------------------------
-  const syncModal = document.getElementById('sync-modal');
-  const backupSyncBtn = document.getElementById('backup-sync-btn');
-  const closeSyncModalBtn = document.getElementById('close-sync-modal-btn');
-  const exportBackupBtn = document.getElementById('export-backup-btn');
-  const copyBackupBtn = document.getElementById('copy-backup-btn');
-  const importFileInput = document.getElementById('import-file-input');
-  const importPasteBtn = document.getElementById('import-paste-btn');
-  const syncStatPill = document.getElementById('sync-stat-pill');
-
-  function updateSyncPill() {
-    if (syncStatPill) {
-      syncStatPill.textContent = `${completedQids.size} answered (${bookmarks.size} bookmarked)`;
-    }
-  }
-
-  function openSyncModal() {
-    updateSyncPill();
-    if (syncModal) syncModal.classList.remove('hidden');
-  }
-
-  function closeSyncModal() {
-    if (syncModal) syncModal.classList.add('hidden');
-  }
-
-  if (backupSyncBtn) backupSyncBtn.addEventListener('click', openSyncModal);
-  if (closeSyncModalBtn) closeSyncModalBtn.addEventListener('click', closeSyncModal);
-  if (syncModal) {
-    syncModal.addEventListener('click', (e) => {
-      if (e.target === syncModal) closeSyncModal();
-    });
-  }
-
-  // ---------------------------------------------------------------------
-  // PERFORMANCE ANALYTICS & EXAM PASS PROBABILITY (PSYCHOMETRIC ENGINE)
-  // ---------------------------------------------------------------------
-  const scoreAnalyticsModal = document.getElementById('score-analytics-modal');
-  const closeAnalyticsModalBtn = document.getElementById('close-analytics-modal-btn');
-  const analyticsPracticeMissedBtn = document.getElementById('analytics-practice-missed-btn');
-  const analyticsOpenTelltalesBtn = document.getElementById('analytics-open-telltales-btn');
-  const practiceAccuracyBadge = document.getElementById('practice-accuracy-badge');
-
-  function openScoreAnalyticsModal() {
-    try {
-      renderScoreAnalytics();
-    } catch (err) {
-      console.error('Error rendering score analytics:', err);
-    }
-    const modal = document.getElementById('score-analytics-modal') || scoreAnalyticsModal;
-    if (modal) {
-      modal.classList.remove('hidden');
-      modal.style.display = 'flex';
-    }
-  }
-
-  function closeScoreAnalyticsModal() {
-    const modal = document.getElementById('score-analytics-modal') || scoreAnalyticsModal;
-    if (modal) {
-      modal.classList.add('hidden');
-      modal.style.display = 'none';
-    }
-  }
-  window.closeScoreAnalyticsModal = closeScoreAnalyticsModal;
-  window.openScoreAnalyticsModal = openScoreAnalyticsModal;
-  window.renderScoreAnalytics = renderScoreAnalytics;
-  window.buildStratifiedExamPool = buildStratifiedExamPool;
-  window.startExam = startExam;
-
-  // Global click delegation for maximum reliability
-  document.addEventListener('click', (e) => {
-    if (e.target && e.target.closest('#practice-accuracy-badge, #nav-analytics-btn, .open-analytics-trigger')) {
-      e.preventDefault();
-      openScoreAnalyticsModal();
-    }
-  });
-
-  if (practiceAccuracyBadge) {
-    practiceAccuracyBadge.addEventListener('click', (e) => {
-      e.preventDefault();
-      openScoreAnalyticsModal();
-    });
-  }
-  if (closeAnalyticsModalBtn) {
-    closeAnalyticsModalBtn.addEventListener('click', closeScoreAnalyticsModal);
-  }
-  if (scoreAnalyticsModal) {
-    scoreAnalyticsModal.addEventListener('click', (e) => {
-      if (e.target === scoreAnalyticsModal) closeScoreAnalyticsModal();
-    });
-  }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeScoreAnalyticsModal();
-      if (syncModal && !syncModal.classList.contains('hidden')) {
-        closeSyncModal();
-      }
-    }
-  });
-
-  if (analyticsPracticeMissedBtn) {
-    analyticsPracticeMissedBtn.addEventListener('click', () => {
-      closeScoreAnalyticsModal();
-      window.jumpToPracticeMissed();
-    });
-  }
-
-  if (analyticsOpenTelltalesBtn) {
-    analyticsOpenTelltalesBtn.addEventListener('click', () => {
-      closeScoreAnalyticsModal();
-      switchTab('telltales');
-    });
-  }
-
-  function logGamma(z) {
-    const g = 7;
-    const C = [
-      0.99999999999980993, 676.5203681218851, -1259.1392167224028,
-      771.32342877765313, -176.61502916214059, 12.507343278686905,
-      -0.138571095857209, 9.9843695780195716e-6, 1.5056327351493116e-7
-    ];
-    if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
-    z -= 1;
-    let x = C[0];
-    for (let i = 1; i < g + 2; i++) x += C[i] / (z + i);
-    const t = z + g + 0.5;
-    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
-  }
-
-  function logBeta(a, b) {
-    return logGamma(a) + logGamma(b) - logGamma(a + b);
-  }
-
-  function computeExamPassProbability(correct, total) {
-    const totalBank = allQuestions.length || 500;
-    const coveragePct = totalBank > 0 ? (total / totalBank) * 100 : 0;
-
-    if (total < 5) {
-      return {
-        prob: null,
-        statusText: 'Insufficient Sample (min 5 questions)',
-        expScore: '--',
-        badge: 'Collecting Data',
-        badgeClass: 'bg-slate-200 text-slate-700 border border-slate-300',
-        cardClass: 'p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1',
-        moeText: '±--%',
-        moeVal: 0,
-        ciText: '[--% - --%]',
-        sampleTier: 'Initial Calibration',
-        sampleReliability: 'Collecting Initial Data (<5 questions)',
-        coveragePct: coveragePct.toFixed(1)
-      };
-    }
-
-    const p = Math.max(0.01, Math.min(0.999, correct / total));
-    const N = 75; // Official PCIP question count
-    const passThreshold = 57; // 75% passing mark (56.25 rounded to 57)
-    const expScore = (N * p).toFixed(1);
-
-    // Standard Error and Margin of Error (95% CI)
-    const se = Math.sqrt((p * (1 - p)) / total);
-    const moe = Math.min(0.25, 1.96 * se);
-    const ciLower = Math.max(0, Math.round((p - moe) * 100));
-    const ciUpper = Math.min(100, Math.round((p + moe) * 100));
-
-    // Sample Reliability Tier based on total questions answered
-    let sampleTier = 'Preliminary Sample';
-    let sampleReliability = 'Low Confidence (high variance expected)';
-    if (total >= 150) {
-      sampleTier = 'High Reliability Baseline';
-      sampleReliability = 'High Statistical Confidence (2+ Full Mocks)';
-    } else if (total >= 75) {
-      sampleTier = 'Solid Sample Size';
-      sampleReliability = 'Moderate-High (1 Full Mock Equivalent)';
-    } else if (total >= 25) {
-      sampleTier = 'Developing Sample';
-      sampleReliability = 'Moderate Sample (preliminary baseline)';
-    }
-
-    // Sample-Weighted Bayesian Beta-Binomial Posterior Predictive Probability
-    // The Beta prior Beta(4, 2) regularizes small samples, accurately discounting tiny samples
-    const priorAlpha = 4;
-    const priorBeta = 2;
-    const alpha = priorAlpha + correct;
-    const beta = priorBeta + (total - correct);
-    const logBetaAB = logBeta(alpha, beta);
-
-    let totalProb = 0;
-    for (let x = passThreshold; x <= N; x++) {
-      let logComb = 0;
-      for (let i = 1; i <= x; i++) logComb += Math.log(N - x + i) - Math.log(i);
-      const logTerm = logComb + logBeta(x + alpha, N - x + beta) - logBetaAB;
-      totalProb += Math.exp(logTerm);
-    }
-
-    let probPct = Math.min(99.9, Math.max(0.1, totalProb * 100));
-
-    let badge = 'Safe Pass Zone (≥85%)';
-    let badgeClass = 'bg-emerald-100 text-emerald-800 border border-emerald-300';
-    let cardClass = 'p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1';
-
-    if (probPct < 50) {
-      badge = 'Borderline / At Risk (<50%)';
-      badgeClass = 'bg-rose-100 text-rose-800 border border-rose-300';
-      cardClass = 'p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-1';
-    } else if (probPct < 85) {
-      badge = 'Contender / Borderline Passing';
-      badgeClass = 'bg-amber-100 text-amber-800 border border-amber-300';
-      cardClass = 'p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1';
-    }
-
-    return {
-      prob: probPct.toFixed(1),
-      expScore: expScore,
-      badge: badge,
-      badgeClass: badgeClass,
-      cardClass: cardClass,
-      p: p,
-      moeText: `±${(moe * 100).toFixed(1)}%`,
-      moeVal: (moe * 100),
-      ciText: `[${ciLower}% - ${ciUpper}%]`,
-      sampleTier: `${sampleTier} (${total}Q)`,
-      sampleReliability: sampleReliability,
-      coveragePct: coveragePct.toFixed(1)
-    };
-  }
-
-  function renderScoreAnalytics() {
-    const answeredCount = completedQids.size;
-    let wrongCount = 0;
-    completedQids.forEach(qid => {
-      if (incorrectQids.has(qid)) wrongCount++;
-    });
-    const correctCount = Math.max(0, answeredCount - wrongCount);
-    const accuracyPct = answeredCount > 0 ? (correctCount / answeredCount) * 100 : 0;
-
-    // Sample size bar elements
-    const statSampleTierBadge = document.getElementById('stat-sample-tier-badge');
-    const statSampleMoe = document.getElementById('stat-sample-moe');
-    const statBankCoverageText = document.getElementById('stat-bank-coverage-text');
-    const statSampleReliabilityText = document.getElementById('stat-sample-reliability-text');
-    const statBankCoverageBar = document.getElementById('stat-bank-coverage-bar');
-    const statSampleQCount = document.getElementById('stat-sample-q-count');
-    const statCiRange = document.getElementById('stat-ci-range');
-
-    const statAccuracyBig = document.getElementById('stat-accuracy-big');
-    const statAccuracyCounts = document.getElementById('stat-accuracy-counts');
-    const statAccuracySubtext = document.getElementById('stat-accuracy-subtext');
-    const statProbCard = document.getElementById('stat-prob-card');
-    const statProbBig = document.getElementById('stat-prob-big');
-    const statProbBadge = document.getElementById('stat-prob-badge');
-    const statProbSubtext = document.getElementById('stat-prob-subtext');
-    const statExpScore = document.getElementById('stat-exp-score');
-    const statExpSubtext = document.getElementById('stat-exp-subtext');
-    const statReadinessBanner = document.getElementById('stat-readiness-banner');
-    const statDomainList = document.getElementById('stat-domain-breakdown-list');
-    const statRecommendedAction = document.getElementById('stat-recommended-action');
-
-    // Compute Sample-Weighted Model
-    const model = computeExamPassProbability(correctCount, answeredCount);
-
-    // Populate Sample Size Bar
-    if (statSampleTierBadge) statSampleTierBadge.textContent = model.sampleTier;
-    if (statSampleMoe) statSampleMoe.textContent = `Margin of Error: ${model.moeText}`;
-    if (statBankCoverageText) statBankCoverageText.textContent = `${answeredCount} / ${allQuestions.length || 500} (${model.coveragePct}%)`;
-    if (statSampleReliabilityText) statSampleReliabilityText.textContent = model.sampleReliability;
-    if (statBankCoverageBar) statBankCoverageBar.style.width = `${Math.min(100, Math.max(5, model.coveragePct))}%`;
-    if (statSampleQCount) statSampleQCount.textContent = `${answeredCount} questions`;
-    if (statCiRange) statCiRange.textContent = `95% Skill CI: ${model.ciText}`;
-
-    // 1. Accuracy Card
-    if (statAccuracyBig) statAccuracyBig.textContent = answeredCount ? `${Math.round(accuracyPct)}%` : '--%';
-    if (statAccuracyCounts) statAccuracyCounts.textContent = `(${correctCount}/${answeredCount} Correct)`;
-    if (statAccuracySubtext) {
-      if (answeredCount === 0) {
-        statAccuracySubtext.textContent = 'Answer questions to generate stats';
-      } else {
-        const diff = (accuracyPct - 75).toFixed(1);
-        statAccuracySubtext.textContent = diff >= 0
-          ? `+${diff}% above Pearson VUE benchmark`
-          : `${Math.abs(diff)}% below 75% benchmark`;
-      }
-    }
-
-    // 2. Pass Probability & Projected Score (Bayesian Beta-Binomial)
-    if (statProbBig) statProbBig.textContent = model.prob ? `${model.prob}%` : '--%';
-    if (statProbBadge) {
-      statProbBadge.textContent = model.badge;
-      statProbBadge.className = `text-[10px] font-bold px-2 py-0.5 rounded-full ${model.badgeClass}`;
-    }
-    if (statProbCard) {
-      statProbCard.className = model.cardClass || 'p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-1';
-    }
-    if (statExpScore) statExpScore.textContent = `${model.expScore} / 75`;
-    if (statExpSubtext) {
-      if (answeredCount < 5) {
-        statExpSubtext.textContent = '57/75 needed to pass';
-      } else {
-        const gap = (Number(model.expScore) - 57).toFixed(1);
-        statExpSubtext.textContent = gap >= 0
-          ? `+${gap} questions cushion over 57 threshold`
-          : `${Math.abs(gap)} questions short of 57 pass mark`;
-      }
-    }
-
-    // 3. Readiness Diagnosis & Gap Analysis Banner
-    if (statReadinessBanner) {
-      if (answeredCount < 5) {
-        statReadinessBanner.className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-700 text-xs space-y-1.5';
-        statReadinessBanner.innerHTML = `
-          <div class="font-bold text-slate-900 flex items-center gap-1.5 text-sm">
-            <span>ℹ️</span> Initial Calibration Phase
-          </div>
-          <p class="leading-relaxed">Answer at least 5 questions in Practice Mode or complete a mini quiz to calibrate your predictive passing model.</p>
-        `;
-      } else if (accuracyPct < 75) {
-        const consecutiveNeeded = Math.max(1, Math.ceil((0.75 * answeredCount - correctCount) / 0.25));
-        const paceNeeded = Math.max(1, Math.ceil((0.75 * answeredCount - correctCount) / 0.10));
-
-        statReadinessBanner.className = 'p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-xs space-y-2';
-        statReadinessBanner.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="font-extrabold text-amber-900 flex items-center gap-1.5 text-sm">
-              <span>⚠️</span> Sample-Weighted Status: Borderline Contender (${Math.round(accuracyPct)}%)
-            </span>
-            <span class="px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900 font-bold text-[10px]">Sample: ${answeredCount} Questions</span>
-          </div>
-          <p class="leading-relaxed text-slate-700">
-            Based on your solid sample of <strong>${answeredCount} questions</strong> (95% skill interval: <strong>${model.ciText}</strong>, margin of error: <strong>${model.moeText}</strong>), you are currently <strong>${(75 - accuracyPct).toFixed(1)}% shy</strong> of the official 75% pass mark. Your sample size is large enough to give high confidence, meaning this reflects real test preparedness rather than variance!
-          </p>
-          <div class="p-3 bg-white/80 rounded-xl border border-amber-200 text-slate-800 space-y-1">
-            <strong class="text-amber-900 font-bold block">🎯 Fast Track to Safe Zone (85%+ Probability):</strong>
-            <p>• Answering your next <strong>${consecutiveNeeded} questions correctly</strong> in Practice Mode will push your cumulative score over 75%.</p>
-            <p>• At an 85% study pace across your unattempted questions, you need <strong>${paceNeeded} more questions</strong> to secure a durable passing buffer.</p>
-          </div>
-        `;
-      } else if (accuracyPct < 85) {
-        statReadinessBanner.className = 'p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs space-y-2';
-        statReadinessBanner.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="font-extrabold text-emerald-900 flex items-center gap-1.5 text-sm">
-              <span>✅</span> Sample-Weighted Status: Passing Trajectory (${Math.round(accuracyPct)}%)
-            </span>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900 font-bold text-[10px]">Sample: ${answeredCount} Questions</span>
-          </div>
-          <p class="leading-relaxed text-slate-700">
-            Great work! With <strong>${answeredCount} questions completed</strong>, your sample size is statistically robust (margin of error <strong>${model.moeText}</strong>). Your Bayesian pass probability on a random 75Q Pearson VUE exam is <strong>${model.prob}%</strong>.
-          </p>
-          <div class="p-2.5 bg-white/80 rounded-xl border border-emerald-200 text-slate-700">
-            💡 <strong>Pro Tip:</strong> Continue until you reach 200+ questions answered to further narrow your margin of error and lock in an 85%+ safe pass probability.
-          </div>
-        `;
-      } else {
-        statReadinessBanner.className = 'p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-950 text-xs space-y-2';
-        statReadinessBanner.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="font-extrabold text-indigo-900 flex items-center gap-1.5 text-sm">
-              <span>🏆</span> Sample-Weighted Status: Elite Mastery Zone (${Math.round(accuracyPct)}%)
-            </span>
-            <span class="px-2 py-0.5 rounded-full bg-indigo-200 text-indigo-900 font-bold text-[10px]">Sample: ${answeredCount} Questions</span>
-          </div>
-          <p class="leading-relaxed text-slate-700">
-            Outstanding! At <strong>${Math.round(accuracyPct)}% accuracy</strong> across ${answeredCount} questions (margin of error ${model.moeText}), your Bayesian pass probability on the official 75Q exam is <strong>${model.prob}%</strong>. You are statistically primed to pass on your first attempt!
-          </p>
-        `;
-      }
-    }
-
-    // 4. Domain-by-Domain Diagnostic Breakdown (12 Canonical Domains)
-    if (statDomainList) {
-      const domainStats = [];
-      let underTestedCount = 0;
-      let reviewNeededCount = 0;
-
-      CANONICAL_DOMAINS.forEach(dom => {
-        const domQuestions = allQuestions.filter(q => getCanonicalDomain(q.category) === dom);
-        const answeredInDom = domQuestions.filter(q => completedQids.has(q.id));
-        const wrongInDom = answeredInDom.filter(q => incorrectQids.has(q.id)).length;
-        const correctInDom = answeredInDom.length - wrongInDom;
-        const accPct = answeredInDom.length > 0 ? Math.round((correctInDom / answeredInDom.length) * 100) : 0;
-        const covPct = domQuestions.length > 0 ? Math.round((answeredInDom.length / domQuestions.length) * 100) : 0;
-
-        let statusText = '🟢 Proficient';
-        let statusBadgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
-        if (answeredInDom.length === 0) {
-          statusText = '⚪ Not Started';
-          statusBadgeClass = 'bg-slate-100 text-slate-700 border-slate-200';
-          underTestedCount++;
-        } else if (accPct < 80) {
-          statusText = '🔴 Review & Drill';
-          statusBadgeClass = 'bg-rose-100 text-rose-800 border-rose-200';
-          reviewNeededCount++;
-          if (covPct < 45) underTestedCount++;
-        } else if (covPct < 45) {
-          statusText = '🟡 Under-Tested';
-          statusBadgeClass = 'bg-amber-100 text-amber-800 border-amber-200';
-          underTestedCount++;
-        }
-
-        domainStats.push({
-          domain: dom,
-          total: domQuestions.length,
-          answered: answeredInDom.length,
-          correct: correctInDom,
-          wrong: wrongInDom,
-          accPct: accPct,
-          covPct: covPct,
-          statusText: statusText,
-          statusBadgeClass: statusBadgeClass
-        });
-      });
-
-      // Sort by coverage percentage ascending (least-tested domains first)
-      domainStats.sort((a, b) => a.covPct - b.covPct);
-
-      const headerSummaryHtml = `
-        <div class="p-3.5 bg-indigo-50/80 border border-indigo-200 rounded-2xl mb-3 flex flex-wrap items-center justify-between gap-2.5 text-xs">
-          <div>
-            <span class="font-extrabold text-indigo-950 flex items-center gap-1.5 text-xs">
-              <span>⚖️</span> Curriculum Balance Diagnostic
-            </span>
-            <span class="text-indigo-800 text-[11px] block mt-0.5">
-              <strong>${underTestedCount} of 12 domains</strong> are under-tested (&lt;45% coverage). Stratified sampling active in Mock Exams!
-            </span>
-          </div>
-          <button onclick="activateEqualizerMode(); closeScoreAnalyticsModal();" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 transition-all shadow-xs cursor-pointer flex items-center gap-1">
-            <span>⚡</span> <span>Equalize in Practice</span>
-          </button>
-        </div>
-      `;
-
-      statDomainList.innerHTML = headerSummaryHtml + domainStats.map(ds => {
-        let accBarColor = ds.accPct >= 80 ? 'bg-emerald-500' : (ds.accPct >= 65 ? 'bg-amber-500' : 'bg-rose-500');
-        if (ds.answered === 0) accBarColor = 'bg-slate-300';
-
-        return `
-          <div class="p-3.5 bg-slate-50 hover:bg-slate-100/80 rounded-2xl border border-slate-200 transition-colors space-y-2 text-left">
-            <div class="flex flex-wrap items-start justify-between text-xs gap-2">
-              <div>
-                <span class="font-extrabold text-slate-900 block" title="${ds.domain}">${ds.domain}</span>
-                <span class="text-[11px] text-slate-500 font-medium">Bank: ${ds.total} Qs • Answered: ${ds.answered} (${ds.covPct}%) • Accuracy: ${ds.answered > 0 ? ds.accPct + '%' : 'N/A'}</span>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${ds.statusBadgeClass}">
-                  ${ds.statusText}
-                </span>
-                <button onclick="window.jumpToPracticeDomain('${ds.domain.replace(/'/g, "\\'")}', 'unanswered'); closeScoreAnalyticsModal();" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 border border-slate-300 hover:border-indigo-300 text-indigo-700 transition-all cursor-pointer shadow-2xs">
-                  Drill ➔
-                </button>
-              </div>
-            </div>
-
-            <!-- Two Progress Meters: Coverage & Accuracy -->
-            <div class="space-y-1 pt-0.5">
-              <div class="flex justify-between text-[10px] text-slate-500 font-semibold">
-                <span>Coverage: ${ds.covPct}% (${ds.answered}/${ds.total})</span>
-                <span>Accuracy: ${ds.answered > 0 ? ds.accPct + '%' : 'N/A'} (${ds.correct}/${ds.answered})</span>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden" title="Coverage: ${ds.covPct}%">
-                  <div class="bg-indigo-500 h-1.5 rounded-full transition-all duration-300" style="width: ${ds.covPct}%"></div>
-                </div>
-                <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden" title="Accuracy: ${ds.accPct}%">
-                  <div class="${accBarColor} h-1.5 rounded-full transition-all duration-300" style="width: ${ds.accPct}%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      // 5. Recommended Action
-      if (statRecommendedAction && domainStats.length > 0) {
-        const weakestByAcc = [...domainStats].filter(d => d.answered > 0).sort((a, b) => a.accPct - b.accPct)[0];
-        const leastCovered = [...domainStats].sort((a, b) => a.covPct - b.covPct)[0];
-
-        if (weakestByAcc && weakestByAcc.accPct < 80) {
-          statRecommendedAction.innerHTML = `Your lowest scoring area is <strong>${weakestByAcc.domain}</strong> (${weakestByAcc.accPct}%). Drilling 10 questions here will yield your fastest score increase!`;
-        } else if (leastCovered && leastCovered.covPct < 45) {
-          statRecommendedAction.innerHTML = `Your least covered area is <strong>${leastCovered.domain}</strong> (${leastCovered.covPct}% coverage). Use <strong>Equalize Domains</strong> to test this area!`;
-        } else {
-          statRecommendedAction.textContent = 'All attempted domains are proficient (≥80% accuracy). Take a 75Q mock exam to validate timed endurance!';
-        }
-      }
-    }
-  }
-
-  // ---------------------------------------------------------------------
-  // ISOLATED REMEDIATION DRILL ENGINE (ZERO MAIN STAT IMPACT)
-  // ---------------------------------------------------------------------
-  let drillPoolType = 'all'; // 'all', 'remediated', 'missed'
+  let drillPoolType = 'all';
   let drillQuestions = [];
   let drillIndex = 0;
-  let drillAnswers = {};   // qid -> array of selected indices
-  let drillSubmitted = {}; // qid -> boolean
-  let drillResults = {};   // qid -> boolean
-  let drillCorrectCount = 0;
-  let drillAnsweredCount = 0;
-
-  window.launchRemediationDrill = function(poolType) {
-    drillPoolType = poolType || 'all';
-    window.switchDrillPool(drillPoolType);
-  };
+  let drillAnswers = {};
+  let drillSubmitted = {};
+  let drillResults = {};
 
   window.closeRemediationDrill = function() {
     const modal = document.getElementById('remediation-drill-modal');
-    if (modal) {
-      modal.classList.add('hidden');
-      modal.style.display = 'none';
-    }
+    if (modal) { modal.classList.add('hidden'); modal.style.display = 'none'; }
   };
 
   window.openRemediationDrill = function(poolType) {
-    window.launchRemediationDrill(poolType);
+    window.switchDrillPool(poolType || 'all');
     const modal = document.getElementById('remediation-drill-modal');
-    if (modal) {
-      modal.classList.remove('hidden');
-      modal.style.display = 'flex';
-    }
+    if (modal) { modal.classList.remove('hidden'); modal.style.display = 'flex'; }
   };
-
-  const remediationDrillModalEl = document.getElementById('remediation-drill-modal');
-  if (remediationDrillModalEl) {
-    remediationDrillModalEl.addEventListener('click', (e) => {
-      if (e.target === remediationDrillModalEl) window.closeRemediationDrill();
-    });
-  }
-
-  // Global click delegation for Launch Isolated Drill buttons
-  document.addEventListener('click', (e) => {
-    if (e.target && e.target.closest('#launch-isolated-drill-btn, #launch-drill-btn, .launch-drill-trigger')) {
-      e.preventDefault();
-      window.openRemediationDrill('all');
-    }
-  });
 
   window.switchDrillPool = function(poolType) {
     drillPoolType = poolType || 'all';
@@ -4482,52 +4084,33 @@ document.addEventListener('DOMContentLoaded', () => {
     drillAnswers = {};
     drillSubmitted = {};
     drillResults = {};
-    drillCorrectCount = 0;
-    drillAnsweredCount = 0;
 
     const missedList = allQuestions.filter(q => incorrectQids.has(q.id));
-    const remediatedList = allQuestions.filter(q => everIncorrectQids.has(q.id) && !incorrectQids.has(q.id));
-    const allWeakList = allQuestions.filter(q => everIncorrectQids.has(q.id));
+    const remList = allQuestions.filter(q => (everIncorrectQids.has(q.id) && !incorrectQids.has(q.id)) || (revisionMeta[q.id] && revisionMeta[q.id].understood));
+    const allList = allQuestions.filter(q => everIncorrectQids.has(q.id) || incorrectQids.has(q.id));
 
-    // Update counts on buttons in modal
-    const countAllEl = document.getElementById('drill-count-all');
-    const countRemEl = document.getElementById('drill-count-remediated');
-    const countMissEl = document.getElementById('drill-count-missed');
-    if (countAllEl) countAllEl.textContent = allWeakList.length;
-    if (countRemEl) countRemEl.textContent = remediatedList.length;
-    if (countMissEl) countMissEl.textContent = missedList.length;
+    const setC = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = n; };
+    setC('drill-count-all', allList.length);
+    setC('drill-count-remediated', remList.length);
+    setC('drill-count-missed', missedList.length);
 
-    // Active button styling
-    ['all', 'remediated', 'missed'].forEach(type => {
-      const btn = document.getElementById(`drill-pool-${type}`);
+    ['all', 'remediated', 'missed'].forEach(t => {
+      const btn = document.getElementById(`drill-pool-${t}`);
       if (btn) {
-        if (type === poolType) {
-          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-xs cursor-pointer';
-        } else {
-          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 cursor-pointer';
-        }
+        btn.className = (t === drillPoolType)
+          ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 cursor-pointer';
       }
     });
 
-    if (poolType === 'remediated') {
-      drillQuestions = [...remediatedList];
-    } else if (poolType === 'missed') {
-      drillQuestions = [...missedList];
-    } else {
-      drillQuestions = [...allWeakList];
-    }
-
-    renderDrillQuestion();
+    drillQuestions = drillPoolType === 'remediated' ? [...remList] : (drillPoolType === 'missed' ? [...missedList] : [...allList]);
+    window.renderDrillQuestion();
   };
 
   window.shuffleDrillQuestions = function() {
-    if (!drillQuestions.length) return;
-    for (let i = drillQuestions.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [drillQuestions[i], drillQuestions[j]] = [drillQuestions[j], drillQuestions[i]];
-    }
+    drillQuestions = shuffleArrayCopy(drillQuestions);
     drillIndex = 0;
-    renderDrillQuestion();
+    window.renderDrillQuestion();
   };
 
   window.drillSingleQuestion = function(qid) {
@@ -4538,477 +4121,191 @@ document.addEventListener('DOMContentLoaded', () => {
     drillAnswers = {};
     drillSubmitted = {};
     drillResults = {};
-    drillCorrectCount = 0;
-    drillAnsweredCount = 0;
-
     const modal = document.getElementById('remediation-drill-modal');
-    if (modal) {
-      modal.classList.remove('hidden');
-      modal.style.display = 'flex';
-    }
-    renderDrillQuestion();
+    if (modal) { modal.classList.remove('hidden'); modal.style.display = 'flex'; }
+    window.renderDrillQuestion();
   };
 
-  window.toggleDrillOption = function(optIdx) {
+  window.toggleDrillOption = function(origIdx) {
     const q = drillQuestions[drillIndex];
     if (!q || drillSubmitted[q.id]) return;
-
-    const isMultiple = q.correct.length > 1;
-    let sel = drillAnswers[q.id] || [];
-
-    if (isMultiple) {
-      if (sel.includes(optIdx)) {
-        sel = sel.filter(x => x !== optIdx);
-      } else {
-        sel = [...sel, optIdx];
-      }
-    } else {
-      sel = [optIdx];
-    }
-    drillAnswers[q.id] = sel;
-    renderDrillQuestion();
+    drillAnswers[q.id] = [origIdx];
+    window.renderDrillQuestion();
   };
 
   window.submitDrillAnswer = function() {
     const q = drillQuestions[drillIndex];
     if (!q) return;
-
     const sel = drillAnswers[q.id] || [];
-    if (!sel.length) {
-      alert('Please select an option before checking your answer.');
-      return;
-    }
-
-    const correctSet = new Set(q.correct);
-    const selSet = new Set(sel);
-    const isPerfect = (correctSet.size === selSet.size) && [...correctSet].every(x => selSet.has(x));
-
+    if (!sel.length) { alert('Please select an option first.'); return; }
+    const isCorr = q.correct.includes(sel[0]);
     drillSubmitted[q.id] = true;
-    drillResults[q.id] = isPerfect;
-    drillAnsweredCount++;
-    if (isPerfect) {
-      drillCorrectCount++;
-    }
-
-    renderDrillQuestion();
+    drillResults[q.id] = isCorr;
+    window.renderDrillQuestion();
   };
 
   window.drillNext = function() {
-    if (drillIndex < drillQuestions.length - 1) {
-      drillIndex++;
-      renderDrillQuestion();
-    } else {
-      // Completed drill
-      drillIndex = drillQuestions.length;
-      renderDrillQuestion();
-    }
-  };
-
-  window.drillPrev = function() {
-    if (drillIndex > 0) {
-      drillIndex--;
-      renderDrillQuestion();
-    }
-  };
-
-  window.restartDrill = function() {
-    drillIndex = 0;
-    drillAnswers = {};
-    drillSubmitted = {};
-    drillResults = {};
-    drillCorrectCount = 0;
-    drillAnsweredCount = 0;
-    window.switchDrillPool(drillPoolType);
-  };
-
-  window.markDrillQuestionMastered = function(qid) {
-    qid = Number(qid);
-    if (!confirm(`Mark Question #${qid} as completely mastered?\n\nThis will remove it from your Weak Areas tracking queue. (Your main completed question counts remain unaffected).`)) {
-      return;
-    }
-    everIncorrectQids.delete(qid);
-    incorrectQids.delete(qid);
-    localStorage.setItem('pcip_ever_incorrect', JSON.stringify([...everIncorrectQids]));
-    localStorage.setItem('pcip_incorrect', JSON.stringify([...incorrectQids]));
-
-    // Remove from active drill pool
-    drillQuestions = drillQuestions.filter(q => q.id !== qid);
-    if (drillIndex >= drillQuestions.length) {
-      drillIndex = Math.max(0, drillQuestions.length - 1);
-    }
-    renderDrillQuestion();
-    if (currentTab === 'review') renderReviewView();
-    if (typeof renderCheatsheetWeakAreas === 'function') renderCheatsheetWeakAreas();
+    drillIndex++;
+    window.renderDrillQuestion();
   };
 
   window.renderDrillQuestion = function() {
     const container = document.getElementById('drill-content-area');
     if (!container) return;
-
-    // 1. Zero Questions State
     if (!drillQuestions.length) {
-      let title = 'No questions in this drill queue!';
-      let msg = 'Great news! You have no questions fitting this criteria.';
-      if (drillPoolType === 'remediated') {
-        title = 'No Remediated Questions Yet';
-        msg = 'Questions you originally answered incorrectly and subsequently changed to correct will appear here so you can test if you truly retained them!';
-      } else if (drillPoolType === 'missed') {
-        title = 'Zero Active Missed Questions';
-        msg = 'You currently have no unresolved missed questions from your practice quizzes!';
-      }
-
-      container.innerHTML = `
-        <div class="p-8 sm:p-12 text-center bg-slate-50 rounded-3xl border border-slate-200 space-y-4">
-          <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center text-3xl font-bold">
-            🎉
-          </div>
-          <div class="space-y-1">
-            <h4 class="text-base sm:text-lg font-black text-slate-900">${title}</h4>
-            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">${msg}</p>
-          </div>
-          <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
-            <button onclick="window.switchDrillPool('all')" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition-all cursor-pointer">
-              View All Weak Areas
-            </button>
-            <button onclick="window.closeRemediationDrill()" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition-all cursor-pointer">
-              Exit Drill
-            </button>
-          </div>
-        </div>
-      `;
+      container.innerHTML = `<div class="p-8 text-center text-sm text-slate-600">No questions in this sandbox queue.</div>`;
       return;
     }
-
-    // 2. Drill Completion Summary State
     if (drillIndex >= drillQuestions.length) {
-      const accuracy = drillAnsweredCount > 0 ? Math.round((drillCorrectCount / drillAnsweredCount) * 100) : 0;
-      const passed = accuracy >= 75;
-
+      const ans = Object.keys(drillSubmitted).length;
+      const corr = Object.keys(drillResults).filter(k => drillResults[k]).length;
       container.innerHTML = `
-        <div class="p-8 sm:p-10 text-center bg-slate-50 rounded-3xl border border-slate-200 space-y-5 animate-fade-in">
-          <div class="w-16 h-16 mx-auto rounded-3xl ${passed ? 'bg-emerald-100 text-emerald-700 border border-emerald-300' : 'bg-amber-100 text-amber-700 border border-amber-300'} flex items-center justify-center text-3xl font-bold">
-            ${passed ? '🏆' : '🎯'}
-          </div>
-
-          <div class="space-y-1.5">
-            <h4 class="text-xl font-black text-slate-900">Drill Completed!</h4>
-            <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
-              You reviewed ${drillAnsweredCount} weak area questions in this isolated sandbox drill.
-            </p>
-          </div>
-
-          <!-- Score Card -->
-          <div class="max-w-xs mx-auto p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-1">
-            <span class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider block">Sandbox Retention Score</span>
-            <div class="text-3xl font-black ${passed ? 'text-emerald-600' : 'text-amber-600'}">
-              ${accuracy}%
-            </div>
-            <p class="text-xs text-slate-500 font-medium">${drillCorrectCount} out of ${drillAnsweredCount} correct</p>
-          </div>
-
-          <!-- Zero Impact Confirmation Note -->
-          <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900 max-w-md mx-auto flex items-center gap-2">
-            <span>🛡️</span>
-            <span><strong>Zero Impact Verified:</strong> Your main question running score and answered count remain completely untouched.</span>
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button onclick="window.restartDrill()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition-all shadow-sm cursor-pointer">
-              🔁 Restart Drill
-            </button>
-            <button onclick="window.closeRemediationDrill()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition-all cursor-pointer">
-              Exit Drill
-            </button>
-          </div>
+        <div class="p-8 text-center bg-slate-50 rounded-2xl border border-slate-200 space-y-4">
+          <h4 class="text-xl font-black text-slate-900">Sandbox Drill Complete: ${ans ? Math.round((corr / ans) * 100) : 0}% (${corr}/${ans})</h4>
+          <p class="text-xs text-slate-500">Your main completion stats were not altered by this sandbox check.</p>
+          <button type="button" onclick="window.closeRemediationDrill()" class="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white cursor-pointer">Close</button>
         </div>
       `;
       return;
     }
 
-    // 3. Render Active Question in Drill
     const q = drillQuestions[drillIndex];
-    const isSubmitted = !!drillSubmitted[q.id];
-    const userSel = drillAnswers[q.id] || [];
-    const isMultiple = q.correct.length > 1;
-    const isRemediated = everIncorrectQids.has(q.id) && !incorrectQids.has(q.id);
-
-    const drillPct = drillAnsweredCount > 0 ? Math.round((drillCorrectCount / drillAnsweredCount) * 100) : 0;
-
-    let optionsHtml = q.options.map((opt, idx) => {
-      const isSelected = userSel.includes(idx);
-      const isCorrectOption = q.correct.includes(idx);
-
-      let optionClasses = 'p-3.5 sm:p-4 rounded-2xl border text-xs sm:text-sm transition-all flex items-start gap-3 cursor-pointer ';
-      if (!isSubmitted) {
-        if (isSelected) {
-          optionClasses += 'border-indigo-600 bg-indigo-50/70 text-indigo-950 font-semibold shadow-xs';
-        } else {
-          optionClasses += 'border-slate-200 hover:border-slate-300 bg-white text-slate-800';
-        }
-      } else {
-        if (isCorrectOption) {
-          optionClasses += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold shadow-xs';
-        } else if (isSelected && !isCorrectOption) {
-          optionClasses += 'border-rose-400 bg-rose-50 text-rose-950 font-medium';
-        } else {
-          optionClasses += 'border-slate-200 opacity-60 bg-white text-slate-500';
-        }
-      }
-
-      const letter = String.fromCharCode(65 + idx);
-      const badgeIcon = isSubmitted ? (isCorrectOption ? '✓' : (isSelected ? '✕' : letter)) : letter;
-
-      return `
-        <div onclick="window.toggleDrillOption(${idx})" class="${optionClasses}">
-          <div class="w-6 h-6 rounded-lg ${isSelected ? 'bg-indigo-600 text-white' : (isSubmitted && isCorrectOption ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700')} flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
-            ${badgeIcon}
-          </div>
-          <div class="flex-1 leading-snug">
-            ${opt}
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    // Feedback Banner
-    let feedbackHtml = '';
-    if (isSubmitted) {
-      const isCorrect = !!drillResults[q.id];
-      feedbackHtml = `
-        <div class="space-y-4 animate-fade-in">
-          <div class="p-4 rounded-2xl border ${isCorrect ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-rose-50 border-rose-300 text-rose-950'} space-y-1">
-            <div class="flex items-center justify-between">
-              <span class="font-black text-sm flex items-center gap-2">
-                <span>${isCorrect ? '✅' : '❌'}</span>
-                <span>${isCorrect ? 'Correct! Strong retention on this concept.' : 'Missed in drill — review the standard citation below.'}</span>
-              </span>
-              <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-full ${isCorrect ? 'bg-emerald-200/80 text-emerald-900' : 'bg-rose-200/80 text-rose-900'}">
-                Answer: Option ${q.correct.map(x => String.fromCharCode(65 + x)).join(', ')}
-              </span>
-            </div>
-          </div>
-
-          <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-2">
-            <p class="font-bold text-slate-900 mb-1">Official Reasoning & Standard Reference (${q.v4_ref || 'PCI DSS v4.0.1'}):</p>
-            <p class="leading-relaxed">${q.explanation}</p>
-            ${q.tip ? `<div class="p-3 bg-indigo-50/80 rounded-xl border border-indigo-100 text-xs text-indigo-900"><strong class="font-bold">🎯 Exam Trap Clue:</strong> ${q.tip}</div>` : ''}
-          </div>
-        </div>
-      `;
-    }
+    const isSub = !!drillSubmitted[q.id];
+    const sel = drillAnswers[q.id] || [];
+    const letters = ['A', 'B', 'C', 'D'];
+    const perm = getIdentityPerm((q.options || []).length || 4);
 
     container.innerHTML = `
-      <!-- Question Progress Bar & Stats -->
-      <div class="flex flex-wrap items-center justify-between gap-3 text-xs border-b border-slate-100 pb-3">
-        <div class="flex items-center gap-2">
-          <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 font-bold font-mono">
-            Item ${drillIndex + 1} of ${drillQuestions.length}
-          </span>
-          <span class="px-2.5 py-1 rounded-xl ${isRemediated ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} font-bold">
-            ${isRemediated ? '🔄 Remediated (Fixed)' : '✕ Missed in Quiz'}
-          </span>
-          <span class="text-slate-400 font-mono hidden sm:inline">#${q.id} · ${q.category}</span>
+      <div class="space-y-4">
+        <div class="text-xs font-bold text-slate-500 flex justify-between">
+          <span>Sandbox Item ${drillIndex + 1} of ${drillQuestions.length} (#${q.id} · ${getQuestionExamCategory(q)})</span>
         </div>
-
-        <div class="flex items-center gap-2">
-          <span class="text-slate-500 font-medium">Drill Score:</span>
-          <span class="font-black text-indigo-700 font-mono bg-indigo-50 px-2.5 py-0.5 rounded-lg border border-indigo-100">
-            ${drillCorrectCount}/${drillAnsweredCount} (${drillPct}%)
-          </span>
+        <h4 class="text-base font-bold text-slate-900">${q.question}</h4>
+        <div class="space-y-2">
+          ${q.options.map((opt, idx) => {
+            const chosen = sel.includes(idx);
+            const isC = q.correct.includes(idx);
+            let cls = chosen ? 'border-indigo-600 bg-indigo-50 font-semibold' : 'border-slate-200 bg-white';
+            if (isSub) {
+              if (isC) cls = 'border-emerald-500 bg-emerald-50 font-bold';
+              else if (chosen) cls = 'border-rose-400 bg-rose-50';
+            }
+            return `<button type="button" onclick="window.toggleDrillOption(${idx})" class="w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm cursor-pointer ${cls}"><strong>${letters[idx]}.</strong> ${opt}</button>`;
+          }).join('')}
         </div>
-      </div>
-
-      <!-- Question Stem -->
-      <div class="space-y-2">
-        <h4 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
-          ${q.question}
-        </h4>
-        ${isMultiple ? '<span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md inline-block">Select all that apply</span>' : ''}
-      </div>
-
-      <!-- Options -->
-      <div class="space-y-2.5">
-        ${optionsHtml}
-      </div>
-
-      <!-- Action Buttons -->
-      <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          ${drillIndex > 0 ? `
-            <button onclick="window.drillPrev()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer">
-              ← Previous
-            </button>
-          ` : ''}
-          <button onclick="window.markDrillQuestionMastered(${q.id})" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition-all cursor-pointer" title="Permanently remove from weak areas queue">
-            ✓ Mark Mastered
-          </button>
-        </div>
-
-        <div class="flex items-center gap-2">
-          ${!isSubmitted ? `
-            <button onclick="window.submitDrillAnswer()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition-all shadow-sm cursor-pointer">
-              Check Answer
-            </button>
-          ` : `
-            <button onclick="window.drillNext()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition-all shadow-sm cursor-pointer flex items-center gap-1.5">
-              <span>${drillIndex < drillQuestions.length - 1 ? 'Next Question →' : 'Finish Drill & View Results'}</span>
-            </button>
-          `}
+        ${isSub ? renderStructuredExplanationHtml(q, perm, sel) : ''}
+        <div class="flex justify-end gap-2 pt-2">
+          ${!isSub
+            ? `<button type="button" onclick="window.submitDrillAnswer()" class="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white cursor-pointer">Check Answer</button>`
+            : `<button type="button" onclick="window.drillNext()" class="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white cursor-pointer">${drillIndex < drillQuestions.length - 1 ? 'Next →' : 'Finish Drill'}</button>`}
         </div>
       </div>
-
-      <!-- Feedback Area -->
-      ${feedbackHtml}
     `;
   };
 
+  // Backup & Restore JSON
+  const syncModal = document.getElementById('sync-modal');
+  const backupSyncBtn = document.getElementById('backup-sync-btn');
+  const closeSyncModalBtn = document.getElementById('close-sync-modal-btn');
+  const exportBackupBtn = document.getElementById('export-backup-btn');
+  const copyBackupBtn = document.getElementById('copy-backup-btn');
+  const importFileInput = document.getElementById('import-file-input');
+  const importPasteBtn = document.getElementById('import-paste-btn');
+  const syncStatPill = document.getElementById('sync-stat-pill');
+
   function buildBackupPayload() {
     return {
-      appName: 'PCIP Exam Accelerator',
+      appName: 'MY PCIP EXAM PREPARATION',
       standard: 'PCI DSS v4.0.1',
       exportedAt: new Date().toISOString(),
       completedQids: Array.from(completedQids),
-      userAnswers: userAnswers,
-      userSubmitted: userSubmitted,
+      userAnswers,
+      userSubmitted,
       incorrectQids: Array.from(incorrectQids),
       everIncorrectQids: Array.from(everIncorrectQids),
       bookmarks: Array.from(bookmarks),
-      stats: {
-        totalQuestions: allQuestions.length || 500,
-        completedCount: completedQids.size,
-        accuracyPct: (completedQids.size > 0) ? Math.round(((completedQids.size - incorrectQids.size) / completedQids.size) * 100) : 0
-      }
+      revisionMeta,
+      activityLog,
+      mockHistory
     };
-  }
-
-  function downloadBackupFile() {
-    const data = buildBackupPayload();
-    const jsonStr = JSON.stringify(data, null, 2);
-    const blob = new Blob([jsonStr], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    const dateStr = new Date().toISOString().split('T')[0];
-    a.href = url;
-    a.download = `pcip_mastery_backup_${dateStr}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }
-
-  if (exportBackupBtn) {
-    exportBackupBtn.addEventListener('click', () => {
-      downloadBackupFile();
-    });
-  }
-
-  if (copyBackupBtn) {
-    copyBackupBtn.addEventListener('click', () => {
-      const data = buildBackupPayload();
-      const jsonStr = JSON.stringify(data);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(jsonStr).then(() => {
-          alert('Progress backup JSON copied to clipboard!');
-        }).catch(() => {
-          prompt('Copy this backup JSON:', jsonStr);
-        });
-      } else {
-        prompt('Copy this backup JSON:', jsonStr);
-      }
-    });
   }
 
   function processImportedData(data) {
     if (!data || !Array.isArray(data.completedQids)) {
-      alert('Invalid backup file. Please select a valid PCIP progress backup JSON file.');
-      return false;
+      alert('Invalid backup file.');
+      return;
     }
-
-    // Merge completed questions
     data.completedQids.forEach(id => completedQids.add(Number(id)));
+    if (data.userAnswers && typeof data.userAnswers === 'object') Object.assign(userAnswers, data.userAnswers);
+    if (data.userSubmitted && typeof data.userSubmitted === 'object') Object.assign(userSubmitted, data.userSubmitted);
+    completedQids.forEach(qid => { userSubmitted[qid] = true; });
+    if (Array.isArray(data.incorrectQids)) data.incorrectQids.forEach(id => { incorrectQids.add(Number(id)); everIncorrectQids.add(Number(id)); });
+    if (Array.isArray(data.everIncorrectQids)) data.everIncorrectQids.forEach(id => everIncorrectQids.add(Number(id)));
+    if (Array.isArray(data.bookmarks)) data.bookmarks.forEach(id => bookmarks.add(Number(id)));
+    if (data.revisionMeta && typeof data.revisionMeta === 'object') Object.assign(revisionMeta, data.revisionMeta);
+    if (Array.isArray(data.activityLog)) activityLog = [...activityLog, ...data.activityLog].slice(-3000);
+    if (Array.isArray(data.mockHistory)) mockHistory = [...mockHistory, ...data.mockHistory].slice(-50);
 
-    // Merge answers and submitted state
-    if (data.userAnswers && typeof data.userAnswers === 'object') {
-      Object.assign(userAnswers, data.userAnswers);
-    }
-    if (data.userSubmitted && typeof data.userSubmitted === 'object') {
-      Object.assign(userSubmitted, data.userSubmitted);
-    }
-    completedQids.forEach(qid => {
-      userSubmitted[qid] = true;
-    });
-
-    // Merge incorrect
-    if (Array.isArray(data.incorrectQids)) {
-      data.incorrectQids.forEach(id => {
-        incorrectQids.add(Number(id));
-        everIncorrectQids.add(Number(id));
-      });
-    }
-
-    // Merge historically missed (ever-incorrect)
-    if (Array.isArray(data.everIncorrectQids)) {
-      data.everIncorrectQids.forEach(id => everIncorrectQids.add(Number(id)));
-    }
-
-    // Merge bookmarks
-    if (Array.isArray(data.bookmarks)) {
-      data.bookmarks.forEach(id => bookmarks.add(Number(id)));
-    }
-
-    saveCompletedState();
-    localStorage.setItem('pcip_incorrect', JSON.stringify([...incorrectQids]));
-    localStorage.setItem('pcip_ever_incorrect', JSON.stringify([...everIncorrectQids]));
-    localStorage.setItem('pcip_bookmarks', JSON.stringify([...bookmarks]));
-
-    updatePracticeStats();
+    saveAllState();
     updatePracticeList();
+    renderDashboard();
     renderPracticeQuestion();
-    if (currentTab === 'review') renderReviewView();
-    if (currentTab === 'exam') renderExamView();
-    if (typeof renderCheatsheetWeakAreas === 'function') renderCheatsheetWeakAreas();
-    updateSyncPill();
-
-    alert(`Success! Successfully restored ${completedQids.size} completed questions and ${bookmarks.size} bookmarks. Your running score and progress are ready!`);
-    closeSyncModal();
-    return true;
+    if (syncModal) syncModal.classList.add('hidden');
+    alert(`Restored ${completedQids.size} attempted questions successfully.`);
   }
 
+  if (backupSyncBtn) {
+    backupSyncBtn.addEventListener('click', () => {
+      if (syncStatPill) syncStatPill.textContent = `${completedQids.size} answered · ${mockHistory.length} mocks`;
+      if (syncModal) syncModal.classList.remove('hidden');
+    });
+  }
+  if (closeSyncModalBtn) closeSyncModalBtn.addEventListener('click', () => syncModal && syncModal.classList.add('hidden'));
+  if (exportBackupBtn) {
+    exportBackupBtn.addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(buildBackupPayload(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `pcip_revision_backup_${new Date().toISOString().split('T')[0]}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  }
+  if (copyBackupBtn) {
+    copyBackupBtn.addEventListener('click', () => {
+      const s = JSON.stringify(buildBackupPayload());
+      if (navigator.clipboard) navigator.clipboard.writeText(s).then(() => alert('Backup JSON copied to clipboard.'));
+    });
+  }
   if (importFileInput) {
-    importFileInput.addEventListener('change', (e) => {
+    importFileInput.addEventListener('change', e => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (evt) => {
-        try {
-          const parsed = JSON.parse(evt.target.result);
-          processImportedData(parsed);
-        } catch (err) {
-          alert('Could not parse backup file. Please ensure it is a valid JSON file.');
-        }
+      reader.onload = evt => {
+        try { processImportedData(JSON.parse(evt.target.result)); }
+        catch (_) { alert('Could not parse JSON backup file.'); }
       };
       reader.readAsText(file);
       importFileInput.value = '';
     });
   }
-
   if (importPasteBtn) {
     importPasteBtn.addEventListener('click', () => {
-      const pasted = prompt('Paste your progress backup JSON text here:');
-      if (!pasted || !pasted.trim()) return;
-      try {
-        const parsed = JSON.parse(pasted.trim());
-        processImportedData(parsed);
-      } catch (err) {
-        alert('Invalid JSON pasted. Please check the text and try again.');
-      }
+      const raw = prompt('Paste your backup JSON:');
+      if (!raw) return;
+      try { processImportedData(JSON.parse(raw)); }
+      catch (_) { alert('Invalid JSON.'); }
     });
   }
 
   // ---------------------------------------------------------------------
-  // VIEW 6: QUESTION TELL-TALES & STEM DECODER (PCI DSS v4.0.1)
+  // 13. QUESTION TELL-TALES VIEW (PRESERVED)
   // ---------------------------------------------------------------------
+
   const telltalesData = [
     {
       id: 1,
@@ -5387,10 +4684,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
-  // Tell-Tales State
+
+
   let telltaleSearchTerm = '';
   let telltaleSelectedCategory = 'all';
-  let telltaleExpandedCards = new Set([1]); // Expand #1 by default
+  let telltaleExpandedCards = new Set([1]);
 
   const telltaleSearchInput = document.getElementById('telltale-search-input');
   const telltaleCountBadge = document.getElementById('telltale-count-badge');
@@ -5400,245 +4698,97 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggleTelltaleDrillBtn = document.getElementById('toggle-telltale-drill-btn');
   const telltaleDrillContainer = document.getElementById('telltale-drill-container');
 
-  // Interactive Drill Toggle
   if (toggleTelltaleDrillBtn && telltaleDrillContainer) {
     toggleTelltaleDrillBtn.addEventListener('click', () => {
-      const isHidden = telltaleDrillContainer.classList.contains('hidden');
-      if (isHidden) {
-        telltaleDrillContainer.classList.remove('hidden');
-        toggleTelltaleDrillBtn.innerHTML = '<span>✕ Hide Practice Drill</span>';
-        toggleTelltaleDrillBtn.classList.replace('bg-indigo-600', 'bg-slate-700');
-      } else {
-        telltaleDrillContainer.classList.add('hidden');
-        toggleTelltaleDrillBtn.innerHTML = '<span>🎯 Practice Spotting Clues</span>';
-        toggleTelltaleDrillBtn.classList.replace('bg-slate-700', 'bg-indigo-600');
-      }
+      telltaleDrillContainer.classList.toggle('hidden');
     });
   }
-
-  // Search Input Event
   if (telltaleSearchInput) {
-    telltaleSearchInput.addEventListener('input', (e) => {
+    telltaleSearchInput.addEventListener('input', e => {
       telltaleSearchTerm = (e.target.value || '').trim().toLowerCase();
       renderTelltalesView();
     });
   }
-
-  // Category Filter Pills
-  if (telltaleCategoryPills) {
-    telltaleCategoryPills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        telltaleCategoryPills.forEach(p => {
-          p.classList.remove('active', 'bg-indigo-600', 'text-white');
-          p.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
-        });
-        pill.classList.add('active', 'bg-indigo-600', 'text-white');
-        pill.classList.remove('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
-        telltaleSelectedCategory = pill.getAttribute('data-cat') || 'all';
-        renderTelltalesView();
+  telltaleCategoryPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      telltaleCategoryPills.forEach(p => {
+        p.className = 'telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 whitespace-nowrap cursor-pointer';
       });
-    });
-  }
-
-  // Toggle All Cards
-  if (telltaleToggleAllBtn) {
-    telltaleToggleAllBtn.addEventListener('click', () => {
-      const filtered = getFilteredTelltales();
-      if (telltaleExpandedCards.size === filtered.length) {
-        telltaleExpandedCards.clear();
-        telltaleToggleAllBtn.textContent = 'Expand All';
-      } else {
-        filtered.forEach(item => telltaleExpandedCards.add(item.id));
-        telltaleToggleAllBtn.textContent = 'Collapse All';
-      }
+      pill.className = 'telltale-cat-pill active px-3 py-1.5 rounded-lg font-bold bg-indigo-600 text-white whitespace-nowrap cursor-pointer';
+      telltaleSelectedCategory = pill.getAttribute('data-cat') || 'all';
       renderTelltalesView();
     });
-  }
+  });
 
   function getFilteredTelltales() {
     return telltalesData.filter(item => {
-      // Category match
-      if (telltaleSelectedCategory !== 'all' && item.category !== telltaleSelectedCategory) {
-        return false;
-      }
-      // Search match
+      if (telltaleSelectedCategory !== 'all' && item.category !== telltaleSelectedCategory) return false;
       if (telltaleSearchTerm) {
-        const textToSearch = [
-          item.title,
-          item.req,
-          item.categoryName,
-          item.clueKeywords.join(' '),
-          item.clueExplanation,
-          item.trapDistractor,
-          item.trapReasoning,
-          item.correctAnswer,
-          item.citation,
-          item.stemExample
-        ].join(' ').toLowerCase();
-        if (!textToSearch.includes(telltaleSearchTerm)) return false;
+        const blob = [item.title, item.req, item.categoryName, item.clueKeywords.join(' '), item.clueExplanation, item.trapDistractor, item.correctAnswer].join(' ').toLowerCase();
+        if (!blob.includes(telltaleSearchTerm)) return false;
       }
       return true;
     });
   }
 
-  // Jump from Tell-Tale Card directly to matching questions in Practice Mode
+  if (telltaleToggleAllBtn) {
+    telltaleToggleAllBtn.addEventListener('click', () => {
+      const f = getFilteredTelltales();
+      if (telltaleExpandedCards.size >= f.length) telltaleExpandedCards.clear();
+      else f.forEach(i => telltaleExpandedCards.add(i.id));
+      renderTelltalesView();
+    });
+  }
+
+  window.toggleTelltaleCard = function(id) {
+    if (telltaleExpandedCards.has(id)) telltaleExpandedCards.delete(id);
+    else telltaleExpandedCards.add(id);
+    renderTelltalesView();
+  };
+
   window.jumpToPracticeSearch = function(query) {
-    weightedDrillSession = null;
+    practiceSession = null;
+    activePracticeMode = 'browse';
+    practiceFilter = 'all';
+    practiceStatusFilter = 'all';
+    practiceSearch = query.toLowerCase();
+    if (searchInput) searchInput.value = query;
+    if (practiceStatusSelect) practiceStatusSelect.value = 'all';
     switchTab('practice');
-    const searchInput = document.getElementById('search-questions');
-    if (searchInput) {
-      searchInput.value = query;
-      practiceSearch = query.toLowerCase();
-      const statusSelect = document.getElementById('practice-status-filter');
-      if (statusSelect) {
-        statusSelect.value = 'all';
-        practiceStatusFilter = 'all';
-      }
-      updatePracticeList();
-      practiceIndex = 0;
-      renderPracticeQuestion();
-    }
   };
 
   function renderTelltalesView() {
     if (!telltalesCardsContainer) return;
     const filtered = getFilteredTelltales();
-
-    if (telltaleCountBadge) {
-      telltaleCountBadge.textContent = `${filtered.length} of ${telltalesData.length} Tell-Tales`;
-    }
-
-    if (telltaleToggleAllBtn) {
-      telltaleToggleAllBtn.textContent = (telltaleExpandedCards.size >= filtered.length && filtered.length > 0)
-        ? 'Collapse All'
-        : 'Expand All';
-    }
-
-    if (filtered.length === 0) {
-      telltalesCardsContainer.innerHTML = `
-        <div class="bg-white rounded-2xl p-12 text-center border border-slate-200 shadow-sm space-y-4">
-          <div class="text-4xl">🔍</div>
-          <h3 class="text-lg font-bold text-slate-800">No matching tell-tales found</h3>
-          <p class="text-xs text-slate-500 max-w-md mx-auto">
-            Try adjusting your search keywords (e.g. "phishing", "SAD", "service provider", "patch", "SAQ").
-          </p>
-          <button onclick="document.getElementById('telltale-search-input').value=''; telltaleSearchTerm=''; renderTelltalesView();" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-600 hover:bg-indigo-100 border border-indigo-200 transition-all cursor-pointer">
-            Clear Search
-          </button>
-        </div>
-      `;
-      return;
-    }
-
-    // Category styling helper
-    const getBadgeStyle = (cat) => {
-      switch (cat) {
-        case 'verbs': return 'bg-blue-50 text-blue-700 border-blue-200';
-        case 'scoping': return 'bg-purple-50 text-purple-700 border-purple-200';
-        case 'data': return 'bg-amber-50 text-amber-700 border-amber-200';
-        case 'frequencies': return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-        case 'saq': return 'bg-rose-50 text-rose-700 border-rose-200';
-        case 'assessment': return 'bg-indigo-50 text-indigo-700 border-indigo-200';
-        default: return 'bg-slate-50 text-slate-700 border-slate-200';
-      }
-    };
-
+    if (telltaleCountBadge) telltaleCountBadge.textContent = `${filtered.length} Tell-Tales`;
     telltalesCardsContainer.innerHTML = filtered.map(item => {
-      const isExpanded = telltaleExpandedCards.has(item.id);
-      const badgeStyle = getBadgeStyle(item.category);
-
+      const isExp = telltaleExpandedCards.has(item.id);
       return `
-        <div class="bg-white rounded-2xl border ${isExpanded ? 'border-indigo-300 ring-2 ring-indigo-50 shadow-md' : 'border-slate-200 shadow-xs hover:border-slate-300'} transition-all overflow-hidden" data-id="${item.id}">
-          <!-- Card Header & Clue Preview -->
-          <div class="p-5 sm:p-6 cursor-pointer select-none telltale-header flex flex-col md:flex-row md:items-center justify-between gap-4" onclick="toggleTelltaleCard(${item.id})">
-            <div class="space-y-2 flex-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${badgeStyle}">
-                  ${item.categoryName}
-                </span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-mono">
-                  ${item.req}
-                </span>
-                <span class="text-xs text-slate-400 font-medium">#${item.id}</span>
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <div class="p-5 cursor-pointer flex items-center justify-between gap-4" onclick="window.toggleTelltaleCard(${item.id})">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-bold">${item.categoryName}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono font-bold">${item.req}</span>
               </div>
-              <h3 class="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-snug">
-                ${item.title}
-              </h3>
-
-              <!-- Clue Keywords Badges -->
-              <div class="flex flex-wrap items-center gap-1.5 pt-1">
-                <span class="text-xs font-bold text-indigo-600 flex items-center gap-1">
-                  <span>🔍 Stem Keywords:</span>
-                </span>
-                ${item.clueKeywords.map(kw => `
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300 font-mono">
-                    "${kw}"
-                  </span>
-                `).join('')}
-              </div>
+              <h3 class="text-base font-black text-slate-900">${item.title}</h3>
             </div>
-
-            <!-- Action Button & Expand Chevron -->
-            <div class="flex items-center gap-3 self-end md:self-center">
-              <span class="text-xs font-bold text-slate-500 hover:text-indigo-600 transition-colors">
-                ${isExpanded ? 'Collapse ▲' : 'View Decoder & Traps ▼'}
-              </span>
-              <div class="w-8 h-8 rounded-full ${isExpanded ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-100 text-slate-500'} flex items-center justify-center font-bold text-sm transition-transform">
-                ${isExpanded ? '▲' : '▼'}
-              </div>
-            </div>
+            <span class="text-xs font-bold text-slate-500">${isExp ? '▲' : '▼'}</span>
           </div>
-
-          <!-- Card Expanded Body -->
-          ${isExpanded ? `
-            <div class="px-5 pb-6 sm:px-6 pt-0 border-t border-slate-100 space-y-4 animate-fade-in">
-              <!-- Item-Writer Logic Explainer -->
-              <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                <strong class="text-indigo-950 font-bold">🧠 The Item-Writer's Mindset:</strong> ${item.clueExplanation}
-              </div>
-
-              <!-- Traps vs Correct 2-Column Grid -->
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Trap Card -->
-                <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200 space-y-2">
-                  <div class="flex items-center gap-2 text-rose-800 font-extrabold text-xs uppercase tracking-wider">
-                    <span>⚠️</span> The Clever Trap Distractor
-                  </div>
-                  <p class="text-xs sm:text-sm font-semibold text-rose-950 leading-snug">
-                    ${item.trapDistractor}
-                  </p>
-                  <p class="text-[11px] text-rose-800/90 leading-relaxed border-t border-rose-200/60 pt-2">
-                    <strong>Why people guess wrong:</strong> ${item.trapReasoning}
-                  </p>
+          ${isExp ? `
+            <div class="px-5 pb-5 pt-2 border-t border-slate-100 space-y-3 text-xs">
+              <p class="text-slate-700"><strong>Clue Logic:</strong> ${item.clueExplanation}</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-950">
+                  <strong class="block text-rose-800 mb-1">✕ Plausible Distractor:</strong> ${item.trapDistractor}
                 </div>
-
-                <!-- Correct Answer Card -->
-                <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
-                  <div class="flex items-center gap-2 text-emerald-800 font-extrabold text-xs uppercase tracking-wider">
-                    <span>✅</span> What PCI DSS Actually Mandates
-                  </div>
-                  <p class="text-xs sm:text-sm font-bold text-emerald-950 leading-snug">
-                    ${item.correctAnswer}
-                  </p>
-                  <p class="text-[11px] text-emerald-800/90 leading-relaxed border-t border-emerald-200/60 pt-2">
-                    <strong>Standard Reference:</strong> ${item.citation}
-                  </p>
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950">
+                  <strong class="block text-emerald-800 mb-1">✓ PCI DSS v4.0.1 Rule:</strong> ${item.correctAnswer}
                 </div>
               </div>
-
-              <!-- Exam Stem Example & Action -->
-              <div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                <div class="space-y-1 flex-1">
-                  <div class="text-[11px] font-extrabold text-indigo-700 uppercase tracking-wider">
-                    Example Exam Item Stem in Action:
-                  </div>
-                  <p class="text-xs sm:text-sm text-slate-800 italic">
-                    "${item.stemExample}"
-                  </p>
-                </div>
-                <button onclick="event.stopPropagation(); jumpToPracticeSearch('${item.searchRel}')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition-all shadow-xs whitespace-nowrap cursor-pointer flex items-center gap-1.5 self-end sm:self-auto">
-                  <span>💡 Test This in Practice</span>
-                </button>
+              <div class="flex justify-between items-center pt-1">
+                <span class="text-slate-500">${item.citation}</span>
+                <button type="button" onclick="window.jumpToPracticeSearch('${item.searchRel}')" class="px-3 py-1.5 rounded-xl font-bold bg-indigo-600 text-white cursor-pointer">Practise Related Questions →</button>
               </div>
             </div>
           ` : ''}
@@ -5647,16 +4797,74 @@ document.addEventListener('DOMContentLoaded', () => {
     }).join('');
   }
 
-  window.toggleTelltaleCard = function(id) {
-    if (telltaleExpandedCards.has(id)) {
-      telltaleExpandedCards.delete(id);
-    } else {
-      telltaleExpandedCards.add(id);
-    }
-    renderTelltalesView();
+  // ---------------------------------------------------------------------
+  // 14. TOP-LEVEL TAB NAVIGATION & INITIALISATION
+  // ---------------------------------------------------------------------
+  const tabButtons = {
+    dashboard: document.getElementById('tab-dashboard-btn'),
+    practice: document.getElementById('tab-practice-btn'),
+    exam: document.getElementById('tab-exam-btn'),
+    review: document.getElementById('tab-review-btn'),
+    cheatsheet: document.getElementById('tab-cheatsheet-btn'),
+    flashcards: document.getElementById('tab-flashcards-btn'),
+    telltales: document.getElementById('tab-telltales-btn')
   };
 
-  // Initial load
+  const tabViews = {
+    dashboard: document.getElementById('view-dashboard'),
+    practice: document.getElementById('view-practice'),
+    exam: document.getElementById('view-exam'),
+    review: document.getElementById('view-review'),
+    cheatsheet: document.getElementById('view-cheatsheet'),
+    flashcards: document.getElementById('view-flashcards'),
+    telltales: document.getElementById('view-telltales')
+  };
+
+  function switchTab(tab) {
+    currentTab = tabViews[tab] ? tab : 'dashboard';
+    Object.entries(tabButtons).forEach(([k, btn]) => {
+      if (!btn) return;
+      if (k === currentTab) {
+        btn.className = 'active-tab px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white whitespace-nowrap flex items-center gap-1.5 cursor-pointer';
+      } else {
+        btn.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 whitespace-nowrap flex items-center gap-1.5 cursor-pointer';
+      }
+    });
+    Object.entries(tabViews).forEach(([k, view]) => {
+      if (!view) return;
+      if (k === currentTab) view.classList.remove('hidden');
+      else view.classList.add('hidden');
+    });
+
+    if (currentTab !== 'cheatsheet') stopAudioNarration();
+
+    if (currentTab === 'dashboard') {
+      renderDashboard();
+    } else if (currentTab === 'practice') {
+      justSubmittedQid = null;
+      renderPracticeModeControls();
+      updatePracticeList();
+      renderPracticeQuestion();
+    } else if (currentTab === 'exam') {
+      renderExamView();
+    } else if (currentTab === 'review') {
+      renderReviewView();
+    } else if (currentTab === 'cheatsheet') {
+      window.renderCheatsheetWeakAreas();
+    } else if (currentTab === 'flashcards') {
+      renderFlashcard();
+    } else if (currentTab === 'telltales') {
+      renderTelltalesView();
+    }
+  }
+  window.switchAppTab = switchTab;
+
+  Object.entries(tabButtons).forEach(([k, btn]) => {
+    if (btn) btn.addEventListener('click', () => switchTab(k));
+  });
+
+  // Initial startup on clean MY PCIP EXAM PREPARATION Dashboard
+  populateCategories();
+  renderDashboard();
   updatePracticeList();
-  renderPracticeQuestion();
 });
