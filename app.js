@@ -3964,18 +3964,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }).join('');
   };
 
-  // Natural & Stable British English Speech Synthesis Engine
+  // Studio British Neural HD Audio Engine + Web Speech Fallback
   let ttsChunks = []; // [{ text: string, el: HTMLElement|null, pauseAfterMs: number }]
   let ttsChunkIndex = 0;
   let ttsIsSpeaking = false;
   let ttsIsPaused = false;
   let ttsSessionToken = 0;
-  let ttsActiveUtterance = null; // Pinned globally to prevent V8/WebKit GC mid-sentence cut-offs!
+  let ttsActiveUtterance = null;
   let ttsGapTimer = null;
   let ttsWatchdogTimer = null;
   let ttsHighlightedEl = null;
   let ttsAvailableVoices = [];
-  let ttsFailedVoiceUris = new Set(); // Auto-fallback if an online voice encounters a network hiccup
+  let ttsFailedVoiceUris = new Set();
+
+  // Studio Neural HTML5 <audio> state
+  let neuralAudio = null;
+  let neuralPlaylist = []; // array of sectionIds
+  let neuralPlaylistIdx = 0;
+  let neuralActiveVoiceKey = 'hollie';
+  let neuralActiveCueIdx = 0;
+  let activeAudioEngine = 'neural'; // 'neural' | 'browser'
 
   const ttsSectionSelect = document.getElementById('tts-section-select');
   const ttsVoiceSelect = document.getElementById('tts-voice-select');
@@ -3989,7 +3997,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const ttsProgressContainer = document.getElementById('tts-progress-container');
   const ttsProgressBar = document.getElementById('tts-progress-bar');
 
+  const AUDIO_PREF_KEY = 'pcip_audio_narrator_v52';
   const NOVELTY_OR_ROBOTIC_VOICE_RE = /\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Junior|Organ|Princess|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Compact|Eloquence|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|espeak)\b/i;
+
+  function getNeuralManifest() {
+    return (typeof window !== 'undefined' && window.PCIP_CHEAT_AUDIO_MANIFEST) ? window.PCIP_CHEAT_AUDIO_MANIFEST : null;
+  }
+
+  function formatMmSs(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+
+  function findElementBySegId(segId) {
+    if (!segId || !document.querySelectorAll) return null;
+    if (typeof document.querySelector === 'function') {
+      return document.querySelector(`[data-audio-seg="${segId}"]`);
+    }
+    const all = document.querySelectorAll('[data-audio-seg]') || [];
+    for (let i = 0; i < all.length; i++) {
+      if (all[i].getAttribute && all[i].getAttribute('data-audio-seg') === segId) return all[i];
+    }
+    return null;
+  }
 
   function scoreSpeechVoice(v) {
     if (!v || !v.lang) return -999;
@@ -4003,7 +4035,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const name = `${v.name || ''} ${v.voiceURI || ''}`;
     const lang = v.lang || '';
 
-    // 1. Prefer British English strongly
     if (/^en[-_]GB/i.test(lang) || /\b(UK|United Kingdom|British)\b/i.test(name)) {
       score += 55;
     } else if (/^en[-_](IE|AU|NZ|ZA)/i.test(lang)) {
@@ -4012,103 +4043,115 @@ document.addEventListener('DOMContentLoaded', () => {
       score += 15;
     }
 
-    // 2. Prefer Neural / Natural / Enhanced / Premium human-like prosody models
     if (/\b(Natural|Neural|Premium)\b/i.test(name)) {
       score += 65;
     } else if (/\b(Enhanced|Siri|Online)\b/i.test(name) || /Google UK English/i.test(name)) {
       score += 50;
     }
 
-    // 3. Known clear British macOS / Windows / Chrome voices
-    if (/\b(Sonia|Ryan|Libby|Maisie|Serena|Daniel|Kate|Oliver|Stephanie|Jamie|Martha|Arthur)\b/i.test(name)) {
+    if (/\b(Sonia|Ryan|Libby|Maisie|Serena|Daniel|Kate|Oliver|Stephanie|Jamie|Martha|Arthur|Hollie)\b/i.test(name)) {
       score += 24;
     }
 
-    // 4. Slight stability bonus for local OS voices when quality tier is comparable
-    if (v.localService) {
-      score += 10;
-    }
+    if (v.localService) score += 10;
     return score;
   }
 
-  function populateSpeechVoices() {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof window.speechSynthesis.getVoices !== 'function') {
-      return;
-    }
-    const rawVoices = window.speechSynthesis.getVoices() || [];
-    if (!rawVoices.length) return;
-
-    const ranked = rawVoices
-      .map(v => ({ voice: v, score: scoreSpeechVoice(v) }))
-      .filter(item => item.score > -200)
-      .sort((a, b) => b.score - a.score);
-
-    ttsAvailableVoices = ranked.map(r => r.voice);
+  function populateNarratorSelector() {
     if (!ttsVoiceSelect) return;
-
-    const savedUri = localStorage.getItem('pcip_tts_voice_uri') || 'auto';
+    const manifest = getNeuralManifest();
+    const savedPref = localStorage.getItem(AUDIO_PREF_KEY) || 'neural:hollie';
     ttsVoiceSelect.innerHTML = '';
 
-    const bestVoice = ttsAvailableVoices[0];
-    const autoOpt = document.createElement('option');
-    autoOpt.value = 'auto';
-    autoOpt.textContent = bestVoice
-      ? `🎙️ Auto (${bestVoice.name.replace(/\s*\(.*?\)\s*/g, ' ').trim()})`
-      : '🎙️ Best Natural UK Voice (Auto)';
-    ttsVoiceSelect.appendChild(autoOpt);
-
-    ttsAvailableVoices.slice(0, 18).forEach(v => {
-      const opt = document.createElement('option');
-      opt.value = v.voiceURI;
-      const qualityTag = /\b(Natural|Neural|Premium|Enhanced|Online)\b/i.test(v.name) || /Google UK/i.test(v.name)
-        ? ' ★'
-        : '';
-      const locTag = v.localService ? 'Offline' : 'Cloud';
-      opt.textContent = `${v.name}${qualityTag} [${v.lang} · ${locTag}]`;
-      ttsVoiceSelect.appendChild(opt);
-    });
-
-    if (savedUri !== 'auto' && Array.from(ttsVoiceSelect.options).some(o => o.value === savedUri)) {
-      ttsVoiceSelect.value = savedUri;
+    // 1. Primary Studio British Neural HD Voices (real human-grade neural MP3 audio)
+    if (manifest && manifest.voices) {
+      Object.keys(manifest.voices).forEach(vid => {
+        const opt = document.createElement('option');
+        opt.value = `neural:${vid}`;
+        opt.textContent = manifest.voices[vid].label || `🎙️ Studio UK (${vid})`;
+        ttsVoiceSelect.appendChild(opt);
+      });
     } else {
-      ttsVoiceSelect.value = 'auto';
+      const hOpt = document.createElement('option');
+      hOpt.value = 'neural:hollie';
+      hOpt.textContent = '🎙️ Hollie — Studio British Female (Neural HD)';
+      ttsVoiceSelect.appendChild(hOpt);
+
+      const oOpt = document.createElement('option');
+      oOpt.value = 'neural:oliver';
+      oOpt.textContent = '🎙️ Oliver — Studio British Male (Neural HD)';
+      ttsVoiceSelect.appendChild(oOpt);
     }
+
+    // 2. Optional Browser Speech Synthesis voices (fallback / dynamic notes)
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.speechSynthesis.getVoices === 'function') {
+      const rawVoices = window.speechSynthesis.getVoices() || [];
+      const ranked = rawVoices
+        .map(v => ({ voice: v, score: scoreSpeechVoice(v) }))
+        .filter(item => item.score > -200)
+        .sort((a, b) => b.score - a.score);
+      ttsAvailableVoices = ranked.map(r => r.voice);
+
+      ttsAvailableVoices.slice(0, 8).forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = `browser:${v.voiceURI}`;
+        opt.textContent = `🖥️ Browser TTS: ${v.name} [${v.lang}]`;
+        ttsVoiceSelect.appendChild(opt);
+      });
+    }
+
+    const validValues = Array.from(ttsVoiceSelect.options).map(o => o.value);
+    ttsVoiceSelect.value = validValues.includes(savedPref) ? savedPref : (validValues[0] || 'neural:hollie');
   }
 
-  function resolveActiveVoice() {
-    if (!ttsAvailableVoices.length) populateSpeechVoices();
-    if (!ttsAvailableVoices.length) return null;
+  function getSelectedNarratorDescriptor() {
+    const val = (ttsVoiceSelect && ttsVoiceSelect.value) || localStorage.getItem(AUDIO_PREF_KEY) || 'neural:hollie';
+    if (val.startsWith('neural:')) {
+      return { engine: 'neural', voiceKey: val.slice('neural:'.length) || 'hollie' };
+    }
+    const uri = val.startsWith('browser:') ? val.slice('browser:'.length) : val;
+    return { engine: 'browser', voiceUri: uri };
+  }
 
-    const chosenUri = (ttsVoiceSelect && ttsVoiceSelect.value) || localStorage.getItem('pcip_tts_voice_uri') || 'auto';
-    if (chosenUri && chosenUri !== 'auto') {
-      const match = ttsAvailableVoices.find(v => v.voiceURI === chosenUri && !ttsFailedVoiceUris.has(v.voiceURI));
+  function resolveBrowserSpeechVoice(preferredUri) {
+    if (!ttsAvailableVoices.length) populateNarratorSelector();
+    if (!ttsAvailableVoices.length) return null;
+    if (preferredUri && preferredUri !== 'auto') {
+      const match = ttsAvailableVoices.find(v => v.voiceURI === preferredUri && !ttsFailedVoiceUris.has(v.voiceURI));
       if (match) return match;
     }
     return ttsAvailableVoices.find(v => !ttsFailedVoiceUris.has(v.voiceURI)) || ttsAvailableVoices[0] || null;
   }
 
+  populateNarratorSelector();
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    populateSpeechVoices();
     if (typeof window.speechSynthesis.addEventListener === 'function') {
-      window.speechSynthesis.addEventListener('voiceschanged', populateSpeechVoices);
+      window.speechSynthesis.addEventListener('voiceschanged', populateNarratorSelector);
     } else {
-      window.speechSynthesis.onvoiceschanged = populateSpeechVoices;
+      window.speechSynthesis.onvoiceschanged = populateNarratorSelector;
     }
   }
 
-  // Convert technical symbols, abbreviations, bullets, and emojis into smooth spoken British English
+  function updateReadyStatusLabel() {
+    if (!ttsStatusText || ttsIsSpeaking || ttsIsPaused) return;
+    const desc = getSelectedNarratorDescriptor();
+    const manifest = getNeuralManifest();
+    if (desc.engine === 'neural' && manifest && manifest.voices && manifest.voices[desc.voiceKey]) {
+      ttsStatusText.textContent = `Ready · ${manifest.voices[desc.voiceKey].label.replace(/^🎙️\s*/, '')}`;
+    } else {
+      const bv = resolveBrowserSpeechVoice(desc.voiceUri);
+      ttsStatusText.textContent = bv ? `Ready · Browser TTS (${bv.name})` : 'Ready · Studio UK Neural HD';
+    }
+  }
+  updateReadyStatusLabel();
+
+  // Convert technical symbols, abbreviations, bullets, and emojis into smooth spoken British English (for fallback TTS)
   function normaliseTextForNaturalSpeech(raw) {
     if (!raw) return '';
     let s = String(raw);
-
-    // Remove emojis, bullets, UI arrows, and decorative glyphs
     s = s.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ');
     s = s.replace(/[•▪◦▸▶⏸⏹⏮⏭✓✕✔✘⬜★☆→←↔]/g, ' ');
-
-    // Turn leading list numbers/letters like "1. Network" or "A. The 12" into "1: Network" so they don't split as 1-word sentences
     s = s.replace(/^\s*([A-Z]|\d{1,2})\.\s+/gm, '$1: ');
-
-    // Expand common Latin & PCI abbreviations before sentence splitting so dots don't cause choppy pauses
     s = s.replace(/\be\.g\.\s*,?\s*/gi, 'for example, ');
     s = s.replace(/\bi\.e\.\s*,?\s*/gi, 'that is, ');
     s = s.replace(/\betc\.(?=\s+[a-z])/gi, 'et cetera,');
@@ -4123,15 +4166,11 @@ document.addEventListener('DOMContentLoaded', () => {
     s = s.replace(/\b90d\b/g, '90 days');
     s = s.replace(/\b3m\b/g, '3 months');
     s = s.replace(/\b12m\b/g, '12 months');
-
-    // Expand comparison operators cleanly
     s = s.replace(/CVSS\s*(?:≥|>=)\s*(\d+(?:\.\d+)?)/gi, 'CVSS of $1 or higher');
     s = s.replace(/CVSS\s*<\s*(\d+(?:\.\d+)?)/gi, 'CVSS below $1');
     s = s.replace(/(?:≥|>=)\s*(\d+)/g, 'at least $1');
     s = s.replace(/(?:≤|<=)\s*(\d+)/g, 'at most $1');
     s = s.replace(/<\s*(\d+)/g, 'under $1');
-
-    // Smooth out tight slashes between words so TTS doesn't slur or bark "slash"
     s = s.replace(/\bAppendix\s+([A-E])\/([A-E])\b/gi, 'Appendices $1 and $2');
     s = s.replace(/\bCHD\/SAD\b/g, 'CHD or SAD');
     s = s.replace(/\bSSL\/early TLS\b/gi, 'SSL or early TLS');
@@ -4139,18 +4178,12 @@ document.addEventListener('DOMContentLoaded', () => {
     s = s.replace(/\bTLS\s*1\.2\/1\.3\b/gi, 'TLS 1.2 or 1.3');
     s = s.replace(/([A-Za-z]{3,})\/([A-Za-z]{3,})\/([A-Za-z]{3,})/g, '$1, $2, and $3');
     s = s.replace(/([A-Za-z]{3,})\/([A-Za-z]{3,})/g, '$1 or $2');
-
-    // Collapse extra whitespace
     s = s.replace(/\s+/g, ' ').trim();
     return s;
   }
 
-  // Split a normalised paragraph into natural breath-length phrases (<= 175 chars)
-  // without breaking decimal numbers (e.g. 4.0.1, 11.4.6) and preventing Chrome's 14-second network-voice freeze
   function splitIntoBreathPhrases(cleanText, baseEl, endPauseMs = 240) {
     if (!cleanText || cleanText.length < 2) return [];
-
-    // Split on sentence-ending punctuation NOT followed by a digit
     const rawSentences = cleanText
       .split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/)
       .map(part => part.trim())
@@ -4165,9 +4198,6 @@ document.addEventListener('DOMContentLoaded', () => {
         out.push({ text: sent, el: baseEl, pauseAfterMs: isLastInBlock ? endPauseMs : 120 });
         return;
       }
-
-      // Gracefully divide long sentences at natural clause boundaries (; — : , and , whereas , while)
-      // Avoid splitting immediately after a tiny list prefix like "1:" or "A:"
       const clauses = sent.split(/(?<=[;])\s+|(?<=[^A-Z0-9\s]{2,}:)\s+|\s+—\s+|(?<=,)\s+(?=(?:and|or|but|whereas|while|so|which|where|unless|including|provided)\b)/i);
       let buffer = '';
       const pushOrSplitLongClause = (txt, pauseMs) => {
@@ -4179,9 +4209,7 @@ document.addEventListener('DOMContentLoaded', () => {
           out.push({ text: rem.slice(0, cut + 1).trim(), el: baseEl, pauseAfterMs: 90 });
           rem = rem.slice(cut + 1).trim();
         }
-        if (rem) {
-          out.push({ text: rem, el: baseEl, pauseAfterMs: pauseMs });
-        }
+        if (rem) out.push({ text: rem, el: baseEl, pauseAfterMs: pauseMs });
       };
 
       clauses.forEach(cl => {
@@ -4190,7 +4218,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!buffer) {
           buffer = piece;
         } else if ((buffer.length + 1 + piece.length) <= MAX_LEN || buffer.length < 28) {
-          // Never leave a short heading/number prefix (e.g. "1:" or "SAQ A:") stranded as a tiny stub utterance
           buffer += ' ' + piece;
         } else {
           pushOrSplitLongClause(buffer, 95);
@@ -4198,22 +4225,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      if (buffer) {
-        pushOrSplitLongClause(buffer, isLastInBlock ? endPauseMs : 120);
-      }
+      if (buffer) pushOrSplitLongClause(buffer, isLastInBlock ? endPauseMs : 120);
     });
-
     return out;
   }
 
-  // Extract structured, UI-noise-free spoken chunks from Cheat Sheet DOM sections
   function buildSpeechQueueFromDom(targetId) {
     const sections = [];
     if (!targetId || targetId === 'all') {
       const allSec = document.querySelectorAll('#view-cheatsheet .cheat-section');
-      if (allSec && allSec.length) {
-        allSec.forEach(sec => sections.push(sec));
-      } else {
+      if (allSec && allSec.length) allSec.forEach(sec => sections.push(sec));
+      else {
         const fallbackRoot = document.getElementById('view-cheatsheet');
         if (fallbackRoot) sections.push(fallbackRoot);
       }
@@ -4224,11 +4246,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const queue = [];
     sections.forEach(sec => {
-      // If mock/test environment doesn't expose child querySelectorAll elements, fall back cleanly to innerText
       const blocks = sec.querySelectorAll
         ? sec.querySelectorAll('h3, h4, p, li, tbody tr, div.border-rose-200')
         : [];
-
       if (!blocks || !blocks.length) {
         const fallbackTxt = normaliseTextForNaturalSpeech(sec.innerText || sec.textContent || '');
         queue.push(...splitIntoBreathPhrases(fallbackTxt, sec, 260));
@@ -4238,20 +4258,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const seenEls = new Set();
       blocks.forEach(el => {
         if (seenEls.has(el)) return;
-        // Skip nested elements if a parent row/li/trap-card will handle or already handled it
         if (el.tagName === 'P' && el.closest && (el.closest('td') || el.closest('li'))) return;
         seenEls.add(el);
 
         let rawBlock = '';
         let pauseMs = 220;
-
         if (el.tagName === 'TR') {
           const cells = el.querySelectorAll ? Array.from(el.querySelectorAll('td, th')) : [];
           if (cells.length >= 3) {
-            const c0 = (cells[0].innerText || cells[0].textContent || '').trim();
-            const c1 = (cells[1].innerText || cells[1].textContent || '').trim();
-            const c2 = (cells[2].innerText || cells[2].textContent || '').trim();
-            rawBlock = `${c0}: ${c1}. ${c2}`;
+            rawBlock = `${(cells[0].innerText || '').trim()}: ${(cells[1].innerText || '').trim()}. ${(cells[2].innerText || '').trim()}`;
           } else if (cells.length === 2) {
             rawBlock = `${(cells[0].innerText || '').trim()}: ${(cells[1].innerText || '').trim()}`;
           } else {
@@ -4268,24 +4283,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const clean = normaliseTextForNaturalSpeech(rawBlock);
-        if (clean.length > 2) {
-          queue.push(...splitIntoBreathPhrases(clean, el, pauseMs));
-        }
+        if (clean.length > 2) queue.push(...splitIntoBreathPhrases(clean, el, pauseMs));
       });
     });
-
     return queue;
   }
 
   function clearTtsTimersAndHighlight() {
-    if (ttsGapTimer) {
-      clearTimeout(ttsGapTimer);
-      ttsGapTimer = null;
-    }
-    if (ttsWatchdogTimer) {
-      clearTimeout(ttsWatchdogTimer);
-      ttsWatchdogTimer = null;
-    }
+    if (ttsGapTimer) { clearTimeout(ttsGapTimer); ttsGapTimer = null; }
+    if (ttsWatchdogTimer) { clearTimeout(ttsWatchdogTimer); ttsWatchdogTimer = null; }
     if (ttsHighlightedEl && ttsHighlightedEl.classList) {
       ttsHighlightedEl.classList.remove('tts-active-reading');
     }
@@ -4310,8 +4316,68 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function applyAudioPlaybackSpeed(audioEl) {
+    if (!audioEl) return;
+    const rate = parseFloat((ttsSpeedSelect && ttsSpeedSelect.value) || '1.0') || 1.0;
+    audioEl.playbackRate = rate;
+    if ('preservesPitch' in audioEl) audioEl.preservesPitch = true;
+    if ('webkitPreservesPitch' in audioEl) audioEl.webkitPreservesPitch = true;
+    if ('mozPreservesPitch' in audioEl) audioEl.mozPreservesPitch = true;
+  }
+
+  function getActiveSectionTrackInfo() {
+    const manifest = getNeuralManifest();
+    const sid = neuralPlaylist[neuralPlaylistIdx];
+    if (!manifest || !sid || !manifest.sections || !manifest.sections[sid]) return null;
+    const secEntry = manifest.sections[sid];
+    const track = secEntry.voices && (secEntry.voices[neuralActiveVoiceKey] || secEntry.voices.hollie);
+    if (!track) return null;
+    return { sectionId: sid, title: secEntry.title, track };
+  }
+
+  function syncNeuralCueAndUi() {
+    const info = getActiveSectionTrackInfo();
+    if (!info || !neuralAudio) return;
+    const t = Number(neuralAudio.currentTime) || 0;
+    const dur = Number(neuralAudio.duration) || info.track.duration || 1;
+    const pct = Math.min(100, Math.max(0, Math.round((t / dur) * 100)));
+    if (ttsProgressBar) ttsProgressBar.style.width = `${pct}%`;
+
+    const cues = info.track.cues || [];
+    let matchedIdx = 0;
+    for (let i = 0; i < cues.length; i++) {
+      if (t >= cues[i].start - 0.05) matchedIdx = i;
+      else break;
+    }
+    neuralActiveCueIdx = matchedIdx;
+    const cue = cues[matchedIdx];
+    if (cue) {
+      const el = findElementBySegId(cue.segId) || document.getElementById(info.sectionId);
+      if (el) highlightSpokenElement(el);
+    }
+
+    if (ttsStatusText && ttsIsSpeaking && !ttsIsPaused) {
+      const vShort = neuralActiveVoiceKey === 'oliver' ? 'Oliver UK Neural' : 'Hollie UK Neural';
+      const segLabel = cue ? cue.label : info.title;
+      ttsStatusText.textContent = `${segLabel} (${formatMmSs(t)} / ${formatMmSs(dur)}) · ${vShort}`;
+    }
+  }
+
+  function stopNeuralAudioElement() {
+    if (neuralAudio) {
+      try {
+        neuralAudio.onended = null;
+        neuralAudio.ontimeupdate = null;
+        neuralAudio.onerror = null;
+        neuralAudio.pause();
+      } catch (_) {}
+      neuralAudio = null;
+    }
+  }
+
   function stopAudioNarration() {
     ttsSessionToken++;
+    stopNeuralAudioElement();
     clearTtsTimersAndHighlight();
     ttsActiveUtterance = null;
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -4325,34 +4391,124 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (ttsPauseBtn) ttsPauseBtn.classList.add('hidden');
     if (ttsProgressContainer) ttsProgressContainer.classList.add('hidden');
-    if (ttsStatusText) {
-      const v = resolveActiveVoice();
-      ttsStatusText.textContent = v ? `Ready · Voice: ${v.name}` : 'Ready to read aloud';
-    }
+    updateReadyStatusLabel();
   }
 
   function pauseAudioNarration() {
     if (!ttsIsSpeaking || ttsIsPaused) return;
-    // Index-based pause: cleanly cancel the current browser buffer instead of using broken speechSynthesis.pause()
-    ttsSessionToken++;
-    if (ttsGapTimer) { clearTimeout(ttsGapTimer); ttsGapTimer = null; }
-    if (ttsWatchdogTimer) { clearTimeout(ttsWatchdogTimer); ttsWatchdogTimer = null; }
-    ttsActiveUtterance = null;
-    if ('speechSynthesis' in window) {
-      try { window.speechSynthesis.cancel(); } catch (_) {}
-    }
     ttsIsPaused = true;
+
+    if (activeAudioEngine === 'neural' && neuralAudio) {
+      try { neuralAudio.pause(); } catch (_) {}
+      const info = getActiveSectionTrackInfo();
+      const cues = (info && info.track.cues) || [];
+      const cueLabel = (cues[neuralActiveCueIdx] && cues[neuralActiveCueIdx].label) || 'Section paused';
+      if (ttsStatusText) {
+        ttsStatusText.textContent = `Paused · ${cueLabel} — click Resume to continue`;
+      }
+    } else {
+      ttsSessionToken++;
+      if (ttsGapTimer) { clearTimeout(ttsGapTimer); ttsGapTimer = null; }
+      if (ttsWatchdogTimer) { clearTimeout(ttsWatchdogTimer); ttsWatchdogTimer = null; }
+      ttsActiveUtterance = null;
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      if (ttsStatusText) {
+        ttsStatusText.textContent = `Paused (${ttsChunkIndex + 1} of ${ttsChunks.length}) — click Resume to continue`;
+      }
+    }
+
     if (ttsPauseBtn) ttsPauseBtn.classList.add('hidden');
     if (ttsPlayBtn) {
       ttsPlayBtn.textContent = '▶ Resume';
       ttsPlayBtn.classList.remove('hidden');
     }
-    if (ttsStatusText) {
-      ttsStatusText.textContent = `Paused (${ttsChunkIndex + 1} of ${ttsChunks.length}) — click Resume to continue`;
+  }
+
+  function playCurrentNeuralSection(token, startAtSec = 0, targetSegId = null) {
+    if (token !== ttsSessionToken) return;
+    if (neuralPlaylistIdx >= neuralPlaylist.length) {
+      stopAudioNarration();
+      if (ttsStatusText) ttsStatusText.textContent = 'Finished Cheat Sheet narration';
+      return;
+    }
+
+    const info = getActiveSectionTrackInfo();
+    if (!info || typeof Audio === 'undefined') {
+      // Fallback cleanly to Web Speech if Audio constructor or manifest section is unavailable
+      startBrowserSpeechFallback(neuralPlaylist[neuralPlaylistIdx] || 'all');
+      return;
+    }
+
+    stopNeuralAudioElement();
+    const audio = new Audio(info.track.src);
+    neuralAudio = audio;
+    audio.preload = 'auto';
+    applyAudioPlaybackSpeed(audio);
+
+    let seekTarget = startAtSec;
+    if (targetSegId && info.track.cues) {
+      const foundCue = info.track.cues.find(c => c.segId === targetSegId);
+      if (foundCue) seekTarget = foundCue.start;
+    }
+
+    const applyInitialSeek = () => {
+      if (seekTarget > 0) {
+        try { audio.currentTime = seekTarget; } catch (_) {}
+      }
+      applyAudioPlaybackSpeed(audio);
+      syncNeuralCueAndUi();
+    };
+
+    if (typeof audio.addEventListener === 'function') {
+      audio.addEventListener('loadedmetadata', applyInitialSeek, { once: true });
+    }
+    if (seekTarget > 0) {
+      try { audio.currentTime = seekTarget; } catch (_) {}
+    }
+
+    audio.ontimeupdate = () => {
+      if (token !== ttsSessionToken) return;
+      syncNeuralCueAndUi();
+    };
+
+    audio.onended = () => {
+      if (token !== ttsSessionToken) return;
+      neuralPlaylistIdx++;
+      neuralActiveCueIdx = 0;
+      if (neuralPlaylistIdx < neuralPlaylist.length) {
+        playCurrentNeuralSection(token, 0, null);
+      } else {
+        stopAudioNarration();
+        if (ttsStatusText) ttsStatusText.textContent = 'Finished Cheat Sheet narration';
+      }
+    };
+
+    audio.onerror = () => {
+      if (token !== ttsSessionToken) return;
+      // Seamless resilience: if an MP3 cannot be loaded offline, fall back to browser speech synthesis
+      stopNeuralAudioElement();
+      startBrowserSpeechFallback(info.sectionId);
+    };
+
+    syncNeuralCueAndUi();
+    try {
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          if (token !== ttsSessionToken) return;
+          stopNeuralAudioElement();
+          startBrowserSpeechFallback(info.sectionId);
+        });
+      }
+    } catch (_) {
+      stopNeuralAudioElement();
+      startBrowserSpeechFallback(info.sectionId);
     }
   }
 
-  function speakCurrentChunk(token) {
+  function speakCurrentBrowserChunk(token, preferredUri) {
     if (token !== ttsSessionToken || !ttsIsSpeaking || ttsIsPaused) return;
     if (ttsChunkIndex >= ttsChunks.length) {
       stopAudioNarration();
@@ -4361,11 +4517,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const chunk = ttsChunks[ttsChunkIndex];
-    const voice = resolveActiveVoice();
-    const rate = parseFloat((ttsSpeedSelect && ttsSpeedSelect.value) || '0.96') || 0.96;
+    const voice = resolveBrowserSpeechVoice(preferredUri);
+    const rate = parseFloat((ttsSpeedSelect && ttsSpeedSelect.value) || '1.0') || 1.0;
 
     highlightSpokenElement(chunk.el);
-
     if (ttsProgressBar && ttsChunks.length > 0) {
       ttsProgressBar.style.width = `${Math.round(((ttsChunkIndex + 1) / ttsChunks.length) * 100)}%`;
     }
@@ -4375,7 +4530,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const u = new SpeechSynthesisUtterance(chunk.text);
-    ttsActiveUtterance = u; // Keep strong global reference alive until utterance completes
+    ttsActiveUtterance = u;
     if (voice) {
       u.voice = voice;
       u.lang = voice.lang || 'en-GB';
@@ -4390,7 +4545,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (token !== ttsSessionToken || !ttsIsSpeaking || ttsIsPaused) return;
       if (ttsWatchdogTimer) { clearTimeout(ttsWatchdogTimer); ttsWatchdogTimer = null; }
       ttsChunkIndex++;
-      ttsGapTimer = setTimeout(() => speakCurrentChunk(token), Math.max(50, delayMs || 120));
+      ttsGapTimer = setTimeout(() => speakCurrentBrowserChunk(token, preferredUri), Math.max(50, delayMs || 120));
     };
 
     u.onend = () => {
@@ -4402,20 +4557,16 @@ document.addEventListener('DOMContentLoaded', () => {
       if (token !== ttsSessionToken) return;
       const errCode = (evt && evt.error) || '';
       if (errCode === 'canceled' || errCode === 'interrupted') return;
-
-      // If a cloud/online voice failed mid-sentence, mark it failed and seamlessly retry the SAME sentence with best offline voice!
       if (voice && !voice.localService && !ttsFailedVoiceUris.has(voice.voiceURI)) {
         ttsFailedVoiceUris.add(voice.voiceURI);
-        populateSpeechVoices();
+        populateNarratorSelector();
         try { window.speechSynthesis.cancel(); } catch (_) {}
-        ttsGapTimer = setTimeout(() => speakCurrentChunk(token), 90);
+        ttsGapTimer = setTimeout(() => speakCurrentBrowserChunk(token, null), 90);
         return;
       }
-      // Otherwise skip gracefully to the next phrase rather than dying completely
       advanceToNext(120);
     };
 
-    // Stuck-utterance watchdog (protects against Chromium 14s silent stall)
     const maxExpectedMs = Math.max(10000, Math.round((chunk.text.length * 125) / Math.max(0.7, rate)) + 4000);
     if (ttsWatchdogTimer) clearTimeout(ttsWatchdogTimer);
     ttsWatchdogTimer = setTimeout(() => {
@@ -4423,8 +4574,8 @@ document.addEventListener('DOMContentLoaded', () => {
       try { window.speechSynthesis.cancel(); } catch (_) {}
       if (voice && !voice.localService && !ttsFailedVoiceUris.has(voice.voiceURI)) {
         ttsFailedVoiceUris.add(voice.voiceURI);
-        populateSpeechVoices();
-        ttsGapTimer = setTimeout(() => speakCurrentChunk(token), 80);
+        populateNarratorSelector();
+        ttsGapTimer = setTimeout(() => speakCurrentBrowserChunk(token, null), 80);
       } else {
         advanceToNext(80);
       }
@@ -4437,35 +4588,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function startAudioNarration(sectionOverride) {
+  function startBrowserSpeechFallback(targetSection) {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      alert('Speech synthesis is not supported in this browser.');
+      alert('Audio playback is not supported in this browser.');
       return;
     }
-
-    // Smooth resume from exact chunk index when paused (and no new section override was requested)
-    if (ttsIsPaused && !sectionOverride && ttsChunks.length > 0) {
-      ttsSessionToken++;
-      const resumeToken = ttsSessionToken;
-      ttsIsPaused = false;
-      ttsIsSpeaking = true;
-      if (ttsPlayBtn) ttsPlayBtn.classList.add('hidden');
-      if (ttsPauseBtn) ttsPauseBtn.classList.remove('hidden');
-      if (ttsProgressContainer) ttsProgressContainer.classList.remove('hidden');
-      try { window.speechSynthesis.cancel(); } catch (_) {}
-      ttsGapTimer = setTimeout(() => speakCurrentChunk(resumeToken), 70);
-      return;
-    }
-
+    activeAudioEngine = 'browser';
     ttsSessionToken++;
     const token = ttsSessionToken;
     clearTtsTimersAndHighlight();
     ttsActiveUtterance = null;
     try { window.speechSynthesis.cancel(); } catch (_) {}
 
-    populateSpeechVoices();
-    const target = sectionOverride || (ttsSectionSelect && ttsSectionSelect.value) || 'all';
-    ttsChunks = buildSpeechQueueFromDom(target);
+    const desc = getSelectedNarratorDescriptor();
+    ttsChunks = buildSpeechQueueFromDom(targetSection || 'all');
     if (!ttsChunks.length) return;
 
     ttsChunkIndex = 0;
@@ -4478,20 +4614,126 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ttsPauseBtn) ttsPauseBtn.classList.remove('hidden');
     if (ttsProgressContainer) ttsProgressContainer.classList.remove('hidden');
 
-    // 70ms post-cancel settle delay prevents Safari & Chrome from dropping the first utterance
-    ttsGapTimer = setTimeout(() => speakCurrentChunk(token), 70);
+    ttsGapTimer = setTimeout(() => speakCurrentBrowserChunk(token, desc.voiceUri), 70);
+  }
+
+  function startAudioNarration(sectionOverride, jumpToSegId = null) {
+    const desc = getSelectedNarratorDescriptor();
+    const manifest = getNeuralManifest();
+
+    // Resume seamlessly when paused and no explicit section override was passed
+    if (ttsIsPaused && !sectionOverride && !jumpToSegId) {
+      if (activeAudioEngine === 'neural' && neuralAudio) {
+        ttsIsPaused = false;
+        ttsIsSpeaking = true;
+        if (ttsPlayBtn) ttsPlayBtn.classList.add('hidden');
+        if (ttsPauseBtn) ttsPauseBtn.classList.remove('hidden');
+        if (ttsProgressContainer) ttsProgressContainer.classList.remove('hidden');
+        applyAudioPlaybackSpeed(neuralAudio);
+        syncNeuralCueAndUi();
+        try { neuralAudio.play(); } catch (_) {}
+        return;
+      }
+      if (activeAudioEngine === 'browser' && ttsChunks.length > 0) {
+        ttsSessionToken++;
+        const resumeToken = ttsSessionToken;
+        ttsIsPaused = false;
+        ttsIsSpeaking = true;
+        if (ttsPlayBtn) ttsPlayBtn.classList.add('hidden');
+        if (ttsPauseBtn) ttsPauseBtn.classList.remove('hidden');
+        if (ttsProgressContainer) ttsProgressContainer.classList.remove('hidden');
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+        ttsGapTimer = setTimeout(() => speakCurrentBrowserChunk(resumeToken, desc.voiceUri), 70);
+        return;
+      }
+    }
+
+    ttsSessionToken++;
+    const token = ttsSessionToken;
+    stopNeuralAudioElement();
+    clearTtsTimersAndHighlight();
+    ttsActiveUtterance = null;
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+
+    const target = sectionOverride || (ttsSectionSelect && ttsSectionSelect.value) || 'all';
+    const canUseNeural = desc.engine === 'neural'
+      && manifest
+      && typeof Audio !== 'undefined'
+      && (target === 'all' || (manifest.sections && manifest.sections[target]));
+
+    if (canUseNeural) {
+      activeAudioEngine = 'neural';
+      neuralActiveVoiceKey = desc.voiceKey || 'hollie';
+      neuralPlaylist = target === 'all'
+        ? (manifest.sectionOrder || Object.keys(manifest.sections))
+        : [target];
+      neuralPlaylistIdx = 0;
+      neuralActiveCueIdx = 0;
+      ttsIsSpeaking = true;
+      ttsIsPaused = false;
+
+      if (ttsPlayBtn) {
+        ttsPlayBtn.textContent = '▶ Play';
+        ttsPlayBtn.classList.add('hidden');
+      }
+      if (ttsPauseBtn) ttsPauseBtn.classList.remove('hidden');
+      if (ttsProgressContainer) ttsProgressContainer.classList.remove('hidden');
+
+      playCurrentNeuralSection(token, 0, jumpToSegId);
+      return;
+    }
+
+    startBrowserSpeechFallback(target);
   }
 
   function skipTtsChunk(delta) {
+    if (activeAudioEngine === 'neural' && (ttsIsSpeaking || ttsIsPaused)) {
+      const info = getActiveSectionTrackInfo();
+      if (!info || !info.track.cues || !info.track.cues.length) return;
+      const cues = info.track.cues;
+      const nextIdx = neuralActiveCueIdx + delta;
+
+      if (nextIdx >= 0 && nextIdx < cues.length) {
+        neuralActiveCueIdx = nextIdx;
+        if (neuralAudio) {
+          try { neuralAudio.currentTime = cues[nextIdx].start + 0.02; } catch (_) {}
+          syncNeuralCueAndUi();
+          if (ttsIsPaused && ttsStatusText) {
+            ttsStatusText.textContent = `Paused · ${cues[nextIdx].label} — click Resume to continue`;
+          }
+        }
+      } else if (nextIdx >= cues.length && neuralPlaylistIdx + 1 < neuralPlaylist.length) {
+        neuralPlaylistIdx++;
+        neuralActiveCueIdx = 0;
+        ttsSessionToken++;
+        const wasPaused = ttsIsPaused;
+        ttsIsPaused = false;
+        playCurrentNeuralSection(ttsSessionToken, 0, null);
+        if (wasPaused) pauseAudioNarration();
+      } else if (nextIdx < 0 && neuralPlaylistIdx > 0) {
+        neuralPlaylistIdx--;
+        neuralActiveCueIdx = 0;
+        ttsSessionToken++;
+        const wasPaused = ttsIsPaused;
+        ttsIsPaused = false;
+        playCurrentNeuralSection(ttsSessionToken, 0, null);
+        if (wasPaused) pauseAudioNarration();
+      }
+      return;
+    }
+
     if (!ttsChunks.length) return;
     ttsChunkIndex = Math.max(0, Math.min(ttsChunks.length - 1, ttsChunkIndex + delta));
+    const desc = getSelectedNarratorDescriptor();
     if (ttsIsSpeaking && !ttsIsPaused) {
       ttsSessionToken++;
       const token = ttsSessionToken;
       if (ttsGapTimer) clearTimeout(ttsGapTimer);
       if (ttsWatchdogTimer) clearTimeout(ttsWatchdogTimer);
       try { window.speechSynthesis.cancel(); } catch (_) {}
-      ttsGapTimer = setTimeout(() => speakCurrentChunk(token), 65);
+      ttsGapTimer = setTimeout(() => speakCurrentBrowserChunk(token, desc.voiceUri), 65);
     } else if (ttsIsPaused) {
       highlightSpokenElement(ttsChunks[ttsChunkIndex].el);
       if (ttsProgressBar) {
@@ -4509,32 +4751,53 @@ document.addEventListener('DOMContentLoaded', () => {
   if (ttsPrevBtn) ttsPrevBtn.addEventListener('click', () => skipTtsChunk(-1));
   if (ttsNextBtn) ttsNextBtn.addEventListener('click', () => skipTtsChunk(1));
 
+  // Click anywhere on the progress bar to scrub/seek
+  if (ttsProgressContainer) {
+    ttsProgressContainer.addEventListener('click', e => {
+      if (activeAudioEngine === 'neural' && neuralAudio && typeof ttsProgressContainer.getBoundingClientRect === 'function') {
+        const rect = ttsProgressContainer.getBoundingClientRect();
+        if (rect.width > 0) {
+          const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+          const info = getActiveSectionTrackInfo();
+          const dur = Number(neuralAudio.duration) || (info && info.track.duration) || 0;
+          if (dur > 0) {
+            try { neuralAudio.currentTime = ratio * dur; } catch (_) {}
+            syncNeuralCueAndUi();
+          }
+        }
+      }
+    });
+  }
+
   if (ttsVoiceSelect) {
     ttsVoiceSelect.addEventListener('change', e => {
-      localStorage.setItem('pcip_tts_voice_uri', e.target.value || 'auto');
+      const val = e.target.value || 'neural:hollie';
+      localStorage.setItem(AUDIO_PREF_KEY, val);
       if (ttsIsSpeaking && !ttsIsPaused) {
-        ttsSessionToken++;
-        const token = ttsSessionToken;
-        if (ttsGapTimer) clearTimeout(ttsGapTimer);
-        if (ttsWatchdogTimer) clearTimeout(ttsWatchdogTimer);
-        try { window.speechSynthesis.cancel(); } catch (_) {}
-        ttsGapTimer = setTimeout(() => speakCurrentChunk(token), 75);
-      } else if (!ttsIsSpeaking && ttsStatusText) {
-        const v = resolveActiveVoice();
-        ttsStatusText.textContent = v ? `Ready · Voice: ${v.name}` : 'Ready to read aloud';
+        // Seamlessly switch narrator at the exact current Cheat Sheet card!
+        const info = getActiveSectionTrackInfo();
+        const activeCue = info && info.track.cues && info.track.cues[neuralActiveCueIdx];
+        const curSection = (activeAudioEngine === 'neural' && info) ? info.sectionId : ((ttsSectionSelect && ttsSectionSelect.value) || 'all');
+        ttsIsPaused = false;
+        startAudioNarration(curSection, activeCue ? activeCue.segId : null);
+      } else if (!ttsIsSpeaking) {
+        updateReadyStatusLabel();
       }
     });
   }
 
   if (ttsSpeedSelect) {
     ttsSpeedSelect.addEventListener('change', () => {
-      if (ttsIsSpeaking && !ttsIsPaused) {
+      if (activeAudioEngine === 'neural' && neuralAudio) {
+        applyAudioPlaybackSpeed(neuralAudio);
+      } else if (activeAudioEngine === 'browser' && ttsIsSpeaking && !ttsIsPaused) {
+        const desc = getSelectedNarratorDescriptor();
         ttsSessionToken++;
         const token = ttsSessionToken;
         if (ttsGapTimer) clearTimeout(ttsGapTimer);
         if (ttsWatchdogTimer) clearTimeout(ttsWatchdogTimer);
         try { window.speechSynthesis.cancel(); } catch (_) {}
-        ttsGapTimer = setTimeout(() => speakCurrentChunk(token), 75);
+        ttsGapTimer = setTimeout(() => speakCurrentBrowserChunk(token, desc.voiceUri), 75);
       }
     });
   }

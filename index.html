@@ -453,8 +453,11 @@
           <div class="flex items-center gap-2.5 min-w-[200px] flex-1">
             <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-lg font-bold shrink-0">🎧</div>
             <div class="min-w-0">
-              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Natural Audio Narration Reader</h3>
-              <p id="tts-status-text" class="text-[11px] text-slate-500 truncate">Ready · Auto-selects your clearest British English voice</p>
+              <div class="flex items-center gap-2">
+                <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Studio Neural Audio Tutor</h3>
+                <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase tracking-wide">UK Neural HD</span>
+              </div>
+              <p id="tts-status-text" class="text-[11px] text-slate-500 truncate">Ready · Hollie — Studio British Female (Neural HD)</p>
             </div>
           </div>
 
@@ -469,24 +472,25 @@
               <option value="cheat-top-traps">F. Common Exam Traps</option>
               <option value="cheat-scoping-segmentation">G. Scoping, Appendices &amp; Standards</option>
             </select>
-            <select id="tts-voice-select" aria-label="Narrator voice" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[210px]" title="Choose narrator voice (Natural / Enhanced voices ranked first)">
-              <option value="auto">🎙️ Best Natural UK Voice (Auto)</option>
+            <select id="tts-voice-select" aria-label="Narrator voice" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[235px]" title="Choose Studio UK Neural HD narrator or browser fallback">
+              <option value="neural:hollie" selected>🎙️ Hollie — Studio UK Female (Neural HD)</option>
+              <option value="neural:oliver">🎙️ Oliver — Studio UK Male (Neural HD)</option>
             </select>
             <select id="tts-speed-select" aria-label="Playback speed" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2 py-2">
-              <option value="0.88">0.9x Calm</option>
-              <option value="0.96" selected>1.0x Natural</option>
+              <option value="0.9">0.9x Calm</option>
+              <option value="1.0" selected>1.0x Natural</option>
               <option value="1.1">1.1x Brisk</option>
               <option value="1.25">1.25x Fast</option>
             </select>
-            <button id="tts-prev-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer" title="Previous sentence">⏮</button>
+            <button id="tts-prev-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer" title="Previous topic card">⏮</button>
             <button id="tts-play-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">▶ Play</button>
             <button id="tts-pause-btn" type="button" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white cursor-pointer">⏸ Pause</button>
-            <button id="tts-next-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer" title="Next sentence">⏭</button>
+            <button id="tts-next-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer" title="Next topic card">⏭</button>
             <button id="tts-stop-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer">⏹ Stop</button>
           </div>
         </div>
-        <div id="tts-progress-container" class="hidden w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-          <div id="tts-progress-bar" class="bg-indigo-600 h-1.5 rounded-full transition-all duration-200" style="width: 0%"></div>
+        <div id="tts-progress-container" class="hidden w-full bg-slate-100 rounded-full h-2 overflow-hidden cursor-pointer" title="Click anywhere on bar to seek">
+          <div id="tts-progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-150" style="width: 0%"></div>
         </div>
       </div>
 
@@ -504,38 +508,38 @@
 
       <!-- A. THE 12 PCI DSS REQUIREMENTS -->
       <section id="cheat-12-requirements" class="cheat-section bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-8 space-y-4">
-        <div class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
+        <div data-audio-seg="a-intro" class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
           <h3 class="text-lg sm:text-xl font-black text-slate-900">A. The 12 PCI DSS Requirements (Under the 6 Control Goals)</h3>
           <button type="button" data-target="cheat-12-requirements" class="section-audio-btn text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg cursor-pointer">🔊 Listen</button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div data-audio-seg="a-goal-1" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
             <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-indigo-100 text-indigo-800 uppercase">Goal 1: Build and Maintain a Secure Network and Systems</span>
             <p class="text-slate-700"><strong>1. Network security controls (NSCs):</strong> Install and maintain firewalls, cloud security groups, or virtual network filters. Restrict inbound and outbound CDE traffic to what is strictly necessary (deny all else by default), prohibit direct public Internet access to the CDE, and review NSC rulesets at least every 6 months (Req 1.2.7).</p>
             <p class="text-slate-700"><strong>2. Secure configurations:</strong> Apply documented hardening standards to all system components, change all vendor-supplied default passwords/SNMP strings before live deployment, remove unnecessary services/protocols, and encrypt non-console administrative access (e.g. SSH/HTTPS, never Telnet).</p>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div data-audio-seg="a-goal-2" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
             <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-indigo-100 text-indigo-800 uppercase">Goal 2: Protect Account Data</span>
             <p class="text-slate-700"><strong>3. Protect stored account data:</strong> Keep stored cardholder data to a minimum with a documented retention policy and quarterly disposal checks (Req 3.2.1). Never retain Sensitive Authentication Data (SAD) after authorisation (Req 3.3.1). Mask displayed PANs (Req 3.4.1) and render stored PANs unreadable using strong cryptography, keyed one-way hashes, truncation, or index tokens (Req 3.5.1).</p>
             <p class="text-slate-700"><strong>4. Protect data during transmission:</strong> Use strong cryptography (such as TLS 1.2 or TLS 1.3) whenever transmitting PAN across open, public networks (Internet, wireless, mobile networks). Never send unprotected PANs via end-user messaging (email, SMS, chat).</p>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div data-audio-seg="a-goal-3" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
             <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-indigo-100 text-indigo-800 uppercase">Goal 3: Maintain a Vulnerability Management Programme</span>
             <p class="text-slate-700"><strong>5. Malware protection:</strong> Deploy active, automatically updated anti-malware on all commonly affected systems. Systems considered not at risk require a documented Targeted Risk Analysis (TRA). Implement automated technical anti-phishing controls (Req 5.4.1, e.g. SPF/DKIM/DMARC and mail filtering).</p>
             <p class="text-slate-700"><strong>6. Secure systems and software:</strong> Follow secure coding practices, separate development/test from production (no live PAN in test unless scoped as CDE), install critical/high security patches within one month (Req 6.3.3), protect public web apps with an automated WAF (Req 6.4.2), and authorise/verify integrity of all payment-page browser scripts (Req 6.4.3).</p>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div data-audio-seg="a-goal-4" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
             <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-indigo-100 text-indigo-800 uppercase">Goal 4: Implement Strong Access Control Measures</span>
             <p class="text-slate-700"><strong>7. Access based on business need:</strong> Restrict access to system components and cardholder data strictly to the least privilege required for a person's job role (default deny-all). Review all user accounts and privileges at least every 6 months (Req 7.2.4).</p>
             <p class="text-slate-700"><strong>8. Identification and authentication:</strong> Assign a unique ID to every person (no shared accounts), disable inactive accounts within 90 days (Req 8.2.6), enforce 15-minute idle session locks (Req 8.2.8), lock out after at most 10 failed attempts for at least 30 minutes (Req 8.3.4), use 12-character minimum passwords (Req 8.3.6), and require MFA for all access into the CDE (Req 8.4.2).</p>
             <p class="text-slate-700"><strong>9. Physical security:</strong> Control physical entry to the CDE, distinguish and escort visitors, keep visitor logs and CCTV for at least 3 months (90 days), inspect POI card terminals for skimming/tampering (Req 9.5.1.2.1), and destroy physical/electronic media securely.</p>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div data-audio-seg="a-goal-5" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
             <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-indigo-100 text-indigo-800 uppercase">Goal 5: Regularly Monitor and Test Networks</span>
             <p class="text-slate-700"><strong>10. Logging and monitoring:</strong> Capture audit trails linking actions to individuals, synchronise clocks via NTP, perform automated daily log reviews for all CDE systems and security-function servers (Req 10.4.1), and retain audit logs for at least 12 months with the most recent 3 months immediately available (Req 10.5.1).</p>
             <p class="text-slate-700"><strong>11. Security testing:</strong> Test for unauthorised wireless access points every 3 months (Req 11.2.1), run quarterly internal vulnerability scans (Req 11.3.1) and quarterly external ASV scans (Req 11.3.2), conduct annual internal/external penetration testing and after significant changes (Req 11.4), run weekly file-integrity monitoring (Req 11.5.2), and run weekly payment-page tamper detection (Req 11.6.1).</p>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div data-audio-seg="a-goal-6" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
             <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-indigo-100 text-indigo-800 uppercase">Goal 6: Maintain an Information Security Policy</span>
             <p class="text-slate-700"><strong>12. Security policies and programmes:</strong> Maintain and review the information security policy annually (Req 12.1.2), perform documented Targeted Risk Analyses annually where required (Req 12.3.1 / 12.3.2), confirm PCI DSS scope annually for merchants (Req 12.5.2) and every 6 months for service providers (Req 12.5.2.1), deliver annual security awareness training including phishing threats (Req 12.6), maintain written TPSP agreements and annual TPSP compliance checks (Req 12.8), and test the incident response plan annually (Req 12.10.2).</p>
           </div>
@@ -544,7 +548,7 @@
 
       <!-- B. IMPORTANT FREQUENCIES & EXCEPTIONS -->
       <section id="cheat-table-frequencies" class="cheat-section bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-8 space-y-4">
-        <div class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
+        <div data-audio-seg="b-intro" class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
           <h3 class="text-lg sm:text-xl font-black text-slate-900">B. Important Frequencies, Applicability Notes &amp; Exceptions</h3>
           <button type="button" data-target="cheat-table-frequencies" class="section-audio-btn text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg cursor-pointer">🔊 Listen</button>
         </div>
@@ -558,42 +562,42 @@
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 text-slate-800">
-              <tr>
+              <tr data-audio-seg="b-row-1">
                 <td class="p-3 font-bold">Critical security patches</td>
                 <td class="p-3 font-bold text-indigo-700">Within one month (30 days) of release</td>
                 <td class="p-3 text-xs">Applies to critical and high-security patches/updates (Req 6.3.3). All lower-severity patches are installed within timeframes defined by the entity's Targeted Risk Analysis (Req 12.3.1).</td>
               </tr>
-              <tr>
+              <tr data-audio-seg="b-row-2">
                 <td class="p-3 font-bold">Network security configuration reviews</td>
                 <td class="p-3 font-bold text-indigo-700">At least every six months</td>
                 <td class="p-3 text-xs">All NSC rulesets (firewalls, routers, cloud security groups) must be reviewed at least once every 6 months to confirm rules remain justified and secure (Req 1.2.7).</td>
               </tr>
-              <tr>
+              <tr data-audio-seg="b-row-3">
                 <td class="p-3 font-bold">User access reviews</td>
                 <td class="p-3 font-bold text-indigo-700">At least every six months</td>
                 <td class="p-3 text-xs">All user accounts and related access privileges (including third-party/vendor accounts) must be reviewed at least once every 6 months so excess privileges are revoked (Req 7.2.4).</td>
               </tr>
-              <tr>
+              <tr data-audio-seg="b-row-4">
                 <td class="p-3 font-bold">Internal vulnerability scans</td>
                 <td class="p-3 font-bold text-indigo-700">At least every three months &amp; after significant changes</td>
                 <td class="p-3 text-xs">Must be authenticated scans performed by qualified internal or external personnel (Req 11.3.1 &amp; 11.3.1.2). High-risk/critical vulnerabilities must be resolved and rescanned; others are addressed per TRA (Req 11.3.1.1).</td>
               </tr>
-              <tr>
+              <tr data-audio-seg="b-row-5">
                 <td class="p-3 font-bold">External ASV vulnerability scans</td>
                 <td class="p-3 font-bold text-indigo-700">At least every three months &amp; after significant changes</td>
                 <td class="p-3 text-xs">Must be conducted by a PCI SSC Approved Scanning Vendor (ASV) on all public-facing IP addresses/domains (Req 11.3.2). Passing scan requires no vulnerabilities with CVSS ≥ 4.0 (unless formally disputed/false positive).</td>
               </tr>
-              <tr>
+              <tr data-audio-seg="b-row-6">
                 <td class="p-3 font-bold">Penetration testing</td>
                 <td class="p-3 font-bold text-indigo-700">At least annually &amp; after significant changes</td>
                 <td class="p-3 text-xs">Covers both internal and external perimeters at network and application layers (Req 11.4.2 &amp; 11.4.3). <strong>Segmentation Exception:</strong> If segmentation is used to reduce scope, merchants test segmentation annually (Req 11.4.5), whereas <strong>service providers must test segmentation at least every 6 months</strong> (Req 11.4.6).</td>
               </tr>
-              <tr>
+              <tr data-audio-seg="b-row-7">
                 <td class="p-3 font-bold">Audit log retention &amp; immediate availability</td>
                 <td class="p-3 font-bold text-indigo-700">Retain ≥ 12 months; most recent 3 months immediately available</td>
                 <td class="p-3 text-xs">Applies to audit trail history across all in-scope components so forensic investigations have immediate access to 90 days of logs and archived access to a full year (Req 10.5.1).</td>
               </tr>
-              <tr>
+              <tr data-audio-seg="b-row-8">
                 <td class="p-3 font-bold">Additional high-yield frequencies</td>
                 <td class="p-3 font-bold text-slate-700">15m · Daily · Weekly · 90d · 6m/12m</td>
                 <td class="p-3 text-xs"><strong>15 mins:</strong> idle session lock (Req 8.2.8). <strong>Daily:</strong> automated log review of CDE &amp; security systems (Req 10.4.1). <strong>Weekly (or per TRA):</strong> FIM &amp; payment-page tamper detection (Reqs 11.5.2, 11.6.1). <strong>90 days:</strong> disable inactive accounts (Req 8.2.6), retain visitor logs &amp; CCTV (Reqs 9.3.4, 9.2.1.1), quarterly rogue wireless &amp; stored CHD disposal checks (Reqs 11.2.1, 3.2.1). <strong>Scope confirmation:</strong> annually for merchants (Req 12.5.2), every 6 months for service providers (Req 12.5.2.1).</td>
@@ -605,13 +609,15 @@
 
       <!-- C. SAQ COMPARISON WITH REAL-WORLD SCENARIOS -->
       <section id="cheat-saq-decision" class="cheat-section bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-8 space-y-4">
-        <div class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
-          <h3 class="text-lg sm:text-xl font-black text-slate-900">C. Self-Assessment Questionnaire (SAQ) Comparison &amp; Real-World Scenarios</h3>
-          <button type="button" data-target="cheat-saq-decision" class="section-audio-btn text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg cursor-pointer">🔊 Listen</button>
+        <div data-audio-seg="c-intro" class="space-y-3">
+          <div class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
+            <h3 class="text-lg sm:text-xl font-black text-slate-900">C. Self-Assessment Questionnaire (SAQ) Comparison &amp; Real-World Scenarios</h3>
+            <button type="button" data-target="cheat-saq-decision" class="section-audio-btn text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg cursor-pointer">🔊 Listen</button>
+          </div>
+          <p class="text-xs text-slate-600">
+            <strong>Two Golden Rules:</strong> (1) Any merchant that stores cardholder data electronically is disqualified from all shorter SAQs and must complete <strong>SAQ D for Merchants</strong>. (2) Service providers are <strong>never</strong> eligible for SAQs A through P2PE — an SAQ-eligible service provider must always complete <strong>SAQ D for Service Providers</strong>. SAQs cannot use the Customised Approach.
+          </p>
         </div>
-        <p class="text-xs text-slate-600">
-          <strong>Two Golden Rules:</strong> (1) Any merchant that stores cardholder data electronically is disqualified from all shorter SAQs and must complete <strong>SAQ D for Merchants</strong>. (2) Service providers are <strong>never</strong> eligible for SAQs A through P2PE — an SAQ-eligible service provider must always complete <strong>SAQ D for Service Providers</strong>. SAQs cannot use the Customised Approach.
-        </p>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs sm:text-sm border-collapse">
             <thead>
@@ -622,42 +628,42 @@
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 text-slate-800">
-              <tr>
+              <tr data-audio-seg="c-saq-a">
                 <td class="p-3 font-bold text-indigo-700">SAQ A</td>
                 <td class="p-3 text-xs">Card-not-present merchants (e-commerce or mail/telephone) that 100% outsource all account data functions to PCI DSS validated third parties, with no electronic CHD storage.</td>
                 <td class="p-3 text-xs">An online bookshop redirects shoppers to Stripe/PayPal's hosted checkout page (or embeds a third-party hosted iframe) so card numbers never touch the bookshop's server.</td>
               </tr>
-              <tr>
+              <tr data-audio-seg="c-saq-aep">
                 <td class="p-3 font-bold text-indigo-700">SAQ A-EP</td>
                 <td class="p-3 text-xs">E-commerce-only merchants whose website does not receive card data directly, but delivers the checkout HTML/JavaScript that directs the shopper's browser to send card data to a validated processor.</td>
                 <td class="p-3 text-xs">An online clothing retailer serves its own checkout webpage using Direct Post or JavaScript API fields that post card numbers straight from the customer's browser to the payment gateway.</td>
               </tr>
-              <tr>
+              <tr data-audio-seg="c-saq-b">
                 <td class="p-3 font-bold text-indigo-700">SAQ B</td>
                 <td class="p-3 text-xs">Merchants using only imprint machines or standalone, dial-out terminals connected via an analogue telephone line, with no network/Internet link and no electronic CHD storage.</td>
                 <td class="p-3 text-xs">A small rural market stall uses a standalone countertop card machine plugged solely into a traditional landline phone socket (no Wi-Fi or Ethernet).</td>
               </tr>
-              <tr>
+              <tr data-audio-seg="c-saq-bip">
                 <td class="p-3 font-bold text-indigo-700">SAQ B-IP</td>
                 <td class="p-3 text-xs">Merchants using only standalone, PTS-approved POI terminals connected via IP (Ethernet/Wi-Fi) directly to the processor, not connected to any other merchant systems, and storing no electronic CHD.</td>
                 <td class="p-3 text-xs">A local café takes chip-and-PIN payments on a standalone PTS-approved card terminal connected over a segmented broadband router, without integrating it into an electronic till PC.</td>
               </tr>
-              <tr>
+              <tr data-audio-seg="c-saq-c">
                 <td class="p-3 font-bold text-indigo-700">SAQ C</td>
                 <td class="p-3 text-xs">Merchants with payment application systems (e.g. POS software on a computer/till) connected to the Internet on an isolated network segment, with no electronic CHD storage.</td>
                 <td class="p-3 text-xs">A high-street shop runs POS checkout software on networked store tills with attached card readers on a segmented payment LAN that sends transactions over the Internet, storing no card numbers locally.</td>
               </tr>
-              <tr>
+              <tr data-audio-seg="c-saq-cvt">
                 <td class="p-3 font-bold text-indigo-700">SAQ C-VT</td>
                 <td class="p-3 text-xs">Merchants manually entering one transaction at a time via keyboard into a web-based virtual terminal hosted by a validated third-party processor, on an isolated PC with no attached card reader.</td>
                 <td class="p-3 text-xs">A dental receptionist takes a patient's telephone payment by typing the card details into a payment processor's secure web browser portal on a dedicated office PC.</td>
               </tr>
-              <tr>
+              <tr data-audio-seg="c-saq-p2pe">
                 <td class="p-3 font-bold text-indigo-700">SAQ P2PE</td>
                 <td class="p-3 text-xs">Merchants using only a PCI SSC-listed, validated hardware Point-to-Point Encryption (P2PE) solution where data is encrypted inside the PTS terminal and the merchant has zero access to decryption keys or stored electronic CHD.</td>
                 <td class="p-3 text-xs">A retail chain deploys a PCI-listed P2PE terminal solution so every swipe/tap is encrypted inside the keypad hardware and only decrypted inside the P2PE provider's external HSM vault.</td>
               </tr>
-              <tr>
+              <tr data-audio-seg="c-saq-d">
                 <td class="p-3 font-bold text-rose-700">SAQ D</td>
                 <td class="p-3 text-xs"><strong>SAQ D for Merchants:</strong> All other SAQ-eligible merchants (including any merchant storing CHD electronically or unable to meet shorter SAQ rules).<br><strong>SAQ D for Service Providers:</strong> Every SAQ-eligible service provider.</td>
                 <td class="p-3 text-xs">A subscription retailer storing encrypted PANs in its own database for recurring billing (SAQ D Merchant), or a managed hosting/payment service provider self-assessing (SAQ D Service Provider).</td>
@@ -669,12 +675,12 @@
 
       <!-- D. CARDHOLDER DATA & DATA PROTECTION -->
       <section id="cheat-chd-vs-sad" class="cheat-section bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-8 space-y-4">
-        <div class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
+        <div data-audio-seg="d-intro" class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
           <h3 class="text-lg sm:text-xl font-black text-slate-900">D. Cardholder Data (CHD), Sensitive Authentication Data (SAD) &amp; Data Protection</h3>
           <button type="button" data-target="cheat-chd-vs-sad" class="section-audio-btn text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg cursor-pointer">🔊 Listen</button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div data-audio-seg="d-defs" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
             <h4 class="font-extrabold text-slate-900">Account Data Definitions</h4>
             <ul class="space-y-1.5 text-slate-700 text-xs leading-relaxed">
               <li>• <strong>PAN (Primary Account Number):</strong> The unique 13–19 digit payment card number (BIN/IIN + individual account digits + Luhn check digit). The defining element of cardholder data.</li>
@@ -684,7 +690,7 @@
               <li>• <strong>PIN / PIN Block:</strong> Personal Identification Number entered by the cardholder. Classified as SAD — never retain post-authorisation.</li>
             </ul>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div data-audio-seg="d-protect" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
             <h4 class="font-extrabold text-slate-900">Protecting &amp; Transforming PAN</h4>
             <ul class="space-y-1.5 text-slate-700 text-xs leading-relaxed">
               <li>• <strong>Masking (Display only — Req 3.4.1):</strong> Hiding digits when displaying PAN on screens or paper receipts (showing no more than the BIN and last 4 digits unless business need requires more). <em>Masking does NOT protect stored data on disk!</em></li>
@@ -699,12 +705,12 @@
 
       <!-- E. PCI ECOSYSTEM -->
       <section id="cheat-ecosystem-roles" class="cheat-section bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-8 space-y-4">
-        <div class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
+        <div data-audio-seg="e-intro" class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
           <h3 class="text-lg sm:text-xl font-black text-slate-900">E. The PCI Payment Ecosystem &amp; Qualification Roles</h3>
           <button type="button" data-target="cheat-ecosystem-roles" class="section-audio-btn text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg cursor-pointer">🔊 Listen</button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 leading-relaxed text-slate-700">
+          <div data-audio-seg="e-gov" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 leading-relaxed text-slate-700">
             <h4 class="font-extrabold text-slate-900 text-sm mb-1">Governance &amp; Transaction Entities</h4>
             <p>• <strong>PCI SSC (Security Standards Council):</strong> Develops and maintains PCI standards (PCI DSS, PTS, P2PE, SSF) and qualifies professionals (QSA, ISA, ASV, PCIP). <strong>Does NOT enforce compliance or levy fines.</strong></p>
             <p>• <strong>Payment Brands (Visa, Mastercard, Amex, Discover, JCB, UnionPay):</strong> Run compliance programmes (CISP, SDP, DSOP, DISC), define merchant/service-provider validation levels, enforce compliance, and impose non-compliance penalties.</p>
@@ -713,7 +719,7 @@
             <p>• <strong>Merchants:</strong> Any entity that accepts payment cards bearing a PCI member brand logo in exchange for goods or services.</p>
             <p>• <strong>Service Providers (TPSPs):</strong> Business entities (not payment brands) directly involved in processing, storing, or transmitting cardholder data on behalf of another entity, or that can impact the security of another entity's CDE (e.g. managed firewall, cloud hosting, payment gateway).</p>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 leading-relaxed text-slate-700">
+          <div data-audio-seg="e-roles" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 leading-relaxed text-slate-700">
             <h4 class="font-extrabold text-slate-900 text-sm mb-1">PCI SSC Qualified Roles</h4>
             <p>• <strong>QSA (Qualified Security Assessor):</strong> Independent third-party assessor employed by a QSA Company, authorised to perform on-site PCI DSS assessments and sign Reports on Compliance (ROCs).</p>
             <p>• <strong>ISA (Internal Security Assessor):</strong> Employee sponsored by their own organisation and qualified by the PCI SSC to conduct internal PCI DSS assessments and support compliance for that sponsoring organisation.</p>
@@ -725,48 +731,48 @@
 
       <!-- F. COMMON EXAM TRAPS -->
       <section id="cheat-top-traps" class="cheat-section bg-rose-50/50 rounded-3xl border border-rose-200 shadow-xs p-6 sm:p-8 space-y-4">
-        <div class="border-b border-rose-200 pb-3 flex items-center justify-between gap-2">
+        <div data-audio-seg="f-intro" class="border-b border-rose-200 pb-3 flex items-center justify-between gap-2">
           <h3 class="text-lg sm:text-xl font-black text-rose-950">F. Top 10 Essential PCIP Examination Traps</h3>
           <button type="button" data-target="cheat-top-traps" class="section-audio-btn text-xs font-bold text-rose-800 bg-rose-100 px-2.5 py-1 rounded-lg cursor-pointer">🔊 Listen</button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed text-slate-800">
-          <div class="p-3.5 bg-white rounded-2xl border border-rose-200">
+          <div data-audio-seg="f-trap-1" class="p-3.5 bg-white rounded-2xl border border-rose-200">
             <strong class="text-rose-800 block mb-0.5">1. Requirement 3 vs Requirement 4</strong>
             <strong>Req 3</strong> protects account data <em>at rest</em> (stored on disks/databases/logs + displaying PAN + non-retention of SAD). <strong>Req 4</strong> protects PAN <em>in transit</em> over open, public networks using TLS 1.2/1.3.
           </div>
-          <div class="p-3.5 bg-white rounded-2xl border border-rose-200">
+          <div data-audio-seg="f-trap-2" class="p-3.5 bg-white rounded-2xl border border-rose-200">
             <strong class="text-rose-800 block mb-0.5">2. Requirement 7 vs Requirement 8</strong>
             <strong>Req 7</strong> is <em>authorisation / least privilege</em> ("who is allowed access based on business need-to-know" + 6-monthly privilege reviews). <strong>Req 8</strong> is <em>identification &amp; authentication</em> ("proving who you are": unique IDs, 12-char passwords, MFA into the CDE).
           </div>
-          <div class="p-3.5 bg-white rounded-2xl border border-rose-200">
+          <div data-audio-seg="f-trap-3" class="p-3.5 bg-white rounded-2xl border border-rose-200">
             <strong class="text-rose-800 block mb-0.5">3. Requirement 10 vs Requirement 11</strong>
             <strong>Req 10</strong> covers <em>audit logging, daily log reviews, NTP time sync, and 12m/3m retention</em>. <strong>Req 11</strong> covers <em>active security testing &amp; change detection</em> (wireless scans, ASV/internal vuln scans, pen tests, FIM, payment-page tamper alerts).
           </div>
-          <div class="p-3.5 bg-white rounded-2xl border border-rose-200">
+          <div data-audio-seg="f-trap-4" class="p-3.5 bg-white rounded-2xl border border-rose-200">
             <strong class="text-rose-800 block mb-0.5">4. SAQ A vs SAQ A-EP</strong>
             <strong>SAQ A:</strong> 100% of checkout page/card entry is hosted by a validated third party (URL redirect or hosted iframe). <strong>SAQ A-EP:</strong> Merchant's own web server serves the checkout page or JavaScript/Direct Post form that impacts payment page security.
           </div>
-          <div class="p-3.5 bg-white rounded-2xl border border-rose-200">
+          <div data-audio-seg="f-trap-5" class="p-3.5 bg-white rounded-2xl border border-rose-200">
             <strong class="text-rose-800 block mb-0.5">5. SAQ B vs SAQ B-IP</strong>
             <strong>SAQ B:</strong> Standalone imprint or analogue dial-up phone-line terminal (zero IP networking). <strong>SAQ B-IP:</strong> Standalone PTS-approved terminal connected over an IP network, isolated from other systems, with no electronic CHD storage.
           </div>
-          <div class="p-3.5 bg-white rounded-2xl border border-rose-200">
+          <div data-audio-seg="f-trap-6" class="p-3.5 bg-white rounded-2xl border border-rose-200">
             <strong class="text-rose-800 block mb-0.5">6. SAQ C vs SAQ C-VT</strong>
             <strong>SAQ C:</strong> Payment application software (POS system + card reader) connected to the Internet on an isolated network. <strong>SAQ C-VT:</strong> Manual keyboard entry of single transactions into a third-party browser Virtual Terminal on an isolated PC with no card reader.
           </div>
-          <div class="p-3.5 bg-white rounded-2xl border border-rose-200">
+          <div data-audio-seg="f-trap-7" class="p-3.5 bg-white rounded-2xl border border-rose-200">
             <strong class="text-rose-800 block mb-0.5">7. SAQ vs ROC vs AOC</strong>
             <strong>SAQ:</strong> Self-evaluation tool for eligible entities. <strong>ROC:</strong> Detailed formal on-site audit report completed by a QSA (or ISA where permitted by acquirer). <strong>AOC:</strong> Formal signed declaration attesting compliance status — accompanies <em>both</em> a ROC and an SAQ!
           </div>
-          <div class="p-3.5 bg-white rounded-2xl border border-rose-200">
+          <div data-audio-seg="f-trap-8" class="p-3.5 bg-white rounded-2xl border border-rose-200">
             <strong class="text-rose-800 block mb-0.5">8. Vulnerability Scanning vs Penetration Testing</strong>
             <strong>Vulnerability scanning (Req 11.3):</strong> Automated quarterly scan identifying known missing patches/misconfigurations. <strong>Penetration testing (Req 11.4):</strong> Annual human-led active exploitation simulating a real attacker to test whether defences/segmentation can be breached.
           </div>
-          <div class="p-3.5 bg-white rounded-2xl border border-rose-200">
+          <div data-audio-seg="f-trap-9" class="p-3.5 bg-white rounded-2xl border border-rose-200">
             <strong class="text-rose-800 block mb-0.5">9. PCI SSC vs Payment Brands</strong>
             <strong>PCI SSC</strong> writes standards, maintains lists, and certifies assessors — it never fines anyone or sets merchant levels. <strong>Payment Brands</strong> (and acquirers) set compliance levels, deadlines, and enforcement penalties.
           </div>
-          <div class="p-3.5 bg-white rounded-2xl border border-rose-200">
+          <div data-audio-seg="f-trap-10" class="p-3.5 bg-white rounded-2xl border border-rose-200">
             <strong class="text-rose-800 block mb-0.5">10. Issuer vs Acquirer</strong>
             <strong>Issuer</strong> = cardholder's bank (issues cards, <em>sole entity that approves or declines authorisation</em>). <strong>Acquirer</strong> = merchant's bank (holds merchant contract, settles funds to merchant, enforces merchant PCI validation).
           </div>
@@ -775,18 +781,18 @@
 
       <!-- G. SCOPING, APPENDICES & OTHER PCI STANDARDS -->
       <section id="cheat-scoping-segmentation" class="cheat-section bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-8 space-y-4">
-        <div class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
+        <div data-audio-seg="g-intro" class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
           <h3 class="text-lg sm:text-xl font-black text-slate-900">G. Scoping, PCI DSS v4.0.1 Appendices &amp; Companion PCI Standards</h3>
           <button type="button" data-target="cheat-scoping-segmentation" class="section-audio-btn text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg cursor-pointer">🔊 Listen</button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-700 leading-relaxed">
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div data-audio-seg="g-scope" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
             <h4 class="font-extrabold text-slate-900 text-sm">In-Scope System Categories</h4>
             <p>• <strong>CDE:</strong> People, processes, and systems that store, process, or transmit CHD/SAD (plus everything on an unsegmented flat network).</p>
             <p>• <strong>Connected-To Systems:</strong> Systems with direct connectivity to the CDE (e.g. jump hosts, admin workstations).</p>
             <p>• <strong>Security-Impacting Systems:</strong> Systems controlling or affecting CDE security (e.g. Active Directory/SSO, firewalls, DNS/NTP, SIEM, patch servers).</p>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div data-audio-seg="g-appendices" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
             <h4 class="font-extrabold text-slate-900 text-sm">PCI DSS v4.0.1 Appendices</h4>
             <p>• <strong>Appendix A1:</strong> Multi-Tenant Service Providers (logical tenant isolation, customer pen-test support).</p>
             <p>• <strong>Appendix A2:</strong> POS POI terminals using SSL/early TLS (card-present POI exception controls only).</p>
@@ -794,7 +800,7 @@
             <p>• <strong>Appendix B &amp; C:</strong> Compensating Controls &amp; Worksheet (requires legitimate technical or business constraint — <em>financial cost is never valid!</em>).</p>
             <p>• <strong>Appendix D &amp; E:</strong> Customised Approach &amp; TRA/Matrix templates (no constraint needed; requires Req 12.3.2 TRA and assessor-derived tests; <em>not permitted on SAQs</em>).</p>
           </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div data-audio-seg="g-standards" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
             <h4 class="font-extrabold text-slate-900 text-sm">Companion PCI SSC Standards</h4>
             <p>• <strong>PCI PTS:</strong> Tamper-resistant hardware standard for POI PIN pads, EPPs, and HSMs.</p>
             <p>• <strong>PCI P2PE:</strong> Validated hardware-to-HSM point-to-point encryption reducing merchant scope.</p>
@@ -1057,6 +1063,7 @@
 
   <!-- Scripts -->
   <script src="questions.js?v=5.0.0"></script>
-  <script src="app.js?v=5.1.0"></script>
+  <script src="audio/cheat-audio-manifest.js?v=5.2.0"></script>
+  <script src="app.js?v=5.2.0"></script>
 </body>
 </html>
