@@ -1,6 +1,6 @@
-// Auto-generated Studio British Neural Audio Manifest (Quick Section + Sections A-J + 24 Live Adaptive Weak-Area Modules)
+// Auto-generated Studio British Neural Audio Manifest (Top Exam Cram + Quick Section + Sections A-J + 24 Live Adaptive Weak-Area Modules)
 window.PCIP_CHEAT_AUDIO_MANIFEST = {
-  "version": "6.2.0",
+  "version": "6.4.0",
   "voices": {
     "hollie": {
       "label": "🎙️ Hollie — Studio British Female (Neural HD)",
@@ -12,6 +12,7 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
     }
   },
   "sectionOrder": [
+    "cheat-exam-cram",
     "cheat-quick-telltales",
     "cheat-12-requirements",
     "cheat-table-frequencies",
@@ -987,6 +988,107 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "label": "Stem Keywords → Action Verbs, Roles & Reporting Answers",
               "start": 244.344,
               "end": 362.688
+            }
+          ]
+        }
+      }
+    },
+    "cheat-exam-cram": {
+      "title": "🔥 Top Exam Cram: Required Knowledge",
+      "voices": {
+        "hollie": {
+          "src": "audio/hollie/cheat-exam-cram.mp3",
+          "duration": 688.632,
+          "cues": [
+            {
+              "segId": "cram-intro",
+              "label": "Exam Cram: All Core Required Knowledge",
+              "start": 0.0,
+              "end": 11.16
+            },
+            {
+              "segId": "cram-1-ecosystem",
+              "label": "Card 1: PCI SSC, Brands, Flow & Credentials",
+              "start": 11.16,
+              "end": 110.016
+            },
+            {
+              "segId": "cram-2-data-scope",
+              "label": "Card 2: CHD vs SAD, Scoping & Companion Standards",
+              "start": 110.016,
+              "end": 230.712
+            },
+            {
+              "segId": "cram-3-reqs-1-6",
+              "label": "Card 3: Core Requirements 1–6",
+              "start": 230.712,
+              "end": 329.76
+            },
+            {
+              "segId": "cram-4-reqs-7-12",
+              "label": "Card 4: Core Requirements 7–12",
+              "start": 329.76,
+              "end": 457.272
+            },
+            {
+              "segId": "cram-5-saq-roc",
+              "label": "Card 5: SAQs, 5 ROC Findings, AOC & Approaches",
+              "start": 457.272,
+              "end": 599.496
+            },
+            {
+              "segId": "cram-6-numbers",
+              "label": "Card 6: Master Timeframe Ladder",
+              "start": 599.496,
+              "end": 688.632
+            }
+          ]
+        },
+        "oliver": {
+          "src": "audio/oliver/cheat-exam-cram.mp3",
+          "duration": 626.472,
+          "cues": [
+            {
+              "segId": "cram-intro",
+              "label": "Exam Cram: All Core Required Knowledge",
+              "start": 0.0,
+              "end": 10.536
+            },
+            {
+              "segId": "cram-1-ecosystem",
+              "label": "Card 1: PCI SSC, Brands, Flow & Credentials",
+              "start": 10.536,
+              "end": 101.184
+            },
+            {
+              "segId": "cram-2-data-scope",
+              "label": "Card 2: CHD vs SAD, Scoping & Companion Standards",
+              "start": 101.184,
+              "end": 209.88
+            },
+            {
+              "segId": "cram-3-reqs-1-6",
+              "label": "Card 3: Core Requirements 1–6",
+              "start": 209.88,
+              "end": 299.184
+            },
+            {
+              "segId": "cram-4-reqs-7-12",
+              "label": "Card 4: Core Requirements 7–12",
+              "start": 299.184,
+              "end": 414.024
+            },
+            {
+              "segId": "cram-5-saq-roc",
+              "label": "Card 5: SAQs, 5 ROC Findings, AOC & Approaches",
+              "start": 414.024,
+              "end": 545.664
+            },
+            {
+              "segId": "cram-6-numbers",
+              "label": "Card 6: Master Timeframe Ladder",
+              "start": 545.664,
+              "end": 626.472
             }
           ]
         }

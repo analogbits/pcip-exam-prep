@@ -245,15 +245,20 @@
           </button>
         </div>
 
-        <!-- Secondary Quick Launch Strip: Balanced Practice & Learn and Practise -->
+        <!-- Secondary Quick Launch Strip: Exam Cram + Balanced Practice & Learn and Practise -->
         <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="font-bold text-slate-500 uppercase tracking-wider">Complete Coverage Modes:</span>
+            <button type="button" onclick="window.openExamCramWithVoice(false)" class="px-3.5 py-1.5 rounded-xl font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer shadow-2xs">
+              🔥 Cram Required Knowledge
+            </button>
+            <button type="button" onclick="window.openExamCramWithVoice(true)" class="px-3 py-1.5 rounded-xl font-extrabold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">
+              🎧 Listen to Exam Cram
+            </button>
             <button type="button" onclick="window.openPracticeMode('balanced')" class="px-3 py-1.5 rounded-xl font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 cursor-pointer">
-              ⚖️ Balanced Practice (All 7 Categories: 10–75 Qs)
+              ⚖️ Balanced Practice (10–75 Qs)
             </button>
             <button type="button" onclick="window.openPracticeMode('learn')" class="px-3 py-1.5 rounded-xl font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 cursor-pointer">
-              📖 Learn &amp; Practise (Topic Guide + Questions)
+              📖 Learn &amp; Practise
             </button>
           </div>
           <span class="text-slate-500">All 7 categories remain active for revision &amp; retention.</span>
@@ -496,7 +501,8 @@
 
           <div class="flex flex-wrap items-center gap-1.5">
             <select id="tts-section-select" aria-label="Cheat sheet section to read" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[215px]">
-              <option value="all">📖 Entire Cheat Sheet (Quick + A–J)</option>
+              <option value="all">📖 Entire Cheat Sheet (Cram + A–J)</option>
+              <option value="cheat-exam-cram">🔥 Top Exam Cram (Required Knowledge)</option>
               <option value="cheat-quick-telltales">⚡ Quick Tell-Tales &amp; 60s Numbers</option>
               <option value="dynamic-weak">🎯 My Dynamic Weak Areas (Live Neural Playlist)</option>
               <option value="cheat-12-requirements">A. The 12 PCI DSS Requirements</option>
@@ -511,7 +517,7 @@
               <option value="cheat-v401-changes">J. What's New in PCI DSS v4.0.1</option>
             </select>
             <button id="tts-filter-sections-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 cursor-pointer whitespace-nowrap" title="Choose which sections to include or skip when listening to Entire Cheat Sheet">
-              🎛️ Sections (<span id="tts-included-count">11/11</span>)
+              🎛️ Sections (<span id="tts-included-count">12/12</span>)
             </button>
             <select id="tts-voice-select" aria-label="Narrator voice" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[215px]" title="Choose Studio UK Neural HD narrator or browser fallback">
               <option value="neural:hollie" selected>🎙️ Hollie — Studio UK Female (Neural HD)</option>
@@ -560,6 +566,7 @@
           <button id="cheatsheet-search-clear" type="button" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">✕ Clear</button>
         </div>
         <div class="flex flex-wrap gap-2 text-xs font-bold">
+          <a href="#cheat-exam-cram" class="px-3 py-2 bg-slate-900 rounded-xl border border-slate-900 hover:bg-slate-800 text-amber-300">🔥 Exam Cram (Required Knowledge)</a>
           <a href="#cheat-quick-telltales" class="px-3 py-2 bg-amber-50 rounded-xl border border-amber-300 hover:border-amber-500 text-amber-900">⚡ Quick Tell-Tales &amp; Numbers</a>
           <a href="#cheat-12-requirements" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">A. 12 Requirements</a>
           <a href="#cheat-table-frequencies" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">B. Frequencies</a>
@@ -574,6 +581,92 @@
           <a href="#cheatsheet-weak-areas-section" class="px-3 py-2 bg-indigo-600 rounded-xl border border-indigo-600 hover:bg-indigo-700 text-white">🎯 K. Live Weak-Area Tutor</a>
         </div>
       </div>
+
+      <!-- 🔥 TOP SECTION: TIGHT EXAM-REQUIRED KNOWLEDGE CRAM (WITH SYNCED UK NEURAL HD VOICE) -->
+      <section id="cheat-exam-cram" class="cheat-section bg-white rounded-3xl border-2 border-indigo-500 shadow-sm p-5 sm:p-7 space-y-4">
+        <div data-audio-seg="cram-intro" class="border-b border-slate-100 pb-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[11px] font-black uppercase tracking-wider">🔥 Core Exam Cram · All 7 Domains</span>
+              <span class="text-xs font-bold text-slate-500">Tap any card's 🔊 button to hear just that card, or Listen to all 6 cards (~5 mins)</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-slate-900">Exam-Required Knowledge Cram (Tight High-Yield Facts)</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-target="cheat-exam-cram" class="section-audio-btn text-xs font-extrabold text-white bg-indigo-600 hover:bg-indigo-700 px-3.5 py-2 rounded-xl cursor-pointer shadow-2xs">🔊 Listen to Exam Cram</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 text-xs text-slate-800 leading-relaxed">
+          <!-- Card 1: Ecosystem, Brands, Flow & Credentials -->
+          <div data-audio-seg="cram-1-ecosystem" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-200/80">
+              <h4 class="font-black text-slate-900 text-xs sm:text-sm">1. PCI SSC, Brands, Payment Flow &amp; Credentials</h4>
+              <button type="button" onclick="window.playExamCramSegment('cram-1-ecosystem')" class="px-2 py-0.5 rounded-lg bg-white border border-indigo-200 text-indigo-700 font-bold text-[11px] cursor-pointer">🔊 Card</button>
+            </div>
+            <p>• <strong>PCI SSC vs Brands:</strong> PCI SSC writes standards, qualifies assessors &amp; hosts lists (<strong>never fines!</strong>). <strong>5 Founding Brands</strong> (Visa <code>CISP</code>, MC <code>SDP</code>, Amex <code>DSOP</code>, Discover <code>DISC</code>, JCB + Strategic UnionPay) &amp; <strong>Acquirers</strong> enforce, fine &amp; set levels (<strong>Merch L1 &gt;6M/yr</strong>, <strong>SP L1 &gt;300k/yr</strong>).</p>
+            <p>• <strong>3 Transaction Steps:</strong> <strong>1. Authorisation</strong> (<strong>Issuer ONLY</strong> approves/declines; delete CVV2 immediately!) ➔ <strong>2. Clearing</strong> (batch records &amp; interchange) ➔ <strong>3. Settlement</strong> (money moves). <strong>4-Party Open</strong> (Visa/MC) vs <strong>3-Party Closed</strong> (Amex/Discover) · <strong>PayFac</strong> = Service Provider.</p>
+            <p>• <strong>Credentials:</strong> <strong>PCIP</strong> = individual, portable across jobs, <strong>3 yrs / 30 CPEs (≥10/yr)</strong>, keep proof 12m, <em>no</em> external ROC sign-off · <strong>ISA</strong> = employer-bound (ends on leaving job) · <strong>QSA</strong> = 3rd-party ROC (<strong>AQSA</strong> mentored) · <strong>ASV</strong> = 3m external scans · <strong>QIR</strong> = POS install · <strong>PFI</strong> = breach forensics · <strong>QPA</strong> = PIN.</p>
+          </div>
+
+          <!-- Card 2: Account Data, Scope & Companion Standards -->
+          <div data-audio-seg="cram-2-data-scope" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-200/80">
+              <h4 class="font-black text-slate-900 text-xs sm:text-sm">2. CHD vs SAD, Scoping &amp; Companion Standards</h4>
+              <button type="button" onclick="window.playExamCramSegment('cram-2-data-scope')" class="px-2 py-0.5 rounded-lg bg-white border border-indigo-200 text-indigo-700 font-bold text-[11px] cursor-pointer">🔊 Card</button>
+            </div>
+            <p>• <strong>CHD (Storable if Protected):</strong> <strong>PAN</strong> (6–8 BIN + Account + 1 Luhn typo digit), Name, Expiry, <strong>3-digit Service Code</strong>. <em>(AVS postcode = not account data!)</em></p>
+            <p>• <strong>SAD (NEVER Store Post-Auth · <code>3.3.1</code>):</strong> Full Track, <strong>CVV1 / iCVV / CVV2 / CID</strong>, PIN / PIN Block — never store even encrypted <em>(Pre-auth electronic SAD = strong crypto <code>3.3.2</code>; Post-auth exception = Issuers ONLY <code>3.3.3</code>; Customised Approach banned on <code>3.3.1</code>)</em>.</p>
+            <p>• <strong>Display vs Storage:</strong> Masking (<code>3.4.1</code>) = <strong>max BIN + last 4</strong> (screens/receipts only) · Stored PAN (<code>3.5.1</code>) = Strong Crypto (<code>DEK</code> wrapped by <code>KEK</code>, split knowledge + dual control), <strong>Keyed Hash (<code>HMAC</code>, <code>3.5.1.1</code>)</strong>, Truncation, or Token · <strong>Full-Disk Crypto (<code>3.5.1.2</code>) = removable media ONLY!</strong> · <strong>EMV</strong> = dynamic cryptogram (stops cloning, <em>not</em> PAN encryption).</p>
+            <p>• <strong>3 Scope Buckets &amp; Standards:</strong> Scope = <strong>CDE</strong> (incl. flat LAN &amp; VoIP card calls) + <strong>Connected-To</strong> (jump/VPN) + <strong>Security-Impacting</strong> (AD, DNS, NTP, SIEM, NSCs; VLAN alone ≠ seg!). Standards = <strong>PTS POI/SRED &amp; HSM</strong>, <strong>P2PE</strong> (listed + PIM), <strong>SSF</strong> (Secure Software + Secure SLC; bespoke 1-merchant code = Req 6), <strong>MPoC</strong> (tap-on-phone), <strong>PIN</strong>, <strong>3DS</strong> <em>(NO PCI-certified firewalls/AV!)</em>.</p>
+          </div>
+
+          <!-- Card 3: Core Requirements 1–6 -->
+          <div data-audio-seg="cram-3-reqs-1-6" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-200/80">
+              <h4 class="font-black text-slate-900 text-xs sm:text-sm">3. Requirements 1–6 (Network, Data &amp; Apps)</h4>
+              <button type="button" onclick="window.playExamCramSegment('cram-3-reqs-1-6')" class="px-2 py-0.5 rounded-lg bg-white border border-indigo-200 text-indigo-700 font-bold text-[11px] cursor-pointer">🔊 Card</button>
+            </div>
+            <p>• <strong>Req 1 (NSCs) &amp; Req 2 (Hardening):</strong> Deny-all <strong>inbound &amp; outbound</strong> (<code>1.3</code>), no direct public CDE access, <strong>6m</strong> rule review (<code>1.2.7</code>), laptop firewalls (<code>1.5.1</code>). Change ALL defaults/SNMP, disable unneeded services (<code>2.2.4</code>), SSH/TLS admin — never Telnet (<code>2.2.7</code>).</p>
+            <p>• <strong>Req 3 (Stored) &amp; Req 4 (Transit):</strong> Retention policy + <strong>3m</strong> disposal (<code>3.2.1</code>); encrypted PAN stays in scope if you hold keys! Strong crypto (<code>TLS 1.2/1.3</code>) on open/public networks (<code>4.2.1</code>), <strong>TLS cert inventory</strong> (<code>4.2.1.1</code>), no cleartext email/SMS/chat PAN (<code>4.2.2</code>).</p>
+            <p>• <strong>Req 5 (Malware/Phish) &amp; Req 6 (Apps/Web):</strong> Auto AV + TRA for non-targeted OSs (<code>5.2.3.1</code>), removable media scans (<code>5.3.3</code>), <strong>automated tech anti-phishing</strong> SPF/DKIM/DMARC (<code>5.4.1</code>). Software inventory (<code>6.3.2</code>), <strong>critical/high patches ≤30d</strong> (<code>6.3.3</code>), <strong>mandatory automated WAF</strong> (<code>6.4.2</code>), <strong>browser script inventory/integrity</strong> (<code>6.4.3</code>), <strong>zero live PAN in test</strong> (<code>6.5.5</code>).</p>
+          </div>
+
+          <!-- Card 4: Core Requirements 7–12 -->
+          <div data-audio-seg="cram-4-reqs-7-12" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-200/80">
+              <h4 class="font-black text-slate-900 text-xs sm:text-sm">4. Requirements 7–12 (Access, Logs, Scans &amp; Policy)</h4>
+              <button type="button" onclick="window.playExamCramSegment('cram-4-reqs-7-12')" class="px-2 py-0.5 rounded-lg bg-white border border-indigo-200 text-indigo-700 font-bold text-[11px] cursor-pointer">🔊 Card</button>
+            </div>
+            <p>• <strong>Req 7 &amp; Req 8 (Access/MFA):</strong> Least privilege + <strong>6m</strong> user access review (<code>7.2.4</code>). Unique IDs, disable inactive <strong>≤90d</strong> (<code>8.2.6</code>), <strong>15m</strong> idle lock (<code>8.2.8</code>), <strong>≤10 tries / ≥30m lock</strong> (<code>8.3.4</code>), <strong>≥12-char</strong> passwords (<code>8.3.6</code>; 8 if hw limit), <strong>90d expiry <code>8.3.9</code> ONLY if no MFA</strong>, <strong>MFA for ALL CDE logins</strong> (<code>8.4.2</code> — excl. app IDs, 1-card POI, FIDO2), service IDs ban interactive login &amp; script secrets (<code>8.6</code>).</p>
+            <p>• <strong>Req 9 (Physical) &amp; Req 10 (Logs):</strong> <strong>3m (90d)</strong> visitor logs &amp; CCTV, <strong>POI skimming checks per TRA</strong> (<code>9.5.1.2.1</code>). <strong>Automated daily log review</strong> for CDE &amp; security systems (<code>10.4.1.1</code>), <strong>≥12m logs (3m immediate)</strong> (<code>10.5.1</code>), NTP (<code>10.6</code>), critical control failure alerts for <strong>SPs (<code>10.7.1</code>) &amp; Merchants (<code>10.7.2</code>)</strong>.</p>
+            <p>• <strong>Req 11 (Testing) &amp; Req 12 (Policy):</strong> <strong>3m</strong> rogue Wi-Fi even with no-Wi-Fi policy (<code>11.2.1</code>), <strong>3m authenticated internal scan</strong> (<code>11.3.1.2</code>), <strong>3m external ASV scan &lt;4.0</strong> (<code>11.3.2</code>), <strong>annual</strong> pen-test (<code>11.4</code>), seg test <strong>12m Merch / 6m SP</strong> (<code>11.4.6</code>), <strong>weekly</strong> FIM (<code>11.5.2</code>) &amp; page-tamper (<code>11.6.1</code>). Annual policy, TRAs (<code>12.3.1/12.3.2</code>), cipher/EOL reviews, scope confirm <strong>12m Merch / 6m SP</strong> (<code>12.5.2.1</code>), phishing training (<code>12.6.3.1</code>), customer TPSP (<code>12.8</code>) vs SP acknowledgment (<code>12.9</code>), annual IRP test &amp; <strong>stray PAN outside CDE (<code>12.10.7</code>)</strong>.</p>
+          </div>
+
+          <!-- Card 5: SAQs, 5 ROC Findings, AOC, Sampling & Approaches -->
+          <div data-audio-seg="cram-5-saq-roc" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-200/80">
+              <h4 class="font-black text-slate-900 text-xs sm:text-sm">5. SAQ Rules, 5 ROC Findings, AOC &amp; Approaches</h4>
+              <button type="button" onclick="window.playExamCramSegment('cram-5-saq-roc')" class="px-2 py-0.5 rounded-lg bg-white border border-indigo-200 text-indigo-700 font-bold text-[11px] cursor-pointer">🔊 Card</button>
+            </div>
+            <p>• <strong>8 SAQs:</strong> <strong>A</strong> (100% redirect/TPSP iframe, CNP e-comm + MOTO, v4.0.1 script-safety check) · <strong>A-EP</strong> (e-comm ONLY, merchant HTML/Direct Post/JS) · <strong>B</strong> (imprint/analogue line — <em>no VoIP</em>) · <strong>B-IP</strong> (standalone PTS IP/4G — <em>no PC link</em>) · <strong>C</strong> (isolated POS app + reader) · <strong>C-VT</strong> (keyboard browser VT — <em>no USB reader</em>) · <strong>P2PE</strong> (PCI-listed + PIM) · <strong>D-Merch</strong> (any electronic CHD / RAM API) · <strong>D-SP</strong> (<strong>ONLY</strong> SAQ for Service Providers!). <em>(Paper receipts &amp; PSP tokens keep short SAQs!)</em></p>
+            <p>• <strong>5 ROC Findings &amp; AOC:</strong> <em>In Place</em> · <strong>In Place with Remediation</strong> (fixed + BAU fixed BEFORE ROC close) · <em>Not Applicable</em> (full Compliant AOC ok) · <strong>Not Tested</strong> (Partial Assessment ONLY — blocks full Compliant AOC!) · <em>Not in Place</em> (Part 4 Action Plan). <strong>AOC</strong> accompanies BOTH ROC &amp; SAQ, signed by Executive Officer (3 outcomes: <em>Compliant</em>, <em>Non-Compliant</em>, <em>Compliant with Legal Exception</em>; QSA workpapers ≥3 yrs).</p>
+            <p>• <strong>Sampling, TPSPs &amp; CCW vs Customised:</strong> Sampling = uniform BAU only, assessor picks fresh <code>&gt;1</code>, <strong>1 failure = fix whole population</strong>. TPSP = own annual SP AOC (Part 2) OR on-demand in customer audit (<em>never SOC 2 / ISO 27001!</em>). <strong>CCW (App B/C)</strong> = needs tech/business constraint (<em>never cost!</em>), allowed on SAQs. <strong>Customised (App D/E)</strong> = NO constraint, Matrix + <code>12.3.2</code> TRA, QSA writes tests, <strong>ROC ONLY (banned on all SAQs &amp; <code>3.3.1</code>!)</strong>.</p>
+          </div>
+
+          <!-- Card 6: Master Timeframe Ladder (Shortest to Longest) -->
+          <div data-audio-seg="cram-6-numbers" class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 pb-1 border-b border-indigo-200/80">
+              <h4 class="font-black text-indigo-950 text-xs sm:text-sm">6. Master Timeframe Ladder (Shortest ➔ Longest)</h4>
+              <button type="button" onclick="window.playExamCramSegment('cram-6-numbers')" class="px-2 py-0.5 rounded-lg bg-white border border-indigo-200 text-indigo-700 font-bold text-[11px] cursor-pointer">🔊 Card</button>
+            </div>
+            <p>• <strong>15 Mins / 30 Mins:</strong> <code>15m</code> idle lock (<code>8.2.8</code>) · <code>≤10 failed tries</code> ➔ <code>≥30m</code> lockout (<code>8.3.4</code>).</p>
+            <p>• <strong>Daily / Weekly / 30 Days:</strong> <strong>Automated daily</strong> CDE &amp; security logs (<code>10.4.1.1</code>) · <strong>Weekly (or TRA)</strong> FIM (<code>11.5.2</code>) &amp; page-tamper (<code>11.6.1</code>) · <strong>1 Month (30d)</strong> critical/high patches (<code>6.3.3</code>).</p>
+            <p>• <strong>90 Days (Every 3 Months):</strong> Disable inactive IDs (<code>8.2.6</code>), keep CCTV &amp; visitor logs (<code>9.2/9.3</code>), password-only expiry when NO MFA (<code>8.3.9</code>), rogue Wi-Fi checks (<code>11.2.1</code>), CHD disposal (<code>3.2.1</code>), authenticated internal scans (<code>11.3.1.2</code>), external ASV scans <code>&lt;4.0</code> (<code>11.3.2</code>), SP staff compliance reviews (<code>12.4.2</code>).</p>
+            <p>• <strong>6 Months / 12 Months / 3 Years:</strong> <strong>6m</strong> NSC rules (<code>1.2.7</code>), user access (<code>7.2.4</code>), <strong>SP</strong> scope (<code>12.5.2.1</code>) &amp; <strong>SP</strong> seg pen-test (<code>11.4.6</code>) · <strong>12m</strong> logs (<strong>3m immediate</strong>, <code>10.5.1</code>), policy, pen-test, <strong>Merchant</strong> scope &amp; seg test, TRAs, cipher &amp; EOL reviews, TPSP check, media inventory, IRP test, CPE proof · <strong>3 Yrs</strong> PCIP (<strong>30 CPEs, ≥10/yr</strong>) &amp; QSA workpapers.</p>
+          </div>
+        </div>
+      </section>
 
       <!-- ⚡ QUICK SECTION: STEM KEYWORD TELL-TALES & 60-SECOND NUMBERS CRAM -->
       <section id="cheat-quick-telltales" class="cheat-section bg-white rounded-3xl border-2 border-amber-300 shadow-xs p-6 sm:p-8 space-y-5">
@@ -1339,8 +1432,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="questions.js?v=6.3.0"></script>
-  <script src="audio/cheat-audio-manifest.js?v=6.3.0"></script>
-  <script src="app.js?v=6.3.0"></script>
+  <script src="questions.js?v=6.4.0"></script>
+  <script src="audio/cheat-audio-manifest.js?v=6.4.0"></script>
+  <script src="app.js?v=6.4.0"></script>
 </body>
 </html>

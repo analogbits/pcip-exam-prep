@@ -4495,6 +4495,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const SKIPPED_SECTIONS_KEY = 'pcip_tts_skipped_sections';
 
   const CHEAT_SECTION_META = [
+    { id: 'cheat-exam-cram', shortLabel: '🔥 Exam Cram', weakDefault: true },
     { id: 'cheat-quick-telltales', shortLabel: '⚡ Quick Clues', weakDefault: true },
     { id: 'cheat-12-requirements', shortLabel: 'A. 12 Reqs', weakDefault: true },
     { id: 'cheat-table-frequencies', shortLabel: 'B. Frequencies', weakDefault: true },
@@ -5499,6 +5500,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   window.skipTtsSection = skipTtsSection;
+
+  window.playExamCramSegment = function(segId) {
+    if (ttsSectionSelect) ttsSectionSelect.value = 'cheat-exam-cram';
+    ttsIsPaused = false;
+    startAudioNarration('cheat-exam-cram', segId || null);
+  };
+
+  window.openExamCramWithVoice = function(autoPlay = false) {
+    if (typeof window.switchAppTab === 'function') window.switchAppTab('cheatsheet');
+    const sec = document.getElementById('cheat-exam-cram');
+    if (sec && typeof sec.scrollIntoView === 'function') {
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (autoPlay) {
+      if (ttsSectionSelect) ttsSectionSelect.value = 'cheat-exam-cram';
+      ttsIsPaused = false;
+      startAudioNarration('cheat-exam-cram');
+    }
+  };
 
   if (ttsPlayBtn) ttsPlayBtn.addEventListener('click', () => startAudioNarration());
   if (ttsPauseBtn) ttsPauseBtn.addEventListener('click', () => pauseAudioNarration());
