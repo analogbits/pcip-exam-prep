@@ -394,9 +394,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const ec = getQuestionExamCategory(q);
       const blob = `${q.category || ''} ${q.v4_ref || ''} ${q.question || ''}`;
       if (ec === 'SAQ Reporting' || /\bSAQ\b/i.test(blob)) targetId = 'cheat-saq-decision';
+      else if (ec === 'Reporting Fundamentals' || /\b(ROC|AOC|In Place with Remediation|Not Tested|Sampling|Compensating|Customi[sz]ed)\b/i.test(blob)) targetId = 'cheat-reporting-roc-aoc';
+      else if (ec === 'PCI Welcome' || ec === 'PCI Essentials' || /\b(CPE|PCIP|Clearing|Settlement|Open-Loop|Closed-Loop|CISP|SDP|DSOP|DISC|EMV|Luhn|PayFac)\b/i.test(blob)) targetId = 'cheat-payment-lifecycle-brands';
       else if (/\b(CHD|SAD|CVV|PAN|truncat|masking|tokeni[sz])/i.test(blob)) targetId = 'cheat-chd-vs-sad';
-      else if (ec === 'PCI Welcome' || ec === 'PCI Essentials' || /\b(Issuer|Acquirer|QSA|ISA|PCIP|PCI SSC)\b/i.test(blob)) targetId = 'cheat-ecosystem-roles';
-      else if (ec === 'PCI Standard Overview' || /\b(Appendix|PTS|P2PE|SSF|MPoC|3DS|Connected-To|Security-Impacting)\b/i.test(blob)) targetId = 'cheat-scoping-segmentation';
+      else if (ec === 'PCI Standard Overview' || /\b(Appendix|PTS|SRED|P2PE|SSF|MPoC|3DS|Connected-To|Security-Impacting)\b/i.test(blob)) targetId = 'cheat-scoping-segmentation';
       else if (/\b(every three months|every six months|within 30|within one month|12 months|90 days|15 minutes|quarterly|semi-annual)\b/i.test(blob)) targetId = 'cheat-table-frequencies';
     }
     if (typeof window.switchAppTab === 'function') window.switchAppTab('cheatsheet');
@@ -4142,45 +4143,288 @@ document.addEventListener('DOMContentLoaded', () => {
   if (fcNext) fcNext.addEventListener('click', () => { if (flashcardIndex < activeFlashcards.length - 1) { flashcardIndex++; flashcardFlipped = false; renderFlashcard(); } });
 
   // ---------------------------------------------------------------------
-  // 11. CHEAT SHEET AUDIO NARRATION & DYNAMIC WEAK NOTES (PRESERVED)
+  // 11. CHEAT SHEET AUDIO NARRATION & LIVE ADAPTIVE WEAK-AREA NEURAL TUTOR
   // ---------------------------------------------------------------------
+  let weakCheatViewMode = 'adaptive'; // 'adaptive' | 'all24'
+
+  // Maps any of the 700 questions to its exact modular Neural HD Weak-Area Micro-Topic (1 of 24)
+  function getQuestionWeakTopicId(q) {
+    if (!q) return 'ov-scoping-cde';
+    const ec = getQuestionExamCategory(q);
+    const blob = `${q.category || ''} ${q.v4_ref || ''} ${q.question || ''}`;
+
+    if (ec === 'PCI DSS Overview') {
+      if (/\b(Customi[sz]ed|Compensating|Appendix [BCDE]|12\.3\.[12]|Targeted Risk|Defined Approach)\b/i.test(blob)) return 'ov-approaches-tra';
+      if (/\b(SAD|Sensitive Authentication|CVV|CVC|PIN|Full Track|3\.3\.[123]|Service Code)\b/i.test(blob)) return 'ov-chd-vs-sad';
+      if (/\b(3\.4\.[12]|3\.5\.1|mask|truncat|keyed hash|disk-level|BitLocker|removable media|index token|pad)\b/i.test(blob)) return 'ov-pan-protection';
+      if (/\b(segment|VLAN|11\.4\.[56]|tokeni[sz]|P2PE|scope reduction|flat network)\b/i.test(blob)) return 'ov-segmentation-reduction';
+      return 'ov-scoping-cde';
+    }
+    if (ec === 'SAQ Reporting') {
+      if (/\b(C-VT|Virtual Terminal|SAQ P2PE|PIM|listed P2PE|End-to-End)\b/i.test(blob)) return 'saq-cvt-p2pe';
+      if (/\b(SAQ B-IP|SAQ B\b|SAQ C\b|imprint|dial-out|analogue|VoIP|standalone|EPOS|POS software)\b/i.test(blob)) return 'saq-terminals-pos';
+      if (/\b(SAQ A-EP|SAQ A\b|iframe|redirect|Direct Post|Pay by Link|script)\b/i.test(blob)) return 'saq-ecommerce';
+      if (/\b(In Place|Not in Place|Not Applicable|ASV|11\.3\.2|Part 4|acquirer|Compensating|Customi[sz]ed)\b/i.test(blob)) return 'saq-completion-asv';
+      return 'saq-disqualifiers-d';
+    }
+    if (ec === 'Requirements') {
+      const cat = q.category || '';
+      if (cat.includes('Req 1 & 2') || /\bRequirement [12]\./i.test(blob)) return 'req-1-2-network-hardening';
+      if (cat.includes('Req 3 & 4') || /\bRequirement [34]\./i.test(blob)) {
+        if (/\b(SAD|3\.3\.)\b/i.test(blob)) return 'ov-chd-vs-sad';
+        if (/\b(3\.4\.|3\.5\.1)\b/i.test(blob)) return 'ov-pan-protection';
+        return 'req-3-4-crypto-transit';
+      }
+      if (cat.includes('Req 5 & 6') || /\bRequirement [56]\./i.test(blob)) return 'req-5-6-malware-apps';
+      if (cat.includes('Req 7 & 8') || /\bRequirement [78]\./i.test(blob)) return 'req-7-8-access-mfa';
+      if (cat.includes('Req 9') || /\bRequirement 9\./i.test(blob) || /\b(CCTV|visitor|POI|skimming|shred|courier|9\.[2345])\b/i.test(blob)) return 'req-9-physical-poi';
+      if (cat.includes('Req 10') || /\bRequirement 10\./i.test(blob) || /\b(10\.[234567]|NTP|audit log)\b/i.test(blob)) return 'req-10-logging-ntp';
+      if (/\b(11\.[23456]|ASV|vulnerability scan|penetration test|FIM|wireless|tamper-detection)\b/i.test(blob)) return 'req-11-scans-pentest-fim';
+      return 'req-12-policy-tpsp-ir';
+    }
+    if (ec === 'PCI Welcome') {
+      if (/\b(PCIP|CPE|Code of Professional|ethics|conflict of interest|Warning|Suspension|Revocation|portable)\b/i.test(blob)) return 'wel-pcip-ethics';
+      return 'wel-council-assessors';
+    }
+    if (ec === 'PCI Essentials') {
+      if (/\b(EMV|cryptogram|CVV1|iCVV|CVV2|BIN|Luhn|3-D Secure|3DS|AVS|DPAN|Apple Pay)\b/i.test(blob)) return 'ess-emv-card-tech';
+      return 'ess-lifecycle-brands';
+    }
+    if (ec === 'PCI Standard Overview') {
+      return 'std-companion-standards';
+    }
+    return 'rep-roc-aoc-sampling';
+  }
+
+  const FALLBACK_WEAK_TOPIC_META = {
+    'ov-scoping-cde': { examCategory: 'PCI DSS Overview', title: 'CDE, Connected-To & Security-Impacting Scoping', clauses: 'Section 4 · Reqs 12.5.1–12.5.2.1', summary: 'Scope covers CDE systems (including VoIP card audio & flat networks), Connected-To systems, and Security-Impacting systems (AD, DNS, NTP, SIEM, firewalls).', trap: 'Entity owns annual (12.5.2) / 6-monthly (12.5.2.1) scope confirmation — never outsource it solely to the QSA!' },
+    'saq-ecommerce': { examCategory: 'SAQ Reporting', title: 'E-Commerce SAQs: SAQ A vs SAQ A-EP vs SAQ D', clauses: 'SAQ A (r1) · SAQ A-EP · SAQ D', summary: 'TPSP redirect/iframe = SAQ A; merchant-served HTML/Direct Post straight to TPSP = SAQ A-EP; any PAN touching merchant server even in RAM = SAQ D.', trap: 'SAQ A-EP applies to e-commerce ONLY (never MOTO)!' }
+  };
+
+  function computeDynamicWeakTopics(includeAll24 = false) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const manifest = getNeuralManifest();
+    const wtMap = (manifest && manifest.weakTopics) ? manifest.weakTopics : FALLBACK_WEAK_TOPIC_META;
+    const topicIds = (manifest && Array.isArray(manifest.weakTopicOrder) && manifest.weakTopicOrder.length)
+      ? manifest.weakTopicOrder
+      : Object.keys(wtMap);
+
+    // Bucket questions by weak topic
+    const buckets = {};
+    topicIds.forEach(tid => {
+      buckets[tid] = {
+        id: tid,
+        meta: wtMap[tid] || { id: tid, examCategory: 'PCI DSS Overview', title: tid, clauses: 'PCI DSS v4.0.1', summary: '', trap: '' },
+        allQs: [],
+        wrongQs: [],
+        uncertainQs: [],
+        attempted: 0,
+        correct: 0
+      };
+    });
+
+    allQuestions.forEach(q => {
+      const tid = getQuestionWeakTopicId(q);
+      const b = buckets[tid];
+      if (!b) return;
+      b.allQs.push(q);
+      const isComp = completedQids.has(q.id);
+      const isWr = incorrectQids.has(q.id);
+      const m = revisionMeta[q.id];
+      const isUnc = !!(m && !m.understood && (m.difficult || m.confidence === 'guessed' || m.confidence === 'unsure'));
+      if (isComp) {
+        b.attempted++;
+        if (!isWr) b.correct++;
+      }
+      if (isWr) b.wrongQs.push(q);
+      else if (isUnc) b.uncertainQs.push(q);
+    });
+
+    const prevBaselineBoost = {
+      'PCI DSS Overview': 36,    // 50% prev exam (Critical)
+      'SAQ Reporting': 30,       // 57% prev exam (Critical)
+      'Requirements': 22,        // 60% prev exam (Critical)
+      'PCI Welcome': 16,         // 66% prev exam (High)
+      'PCI Essentials': 0,       // 80%
+      'PCI Standard Overview': 0,// 80%
+      'Reporting Fundamentals': 0// 100%
+    };
+
+    const evaluated = topicIds.map(tid => {
+      const b = buckets[tid];
+      const accPct = b.attempted > 0 ? Math.round((b.correct / b.attempted) * 100) : null;
+      const isMastered = (b.attempted >= 3 && accPct !== null && accPct >= 85 && b.wrongQs.length === 0 && b.uncertainQs.length === 0);
+
+      let score = 0;
+      const reasons = [];
+
+      if (b.wrongQs.length > 0) {
+        score += b.wrongQs.length * 100;
+        reasons.push(`${b.wrongQs.length} Active Wrong`);
+      }
+      if (b.uncertainQs.length > 0) {
+        score += b.uncertainQs.length * 55;
+        reasons.push(`${b.uncertainQs.length} Unsure/Difficult`);
+      }
+      if (b.attempted >= 2 && accPct !== null && accPct < 80) {
+        score += (85 - accPct);
+        reasons.push(`Topic Accuracy: ${accPct}%`);
+      }
+
+      const catDef = OFFICIAL_CATEGORY_MAP[b.meta.examCategory];
+      const catStats = catDef ? getOfficialCategoryStats(catDef.id) : null;
+      const catMastered = catStats && catStats.attempted >= 5 && catStats.accPct !== null && catStats.accPct >= 85;
+      const baseBoost = prevBaselineBoost[b.meta.examCategory] || 0;
+      if (!isMastered && !catMastered && baseBoost > 0) {
+        score += baseBoost;
+        if (!reasons.length && catDef) {
+          reasons.push(`23 Oct Exam Baseline: ${catDef.prevExamPct}%`);
+        }
+      }
+
+      return {
+        ...b,
+        accPct,
+        isMastered,
+        urgencyScore: score,
+        reasonBadge: reasons.length ? reasons.join(' · ') : (isMastered ? `Mastered (${accPct}%)` : 'Maintenance Reference')
+      };
+    });
+
+    if (includeAll24) {
+      return evaluated;
+    }
+
+    const activeWeak = evaluated
+      .filter(item => item.urgencyScore > 0 && !item.isMastered)
+      .sort((a, b) => b.urgencyScore - a.urgencyScore);
+
+    // Always surface your top priority focus modules (up to 10 live weak micro-topics, or top 4 maintenance topics if all 24 are mastered!)
+    if (activeWeak.length > 0) {
+      return activeWeak.slice(0, 10);
+    }
+    return evaluated.slice(0, 6);
+  }
+
+  window.setWeakCheatViewMode = function(mode) {
+    weakCheatViewMode = (mode === 'all24') ? 'all24' : 'adaptive';
+    const b1 = document.getElementById('weak-view-adaptive-btn');
+    const b2 = document.getElementById('weak-view-all24-btn');
+    if (b1 && b2) {
+      if (weakCheatViewMode === 'adaptive') {
+        b1.className = 'px-3 py-1.5 rounded-lg font-bold bg-white text-slate-900 cursor-pointer';
+        b2.className = 'px-3 py-1.5 rounded-lg font-bold text-slate-200 hover:text-white cursor-pointer';
+      } else {
+        b2.className = 'px-3 py-1.5 rounded-lg font-bold bg-white text-slate-900 cursor-pointer';
+        b1.className = 'px-3 py-1.5 rounded-lg font-bold text-slate-200 hover:text-white cursor-pointer';
+      }
+    }
+    window.renderCheatsheetWeakAreas();
+  };
+
+  window.playWeakTopicAudio = function(topicId) {
+    if (ttsSectionSelect) ttsSectionSelect.value = 'dynamic-weak';
+    ttsIsPaused = false;
+    startAudioNarration(`weak:${topicId}`);
+  };
+
+  window.practiseWeakMicroTopic = function(topicId) {
+    const matching = allQuestions.filter(q => getQuestionWeakTopicId(q) === topicId);
+    if (!matching.length) return;
+    const used = new Set();
+    const picked = selectPrioritisedQuestionsFromPool(matching, Math.min(10, matching.length), used, 'weak');
+    const manifest = getNeuralManifest();
+    const title = (manifest && manifest.weakTopics && manifest.weakTopics[topicId] && manifest.weakTopics[topicId].title) || topicId;
+    launchStructuredPracticeSession('weak', `Targeted Weak-Topic Drill: ${title}`, `${picked.length} prioritised questions mapped to this weak micro-topic`, picked);
+  };
+
   window.renderCheatsheetWeakAreas = function() {
     const container = document.getElementById('cheatsheet-weak-areas-container');
     const badge = document.getElementById('cheatsheet-weak-count-badge');
     const drillBtn = document.getElementById('cheatsheet-jump-practice-btn');
     const clearBtn = document.getElementById('cheatsheet-clear-weak-btn');
+    const playWeakBtn = document.getElementById('cheatsheet-play-weak-audio-btn');
     if (!container) return;
 
+    const liveQueue = computeDynamicWeakTopics(false);
+    const displayTopics = (weakCheatViewMode === 'all24') ? computeDynamicWeakTopics(true) : liveQueue;
     const weakQs = allQuestions.filter(q => incorrectQids.has(q.id) || everIncorrectQids.has(q.id));
-    if (badge) badge.textContent = `${incorrectQids.size} Active Wrong · ${weakQs.length} Total History`;
+
+    if (badge) {
+      badge.textContent = `${liveQueue.length} Priority Weak Modules · ${incorrectQids.size} Active Wrong`;
+    }
+    if (playWeakBtn) {
+      playWeakBtn.onclick = () => {
+        if (ttsSectionSelect) ttsSectionSelect.value = 'dynamic-weak';
+        ttsIsPaused = false;
+        startAudioNarration('dynamic-weak');
+      };
+    }
     if (drillBtn) drillBtn.onclick = () => window.openRemediationDrill('all');
     if (clearBtn) {
       clearBtn.onclick = () => {
         if (!weakQs.length) return;
-        if (confirm('Mark all weak-history questions as understood (scheduled for later spaced-repetition retest)?')) {
+        if (confirm('Mark all active wrong-history questions as understood (scheduled for 72h spaced-repetition retest)?')) {
           weakQs.forEach(q => window.markQuestionUnderstood(q.id));
           window.renderCheatsheetWeakAreas();
         }
       };
     }
 
-    if (!weakQs.length) {
-      container.innerHTML = `<div class="p-6 bg-white rounded-2xl border border-slate-200 text-xs text-slate-600 text-center">No previously wrong questions recorded yet.</div>`;
-      return;
-    }
+    container.innerHTML = displayTopics.map((item, idx) => {
+      const flaggedItems = [...item.wrongQs, ...item.uncertainQs].slice(0, 4);
+      const hasLiveErrors = item.wrongQs.length > 0 || item.uncertainQs.length > 0;
+      const badgeTone = item.wrongQs.length > 0
+        ? 'bg-rose-100 text-rose-900 border-rose-300'
+        : (item.uncertainQs.length > 0 ? 'bg-amber-100 text-amber-900 border-amber-300' : (item.isMastered ? 'bg-emerald-100 text-emerald-900 border-emerald-300' : 'bg-indigo-50 text-indigo-900 border-indigo-200'));
 
-    container.innerHTML = weakQs.slice(0, 15).map(q => {
-      const letters = ['A', 'B', 'C', 'D'];
-      const corr = q.correct.map(i => `${letters[i]}. ${q.options[i]}`).join(' | ');
       return `
-        <div class="p-4 bg-white rounded-2xl border border-slate-200 space-y-2 text-xs">
-          <div class="flex items-center justify-between">
-            <span class="font-extrabold text-slate-800">#${q.id} · ${getQuestionExamCategory(q)}</span>
-            <button type="button" onclick="window.drillSingleQuestion(${q.id})" class="px-2.5 py-1 rounded-lg font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 cursor-pointer">🔁 Retry</button>
+        <div data-audio-seg="weak-card-${item.id}" class="p-5 bg-white rounded-3xl border border-slate-200 shadow-2xs space-y-3 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full font-extrabold text-[11px] bg-slate-900 text-white">#${idx + 1} · ${item.meta.examCategory}</span>
+                <span class="px-2.5 py-0.5 rounded-full font-bold text-[11px] border ${badgeTone}">${item.reasonBadge}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-mono text-[11px]">${item.meta.clauses || ''}</span>
+              </div>
+              <h4 class="text-sm sm:text-base font-black text-slate-900">${item.meta.title}</h4>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="window.playWeakTopicAudio('${item.id}')" class="px-3 py-1.5 rounded-xl font-extrabold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 cursor-pointer">
+                🔊 Listen (Neural HD)
+              </button>
+              <button type="button" onclick="window.practiseWeakMicroTopic('${item.id}')" class="px-3 py-1.5 rounded-xl font-bold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">
+                🎯 Practise (${item.allQs.length} Qs)
+              </button>
+            </div>
           </div>
-          <p class="font-bold text-slate-900">${q.question}</p>
-          <p class="text-emerald-800 font-semibold"><strong>Correct Answer:</strong> ${corr}</p>
-          <p class="text-slate-700">${q.whyCorrect || q.explanation}</p>
+
+          <p class="text-slate-700 leading-relaxed">${item.meta.summary || ''}</p>
+          ${item.meta.trap ? `
+            <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-950 leading-relaxed">
+              <strong class="text-rose-800">⚠️ Key Exam Trap:</strong> ${item.meta.trap}
+            </div>
+          ` : ''}
+
+          ${hasLiveErrors ? `
+            <div class="pt-2 border-t border-slate-100 space-y-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 block">Your Active Missed / Uncertain Questions in This Micro-Topic:</span>
+              ${flaggedItems.map(q => {
+                const letters = ['A', 'B', 'C', 'D'];
+                const corr = q.correct.map(i => `${letters[i]}. ${q.options[i]}`).join(' | ');
+                return `
+                  <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-extrabold text-slate-800">Q#${q.id} ${incorrectQids.has(q.id) ? '· ✕ Active Wrong' : '· ? Unsure/Difficult'}</span>
+                      <button type="button" onclick="window.drillSingleQuestion(${q.id})" class="px-2.5 py-1 rounded-lg font-bold bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 cursor-pointer">🔁 Retry</button>
+                    </div>
+                    <p class="font-bold text-slate-900">${q.question}</p>
+                    <p class="text-emerald-800 font-semibold"><strong>Correct:</strong> ${corr}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
         </div>
       `;
     }).join('');
@@ -4550,7 +4794,25 @@ document.addEventListener('DOMContentLoaded', () => {
   function getActiveSectionTrackInfo() {
     const manifest = getNeuralManifest();
     const sid = neuralPlaylist[neuralPlaylistIdx];
-    if (!manifest || !sid || !manifest.sections || !manifest.sections[sid]) return null;
+    if (!manifest || !sid) return null;
+
+    if (sid.startsWith('weak:')) {
+      const tid = sid.slice('weak:'.length);
+      const wt = manifest.weakTopics && manifest.weakTopics[tid];
+      const vTrack = wt && wt.voices && (wt.voices[neuralActiveVoiceKey] || wt.voices.hollie);
+      if (!vTrack) return null;
+      return {
+        sectionId: sid,
+        title: `⚡ Weak Area (${neuralPlaylistIdx + 1}/${neuralPlaylist.length}): ${wt.title}`,
+        track: {
+          src: vTrack.src,
+          duration: vTrack.duration,
+          cues: [{ segId: `weak-card-${tid}`, label: `⚡ Weak Topic ${neuralPlaylistIdx + 1}/${neuralPlaylist.length}: ${wt.title}`, start: 0, end: vTrack.duration }]
+        }
+      };
+    }
+
+    if (!manifest.sections || !manifest.sections[sid]) return null;
     const secEntry = manifest.sections[sid];
     const track = secEntry.voices && (secEntry.voices[neuralActiveVoiceKey] || secEntry.voices.hollie);
     if (!track) return null;
@@ -4880,17 +5142,36 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const target = sectionOverride || (ttsSectionSelect && ttsSectionSelect.value) || 'all';
+    const isDynamicWeak = (target === 'dynamic-weak');
+    const isSingleWeak = target.startsWith('weak:');
     const canUseNeural = desc.engine === 'neural'
       && manifest
       && typeof Audio !== 'undefined'
-      && (target === 'all' || (manifest.sections && manifest.sections[target]));
+      && (target === 'all'
+        || (isDynamicWeak && manifest.weakTopics)
+        || (isSingleWeak && manifest.weakTopics && manifest.weakTopics[target.slice('weak:'.length)])
+        || (manifest.sections && manifest.sections[target]));
 
     if (canUseNeural) {
       activeAudioEngine = 'neural';
       neuralActiveVoiceKey = desc.voiceKey || 'hollie';
-      neuralPlaylist = target === 'all'
-        ? (manifest.sectionOrder || Object.keys(manifest.sections))
-        : [target];
+      if (isDynamicWeak) {
+        window.renderCheatsheetWeakAreas();
+        const liveTopics = computeDynamicWeakTopics(false);
+        neuralPlaylist = liveTopics.map(t => `weak:${t.id}`);
+      } else if (isSingleWeak) {
+        // Play from clicked weak card onwards through remaining active weak cards!
+        const clickedTid = target.slice('weak:'.length);
+        const currentDisplayed = computeDynamicWeakTopics(weakCheatViewMode === 'all24');
+        const startPos = currentDisplayed.findIndex(t => t.id === clickedTid);
+        neuralPlaylist = startPos >= 0
+          ? currentDisplayed.slice(startPos).map(t => `weak:${t.id}`)
+          : [target];
+      } else if (target === 'all') {
+        neuralPlaylist = [...(manifest.sectionOrder || Object.keys(manifest.sections))];
+      } else {
+        neuralPlaylist = [target];
+      }
       neuralPlaylistIdx = 0;
       neuralActiveCueIdx = 0;
       ttsIsSpeaking = true;
@@ -4907,7 +5188,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    startBrowserSpeechFallback(target);
+    startBrowserSpeechFallback(isDynamicWeak || isSingleWeak ? 'cheatsheet-weak-areas-section' : target);
   }
 
   function skipTtsChunk(delta) {

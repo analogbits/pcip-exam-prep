@@ -493,8 +493,9 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <select id="tts-section-select" aria-label="Cheat sheet section to read" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[200px]">
-              <option value="all">📖 Entire Cheat Sheet (A–G)</option>
+            <select id="tts-section-select" aria-label="Cheat sheet section to read" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[215px]">
+              <option value="all">📖 Entire Cheat Sheet (A–J)</option>
+              <option value="dynamic-weak">⚡ My Dynamic Weak Areas (Live Neural Playlist)</option>
               <option value="cheat-12-requirements">A. The 12 PCI DSS Requirements</option>
               <option value="cheat-table-frequencies">B. Important Frequencies &amp; Exceptions</option>
               <option value="cheat-saq-decision">C. SAQ Comparison &amp; Scenarios</option>
@@ -502,6 +503,9 @@
               <option value="cheat-ecosystem-roles">E. PCI Ecosystem Roles</option>
               <option value="cheat-top-traps">F. Common Exam Traps</option>
               <option value="cheat-scoping-segmentation">G. Scoping, Appendices &amp; Standards</option>
+              <option value="cheat-reporting-roc-aoc">H. Reporting, ROC Findings &amp; AOC</option>
+              <option value="cheat-payment-lifecycle-brands">I. Payment Lifecycle, Brands &amp; CPEs</option>
+              <option value="cheat-v401-changes">J. What's New in PCI DSS v4.0.1</option>
             </select>
             <select id="tts-voice-select" aria-label="Narrator voice" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[235px]" title="Choose Studio UK Neural HD narrator or browser fallback">
               <option value="neural:hollie" selected>🎙️ Hollie — Studio UK Female (Neural HD)</option>
@@ -541,8 +545,11 @@
           <a href="#cheat-chd-vs-sad" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">D. Cardholder Data</a>
           <a href="#cheat-ecosystem-roles" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">E. PCI Ecosystem</a>
           <a href="#cheat-top-traps" class="px-3 py-2 bg-rose-50 rounded-xl border border-rose-200 hover:border-rose-500 text-rose-800">F. Common Exam Traps</a>
-          <a href="#cheat-scoping-segmentation" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">G. Scoping, Appendices &amp; Standards</a>
-          <a href="#cheatsheet-weak-areas-section" class="px-3 py-2 bg-indigo-50 rounded-xl border border-indigo-200 hover:border-indigo-500 text-indigo-800">⚡ Dynamic Weak Areas</a>
+          <a href="#cheat-scoping-segmentation" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">G. Scoping &amp; Standards</a>
+          <a href="#cheat-reporting-roc-aoc" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">H. ROC, AOC &amp; Sampling</a>
+          <a href="#cheat-payment-lifecycle-brands" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">I. Payment Flow &amp; CPEs</a>
+          <a href="#cheat-v401-changes" class="px-3 py-2 bg-emerald-50 rounded-xl border border-emerald-200 hover:border-emerald-500 text-emerald-800">J. v4.0.1 Upgrades</a>
+          <a href="#cheatsheet-weak-areas-section" class="px-3 py-2 bg-indigo-600 rounded-xl border border-indigo-600 hover:bg-indigo-700 text-white">⚡ K. Live Weak-Area Tutor</a>
         </div>
       </div>
 
@@ -842,28 +849,158 @@
           </div>
           <div data-audio-seg="g-standards" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
             <h4 class="font-extrabold text-slate-900 text-sm">Companion PCI SSC Standards</h4>
-            <p>• <strong>PCI PTS:</strong> Tamper-resistant hardware standard for POI PIN pads, EPPs, and HSMs.</p>
-            <p>• <strong>PCI P2PE:</strong> Validated hardware-to-HSM point-to-point encryption reducing merchant scope.</p>
-            <p>• <strong>PCI SSF:</strong> Software Security Framework (<em>Secure Software</em> + <em>Secure SLC</em>) that replaced legacy PA-DSS.</p>
-            <p>• <strong>PCI PIN / 3DS / MPoC:</strong> PIN management &amp; Key Injection Facilities (PIN), e-commerce cardholder authentication (3DS), and Tap-to-Pay on COTS mobile devices (MPoC).</p>
+            <p>• <strong>PCI PTS (POI / HSM):</strong> Tamper-resistant hardware for POS PIN pads, EPPs, Unattended Payment Terminals (UPTs), <strong>SRED</strong> capture-encryption modules, and HSMs. <em>(Routine PTS listing expiry stops new vendor sales rather than automatically failing already-deployed merchant terminals overnight — check brand sunset dates!)</em></p>
+            <p>• <strong>PCI P2PE:</strong> Listed hardware-to-HSM encryption using <strong>DUKPT</strong> unique per-transaction keys + mandatory merchant <strong>PIM</strong> (P2PE Instruction Manual).</p>
+            <p>• <strong>PCI SSF:</strong> Software Security Framework (<em>Secure Software</em> + <em>Secure SLC</em> for vendor-attested minor updates) replacing retired <strong>PA-DSS</strong> for commercial payment apps (in-house bespoke code falls under PCI DSS Req 6).</p>
+            <p>• <strong>MPoC / PIN / 3DS / TSP / Card Prod:</strong> Tap + PIN on COTS phones (<strong>MPoC</strong>, unifying SPoC &amp; CPoC), ATM/POS PIN &amp; Key Injection Facilities (<strong>PIN</strong> via QPA), 3DSS/DS/ACS &amp; mobile SDKs (<strong>3DS</strong>), EMVCo token vaults (<strong>TSP</strong>), and card manufacturing (<strong>Card Production</strong>). <em>Trap: PCI SSC NEVER certifies general firewalls, OSs, SIEMs, or antivirus tools!</em></p>
           </div>
         </div>
       </section>
 
-      <!-- Dynamic Weak Areas Cram Section (Preserved) -->
-      <section id="cheatsheet-weak-areas-section" class="space-y-4 pt-2">
-        <div class="bg-slate-900 rounded-3xl p-6 text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[11px] font-black uppercase">Adaptive Revision Notes</span>
-              <span id="cheatsheet-weak-count-badge" class="px-2.5 py-0.5 rounded-full bg-white/10 text-white text-xs font-bold">0 Weak Questions</span>
-            </div>
-            <h3 class="text-lg sm:text-xl font-black">Your Personalised Weak-Area Revision Notes</h3>
-            <p class="text-xs text-slate-300">Automatically highlights key rules from any topics where you have answered questions incorrectly.</p>
+      <!-- H. REPORTING FUNDAMENTALS, ROC FINDINGS, AOC & SAMPLING -->
+      <section id="cheat-reporting-roc-aoc" class="cheat-section bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-8 space-y-4">
+        <div data-audio-seg="h-intro" class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
+          <h3 class="text-lg sm:text-xl font-black text-slate-900">H. Reporting Fundamentals, 5 ROC Findings, AOC Architecture &amp; Sampling</h3>
+          <button type="button" data-target="cheat-reporting-roc-aoc" class="section-audio-btn text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg cursor-pointer">🔊 Listen</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-700 leading-relaxed">
+          <div data-audio-seg="h-roc-findings" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h4 class="font-extrabold text-slate-900 text-sm">The 5 PCI DSS v4.0.1 ROC Findings &amp; Evidence</h4>
+            <p>• <strong>Mandatory ROC Template &amp; 3 Verbs:</strong> Every ROC uses the official ROC Template via <strong>Examine</strong> (docs/configs/logs), <strong>Observe</strong> (live systems/processes), and <strong>Interview</strong> (staff). QSA retains workpapers <strong>≥ 3 years</strong> (never paste live PANs/passwords in workpapers!).</p>
+            <p>• <strong>1. In Place:</strong> All requirement elements met (includes CCW or Customised).</p>
+            <p>• <strong>2. In Place with Remediation (New in v4.0):</strong> Control failed/lapsed earlier, AND <em>before ROC sign-off</em> the entity 100% fixed the control + fixed the root-cause BAU gap (future promises must be <em>Not in Place</em>!).</p>
+            <p>• <strong>3. Not Applicable (N/A):</strong> Verified technology/data truly does not exist in scope (requires written justification; still allows a full <em>Compliant</em> AOC).</p>
+            <p>• <strong>4. Not Tested:</strong> Permitted <strong>ONLY in Partial Assessments</strong> when directed by acquirer/brand — <em>can NEVER yield an unrestricted full Compliant AOC!</em></p>
+            <p>• <strong>5. Not in Place:</strong> Control unmet at close → yields <strong>Non-Compliant AOC</strong>.</p>
           </div>
-          <div class="flex items-center gap-2">
-            <button id="cheatsheet-jump-practice-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">🔁 Sandbox Drill</button>
-            <button id="cheatsheet-clear-weak-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 cursor-pointer">Clear Queue</button>
+          <div data-audio-seg="h-aoc-parts" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h4 class="font-extrabold text-slate-900 text-sm">AOC Parts 1–4 &amp; 3 Validation Outcomes</h4>
+            <p>• <strong>Accompanies BOTH ROC &amp; SAQ:</strong> Submitted to the <strong>Acquirer / Payment Brand</strong> (never to PCI SSC!) and <em>always</em> signed by the assessed entity's <strong>Executive Officer</strong> (even when a QSA or ISA also signs).</p>
+            <p>• <strong>Part 1:</strong> Assessment &amp; Contact Information (Entity + Assessor).</p>
+            <p>• <strong>Part 2 (Executive Summary):</strong> Business/services in scope, payment channels, locations, TPSPs used, and Requirement Summary flags (CCW / Customised).</p>
+            <p>• <strong>Part 3 (PCI DSS Validation — Zero % Pass Marks!):</strong> Exactly 3 checkboxes: <strong>(1) Compliant</strong> (100% of applicable controls met), <strong>(2) Non-Compliant</strong>, or <strong>(3) Compliant with Legal Exception</strong> (sovereign statute blocks a clause).</p>
+            <p>• <strong>Part 4 (Action Plan):</strong> Lists every <em>Not in Place</em> item, remediation steps, and target completion date.</p>
+          </div>
+          <div data-audio-seg="h-ccw-vs-custom" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h4 class="font-extrabold text-slate-900 text-sm">Compensating Controls vs Customised Approach</h4>
+            <p>• <strong>Compensating Controls (Appendices B &amp; C):</strong> Requires a legitimate technical or documented business constraint (<strong>financial cost/budget is NEVER valid!</strong>); must meet original intent/rigour and go <em>above and beyond</em> other PCI DSS duties; re-verified annually; <strong>ALLOWED on SAQs</strong> (<em>In Place with CCW</em>).</p>
+            <p>• <strong>Customised Approach (Appendices D &amp; E):</strong> Requires <strong>NO constraint</strong> (for mature, innovative controls meeting the Customised Approach Objective); entity creates <strong>Controls Matrix + Req 12.3.2 TRA</strong>; QSA/ISA independently derives custom test procedures; can mix per requirement in a ROC; <strong>STRICTLY FORBIDDEN on all SAQs and on Req 3.3.1 (SAD)!</strong></p>
+          </div>
+          <div data-audio-seg="h-sampling-tpsp" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h4 class="font-extrabold text-slate-900 text-sm">Representative Sampling &amp; 2 TPSP Validation Options</h4>
+            <p>• <strong>Sampling Rules:</strong> Allowed ONLY where <strong>standardised BAU processes</strong> keep populations uniform; <strong>assessor</strong> (never client!) selects a fresh sample (&gt;1) every year; sample components/events, <em>never skip requirements</em>. <strong>Failure in Sample:</strong> Never swap out failed boxes — entity must fix root-cause BAU gap across the <em>entire population</em>!</p>
+            <p>• <strong>TPSP 2 Validation Options (Section 6):</strong> <strong>Option 1 (Annual):</strong> TPSP has its own current Service Provider AOC (verify <em>AOC Part 2</em> covers the exact service you buy!). <strong>Option 2 (On-Demand):</strong> TPSP's environment is tested directly inside <em>every customer's</em> PCI DSS audit. <em>(ISO 27001 &amp; SOC 2 NEVER substitute for PCI DSS!)</em></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- I. PAYMENT TRANSACTION LIFECYCLE, BRAND PROGRAMMES & CREDENTIALS -->
+      <section id="cheat-payment-lifecycle-brands" class="cheat-section bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-8 space-y-4">
+        <div data-audio-seg="i-intro" class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
+          <h3 class="text-lg sm:text-xl font-black text-slate-900">I. Payment Transaction Lifecycle, Card Technology, Brand Programmes &amp; Credentials</h3>
+          <button type="button" data-target="cheat-payment-lifecycle-brands" class="section-audio-btn text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg cursor-pointer">🔊 Listen</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-700 leading-relaxed">
+          <div data-audio-seg="i-lifecycle" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h4 class="font-extrabold text-slate-900 text-sm">Transaction Phases &amp; 4-Party vs 3-Party Models</h4>
+            <p>• <strong>1. Authorisation:</strong> Real-time approval/decline by the <strong>Issuing Bank ONLY</strong>. <em>(Delete CVV2 immediately when Day-1 authorisation finishes — even if you ship &amp; settle days later!)</em></p>
+            <p>• <strong>2. Clearing:</strong> Batch exchange of finalised transaction details &amp; interchange fees between Acquirer and Issuer via the brand network.</p>
+            <p>• <strong>3. Settlement:</strong> Actual movement of funds (Issuer → Acquirer → Merchant bank account). <strong>Chargebacks</strong> reverse disputed settled funds from the Issuer.</p>
+            <p>• <strong>4-Party (Open-Loop: Visa/MC)</strong> separates Issuers &amp; Acquirers; <strong>3-Party (Closed-Loop: traditional Amex/Discover)</strong> sees the brand act as both Issuer &amp; Acquirer. <strong>PayFacs</strong> board sub-merchants (PayFac = Service Provider; Sub-merchant = Merchant).</p>
+          </div>
+          <div data-audio-seg="i-card-tech" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h4 class="font-extrabold text-slate-900 text-sm">PAN Structure, EMV Cryptograms, CVVs, AVS &amp; 3DS</h4>
+            <p>• <strong>PAN (13–19 digits):</strong> <strong>6–8 digit BIN/IIN</strong> + Account ID + 1 <strong>Luhn (Mod-10)</strong> typo-check digit (zero security).</p>
+            <p>• <strong>EMV &amp; Mobile Wallets:</strong> EMV prevents physical card cloning via a <em>dynamic per-transaction cryptogram</em> — it does <strong>NOT</strong> encrypt the PAN, so EMV &amp; Apple/Google Pay POS networks remain in PCI DSS scope!</p>
+            <p>• <strong>3 Distinct CVVs (All SAD!):</strong> <strong>CVV1</strong> (magnetic stripe), <strong>iCVV</strong> (EMV chip), <strong>CVV2/CVC2/CID</strong> (printed on card only — never on stripe or chip!).</p>
+            <p>• <strong>AVS &amp; 3DS:</strong> Billing postcodes for AVS are <em>neither CHD nor SAD</em>. <strong>3-D Secure</strong> authenticates CNP buyers across 3 domains: <em>3DSS</em>, Brand <em>Directory Server (DS)</em>, and Issuer <em>Access Control Server (ACS)</em>.</p>
+          </div>
+          <div data-audio-seg="i-brands-tiers" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h4 class="font-extrabold text-slate-900 text-sm">5 Founding Brands, Programmes &amp; Level 1 Thresholds</h4>
+            <p>• <strong>5 Founding Brands (2006):</strong> <strong>Visa</strong> (<em>CISP</em>), <strong>Mastercard</strong> (<em>SDP</em>), <strong>American Express</strong> (<em>DSOP</em>), <strong>Discover</strong> (<em>DISC</em>), and <strong>JCB</strong> (+ Strategic Member <strong>UnionPay</strong>).</p>
+            <p>• <strong>Acquirer Contract Chain:</strong> Brands hold Acquirers liable → Acquirers hold the Merchant Contract → Acquirers enforce merchant AOC/SAQ reporting.</p>
+            <p>• <strong>Typical Level 1 Thresholds (ROC Mandatory):</strong> <strong>Merchant Level 1</strong> = <strong>&gt; 6,000,000</strong> transactions/year per brand <em>aggregated across all channels</em> (or post-breach). <strong>Service Provider Level 1</strong> = <strong>&gt; 300,000</strong> transactions/year per brand.</p>
+          </div>
+          <div data-audio-seg="i-credentials" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h4 class="font-extrabold text-slate-900 text-sm">PCIP, QSA, AQSA, ISA, QIR, PFI &amp; Ethics Rules</h4>
+            <p>• <strong>PCIP Maintenance:</strong> Individual, portable <strong>3-year term</strong> · <strong>30 total CPE hours (min 10 CPEs/year)</strong> + annual fee · retain CPE proof <strong>≥ 12 months</strong> · cannot sign external ROCs as QSA.</p>
+            <p>• <strong>ISA vs AQSA/QSA:</strong> <strong>ISA</strong> is employer-sponsored (ends if you leave that company; signs internal ROCs only if acquirer/brand permits). <strong>AQSA</strong> works under QSA mentorship at a QSA Company.</p>
+            <p>• <strong>Specialist Roles:</strong> <strong>QIR</strong> (secure POS installation), <strong>PFI</strong> (independent post-breach forensics), <strong>QPA</strong> (PCI PIN audits), <strong>POs &amp; SIGs</strong> (community input; <em>Information Supplements never supersede standards!</em>).</p>
+            <p>• <strong>Code of Ethics Sanctions:</strong> <em>Written Warning, Suspension, Revocation</em> (never audit your own designs; keep former employer diagrams confidential!).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- J. COMPLETE WHAT'S NEW IN PCI DSS v4.0 & v4.0.1 MASTER CHECKLIST -->
+      <section id="cheat-v401-changes" class="cheat-section bg-emerald-50/40 rounded-3xl border border-emerald-200 shadow-xs p-6 sm:p-8 space-y-4">
+        <div data-audio-seg="j-intro" class="border-b border-emerald-200 pb-3 flex items-center justify-between gap-2">
+          <h3 class="text-lg sm:text-xl font-black text-slate-900">J. Complete What's New in PCI DSS v4.0 &amp; v4.0.1 (June 2024 Errata) Checklist</h3>
+          <button type="button" data-target="cheat-v401-changes" class="section-audio-btn text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-lg cursor-pointer">🔊 Listen</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-800 leading-relaxed">
+          <div data-audio-seg="j-auth-mfa" class="p-4 rounded-2xl bg-white border border-emerald-200 space-y-1.5">
+            <h4 class="font-extrabold text-emerald-900 text-sm">Authentication, MFA &amp; Service Accounts (Req 8)</h4>
+            <p>• <strong>Req 8.3.6:</strong> Minimum <strong>12-character</strong> alphanumeric passwords (or 8 if legacy hardware cannot support 12).</p>
+            <p>• <strong>Req 8.3.4:</strong> Lockout after <strong>≤ 10 invalid attempts</strong> for <strong>≥ 30 minutes</strong> (was 6 attempts in v3.2.1).</p>
+            <p>• <strong>Req 8.4.2:</strong> <strong>MFA for ALL access into the CDE</strong> (excludes automated app/system accounts, single-transaction POI cashier logins, and — <em>per v4.0.1 note</em> — accounts authenticated solely via phishing-resistant FIDO2 factors).</p>
+            <p>• <strong>Req 8.3.9:</strong> 90-day password rotation (or dynamic posture analysis) applies <strong>ONLY when password is the SOLE factor without MFA!</strong></p>
+            <p>• <strong>Reqs 8.6.1–8.6.3:</strong> App/system accounts ban routine interactive human logins, ban hard-coded script passwords, and rotate per TRA.</p>
+          </div>
+          <div data-audio-seg="j-web-phish" class="p-4 rounded-2xl bg-white border border-emerald-200 space-y-1.5">
+            <h4 class="font-extrabold text-emerald-900 text-sm">E-Skimming, Mandatory WAF &amp; Anti-Phishing (Reqs 5, 6, 11)</h4>
+            <p>• <strong>Req 5.4.1 + 12.6.3.1:</strong> Automated <em>technical</em> anti-phishing (SPF/DKIM/DMARC/filtering) + annual <em>human</em> phishing training.</p>
+            <p>• <strong>Req 6.4.2:</strong> Continually active <strong>automated WAF</strong> in front of public-facing web apps is now <strong>mandatory</strong> (periodic code review alone expired).</p>
+            <p>• <strong>Req 6.4.3 + 11.6.1:</strong> Payment-page browser script inventory, written justification &amp; integrity (SRI/CSP) + weekly (or TRA) tamper/HTTP-header alerts. <em>(In v4.0.1 SAQ A r1, embedded-iframe merchants confirm script-attack protection via SAQ A's eligibility criteria!)</em></p>
+          </div>
+          <div data-audio-seg="j-data-crypto" class="p-4 rounded-2xl bg-white border border-emerald-200 space-y-1.5">
+            <h4 class="font-extrabold text-emerald-900 text-sm">Data Protection, Keyed Hashes, Disk Crypto &amp; Inventories</h4>
+            <p>• <strong>Reqs 3.3.2 &amp; 3.3.3:</strong> Strongly encrypt electronic SAD stored <em>prior</em> to auth completion (3.3.2); v4.0.1 reinforces post-auth SAD exception is strictly issuers with legitimate issuing need (3.3.3).</p>
+            <p>• <strong>Req 3.4.1:</strong> Display masking updated to <strong>BIN (6–8 digits) + last 4</strong> (minimum digits needed).</p>
+            <p>• <strong>Reqs 3.5.1.1 &amp; 3.5.1.2:</strong> One-way PAN hashes MUST be <strong>keyed cryptographic hashes</strong> (3.5.1.1); standalone full-disk encryption (BitLocker/LUKS) counts <strong>ONLY on removable media</strong> (3.5.1.2)!</p>
+            <p>• <strong>4 Inventories + 2 Horizon Reviews:</strong> System inventory (12.5.1), custom/3rd-party software inventory (6.3.2), trusted TLS cert inventory (4.2.1.1), script inventory (6.4.3), plus annual cipher review (12.3.3) &amp; annual hardware/software EOL review (12.3.4).</p>
+          </div>
+          <div data-audio-seg="j-ops-sp" class="p-4 rounded-2xl bg-white border border-emerald-200 space-y-1.5">
+            <h4 class="font-extrabold text-emerald-900 text-sm">Scans, Logs, Unexpected PAN &amp; Service Provider Duties</h4>
+            <p>• <strong>Reqs 10.4.1.1 &amp; 11.3.1.2:</strong> Daily log reviews must be <strong>automated</strong> (10.4.1.1); internal quarterly vulnerability scans must be <strong>authenticated</strong> (11.3.1.2).</p>
+            <p>• <strong>Reqs 10.7.1 / 10.7.2:</strong> Critical security control failure detection/alerting applies to both Service Providers (10.7.1) and Merchants (10.7.2).</p>
+            <p>• <strong>Req 12.10.7:</strong> Incident response upon discovering <strong>unexpected stored PAN outside the CDE</strong> (securely delete/migrate, check for SAD, trace origin, fix leak).</p>
+            <p>• <strong>Service-Provider-Only Set:</strong> 6m segmentation pen tests (11.4.6), 6m scope confirmation (12.5.2.1), M&amp;A re-org scope review (12.5.3), covert malware IDS/IPS (11.5.1.1), quarterly staff reviews (12.4.2), crypto architecture docs (3.6.1.1), customer acknowledgment (12.9).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- K. LIVE ADAPTIVE WEAK-AREA TUTOR WITH STUDIO NEURAL HD VOICES -->
+      <section id="cheatsheet-weak-areas-section" class="space-y-4 pt-2">
+        <div class="bg-slate-900 rounded-3xl p-6 text-white space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1.5 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[11px] font-black uppercase">K · Live Adaptive Neural HD Tutor</span>
+                <span id="cheatsheet-weak-count-badge" class="px-2.5 py-0.5 rounded-full bg-white/10 text-white text-xs font-bold">Adaptive Queue Ready</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-black">Your Constantly Adapting Weak-Area Cheat Sheet &amp; Neural Audio Playlist</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Automatically re-ranks your priority weak micro-topics in real time based on questions you miss, mark unsure/guessed/difficult, or score below 80% on (seeded with your 23 Oct exam diagnostic until mastered) — and stitches a custom <strong>Hollie / Oliver Studio British Neural HD</strong> audio playlist matching your exact live weak spots!
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button id="cheatsheet-play-weak-audio-btn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer shadow-xs">
+                🔊 Play My Weak-Area Playlist (Neural HD)
+              </button>
+              <button id="cheatsheet-jump-practice-btn" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">🔁 Sandbox Drill</button>
+              <button id="cheatsheet-clear-weak-btn" type="button" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 cursor-pointer">Mark Understood</button>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="inline-flex rounded-xl bg-white/10 p-1 border border-white/10">
+              <button id="weak-view-adaptive-btn" type="button" onclick="window.setWeakCheatViewMode('adaptive')" class="px-3 py-1.5 rounded-lg font-bold bg-white text-slate-900 cursor-pointer">
+                ⚡ My Active Weak Topics (Live Adaptive)
+              </button>
+              <button id="weak-view-all24-btn" type="button" onclick="window.setWeakCheatViewMode('all24')" class="px-3 py-1.5 rounded-lg font-bold text-slate-200 hover:text-white cursor-pointer">
+                📚 All 24 Micro-Topic Audio Modules
+              </button>
+            </div>
+            <span class="text-[11px] text-slate-400">Master a topic (≥85% accuracy &amp; 0 active errors) and this playlist updates automatically!</span>
           </div>
         </div>
         <div id="cheatsheet-weak-areas-container" class="space-y-4"></div>
@@ -1102,8 +1239,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="questions.js?v=6.0.0"></script>
-  <script src="audio/cheat-audio-manifest.js?v=6.0.0"></script>
-  <script src="app.js?v=6.0.0"></script>
+  <script src="questions.js?v=6.1.0"></script>
+  <script src="audio/cheat-audio-manifest.js?v=6.1.0"></script>
+  <script src="app.js?v=6.1.0"></script>
 </body>
 </html>
