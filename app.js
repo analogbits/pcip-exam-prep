@@ -407,6 +407,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  window.openCheatSheetSection = function(sectionId) {
+    const targetId = sectionId || 'cheat-quick-telltales';
+    if (typeof window.switchAppTab === 'function') window.switchAppTab('cheatsheet');
+    const secEl = document.getElementById(targetId);
+    if (secEl && typeof secEl.scrollIntoView === 'function') {
+      secEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  window.listenToTelltaleAudio = function(weakTopicId) {
+    if (!weakTopicId) return;
+    if (typeof window.switchAppTab === 'function') window.switchAppTab('cheatsheet');
+    const weakSec = document.getElementById('cheatsheet-weak-areas-section');
+    if (weakSec && typeof weakSec.scrollIntoView === 'function') {
+      weakSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (typeof window.playWeakTopicAudio === 'function') {
+      window.playWeakTopicAudio(weakTopicId);
+    }
+  };
+
   // Safe migration: backfill revisionMeta for any pre-existing answered questions without overwriting existing records
   completedQids.forEach(qid => {
     if (!revisionMeta[qid]) {
@@ -4335,7 +4356,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const picked = selectPrioritisedQuestionsFromPool(matching, Math.min(10, matching.length), used, 'weak');
     const manifest = getNeuralManifest();
     const title = (manifest && manifest.weakTopics && manifest.weakTopics[topicId] && manifest.weakTopics[topicId].title) || topicId;
-    launchStructuredPracticeSession('weak', `Targeted Weak-Topic Drill: ${title}`, `${picked.length} prioritised questions mapped to this weak micro-topic`, picked);
+    startStructuredSession('weak', `Targeted Weak-Topic Drill: ${title}`, `${picked.length} prioritised questions mapped to this weak micro-topic`, picked);
   };
 
   window.renderCheatsheetWeakAreas = function() {
@@ -5576,394 +5597,1447 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ---------------------------------------------------------------------
-  // 13. QUESTION TELL-TALES VIEW (PRESERVED)
+  // 13. QUESTION TELL-TALES & STEM KEYWORD SPOTTER (45 v4.0.1 CLUES)
   // ---------------------------------------------------------------------
 
   const telltalesData = [
     {
-      id: 1,
-      category: "verbs",
-      categoryName: "Action Verbs & Controls",
-      req: "Req 5.4.1 vs 12.6.3",
-      title: "'Detect & Defend' Phishing vs. Security Awareness Training",
-      clueKeywords: ["detect and defend", "personnel", "phishing attacks"],
-      clueExplanation: "The specific verbs 'detect and defend' test technical, automated defensive mechanisms against phishing. In contrast, stems asking to 'educate', 'train', or 'maintain awareness' test the administrative human training program under Requirement 12.6.",
-      trapDistractor: "Annual employee security awareness training presentations detailing social engineering vectors.",
-      trapReasoning: "Awareness training is a mandatory PCI DSS requirement (Req 12.6.3), so test-takers immediately recognize it as a real rule and pick it. However, training is an administrative control that does not 'detect and defend' email flow.",
-      correctAnswer: "Automated technical mechanisms (anti-spoofing protocols like SPF, DKIM, DMARC, and automated email filtering).",
-      citation: "PCI DSS v4.0.1 Req 5.4.1: Automated mechanisms are in place to detect and protect personnel against phishing attacks.",
-      stemExample: "Under PCI DSS Requirement 5.4.1, what controls must an entity implement to detect and defend personnel against phishing attacks?",
-      searchRel: "5.4.1"
+        "id": 1,
+        "category": "verbs",
+        "categoryName": "Action Verbs & Controls",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-5-6-malware-apps",
+        "cheatSectionId": "cheat-12-requirements",
+        "req": "Req 5.4.1 vs 12.6.3.1",
+        "title": "'Detect and Protect' Phishing vs 'Awareness Training'",
+        "clueKeywords": [
+            "detect and protect",
+            "automated mechanism",
+            "phishing attacks"
+        ],
+        "instantHint": "See 'detect and protect against phishing' → Automated technical anti-phishing (SPF/DKIM/DMARC/email filter), NOT staff training!",
+        "clueExplanation": "The action verbs 'detect and protect' in Req 5.4.1 point strictly to automated technical email/domain controls. Stems testing human staff education use words like 'security awareness', 'educate', or 'recognise phishing' (Req 12.6.3.1).",
+        "trapDistractor": "Annual staff security awareness training teaching personnel to recognise phishing emails (Req 12.6.3.1).",
+        "trapReasoning": "Phishing awareness training is a real PCI DSS v4.0.1 rule, so candidates recognise it immediately—but human training cannot automatically detect and block spoofed inbound traffic.",
+        "correctAnswer": "Automated technical mechanisms such as domain anti-spoofing (SPF, DKIM, DMARC), link/attachment scanning, and email filtering (Req 5.4.1).",
+        "citation": "PCI DSS v4.0.1 Req 5.4.1: Processes and automated mechanisms are in place to detect and protect personnel against phishing attacks.",
+        "stemExample": "Under PCI DSS Requirement 5.4.1, what must an entity implement to detect and protect personnel against phishing attacks?",
+        "drillChoices": [
+            "Annual phishing awareness training for all staff",
+            "Automated technical mechanisms (e.g. SPF, DKIM, DMARC and email filtering)",
+            "Quarterly external ASV vulnerability scans",
+            "Manual daily review of employee inboxes"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "5.4.1"
     },
     {
-      id: 2,
-      category: "scoping",
-      categoryName: "Entity Roles & Scoping",
-      req: "Req 12.5.2 vs 12.5.2.1",
-      title: "Scope Confirmation Frequency: Merchants vs. Service Providers",
-      clueKeywords: ["Service Provider", "PCI DSS scope confirmation", "frequency"],
-      clueExplanation: "Pay immediate attention to whether the entity in the stem is specified as a 'Merchant' or a 'Service Provider'. PCI DSS v4 assigns stricter confirmation frequencies to Service Providers.",
-      trapDistractor: "At least once every 12 months (annually) and after significant business changes.",
-      trapReasoning: "Annual review is the standard requirement for Merchants under Req 12.5.2. Candidates who memorize 'annual' miss the Service Provider specific rule.",
-      correctAnswer: "At least once every six months (semi-annually) and upon significant changes to the environment.",
-      citation: "PCI DSS v4.0.1 Req 12.5.2.1: Additional requirement for service providers: PCI DSS scope is documented and confirmed at least once every six months and upon significant changes.",
-      stemExample: "Under PCI DSS Requirement 12.5.2.1, how frequently must a Third-Party Service Provider formally document and confirm their PCI DSS scope?",
-      searchRel: "12.5.2"
+        "id": 2,
+        "category": "scoping",
+        "categoryName": "Entity Roles & Scoping",
+        "examCategory": "PCI DSS Overview",
+        "weakTopicId": "ov-scoping-cde",
+        "cheatSectionId": "cheat-table-frequencies",
+        "req": "Req 12.5.2 vs 12.5.2.1",
+        "title": "Scope Confirmation Keyword: 'Service Provider' vs 'Merchant'",
+        "clueKeywords": [
+            "Service Provider",
+            "confirm PCI DSS scope",
+            "how frequently"
+        ],
+        "instantHint": "See 'Service Provider' + 'scope confirmation' → Every 6 months (vs 'Merchant' → Every 12 months, always performed by the entity itself!).",
+        "clueExplanation": "Circle the entity noun first! Merchants confirm scope every 12 months (Req 12.5.2), whereas Service Providers must confirm scope at least every 6 months and upon significant changes (Req 12.5.2.1). Also watch for 'delegated to the QSA'—the assessed entity itself must perform scope confirmation.",
+        "trapDistractor": "At least once every 12 months (annually) or delegated solely to the external QSA during the audit.",
+        "trapReasoning": "Candidates memorise 'annual scope review' from Merchant rules and overlook either 'Service Provider' in the stem or the rule that the entity cannot outsource its own scoping duty to the QSA.",
+        "correctAnswer": "The Service Provider itself must formally document and confirm PCI DSS scope at least once every six months and after significant changes (Req 12.5.2.1).",
+        "citation": "PCI DSS v4.0.1 Req 12.5.2.1: Additional requirement for service providers only — PCI DSS scope is documented and confirmed by the entity at least once every six months and upon significant changes.",
+        "stemExample": "Under PCI DSS Requirement 12.5.2.1, how frequently must a Third-Party Service Provider formally document and confirm its PCI DSS scope?",
+        "drillChoices": [
+            "At least once every 12 months by the external QSA",
+            "At least once every six months and upon significant changes",
+            "At least once every three months alongside ASV scans",
+            "Only when acquiring a new company"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "12.5.2"
     },
     {
-      id: 3,
-      category: "data",
-      categoryName: "Data Protection & SAD",
-      req: "Req 3.3.1 - 3.3.3",
-      title: "Post-Authorization SAD Storage vs. PAN Encryption",
-      clueKeywords: ["post-authorization", "CVV / CAV2 / CID", "full track data", "PIN block"],
-      clueExplanation: "Whenever you spot the qualifier 'post-authorization' paired with Sensitive Authentication Data (SAD), the answer is absolute: NEVER store, regardless of encryption strength.",
-      trapDistractor: "Stored in a dedicated database encrypted with AES-256 with split-knowledge key custody.",
-      trapReasoning: "Item-writers describe bulletproof encryption, HSMs, and split-custody key management to tempt candidates into believing storage is permitted if secure enough.",
-      correctAnswer: "Sensitive Authentication Data (SAD) must NEVER be retained or stored after transaction authorization, even if encrypted.",
-      citation: "PCI DSS v4.0.1 Req 3.3.1: Sensitive authentication data is not retained after authorization, even if encrypted. (Exception strictly limited to documented issuers with legitimate business need under Req 3.3.3).",
-      stemExample: "A merchant processes e-commerce payments. Under Requirement 3.3.1, which security control is required for storing card verification codes (CVV2/CVC2) post-authorization?",
-      searchRel: "3.3.1"
+        "id": 3,
+        "category": "data",
+        "categoryName": "Data Protection & SAD",
+        "examCategory": "PCI DSS Overview",
+        "weakTopicId": "ov-chd-vs-sad",
+        "cheatSectionId": "cheat-chd-vs-sad",
+        "req": "Req 3.3.1 & 3.3.3",
+        "title": "'Post-Authorisation' + 'CVV2 / Track / PIN' = NEVER Store",
+        "clueKeywords": [
+            "post-authorisation",
+            "after authorisation",
+            "CVV2 / CVC2 / CID",
+            "full track",
+            "PIN block"
+        ],
+        "instantHint": "See 'after authorisation' + 'SAD (CVV2/Track/PIN)' → NEVER store, even if AES-256 encrypted (unless stem says 'Issuer' under Req 3.3.3!).",
+        "clueExplanation": "Whenever 'after authorisation' (including recurring billing or delayed-shipment settlement!) appears with CVV2, full track data, or PIN blocks, storage is strictly forbidden regardless of encryption or HSMs—unless the entity is explicitly an Issuer with a documented issuing need (Req 3.3.3).",
+        "trapDistractor": "Permitted if encrypted with AES-256 using HSM-protected split-knowledge keys, or via the Customised Approach.",
+        "trapReasoning": "Exam writers dress up the distractor with military-grade cryptography or the Customised Approach—both of which are explicitly prohibited for post-authorisation SAD under Req 3.3.1.",
+        "correctAnswer": "Sensitive Authentication Data (SAD) must NEVER be retained after authorisation—even if encrypted—and Req 3.3.1 cannot use the Customised Approach.",
+        "citation": "PCI DSS v4.0.1 Req 3.3.1 & 3.3.3: SAD is not retained after authorisation, even if encrypted (sole narrow exception: Issuers for legitimate issuing purposes).",
+        "stemExample": "An e-commerce merchant takes pre-orders where authorisation occurs on Day 1 and shipping occurs on Day 10. How may CVV2 be stored after authorisation on Day 1?",
+        "drillChoices": [
+            "Encrypted with AES-256 until settlement completes on Day 10",
+            "Documented under the Customised Approach with a TRA",
+            "It must not be retained at all once Day-1 authorisation completes",
+            "Truncated to the last two digits in the order table"
+        ],
+        "drillCorrectIdx": 2,
+        "searchRel": "3.3.1"
     },
     {
-      id: 4,
-      category: "data",
-      categoryName: "Data Protection & SAD",
-      req: "Req 3.4.1 vs 3.5.1",
-      title: "Screen Masking vs. Database Cryptographic Storage",
-      clueKeywords: ["display", "viewing on screen / receipt", "masking", "at rest storage"],
-      clueExplanation: "Look for 'displayed' vs 'stored'. Masking applies ONLY when displaying PANs to humans. Cryptography, truncation, or one-way hashing applies to data stored at rest in databases and files.",
-      trapDistractor: "Masking the PAN to only show the BIN and last 4 digits satisfies Requirement 3.5.1 for database storage.",
-      trapReasoning: "Candidates confuse masking (replacing digits with asterisks on a display/receipt) with truncation (permanently deleting middle digits from storage). Masking on screen does not render stored database records unreadable.",
-      correctAnswer: "Masking (BIN + last 4 digits) is strictly for displays and paper receipts (Req 3.4.1). Stored PANs require strong encryption (AES-256), keyed one-way hash, index tokens, or truncation (Req 3.5.1).",
-      citation: "PCI DSS v4.0.1 Req 3.4.1 & 3.5.1: Masking PAN when displayed protects visual exposure; render PAN unreadable anywhere it is stored using cryptography.",
-      stemExample: "When customer service representatives view account details on internal portals, what is the maximum number of PAN digits that may be displayed under Requirement 3.4.1 without documented business need?",
-      searchRel: "3.4.1"
+        "id": 4,
+        "category": "data",
+        "categoryName": "Data Protection & SAD",
+        "examCategory": "PCI DSS Overview",
+        "weakTopicId": "ov-chd-vs-sad",
+        "cheatSectionId": "cheat-chd-vs-sad",
+        "req": "Req 3.3.2",
+        "title": "'Prior to Authorisation Completion' + 'SAD' = Strong Encryption",
+        "clueKeywords": [
+            "prior to completion of authorisation",
+            "before authorisation",
+            "queued SAD",
+            "3.3.2"
+        ],
+        "instantHint": "See 'prior to authorisation completion' + 'electronic SAD' → Allowed ONLY if strongly encrypted (Req 3.3.2), then securely deleted immediately after!",
+        "clueExplanation": "Contrast 'prior to' vs 'after' authorisation! In PCI DSS v4.0.1 Req 3.3.2, if an entity temporarily stores SAD electronically while awaiting authorisation (e.g. batch/offline queue), that pre-authorisation SAD must be encrypted using strong cryptography.",
+        "trapDistractor": "SAD may be held in plaintext RAM/disk queues until batch authorisation runs at midnight.",
+        "trapReasoning": "In older versions candidates focused only on post-authorisation deletion; v4.0.1 explicitly mandates strong encryption for electronic pre-authorisation SAD.",
+        "correctAnswer": "Electronic SAD stored prior to completion of authorisation must be encrypted using strong cryptography (Req 3.3.2) and purged immediately once authorised.",
+        "citation": "PCI DSS v4.0.1 Req 3.3.2: SAD that is stored electronically prior to completion of authorisation is encrypted using strong cryptography.",
+        "stemExample": "A merchant queues offline transactions electronically prior to completion of authorisation. Which control does PCI DSS v4.0.1 Requirement 3.3.2 mandate for any SAD in that queue?",
+        "drillChoices": [
+            "Masking to the first digit and last digit",
+            "Encrypting the SAD using strong cryptography prior to authorisation completion",
+            "Unkeyed SHA-256 hashing of the CVV2",
+            "No protection is needed until authorisation finishes"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "3.3.2"
     },
     {
-      id: 5,
-      category: "frequencies",
-      categoryName: "Frequencies & Timeframes",
-      req: "Req 11.3.1 vs 11.3.2",
-      title: "External ASV Scans vs. Internal Vulnerability Scans",
-      clueKeywords: ["external vulnerability scan", "ASV", "clean scan", "internal scan"],
-      clueExplanation: "If the stem specifies 'external perimeter' or 'Internet-facing', the scan MUST be conducted by an Approved Scanning Vendor (ASV) and must result in a passing (clean) report with no vulnerabilities score 4.0+.",
-      trapDistractor: "Conducted quarterly by internal certified security personnel using commercially available scanning tools.",
-      trapReasoning: "Qualified internal personnel ARE permitted to run internal scans (Req 11.3.1), but external scans (Req 11.3.2) can ONLY be certified by a PCI SSC Approved Scanning Vendor.",
-      correctAnswer: "External scans must be performed at least quarterly by an Approved Scanning Vendor (ASV), resulting in an ASV-certified passing scan report.",
-      citation: "PCI DSS v4.0.1 Req 11.3.2: External vulnerability scans are performed at least once every three months by a PCI SSC Approved Scanning Vendor (ASV).",
-      stemExample: "Which entity is authorized to perform external vulnerability scans to satisfy PCI DSS Requirement 11.3.2?",
-      searchRel: "11.3.2"
+        "id": 5,
+        "category": "data",
+        "categoryName": "Data Protection & SAD",
+        "examCategory": "PCI DSS Overview",
+        "weakTopicId": "ov-pan-protection",
+        "cheatSectionId": "cheat-chd-vs-sad",
+        "req": "Req 3.4.1 vs 3.5.1",
+        "title": "'Displayed / Viewed / Receipt' vs 'Stored at Rest'",
+        "clueKeywords": [
+            "displayed",
+            "screen",
+            "paper receipt",
+            "stored",
+            "render unreadable"
+        ],
+        "instantHint": "See 'displayed / screen / receipt' → Masking (BIN + last 4, Req 3.4.1). See 'stored' → Encryption, Keyed Hash, Truncation, or Index Token (Req 3.5.1)!",
+        "clueExplanation": "Check whether humans are viewing the PAN or disks are storing it. Masking hides digits visually on screens/receipts while full PAN may still exist behind the scenes; it NEVER satisfies stored-PAN unreadability under Req 3.5.1.",
+        "trapDistractor": "Masking the PAN on application screens satisfies Requirement 3.5.1 for the underlying SQL database.",
+        "trapReasoning": "Candidates mix up visual masking (hiding digits on display) with truncation (permanently deleting middle digits in storage).",
+        "correctAnswer": "Masking (minimum digits needed, max BIN 6–8 digits + last 4 under Req 3.4.1) protects displays/receipts only; stored PANs require strong crypto, keyed hash, truncation, or index tokens (Req 3.5.1).",
+        "citation": "PCI DSS v4.0.1 Req 3.4.1 & 3.5.1: PAN is masked when displayed; PAN is rendered unreadable anywhere it is stored.",
+        "stemExample": "Customer service staff without a documented business need view full PANs look up orders on screen. Under Requirement 3.4.1, what is the maximum PAN portion that may be displayed?",
+        "drillChoices": [
+            "Full PAN if the workstation uses BitLocker",
+            "At most the BIN (first 6–8 digits) and the last four digits",
+            "Only a keyed cryptographic hash string",
+            "First four digits and CVV2"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "3.4.1"
     },
     {
-      id: 6,
-      category: "verbs",
-      categoryName: "Action Verbs & Controls",
-      req: "Req 11.4 vs 11.3",
-      title: "Penetration Testing (Exploitation) vs. Vulnerability Scanning",
-      clueKeywords: ["penetration test", "exploit vulnerabilities", "simulate attacker", "automated scan"],
-      clueExplanation: "Look for verbs of action: 'exploit', 'simulate attack', 'validate defenses' = Penetration Testing. 'Identify', 'detect missing patches', 'automated catalog' = Vulnerability Scanning.",
-      trapDistractor: "Automated monthly vulnerability scans configured with administrative credentials.",
-      trapReasoning: "Scanning identifies theoretical flaws from a database of signatures, but does not simulate an active adversary attempting to exploit them to breach the CDE.",
-      correctAnswer: "Penetration testing is an active assessment involving manual and exploitative testing to simulate real-world attacks, performed annually and after significant changes.",
-      citation: "PCI DSS v4.0.1 Req 11.4: Penetration testing methodology is implemented; external and internal pen testing performed at least once every 12 months.",
-      stemExample: "What distinguishes a penetration test under Requirement 11.4 from an automated vulnerability scan under Requirement 11.3?",
-      searchRel: "11.4"
+        "id": 6,
+        "category": "frequencies",
+        "categoryName": "Frequencies & Timeframes",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-11-scans-pentest-fim",
+        "cheatSectionId": "cheat-table-frequencies",
+        "req": "Req 11.3.2 vs 11.3.1.2",
+        "title": "'External Scan' (ASV, CVSS < 4.0) vs 'Internal Scan' (Authenticated)",
+        "clueKeywords": [
+            "external vulnerability scan",
+            "Internet-facing",
+            "ASV",
+            "internal vulnerability scan",
+            "authenticated"
+        ],
+        "instantHint": "See 'external / public IP scan' → PCI SSC ASV quarterly, no CVSS ≥ 4.0 (11.3.2). See 'internal scan' → Authenticated scan by qualified staff quarterly (11.3.1.2)!",
+        "clueExplanation": "Spot the direction keyword! 'External' requires an independent PCI SSC Approved Scanning Vendor (ASV) with zero vulnerabilities CVSS ≥ 4.0. 'Internal' allows qualified internal staff—but in v4.0.1 MUST be an authenticated scan (Req 11.3.1.2).",
+        "trapDistractor": "Internal IT staff run quarterly external scans with Nessus, or run unauthenticated internal scans.",
+        "trapReasoning": "Internal staff are allowed for internal scans, tempting candidates to use them for external scans too—or to forget v4.0.1's mandatory authenticated internal scan rule.",
+        "correctAnswer": "External scans: quarterly by a PCI SSC ASV (CVSS < 4.0 to pass, Req 11.3.2). Internal scans: quarterly authenticated scans by qualified internal/external personnel (Req 11.3.1 & 11.3.1.2).",
+        "citation": "PCI DSS v4.0.1 Req 11.3.1.2 & 11.3.2: Internal vulnerability scans are performed via authenticated scanning; external scans are performed by a PCI SSC ASV.",
+        "stemExample": "Which two conditions are mandatory in PCI DSS v4.0.1 to differentiate quarterly internal vulnerability scans from quarterly external vulnerability scans?",
+        "drillChoices": [
+            "Internal scans must use an ASV; external scans are annual",
+            "Internal scans must be authenticated (11.3.1.2); external scans must be run by a PCI SSC ASV (11.3.2)",
+            "Both internal and external scans must be run by an external QSA",
+            "External scans allow CVSS 6.9 vulnerabilities without remediation"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "11.3.2"
     },
     {
-      id: 7,
-      category: "scoping",
-      categoryName: "Entity Roles & Scoping",
-      req: "Req 11.4.5 vs 11.4.6",
-      title: "Segmentation Testing: Merchants (Annual) vs. Service Providers (Semi-Annual)",
-      clueKeywords: ["segmentation controls", "isolation verification", "Service Provider frequency"],
-      clueExplanation: "PCI DSS tests isolation of the CDE from out-of-scope networks. Merchants test annually; Service Providers must test twice as often (every 6 months)!",
-      trapDistractor: "Every 12 months (annually) during the regular assessment window.",
-      trapReasoning: "Annual testing is correct for merchants (Req 11.4.5), so candidates reflexively pick 'every 12 months' without noticing the stem specified a service provider.",
-      correctAnswer: "Service providers must test segmentation controls at least once every six months (semi-annually) and after any change to segmentation controls (Req 11.4.6).",
-      citation: "PCI DSS v4.0.1 Req 11.4.6: If segmentation is used by a service provider, test at least once every six months and after any changes to segmentation controls/methods.",
-      stemExample: "Under Requirement 11.4.6, how often must a cloud hosting service provider validate that its network segmentation isolates customer cardholder data environments?",
-      searchRel: "11.4.6"
+        "id": 7,
+        "category": "verbs",
+        "categoryName": "Action Verbs & Controls",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-11-scans-pentest-fim",
+        "cheatSectionId": "cheat-top-traps",
+        "req": "Req 11.4 vs 11.3",
+        "title": "'Exploit / Simulate Attacker' (Pen Test) vs 'Identify Missing Patches' (Scan)",
+        "clueKeywords": [
+            "exploit",
+            "simulate real-world attack",
+            "network and application layer",
+            "penetration test"
+        ],
+        "instantHint": "See 'actively exploit / chain flaws / simulate attacker' → Penetration Test (annually & after changes, Req 11.4), NOT Vulnerability Scan (quarterly, Req 11.3)!",
+        "clueExplanation": "Vulnerability scanning passively checks signatures and missing patches every 3 months. Penetration testing actively attempts to exploit and chain network + application flaws to breach the CDE at least annually (and after significant changes) by a qualified independent internal or external tester.",
+        "trapDistractor": "Running automated credentialed vulnerability scans every month replaces annual penetration testing.",
+        "trapReasoning": "More frequent scanning sounds thorough, but automated scanners never perform manual multi-step exploitation across network and application layers.",
+        "correctAnswer": "Active manual/automated penetration testing covering network and application layers internally and externally at least every 12 months and after significant changes (Req 11.4).",
+        "citation": "PCI DSS v4.0.1 Req 11.4.2 & 11.4.3: External and internal penetration testing is performed per methodology at least once every 12 months and after significant changes.",
+        "stemExample": "Which PCI DSS activity requires a qualified tester to actively attempt to exploit identified weaknesses across both network and application layers?",
+        "drillChoices": [
+            "Quarterly ASV scanning (Req 11.3.2)",
+            "Weekly File Integrity Monitoring (Req 11.5.2)",
+            "Annual internal and external penetration testing (Req 11.4)",
+            "Semi-annual firewall ruleset review (Req 1.2.7)"
+        ],
+        "drillCorrectIdx": 2,
+        "searchRel": "11.4"
     },
     {
-      id: 8,
-      category: "frequencies",
-      categoryName: "Frequencies & Timeframes",
-      req: "Req 6.3.3",
-      title: "Critical Security Patch Timeframe: Exactly 30 Days",
-      clueKeywords: ["critical patches", "high-security vulnerabilities", "vendor release"],
-      clueExplanation: "PCI DSS sets an exact calendar deadline for critical patches: within 30 days of release. Other patches are applied based on the entity's targeted risk analysis.",
-      trapDistractor: "Immediately within 14 calendar days, or quarterly during scheduled maintenance windows.",
-      trapReasoning: "14 days sounds safely stringent, while quarterly sounds like normal IT maintenance. The exact PCI DSS standard is within one month (30 days).",
-      correctAnswer: "Critical security patches and high-risk vulnerabilities must be installed within 30 days of release.",
-      citation: "PCI DSS v4.0.1 Req 6.3.3: All system components are protected from known vulnerabilities by installing applicable security patches within 30 days of release for critical/high-risk patches.",
-      stemExample: "Under PCI DSS Requirement 6.3.3, what is the maximum timeframe permitted for deploying critical vendor-supplied security patches to CDE systems?",
-      searchRel: "6.3.3"
+        "id": 8,
+        "category": "scoping",
+        "categoryName": "Entity Roles & Scoping",
+        "examCategory": "PCI DSS Overview",
+        "weakTopicId": "ov-segmentation-reduction",
+        "cheatSectionId": "cheat-table-frequencies",
+        "req": "Req 11.4.5 vs 11.4.6",
+        "title": "'Service Provider' + 'Segmentation Testing' = Every 6 Months",
+        "clueKeywords": [
+            "segmentation controls",
+            "penetration testing",
+            "Service Provider",
+            "isolate CDE"
+        ],
+        "instantHint": "See 'Service Provider' + 'segmentation testing' → Every 6 months (Req 11.4.6)! See 'Merchant' + 'segmentation testing' → Every 12 months (Req 11.4.5)!",
+        "clueExplanation": "Segmentation is optional, NOT mandatory—but whenever segmentation is used to reduce PCI DSS scope, isolation must be verified via penetration testing: annually for Merchants (Req 11.4.5) and every 6 months for Service Providers (Req 11.4.6), plus after any segmentation changes.",
+        "trapDistractor": "Every 12 months during the annual ROC assessment, or segmentation is mandatory for all entities.",
+        "trapReasoning": "Candidates apply the 12-month Merchant rule to a Service Provider stem, or fall for options claiming PCI DSS mandates network segmentation.",
+        "correctAnswer": "Service Providers using segmentation to reduce scope must penetration-test segmentation controls at least once every six months and after any changes (Req 11.4.6).",
+        "citation": "PCI DSS v4.0.1 Req 11.4.6: Additional requirement for service providers only — penetration testing is performed on segmentation controls at least once every six months.",
+        "stemExample": "A managed hosting Service Provider uses firewall segmentation to isolate its CDE from corporate subnets. How frequently must it penetration-test those segmentation controls?",
+        "drillChoices": [
+            "At least once every 12 months",
+            "At least once every six months and after any segmentation changes",
+            "Weekly via automated ping sweeps",
+            "Once every three years"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "11.4.6"
     },
     {
-      id: 9,
-      category: "verbs",
-      categoryName: "Action Verbs & Controls",
-      req: "Req 6.4.3 & 11.6.1",
-      title: "Browser-Side Payment Scripts vs. Network Perimeter WAF",
-      clueKeywords: ["consumer browser", "payment page scripts", "tampering", "Magecart"],
-      clueExplanation: "Stems referencing threats executing in the consumer's web browser (such as digital skimming, Magecart, or unauthorized script injection) test client-side script controls, NOT server-side firewalls.",
-      trapDistractor: "Deploy a Web Application Firewall (WAF) in front of the payment web servers to filter HTTP requests.",
-      trapReasoning: "A WAF inspects network traffic reaching the server; it has zero visibility into third-party JavaScript executing directly inside the user's browser DOM.",
-      correctAnswer: "Req 6.4.3 requires an inventory, written business justification, and integrity check for all scripts executing on payment pages; Req 11.6.1 mandates a tamper/change detection mechanism running at least weekly.",
-      citation: "PCI DSS v4.0.1 Req 6.4.3 & 11.6.1: Manage and ensure integrity of all scripts in consumer browsers on payment pages; detect unauthorized header and script changes.",
-      stemExample: "To protect e-commerce customers from client-side script tampering and form-jacking attacks in their web browsers, what control does Requirement 6.4.3 mandate?",
-      searchRel: "6.4.3"
+        "id": 9,
+        "category": "frequencies",
+        "categoryName": "Frequencies & Timeframes",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-5-6-malware-apps",
+        "cheatSectionId": "cheat-table-frequencies",
+        "req": "Req 6.3.3",
+        "title": "'Critical / High-Security Patches' = Within One Month (30 Days)",
+        "clueKeywords": [
+            "critical security patches",
+            "high-security",
+            "vendor release",
+            "timeframe"
+        ],
+        "instantHint": "See 'critical / high security patches' → Within 1 month (30 days) of release (Req 6.3.3); lower-severity patches follow Req 12.3.1 TRA!",
+        "clueExplanation": "Look at patch severity in the stem: 'critical' or 'high' patches have a fixed 1-month (30-day) deadline under Req 6.3.3. Medium/low patches do NOT use 30 days—they follow timeframes justified in the entity's Targeted Risk Analysis (Req 12.3.1).",
+        "trapDistractor": "Within 14 days for critical patches, or within 90 days during quarterly maintenance.",
+        "trapReasoning": "14 days sounds impressively strict and 90 days matches quarterly scans, luring candidates away from PCI DSS's exact one-month rule.",
+        "correctAnswer": "Install critical and high-security patches/updates within one month (30 days) of vendor release (Req 6.3.3); address other patches per the entity's TRA.",
+        "citation": "PCI DSS v4.0.1 Req 6.3.3: Critical/high-security patches and updates are installed within one month of release.",
+        "stemExample": "Under PCI DSS Requirement 6.3.3, what is the maximum timeframe allowed to install a vendor-released critical security patch on a CDE server?",
+        "drillChoices": [
+            "Within 72 hours of release",
+            "Within 14 calendar days of release",
+            "Within one month (30 days) of release",
+            "Within three months prior to the next ASV scan"
+        ],
+        "drillCorrectIdx": 2,
+        "searchRel": "6.3.3"
     },
     {
-      id: 10,
-      category: "verbs",
-      categoryName: "Action Verbs & Controls",
-      req: "Req 8.4.2 & 8.4.3",
-      title: "MFA for ALL Access into CDE vs. Remote Administrative Access Only",
-      clueKeywords: ["Multi-Factor Authentication", "MFA", "access into the CDE", "console vs non-console"],
-      clueExplanation: "In legacy PCI DSS v3.2.1, MFA was primarily required for remote access into the network and non-console admin access. In v4.0.1, MFA is required for ALL access into the CDE for all personnel.",
-      trapDistractor: "MFA is only mandated for external remote network access originating outside the corporate firewall.",
-      trapReasoning: "Candidates relying on outdated study materials remember remote access. Under v4.0.1 Req 8.4.2, all individual access into the CDE requires MFA.",
-      correctAnswer: "MFA is mandatory for ALL individuals with non-console administrative access into the CDE, AND for ALL access into the CDE (Req 8.4.2).",
-      citation: "PCI DSS v4.0.1 Req 8.4.2: Multi-factor authentication (MFA) is implemented for all access into the cardholder data environment (CDE).",
-      stemExample: "Under PCI DSS v4.0.1 Requirement 8.4.2, when is multi-factor authentication (MFA) required for personnel connecting to systems in the CDE?",
-      searchRel: "8.4.2"
+        "id": 10,
+        "category": "verbs",
+        "categoryName": "Action Verbs & Controls",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-5-6-malware-apps",
+        "cheatSectionId": "cheat-v401-changes",
+        "req": "Req 6.4.3 & 11.6.1",
+        "title": "'Consumer Browser / Payment-Page Scripts / E-Skimming' vs 'WAF'",
+        "clueKeywords": [
+            "consumer's browser",
+            "payment page scripts",
+            "e-skimming",
+            "Magecart",
+            "HTTP headers"
+        ],
+        "instantHint": "See 'consumer's browser / payment-page scripts / e-skimming' → Script inventory + justification + integrity (6.4.3) & weekly tamper alert (11.6.1), NOT a WAF!",
+        "clueExplanation": "Where does the code execute? If the stem mentions JavaScript loaded in the shopper's browser or e-skimming/formjacking, a server-side WAF cannot see third-party scripts pulled straight into the browser DOM. Think Req 6.4.3 + Req 11.6.1!",
+        "trapDistractor": "Deploying a network Web Application Firewall (WAF) in front of the merchant's origin web server.",
+        "trapReasoning": "WAFs protect servers from inbound SQLi/XSS HTTP requests (Req 6.4.2), so test-takers pick WAF for any web attack—missing the 'consumer's browser' clue.",
+        "correctAnswer": "Authorise, inventory, justify, and assure integrity (e.g. SRI/CSP) of every payment-page script (Req 6.4.3) + run tamper/HTTP-header detection at least weekly or per TRA (Req 11.6.1).",
+        "citation": "PCI DSS v4.0.1 Req 6.4.3 & 11.6.1: All payment page scripts loaded and executed in the consumer's browser are managed; unauthorised script/header changes are alerted weekly or per TRA.",
+        "stemExample": "Which PCI DSS v4.0.1 controls directly address client-side e-skimming attacks affecting JavaScript loaded and executed in the consumer's browser on an e-commerce checkout page?",
+        "drillChoices": [
+            "Perimeter stateful firewall rulesets reviewed every six months (Req 1.2.7)",
+            "Payment-page script authorisation, inventory & integrity (Req 6.4.3) plus weekly tamper detection (Req 11.6.1)",
+            "Full-disk BitLocker encryption on the web server (Req 3.5.1.2)",
+            "Quarterly rogue wireless access point scanning (Req 11.2.1)"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "6.4.3"
     },
     {
-      id: 11,
-      category: "assessment",
-      categoryName: "Assessment & TRA",
-      req: "Appendix B & C",
-      title: "Financial Cost / Budget Constraint vs. Valid Technical Constraint",
-      clueKeywords: ["compensating control", "justification", "budget shortfall", "cost of upgrade"],
-      clueExplanation: "Item-writers frequently present a scenario where an organization claims replacing legacy equipment is 'financially prohibitive' or 'too costly'. Financial cost is NEVER an allowable justification.",
-      trapDistractor: "The high financial expense of replacing legacy hardware constitutes a documented business constraint.",
-      trapReasoning: "Business leaders often cite budget constraints in real life, but the PCI SSC explicitly forbids financial reasons for compensating controls.",
-      correctAnswer: "Compensating controls require documented legitimate technical constraints (e.g. system incompatibility) or legal/regulatory limitations. Financial expense or inconvenience is strictly prohibited.",
-      citation: "PCI DSS v4.0.1 Appendix B & C: Financial constraints are not considered a valid reason for implementing compensating controls.",
-      stemExample: "An entity wishes to implement a compensating control because upgrading legacy POS terminals is cost-prohibitive. How should a QSA evaluate this justification?",
-      searchRel: "Compensating"
+        "id": 11,
+        "category": "verbs",
+        "categoryName": "Action Verbs & Controls",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-5-6-malware-apps",
+        "cheatSectionId": "cheat-v401-changes",
+        "req": "Req 6.4.2",
+        "title": "'Public-Facing Web Application' = Mandatory Automated WAF (No Code-Review Swap!)",
+        "clueKeywords": [
+            "public-facing web application",
+            "automated technical solution",
+            "continually detects and prevents",
+            "6.4.2"
+        ],
+        "instantHint": "See 'protect public-facing web applications' in v4.0.1 → Mandatory continually active automated WAF (6.4.2); annual code review alone is NO LONGER allowed!",
+        "clueExplanation": "Watch out for the legacy v3.2.1 rule! Under v3.2.1 Req 6.6 you could choose EITHER a WAF OR a periodic manual application vulnerability assessment. Under v4.0.1 Req 6.4.2, an automated technical solution (WAF) continually detecting and preventing web attacks is mandatory.",
+        "trapDistractor": "Performing an annual manual secure code review instead of deploying a Web Application Firewall.",
+        "trapReasoning": "Anyone who studied older v3.2.1 notes remembers 'WAF or code review'—which is now a classic v4.0.1 failure trap.",
+        "correctAnswer": "Deploy an automated technical solution (such as a WAF) in front of public-facing web applications that continually detects and prevents web-based attacks (Req 6.4.2).",
+        "citation": "PCI DSS v4.0.1 Req 6.4.2: For public-facing web applications, an automated technical solution is deployed that continually detects and prevents web-based attacks.",
+        "stemExample": "A merchant asks whether an annual manual secure code review satisfies PCI DSS v4.0.1 Requirement 6.4.2 for its public-facing web application without deploying a WAF. What is correct?",
+        "drillChoices": [
+            "Yes — manual code review remains an equal alternative to a WAF",
+            "No — Req 6.4.2 mandates an automated technical solution (e.g. WAF) that continually detects and prevents web attacks",
+            "Yes — provided an ASV scan passes every six months",
+            "Only Service Providers need a WAF under v4.0.1"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "6.4.2"
     },
     {
-      id: 12,
-      category: "assessment",
-      categoryName: "Assessment & TRA",
-      req: "Defined vs Customized",
-      title: "Customized Approach & TRA vs. Defined Approach & CCW",
-      clueKeywords: ["Customized Approach", "Stated Customized Objective", "Appendix D", "Compensating Control Worksheet"],
-      clueExplanation: "Distinguish between the Defined Approach (with Compensating Controls in Appendix C when constrained) and the Customized Approach (meeting the Customized Objective documented in Appendix D).",
-      trapDistractor: "Customized Approach requires filing a formal Compensating Control Worksheet (CCW) demonstrating an insurmountable technical barrier.",
-      trapReasoning: "A CCW is strictly for the Defined Approach when an entity cannot meet a requirement as stated. The Customized Approach is a forward-looking method that does not require an obstacle.",
-      correctAnswer: "The Customized Approach requires meeting the Stated Customized Objective, completing a formal Targeted Risk Analysis (TRA), and documenting the control in Appendix D for assessor evaluation.",
-      citation: "PCI DSS v4.0.1 Section 'Customized Approach': Entities meeting the Stated Customized Objective must document each customized implementation and TRA in Appendix D.",
-      stemExample: "When an organization elects to use the Customized Approach for a PCI DSS requirement, what must it document and provide to the assessor?",
-      searchRel: "Customized"
+        "id": 12,
+        "category": "verbs",
+        "categoryName": "Action Verbs & Controls",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-7-8-access-mfa",
+        "cheatSectionId": "cheat-v401-changes",
+        "req": "Req 8.4.2 & 8.4.3",
+        "title": "'All Access Into the CDE' = Universal MFA (Plus 3 Narrow Exceptions)",
+        "clueKeywords": [
+            "all access into the CDE",
+            "Multi-Factor Authentication",
+            "internal LAN",
+            "POI cashier",
+            "FIDO2"
+        ],
+        "instantHint": "See 'workforce access into the CDE (even from internal LAN)' → MFA mandatory (8.4.2)! Know the 3 exclusions: app accounts, single-card POI terminals, FIDO2-only!",
+        "clueExplanation": "In v4.0.1 Req 8.4.2, MFA is required for ALL workforce access into the CDE—not just remote VPN or non-console admins! Also spot the 3 exact exclusions in Req 8.4.2: (1) automated app/system accounts, (2) user accounts on POI terminals accessing only one card number at a time, and (3) phishing-resistant FIDO2-only accounts.",
+        "trapDistractor": "Standard internal users sitting inside the office LAN only need a 12-character password to log into CDE servers.",
+        "trapReasoning": "Under v3.2.1 internal non-admin CDE users didn't always need MFA; under v4.0.1 Req 8.4.2 every person accessing the CDE needs MFA.",
+        "correctAnswer": "MFA is required for ALL individual access into the CDE (Req 8.4.2) and all remote access from outside the entity's network that could reach the CDE (Req 8.4.3).",
+        "citation": "PCI DSS v4.0.1 Req 8.4.2: MFA is implemented for all access into the CDE (with specific applicability exclusions for app accounts, single-card POI terminals, and FIDO2).",
+        "stemExample": "An internal finance analyst sitting on the corporate office LAN logs into a CDE reporting database using a non-administrative account. Under Req 8.4.2, is MFA required?",
+        "drillChoices": [
+            "No — MFA applies only to remote VPN users outside the office",
+            "No — MFA applies only to root and domain administrators",
+            "Yes — Req 8.4.2 requires MFA for all individual workforce access into the CDE",
+            "Only if the password is shorter than 12 characters"
+        ],
+        "drillCorrectIdx": 2,
+        "searchRel": "8.4.2"
     },
     {
-      id: 13,
-      category: "assessment",
-      categoryName: "Assessment & TRA",
-      req: "Req 12.3.1 & 12.3.2",
-      title: "Targeted Risk Analysis (TRA) Annual Review Requirement",
-      clueKeywords: ["Targeted Risk Analysis", "TRA", "frequency determined by entity", "review cycle"],
-      clueExplanation: "Whenever a requirement states that an activity's frequency is defined by the entity (e.g. log reviews, malware scans, POI inspections), it requires a formal TRA that must be reviewed at least annually.",
-      trapDistractor: "The frequency can be set at management discretion without documented risk justification.",
-      trapReasoning: "PCI DSS v4 gives flexibility, but it is strictly conditioned on a formal, documented TRA (Req 12.3.1) reviewed at least once every 12 months.",
-      correctAnswer: "Each TRA must identify assets, threats, and risk factors, justify the chosen frequency, and be formally reviewed at least once every 12 months (annually).",
-      citation: "PCI DSS v4.0.1 Req 12.3.1: For each requirement where the frequency is determined by a targeted risk analysis, the entity documents the analysis and reviews it every 12 months.",
-      stemExample: "How often must an organization review its documented Targeted Risk Analyses (TRAs) under PCI DSS Requirement 12.3.1?",
-      searchRel: "12.3.1"
+        "id": 13,
+        "category": "assessment",
+        "categoryName": "Assessment & TRA",
+        "examCategory": "PCI DSS Overview",
+        "weakTopicId": "ov-approaches-tra",
+        "cheatSectionId": "cheat-scoping-segmentation",
+        "req": "Appendices B & C",
+        "title": "'Cost-Prohibitive / Budget Shortfall' = NEVER a Valid Compensating Control",
+        "clueKeywords": [
+            "cost-prohibitive",
+            "budget constraint",
+            "too expensive",
+            "compensating control"
+        ],
+        "instantHint": "See 'too expensive / budget constraint' + 'compensating control' → INVALID! Needs legitimate technical/business constraint + 'above and beyond' (Appendix B/C)!",
+        "clueExplanation": "Whenever an exam stem cites cost, budget, staffing shortage, or convenience as the reason for a Compensating Control, reject it immediately! Compensating controls require a documented technical or business constraint, must go above and beyond other PCI DSS rules, expire annually, and ARE allowed on SAQs.",
+        "trapDistractor": "Accept the compensating control if the CFO signs off that upgrading hardware exceeds the annual IT budget.",
+        "trapReasoning": "Real-world risk registers often accept cost justifications, but PCI DSS Appendix B explicitly bars financial cost.",
+        "correctAnswer": "Reject financial cost: Compensating Controls require a legitimate technical or business constraint, commensurate risk mitigation above and beyond other PCI rules, and annual re-validation.",
+        "citation": "PCI DSS v4.0.1 Appendices B & C: Financial constraints are not valid justifications for compensating controls.",
+        "stemExample": "A retailer asks to use a Compensating Control Worksheet because upgrading end-of-life Windows POS tills is cost-prohibitive this financial year. What is the PCI DSS rule?",
+        "drillChoices": [
+            "Valid if approved by the company's Internal Security Assessor",
+            "Invalid — financial cost is never a legitimate constraint for a compensating control",
+            "Valid for up to three years if logged in Part 4 of the AOC",
+            "Valid only on SAQ D"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "Compensating"
     },
     {
-      id: 14,
-      category: "saq",
-      categoryName: "SAQ Disqualifiers",
-      req: "SAQ A vs SAQ A-EP",
-      title: "E-commerce URL Redirect / Iframe vs. Direct Post / Merchant Script",
-      clueKeywords: ["e-commerce", "URL redirect", "iframe", "Direct Post", "merchant web server"],
-      clueExplanation: "Look at the payment page architecture: If 100% of cardholder data entry and processing is completely outsourced (URL redirect or validated iframe hosted by processor) = SAQ A. If the merchant web server delivers the form or impact payment page security = SAQ A-EP.",
-      trapDistractor: "A merchant using Direct Post (browser posts directly to gateway from merchant-delivered HTML form) qualifies for SAQ A.",
-      trapReasoning: "Because card data goes directly from browser to gateway, candidates think it is SAQ A. But because the merchant's server delivers the payment page code, it qualifies as SAQ A-EP.",
-      correctAnswer: "SAQ A: 100% card data entry outsourced (URL redirect or third-party hosted iframe). SAQ A-EP: Merchant's website hosts or impacts payment pages (Direct Post, APIs, or merchant-delivered JavaScript).",
-      citation: "PCI SSC Self-Assessment Questionnaire Instructions: SAQ A applies only when all card data functions are completely outsourced to PCI DSS validated third parties.",
-      stemExample: "An online retailer hosts its own shopping cart website and uses an API Direct-Post method where the customer enters card data into fields delivered by the merchant's server. Which SAQ applies?",
-      searchRel: "SAQ A"
+        "id": 14,
+        "category": "assessment",
+        "categoryName": "Assessment & TRA",
+        "examCategory": "Reporting Fundamentals",
+        "weakTopicId": "rep-roc-aoc-sampling",
+        "cheatSectionId": "cheat-reporting-roc-aoc",
+        "req": "Appendices D & E · Req 12.3.2",
+        "title": "'Customised Approach' = No Constraint, Assessor Derives Tests, BANNED on SAQs!",
+        "clueKeywords": [
+            "Customised Approach",
+            "Customized Approach",
+            "Controls Matrix",
+            "SAQ",
+            "who writes testing procedures"
+        ],
+        "instantHint": "See 'Customised Approach' → Needs NO technical constraint, requires Controls Matrix + Req 12.3.2 TRA, QSA/ISA derives tests, and STRICTLY BANNED on all SAQs!",
+        "clueExplanation": "Three huge Customised Approach clues: (1) Unlike Compensating Controls, NO constraint is needed—it's for mature innovative controls; (2) the entity writes the Appendix D Controls Matrix + Req 12.3.2 TRA while the ASSESSOR (QSA/ISA) derives custom testing procedures; (3) it is ROC-ONLY (forbidden on all SAQs and on Req 3.3.1).",
+        "trapDistractor": "An SAQ A-EP or SAQ D merchant uses the Customised Approach, or the merchant writes its own audit test scripts.",
+        "trapReasoning": "Candidates confuse Compensating Controls (allowed on SAQs, needs constraint) with the Customised Approach (forbidden on SAQs, no constraint).",
+        "correctAnswer": "Customised Approach requires a Controls Matrix (Appendix D) + annual Req 12.3.2 TRA, assessor-derived testing procedures, and a ROC (never eligible on any SAQ or on Req 3.3.1).",
+        "citation": "PCI DSS v4.0.1 Section 8 & Appendices D/E: Entities completing SAQs are not eligible to use the Customised Approach; assessors derive testing procedures.",
+        "stemExample": "A merchant validating via SAQ D wants to use the Customised Approach for Requirement 8 password rules because it uses an innovative behavioural control. Is this permitted?",
+        "drillChoices": [
+            "Yes — any merchant on SAQ D may use the Customised Approach",
+            "No — SAQ entities are ineligible for the Customised Approach; it requires a ROC assessment by a QSA or ISA",
+            "Yes — if the merchant files a Compensating Control Worksheet",
+            "Only if the merchant writes the assessor's testing procedures"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "Customised"
     },
     {
-      id: 15,
-      category: "saq",
-      categoryName: "SAQ Disqualifiers",
-      req: "SAQ C-VT vs SAQ B-IP",
-      title: "Virtual Terminal (Web Portal Keyboard Entry) vs. Standalone IP Terminal",
-      clueKeywords: ["Virtual Terminal", "web browser", "single transaction manually typed", "isolated workstation"],
-      clueExplanation: "When the stem describes a keyboard operator manually entering single telephone/mail-order card transactions into a browser web portal provided by a processor, the tell-tale points directly to SAQ C-VT.",
-      trapDistractor: "SAQ B-IP or SAQ C.",
-      trapReasoning: "SAQ B-IP requires standalone PTS-approved hardware terminals connected via IP. SAQ C requires dedicated payment application systems connected to the Internet.",
-      correctAnswer: "SAQ C-VT applies strictly to manual keyboard entry of individual transactions into an online virtual terminal hosted by a PCI DSS compliant service provider, on an isolated workstation with no card reader.",
-      citation: "PCI SSC SAQ C-VT Eligibility: Merchants who manually enter transactions one at a time via keyboard into a web-based virtual terminal solution provided by a PCI DSS compliant service provider.",
-      stemExample: "A call center receives phone orders and agents type card details directly into a secure web browser portal provided by their payment processor. Which SAQ should they complete?",
-      searchRel: "SAQ C-VT"
+        "id": 15,
+        "category": "assessment",
+        "categoryName": "Assessment & TRA",
+        "examCategory": "PCI DSS Overview",
+        "weakTopicId": "ov-approaches-tra",
+        "cheatSectionId": "cheat-table-frequencies",
+        "req": "Req 12.3.1 vs 12.3.2",
+        "title": "'Periodically / Frequency Defined by Entity' = Req 12.3.1 TRA (Reviewed Annually)",
+        "clueKeywords": [
+            "periodically",
+            "frequency defined by the entity",
+            "Targeted Risk Analysis",
+            "12.3.1 vs 12.3.2"
+        ],
+        "instantHint": "See 'frequency defined by the entity' (e.g. POI checks, malware scans, non-CDE logs) → Req 12.3.1 TRA reviewed every 12 months (12.3.2 is Customised Approach!)!",
+        "clueExplanation": "Don't let the exam swap the two TRAs! Whenever a Defined Approach requirement lets the entity define how often an activity runs (e.g. 5.3.2.1 malware scans, 9.5.1.2.1 POI skimming checks, 10.4.2.1 non-CDE log reviews), that requires a Req 12.3.1 TRA reviewed every 12 months. Req 12.3.2 is exclusively for the Customised Approach.",
+        "trapDistractor": "Management picks any convenient frequency informally, or cites Requirement 12.3.2 for Defined Approach frequencies.",
+        "trapReasoning": "Both 12.3.1 and 12.3.2 are called 'Targeted Risk Analysis', making 12.3.2 the #1 clause-swap distractor!",
+        "correctAnswer": "Document a formal Targeted Risk Analysis under Requirement 12.3.1 justifying the chosen frequency and review it at least once every 12 months.",
+        "citation": "PCI DSS v4.0.1 Req 12.3.1: Each PCI DSS requirement that provides flexibility for response frequency is supported by a documented TRA reviewed every 12 months.",
+        "stemExample": "Which PCI DSS v4.0.1 clause governs the documented Targeted Risk Analysis used to determine flexible control frequencies under the Defined Approach?",
+        "drillChoices": [
+            "Requirement 12.3.1 (reviewed at least once every 12 months)",
+            "Requirement 12.3.2 (exclusive to the Customised Approach)",
+            "Requirement 12.3.3 (annual cryptographic cipher suite review)",
+            "Appendix C (Compensating Control Worksheet)"
+        ],
+        "drillCorrectIdx": 0,
+        "searchRel": "12.3.1"
     },
     {
-      id: 16,
-      category: "saq",
-      categoryName: "SAQ Disqualifiers",
-      req: "SAQ D Service Provider",
-      title: "Service Provider SAQ Mandate: NEVER Eligible for SAQ A, B, or C",
-      clueKeywords: ["Service Provider", "eligible SAQ", "self-assessment questionnaire"],
-      clueExplanation: "If the entity is explicitly identified as a 'Service Provider', they can NEVER use merchant-specific SAQs (SAQ A, B, B-IP, C, C-VT, P2PE). They must complete SAQ D for Service Providers.",
-      trapDistractor: "A hosting service provider that does not store card data is eligible to complete SAQ A.",
-      trapReasoning: "Candidates focus on 'does not store card data' and jump to SAQ A. But SAQ A is strictly for Merchants. All service providers eligible for SAQs must complete SAQ D for Service Providers.",
-      correctAnswer: "Service providers performing self-assessment must ALWAYS complete SAQ D for Service Providers. Shortened SAQs (A, B, C) are reserved exclusively for eligible merchants.",
-      citation: "PCI SSC SAQ Instructions: All service providers defined by a payment brand as eligible to complete a Self-Assessment Questionnaire must use SAQ D for Service Providers.",
-      stemExample: "Which Self-Assessment Questionnaire (SAQ) is an eligible Third-Party Service Provider permitted to complete to validate compliance?",
-      searchRel: "SAQ D"
+        "id": 16,
+        "category": "saq",
+        "categoryName": "SAQ Disqualifiers",
+        "examCategory": "SAQ Reporting",
+        "weakTopicId": "saq-ecommerce",
+        "cheatSectionId": "cheat-saq-decision",
+        "req": "SAQ A (r1) vs SAQ A-EP",
+        "title": "'URL Redirect / Hosted Iframe' (`SAQ A`) vs 'Merchant Delivers Form / Direct Post' (`SAQ A-EP`)",
+        "clueKeywords": [
+            "URL redirect",
+            "third-party hosted iframe",
+            "Direct Post",
+            "merchant server delivers HTML/JS",
+            "script attacks"
+        ],
+        "instantHint": "See 'redirect / TPSP iframe' → SAQ A (e-comm & MOTO; v4.0.1 checks script protection). See 'merchant server serves HTML form / Direct Post / JS' → SAQ A-EP (e-comm ONLY)!",
+        "clueExplanation": "Ask: Whose web server delivers the payment fields or checkout JavaScript? 100% TPSP-hosted redirect or iframe = SAQ A (and under v4.0.1 SAQ A r1, iframe merchants confirm their site isn't susceptible to script attacks). Merchant web server delivers the HTML form or Direct Post JS straight from browser to gateway = SAQ A-EP (never valid for MOTO!).",
+        "trapDistractor": "Merchant using Direct Post (HTML form served from merchant's web server posting straight to gateway) picks SAQ A.",
+        "trapReasoning": "Because card digits bypass the merchant's server on submission, test-takers assume SAQ A—forgetting that compromised merchant HTML/JS can skim the browser!",
+        "correctAnswer": "SAQ A: 100% outsourced redirect/TPSP-iframe (card-not-present e-comm & MOTO). SAQ A-EP: e-commerce ONLY where merchant web server serves the checkout page/Direct Post/JS.",
+        "citation": "PCI SSC SAQ A (v4.0.1 r1) & SAQ A-EP Eligibility Criteria.",
+        "stemExample": "An online shop hosts its own checkout HTML page using Direct Post so card details post from the shopper's browser directly to a compliant payment gateway. Which SAQ applies?",
+        "drillChoices": [
+            "SAQ A",
+            "SAQ A-EP",
+            "SAQ C-VT",
+            "SAQ B-IP"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "SAQ A-EP"
     },
     {
-      id: 17,
-      category: "saq",
-      categoryName: "SAQ Disqualifiers",
-      req: "SAQ Disqualification",
-      title: "Electronic Storage of Cardholder Data Disqualifies Shorter SAQs",
-      clueKeywords: ["stores cardholder data electronically", "retains PAN on servers", "eligible SAQ"],
-      clueExplanation: "Any electronic cardholder data storage immediately disqualifies a merchant from SAQs A, B, B-IP, C, C-VT, and P2PE, forcing full SAQ D for Merchants.",
-      trapDistractor: "A merchant storing encrypted PANs in a local database can use SAQ C if an HSM manages keys.",
-      trapReasoning: "Candidates assume encryption exempts the merchant from SAQ D. In reality, electronic storage of PAN anywhere on local disks immediately mandates SAQ D.",
-      correctAnswer: "ANY electronic storage of cardholder data on local or corporate systems eliminates eligibility for shorter SAQs and mandates SAQ D for Merchants.",
-      citation: "PCI SSC SAQ Eligibility: Merchants that store cardholder data electronically must use SAQ D for Merchants.",
-      stemExample: "If a merchant stores encrypted cardholder data electronically in an on-premise database, which SAQ must they complete?",
-      searchRel: "SAQ D"
+        "id": 17,
+        "category": "saq",
+        "categoryName": "SAQ Disqualifiers",
+        "examCategory": "SAQ Reporting",
+        "weakTopicId": "saq-ecommerce",
+        "cheatSectionId": "cheat-saq-decision",
+        "req": "SAQ D vs SAQ A-EP",
+        "title": "'PAN Passes Through Backend API in RAM Only' = Forces `SAQ D`!",
+        "clueKeywords": [
+            "passes through server RAM",
+            "backend API proxy",
+            "zero disk storage",
+            "forwards JSON PAN"
+        ],
+        "instantHint": "See 'PAN touches merchant server / API even only in volatile RAM without saving to disk' → Disqualifies SAQ A & SAQ A-EP; forces SAQ D!",
+        "clueExplanation": "Both SAQ A and SAQ A-EP strictly require that the merchant does NOT electronically receive or transmit cardholder data on merchant servers. Even a microsecond in merchant server RAM during an API proxy call brings the server into the CDE and forces SAQ D!",
+        "trapDistractor": "SAQ A-EP applies because the Node.js API only holds the PAN in volatile RAM and never writes it to disk.",
+        "trapReasoning": "Developers equate 'no database storage' with SAQ A-EP, missing that 'process or transmit' on merchant servers disqualifies SAQ A-EP.",
+        "correctAnswer": "SAQ D for Merchants is mandatory whenever cardholder data is received, processed, or transmitted by the merchant's own backend servers—even exclusively in RAM.",
+        "citation": "PCI SSC SAQ A-EP Eligibility: Merchant does not receive, process, or transmit any cardholder data on merchant systems/premises.",
+        "stemExample": "An e-commerce mobile app posts `{pan, exp}` to the merchant's cloud API container, which holds it solely in RAM to forward to the payment gateway and never writes to disk. Which SAQ applies?",
+        "drillChoices": [
+            "SAQ A",
+            "SAQ A-EP",
+            "SAQ C",
+            "SAQ D for Merchants"
+        ],
+        "drillCorrectIdx": 3,
+        "searchRel": "SAQ A-EP"
     },
     {
-      id: 18,
-      category: "frequencies",
-      categoryName: "Frequencies & Timeframes",
-      req: "Req 10.4.1 vs 10.4.2",
-      title: "Daily Log Reviews for CDE & Security Systems vs. Periodic TRA",
-      clueKeywords: ["log review", "daily review", "security events", "firewalls / IDS / IPS"],
-      clueExplanation: "Look at the system role: Daily log review is mandatory for all CDE components, servers performing security functions (firewalls, IDS/IPS, authentication), and critical servers. Other corporate systems are reviewed periodically per TRA.",
-      trapDistractor: "Review all logs across the entire corporate network once a week or monthly.",
-      trapReasoning: "Weekly reviews are insufficient for CDE systems and security gateways, which strictly require daily log reviews under Requirement 10.4.1.",
-      correctAnswer: "Daily log review is mandatory for: (1) all components storing/processing/transmitting CHD, (2) components performing security functions (firewalls, IDS/IPS, MFA/RADIUS), and (3) critical system components.",
-      citation: "PCI DSS v4.0.1 Req 10.4.1: Audit logs are reviewed at least once daily for systems that store, process, or transmit CHD, and systems performing security functions.",
-      stemExample: "Under PCI DSS Requirement 10.4.1, which system logs must be reviewed at least once daily?",
-      searchRel: "10.4.1"
+        "id": 18,
+        "category": "saq",
+        "categoryName": "SAQ Disqualifiers",
+        "examCategory": "SAQ Reporting",
+        "weakTopicId": "saq-cvt-p2pe",
+        "cheatSectionId": "cheat-saq-decision",
+        "req": "SAQ C-VT",
+        "title": "'Web Browser Virtual Terminal' (`SAQ C-VT`) vs 'Attached USB Card Reader' Trap",
+        "clueKeywords": [
+            "Virtual Terminal",
+            "typed one at a time",
+            "web browser",
+            "USB card reader",
+            "swipe wedge"
+        ],
+        "instantHint": "See 'keyboard entry one at a time in browser Virtual Terminal on isolated PC' → SAQ C-VT! See 'attached USB swipe reader' → DISQUALIFIES SAQ C-VT!",
+        "clueExplanation": "SAQ C-VT is strictly for manual keyboard entry of single transactions into a compliant TPSP's browser Virtual Terminal on an isolated computer. Plugging any hardware card reader (e.g. a USB magnetic-stripe wedge) into that PC immediately disqualifies SAQ C-VT!",
+        "trapDistractor": "Attaching a USB swipe reader to speed up walk-in payments still qualifies for SAQ C-VT.",
+        "trapReasoning": "Staff still see the same web browser Virtual Terminal on screen, so candidates overlook SAQ C-VT's 'no attached hardware card reader' rule.",
+        "correctAnswer": "SAQ C-VT requires manual keyboard entry only in a hosted web browser Virtual Terminal on an isolated PC with zero attached card readers (attaching a reader forces SAQ D unless listed P2PE/SAQ C eligible).",
+        "citation": "PCI SSC SAQ C-VT Eligibility: Computer does not have hardware attached that is used to capture account data (no card readers).",
+        "stemExample": "A receptionist uses an isolated PC to open a processor's web-browser Virtual Terminal, and plugs in a USB magnetic-stripe reader to swipe walk-in cards. Does the business still qualify for SAQ C-VT?",
+        "drillChoices": [
+            "Yes — because transactions are still submitted via a web browser",
+            "No — attaching a hardware card reader immediately disqualifies SAQ C-VT",
+            "Yes — if the USB reader uses keyboard-emulation mode",
+            "They qualify for SAQ A instead"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "SAQ C-VT"
     },
     {
-      id: 19,
-      category: "verbs",
-      categoryName: "Action Verbs & Controls",
-      req: "Req 10.5.1 & 11.5.2",
-      title: "File Integrity Monitoring (FIM) for Unauthorized File Tampering",
-      clueKeywords: ["unauthorized modification", "critical system files", "configuration files", "alert personnel"],
-      clueExplanation: "When the stem focuses on 'detecting unauthorized changes/modifications to critical system binaries, configurations, or application libraries and alerting personnel', the answer is FIM (change detection software).",
-      trapDistractor: "Antivirus software running real-time heuristic scans on all server partitions.",
-      trapReasoning: "Antivirus scans for malware signatures, but does not monitor legitimate configuration files or system executables for unauthorized parameter modifications.",
-      correctAnswer: "File Integrity Monitoring (FIM) or change-detection mechanisms to alert personnel to unauthorized modifications of critical files at least once weekly.",
-      citation: "PCI DSS v4.0.1 Req 11.5.2: A change-detection mechanism (such as FIM) is deployed to alert personnel to unauthorized modification of critical system files.",
-      stemExample: "Under Requirement 11.5.2, what mechanism must be deployed to monitor and alert personnel to unauthorized changes in critical operating system files?",
-      searchRel: "11.5.2"
+        "id": 19,
+        "category": "saq",
+        "categoryName": "SAQ Disqualifiers",
+        "examCategory": "SAQ Reporting",
+        "weakTopicId": "saq-disqualifiers-d",
+        "cheatSectionId": "cheat-saq-decision",
+        "req": "SAQ D for Service Providers",
+        "title": "'Service Provider' + 'Which SAQ?' = ALWAYS `SAQ D for Service Providers`",
+        "clueKeywords": [
+            "Service Provider",
+            "TPSP",
+            "eligible to self-assess",
+            "which SAQ"
+        ],
+        "instantHint": "See 'Service Provider' + 'SAQ' → ALWAYS SAQ D for Service Providers! Service providers can NEVER use SAQ A, A-EP, B, B-IP, C, C-VT, or P2PE!",
+        "clueExplanation": "Even if a stem emphasises that a Service Provider 'never stores cardholder data' or 'only hosts redirects', shorter SAQs (A through P2PE) are exclusively for Merchants. Every SAQ-eligible Service Provider must complete SAQ D for Service Providers.",
+        "trapDistractor": "SAQ A because the Service Provider stores zero cardholder data on disk.",
+        "trapReasoning": "'No stored card data' screams SAQ A to rushed readers who miss that the subject is a Service Provider rather than a Merchant.",
+        "correctAnswer": "SAQ D for Service Providers is the ONLY Self-Assessment Questionnaire ever available to a Service Provider.",
+        "citation": "PCI SSC SAQ Instructions & Guidelines: All service providers eligible to complete an SAQ must complete SAQ D for Service Providers.",
+        "stemExample": "A Level 2 Third-Party Service Provider hosts redirect payment links, stores zero cardholder data, and is permitted by brands to self-assess. Which SAQ must it complete?",
+        "drillChoices": [
+            "SAQ A",
+            "SAQ A-EP",
+            "SAQ D for Merchants",
+            "SAQ D for Service Providers"
+        ],
+        "drillCorrectIdx": 3,
+        "searchRel": "SAQ D"
     },
     {
-      id: 20,
-      category: "frequencies",
-      categoryName: "Frequencies & Timeframes",
-      req: "Req 12.10.2",
-      title: "Incident Response Plan: Tested at Least Annually",
-      clueKeywords: ["incident response plan", "test frequency", "tabletop exercise"],
-      clueExplanation: "PCI DSS tests how often emergency incident response plans are rehearsed. The minimum baseline is at least once every 12 months (annually).",
-      trapDistractor: "Tested semi-annually (every six months) or only following a confirmed data breach.",
-      trapReasoning: "Semi-annually sounds like a safe best practice, but Req 12.10.2 establishes an annual baseline.",
-      correctAnswer: "The security incident response plan must be tested at least once every 12 months (annually) and include all breach scenarios and lessons learned.",
-      citation: "PCI DSS v4.0.1 Req 12.10.2: The incident response plan is tested at least once every 12 months, including all elements defined in Req 12.10.1.",
-      stemExample: "According to Requirement 12.10.2, how frequently must an entity test its security incident response plan?",
-      searchRel: "12.10.2"
+        "id": 20,
+        "category": "saq",
+        "categoryName": "SAQ Disqualifiers",
+        "examCategory": "SAQ Reporting",
+        "weakTopicId": "saq-disqualifiers-d",
+        "cheatSectionId": "cheat-saq-decision",
+        "req": "Paper vs Electronic CHD on SAQs",
+        "title": "'Paper Receipts Only' vs 'Encrypted PAN / .MP3 Recording' on Short SAQs",
+        "clueKeywords": [
+            "paper receipts",
+            "stores electronically",
+            "encrypted PAN",
+            ".mp3 call recording",
+            "PSP tokens"
+        ],
+        "instantHint": "See 'paper receipts only' OR 'PSP tokens' → Still eligible for short SAQs! See 'electronic CHD (even AES-encrypted PANs or .mp3 audio)' → Forces SAQ D!",
+        "clueExplanation": "Distinguish physical paper and tokens from electronic CHD! Retaining paper-only charge slips/order forms (locked & shredded per Req 9.4) or third-party tokens does NOT disqualify SAQ A, B, B-IP, C, C-VT, or P2PE. Retaining ANY electronic CHD (SQL encrypted PANs, `.mp3` call recordings, PDFs) forces SAQ D!",
+        "trapDistractor": "Storing paper merchant receipts forces SAQ D, OR storing AES-256 encrypted PANs in SQL still allows SAQ C.",
+        "trapReasoning": "Candidates either think ANY storage (even paper) kills short SAQs, or think AES encryption rescues electronic storage from SAQ D—both are backward!",
+        "correctAnswer": "Paper-only receipts (protected under Req 9.4) and TPSP tokens preserve short-SAQ eligibility; ANY electronic CHD storage (even encrypted) mandates SAQ D for Merchants.",
+        "citation": "PCI SSC SAQ Instructions: Short SAQs prohibit electronic CHD storage; paper media controls (Req 9) are included inside short SAQs.",
+        "stemExample": "A boutique uses a standalone IP terminal connected solely to its processor, stores zero electronic CHD, and keeps signed paper terminal receipts in a locked cabinet. Which SAQ applies?",
+        "drillChoices": [
+            "SAQ D because paper receipts contain CHD",
+            "SAQ B-IP (paper-only storage protected per Req 9 does not disqualify short SAQs)",
+            "SAQ A-EP",
+            "SAQ C-VT"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "paper"
     },
     {
-      id: 21,
-      category: "scoping",
-      categoryName: "Entity Roles & Scoping",
-      req: "Card Processing Roles",
-      title: "Authorization Approval / Decline Decision: Card Issuer Only",
-      clueKeywords: ["authorization approval", "approves or declines", "transaction decision"],
-      clueExplanation: "Questions on payment flow test who actually makes the financial credit/funds approval decision. The answer is ALWAYS the Card Issuer (the consumer's issuing bank).",
-      trapDistractor: "The Payment Gateway, Merchant Acquirer, or Processing Switch.",
-      trapReasoning: "The gateway and acquirer facilitate and route the transaction, but they have no authority or visibility to approve credit lines or funds.",
-      correctAnswer: "ONLY the Card Issuer (Issuing Bank) possesses the authority to approve or decline an authorization request.",
-      citation: "PCI DSS Glossary & Core Payment Flow: The Issuer authorizes payment card transactions based on cardholder account status and available balance/credit.",
-      stemExample: "During an online e-commerce credit card transaction, which entity makes the final real-time decision to approve or decline the authorization request?",
-      searchRel: "Issuer"
+        "id": 21,
+        "category": "saq",
+        "categoryName": "SAQ Disqualifiers",
+        "examCategory": "SAQ Reporting",
+        "weakTopicId": "saq-terminals-pos",
+        "cheatSectionId": "cheat-saq-decision",
+        "req": "SAQ B vs SAQ B-IP vs SAQ C",
+        "title": "'Analogue Line' (`SAQ B`) vs 'VoIP Adapter' Trap vs '4G SIM / IP Standalone' (`SAQ B-IP`)",
+        "clueKeywords": [
+            "analogue telephone line",
+            "VoIP adapter",
+            "4G/5G cellular SIM",
+            "standalone PTS IP terminal",
+            "connected to office PC"
+        ],
+        "instantHint": "See 'analogue landline / imprinter' → SAQ B ('VoIP adapter' kills SAQ B!). See 'standalone Ethernet/Wi-Fi/4G SIM terminal' → SAQ B-IP ('linked to PC' kills B-IP!)!",
+        "clueExplanation": "Three classic terminal traps: (1) Plugging a dial-up terminal into a broadband VoIP ATA adapter sends packets over IP and disqualifies SAQ B; (2) a standalone PTS terminal using a 4G/5G cellular SIM or Ethernet straight to the processor qualifies for SAQ B-IP; (3) linking an IP terminal to a back-office PC disqualifies SAQ B-IP (isolated POS software + reader = SAQ C).",
+        "trapDistractor": "A food-truck terminal with a 4G cellular SIM uses SAQ B, or a dial-up terminal on a VoIP broadband adapter uses SAQ B.",
+        "trapReasoning": "4G wireless sounds like 'phone' so people guess SAQ B, while an RJ-11 phone cord into a VoIP router looks like analogue dial-up.",
+        "correctAnswer": "Analogue PSTN/imprinter only = SAQ B; standalone PTS terminal over IP/Ethernet/Wi-Fi/4G SIM = SAQ B-IP; isolated POS software/system with card reader = SAQ C.",
+        "citation": "PCI SSC SAQ B, SAQ B-IP & SAQ C Eligibility Criteria.",
+        "stemExample": "A market trader accepts cards on a standalone PTS-approved terminal equipped with a 4G cellular SIM transmitting IP packets directly to the acquirer with zero electronic storage. Which SAQ applies?",
+        "drillChoices": [
+            "SAQ B",
+            "SAQ B-IP",
+            "SAQ C-VT",
+            "SAQ A"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "SAQ B-IP"
     },
     {
-      id: 22,
-      category: "data",
-      categoryName: "Data Protection & SAD",
-      req: "Req 6.5.5",
-      title: "Live Production PAN in Development & Test Environments: Absolute Prohibition",
-      clueKeywords: ["production PAN", "live cardholder data", "development / test / QA", "sanitized data"],
-      clueExplanation: "Under no circumstances is live production PAN allowed in development, staging, or test environments. Even with CISO sign-off or strong encryption, it is strictly non-compliant.",
-      trapDistractor: "Permitted if the database is encrypted with AES-256 and restricted to vetted developers.",
-      trapReasoning: "Candidates believe strong controls can justify using production data for testing. PCI DSS Req 6.5.5 contains a strict, non-negotiable prohibition.",
-      correctAnswer: "Live PANs are NEVER permitted in pre-production, development, or test environments. Test data must be fictionalized, masked, or synthetic.",
-      citation: "PCI DSS v4.0.1 Req 6.5.5: Live PANs are not used in pre-production environments, except where those environments are included in the CDE and protected in accordance with all PCI DSS requirements.",
-      stemExample: "A development team wants to test database performance using a copy of real customer card numbers stored in an air-gapped test lab. Under Req 6.5.5, is this permitted?",
-      searchRel: "6.5.5"
+        "id": 22,
+        "category": "saq",
+        "categoryName": "SAQ Disqualifiers",
+        "examCategory": "SAQ Reporting",
+        "weakTopicId": "saq-cvt-p2pe",
+        "cheatSectionId": "cheat-saq-decision",
+        "req": "SAQ P2PE & PIM",
+        "title": "'Listed on PCI SSC Website + PIM' (`SAQ P2PE`) vs 'Proprietary E2EE' Trap",
+        "clueKeywords": [
+            "PCI SSC Validated P2PE list",
+            "P2PE Instruction Manual",
+            "PIM",
+            "End-to-End Encryption",
+            "E2EE"
+        ],
+        "instantHint": "See 'PCI SSC-listed P2PE + follows PIM + zero merchant keys' → SAQ P2PE! See 'vendor proprietary E2EE not listed by PCI SSC' → DISQUALIFIES SAQ P2PE!",
+        "clueExplanation": "Strong SRED encryption alone NEVER unlocks SAQ P2PE! Check two keywords: (1) Is the solution officially listed on the PCI SSC Validated P2PE Solutions list (with decryption strictly outside the merchant environment)? (2) Does the merchant follow the P2PE Instruction Manual (PIM)? Non-listed 'E2EE' can reduce risk via QSA scoping, but cannot use SAQ P2PE.",
+        "trapDistractor": "Any SRED terminal using proprietary AES-256 End-to-End Encryption (E2EE) decrypted by the gateway automatically qualifies for SAQ P2PE.",
+        "trapReasoning": "Vendors market non-listed 'E2EE' as equivalent to P2PE, making 'E2EE = SAQ P2PE' one of the highest-frequency PCIP exam traps.",
+        "correctAnswer": "SAQ P2PE requires an officially PCI SSC-listed Validated P2PE Solution, zero merchant access to decryption keys, and full merchant adherence to the vendor's P2PE Instruction Manual (PIM).",
+        "citation": "PCI SSC SAQ P2PE Eligibility Criteria & P2PE Standard.",
+        "stemExample": "A retailer deploys SRED terminals running a processor's proprietary 'End-to-End Encryption (E2EE)' service that is NOT listed on the PCI SSC Validated P2PE Solutions list. Can it use SAQ P2PE?",
+        "drillChoices": [
+            "Yes — any AES-256 SRED encryption qualifies for SAQ P2PE",
+            "No — SAQ P2PE is restricted strictly to solutions listed on the official PCI SSC Validated P2PE list implemented per the PIM",
+            "Yes — if the acquirer waives the PIM",
+            "They qualify for SAQ A instead"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "P2PE"
     },
     {
-      id: 23,
-      category: "scoping",
-      categoryName: "Entity Roles & Scoping",
-      req: "Req 12.8",
-      title: "Third-Party Service Provider (TPSP) Written Agreements & Annual Status Tracking",
-      clueKeywords: ["third-party service provider", "TPSP oversight", "written agreement", "compliance status"],
-      clueExplanation: "Outsourcing cardholder data processing does NOT outsource compliance liability. The entity must maintain an inventory, track TPSP compliance annually (AOC/ROC), and execute written agreements.",
-      trapDistractor: "Executing a contract with a PCI-compliant TPSP transfers all compliance responsibility and removes the entity from PCI DSS scope.",
-      trapReasoning: "Managers wishful-think that vendors take full responsibility. PCI DSS explicitly states the merchant retains responsibility to monitor and verify TPSP compliance.",
-      correctAnswer: "The entity must maintain a TPSP inventory, execute written agreements where TPSPs acknowledge responsibility for CHD security, and verify compliance status at least once every 12 months.",
-      citation: "PCI DSS v4.0.1 Req 12.8.2, 12.8.3, 12.8.4: Written agreements acknowledging responsibility; program to monitor TPSP compliance status at least once every 12 months.",
-      stemExample: "Under Requirement 12.8.4, what procedure must an entity implement regarding its third-party service providers (TPSPs)?",
-      searchRel: "12.8"
+        "id": 23,
+        "category": "frequencies",
+        "categoryName": "Frequencies & Timeframes",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-10-logging-ntp",
+        "cheatSectionId": "cheat-table-frequencies",
+        "req": "Req 10.4.1, 10.4.1.1 & 10.4.2",
+        "title": "'Automated Daily Log Review' (CDE & Security Systems) vs 'TRA Periodic' (Other Systems)",
+        "clueKeywords": [
+            "automated mechanisms",
+            "at least once daily",
+            "security functions",
+            "other system components"
+        ],
+        "instantHint": "See 'CDE / firewalls / IDS / AAA logs' → Automated DAILY review (10.4.1 & 10.4.1.1)! See 'all other in-scope non-CDE systems' → Periodic per Req 12.3.1 TRA (10.4.2)!",
+        "clueExplanation": "Two keywords matter in Req 10.4: WHICH system and HOW reviewed. Systems storing/processing/transmitting CHD, security-function systems (NSCs, IDS/IPS, AAA/MFA), and critical systems require DAILY review using AUTOMATED mechanisms (SIEM/log analytics, 10.4.1.1). Other in-scope systems follow the entity's 12.3.1 TRA.",
+        "trapDistractor": "Manual human reading of raw syslog text files every morning, or weekly SIEM digests for CDE firewalls.",
+        "trapReasoning": "In v3.2.1 manual daily log reading was technically possible; v4.0.1 Req 10.4.1.1 mandates automated mechanisms to perform audit log reviews.",
+        "correctAnswer": "Use automated mechanisms (Req 10.4.1.1) to review logs at least once daily for all CDE components, all security-function systems, and critical components (Req 10.4.1).",
+        "citation": "PCI DSS v4.0.1 Req 10.4.1 & 10.4.1.1: Audit logs are reviewed at least once daily using automated mechanisms.",
+        "stemExample": "Under PCI DSS v4.0.1 Requirements 10.4.1 and 10.4.1.1, how must audit logs for CDE databases and perimeter firewalls be reviewed?",
+        "drillChoices": [
+            "Manually inspected by an administrator once per week",
+            "Reviewed at least once daily using automated mechanisms",
+            "Reviewed quarterly prior to internal vulnerability scans",
+            "Only reviewed following a confirmed breach"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "10.4.1"
     },
     {
-      id: 24,
-      category: "saq",
-      categoryName: "SAQ Disqualifiers",
-      req: "SAQ P2PE",
-      title: "Point-to-Point Encryption: Merchant Has Zero Access to Decryption Keys",
-      clueKeywords: ["Point-to-Point Encryption", "P2PE", "decryption keys", "cleartext card data"],
-      clueExplanation: "In a validated PCI P2PE solution, the merchant has zero cryptographic keys, no access to unencrypted card data, and no decryption hardware on premises.",
-      trapDistractor: "Merchant stores decryption keys in an on-premise hardware security module (HSM) to inspect transaction payloads.",
-      trapReasoning: "If the merchant could decrypt the data, their entire network would remain inside the scope of PCI DSS! Decryption takes place solely in the validated provider's environment.",
-      correctAnswer: "In a validated PCI P2PE solution, card data is encrypted at the PTS-approved POI terminal and can ONLY be decrypted by the validated P2PE Solution Provider. The merchant never has access to keys.",
-      citation: "PCI P2PE Standard & SAQ P2PE Instructions: All decryption is performed outside the merchant environment by a PCI SSC-listed P2PE Solution Provider.",
-      stemExample: "To qualify for SAQ P2PE, where must the cryptographic decryption of encrypted cardholder data take place?",
-      searchRel: "P2PE"
+        "id": 24,
+        "category": "verbs",
+        "categoryName": "Action Verbs & Controls",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-11-scans-pentest-fim",
+        "cheatSectionId": "cheat-12-requirements",
+        "req": "Req 11.5.2 & 10.3.4",
+        "title": "'Unauthorised Modification of Critical System/Log Files' = Weekly FIM",
+        "clueKeywords": [
+            "unauthorised modification",
+            "critical files",
+            "change-detection mechanism",
+            "comparisons"
+        ],
+        "instantHint": "See 'alert to unauthorised modification of critical system/config/log files' → File Integrity Monitoring (FIM) running at least WEEKLY or per TRA (11.5.2 & 10.3.4)!",
+        "clueExplanation": "Antivirus catches known malware binaries (Req 5), whereas 'unauthorised modification of critical system, configuration, or content files' is the signature keyword phrase for File Integrity Monitoring (FIM) / change-detection software under Req 11.5.2 (and audit log file change-detection under Req 10.3.4).",
+        "trapDistractor": "Heuristic anti-malware scanning or quarterly authenticated vulnerability scans.",
+        "trapReasoning": "Legitimate config edits by an attacker contain zero malware viruses, so anti-malware won't trigger—only cryptographic hash/baseline FIM detects file tampering.",
+        "correctAnswer": "Deploy a change-detection mechanism (such as FIM) alerting personnel to unauthorised modification of critical files and performing file comparisons at least once weekly (or per TRA, Req 11.5.2).",
+        "citation": "PCI DSS v4.0.1 Req 11.5.2 & 10.3.4: Change-detection mechanism alerts personnel to unauthorised modification of critical files and audit logs.",
+        "stemExample": "Which control must be deployed to alert personnel to unauthorised modifications of critical operating system binaries and configuration files at least weekly?",
+        "drillChoices": [
+            "Stateful network firewall inspection (Req 1.2)",
+            "A change-detection mechanism such as File Integrity Monitoring (Req 11.5.2)",
+            "Quarterly ASV perimeter scanning (Req 11.3.2)",
+            "Screen masking of PAN displays (Req 3.4.1)"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "11.5.2"
     },
     {
-      id: 25,
-      category: "frequencies",
-      categoryName: "Frequencies & Timeframes",
-      req: "Req 8.3.5 & 8.3.6",
-      title: "PCI DSS v4.0.1 Password Length: Minimum 12 Characters (or 8 with TRA)",
-      clueKeywords: ["password length", "minimum characters", "authentication credentials", "v4.0.1 standard"],
-      clueExplanation: "PCI DSS v4.0.1 increased the minimum password length requirement from 7 characters (v3.2.1) to 12 characters (alphabetic and numeric). Stems testing this look for awareness of v4 modern standards.",
-      trapDistractor: "Minimum 7 or 8 characters containing alphanumeric characters.",
-      trapReasoning: "7 characters was the rule for over a decade in PCI DSS v3.2.1. Candidates using legacy memory will pick 7 or 8 instead of the new 12-character standard.",
-      correctAnswer: "Under PCI DSS v4.0.1 Requirement 8.3.6, passwords must be a minimum of 12 characters (or at least 8 characters if the system cannot support 12 and documented via TRA), containing both numeric and alphabetic characters.",
-      citation: "PCI DSS v4.0.1 Req 8.3.6: Passwords/passphrases have a minimum length of 12 characters (or at least 8 if system cannot support 12).",
-      stemExample: "Under PCI DSS v4.0.1 Requirement 8.3.6, what is the default minimum character length required for user account passwords?",
-      searchRel: "8.3.6"
+        "id": 25,
+        "category": "frequencies",
+        "categoryName": "Frequencies & Timeframes",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-12-policy-tpsp-ir",
+        "cheatSectionId": "cheat-table-frequencies",
+        "req": "Req 12.10.2 & 12.10.7",
+        "title": "'Incident Response Tested' (Annually) & 'Unexpected PAN Outside CDE' (`12.10.7`)",
+        "clueKeywords": [
+            "incident response plan tested",
+            "unexpected stored PAN",
+            "outside the CDE",
+            "12.10.7"
+        ],
+        "instantHint": "See 'IRP test frequency' → Every 12 months (12.10.2). See 'PAN discovered unexpectedly outside CDE' → Trigger IRP: check for SAD, delete/migrate, trace & fix leak (12.10.7)!",
+        "clueExplanation": "Two high-yield Req 12.10 triggers: (1) testing the Incident Response Plan happens at least every 12 months (12.10.2); (2) finding unexpected plaintext PAN in a non-CDE share/Jira ticket triggers Req 12.10.7 incident-response procedures—never quietly deleting the file and ignoring how it leaked!",
+        "trapDistractor": "Simply delete the stray spreadsheet on the corporate file share so the folder stays out of scope.",
+        "trapReasoning": "Quietly deleting stray PANs feels tidy, but leaves unknown copies, possible SAD exposure, and an active data leak running.",
+        "correctAnswer": "Test the IRP annually (Req 12.10.2); when unexpected PAN is found outside the CDE, invoke Req 12.10.7 procedures to check for SAD, securely delete/migrate data, trace origin, and fix the leak.",
+        "citation": "PCI DSS v4.0.1 Req 12.10.2 & 12.10.7: Annual IRP testing; incident response procedures initiated upon detection of stored PAN anywhere it is not expected.",
+        "stemExample": "During routine maintenance an administrator finds unencrypted customer PANs inside exported CSV files on an out-of-scope corporate marketing share. Under Req 12.10.7, what must happen?",
+        "drillChoices": [
+            "Quietly delete the CSV files without logging an incident",
+            "Initiate Req 12.10.7 incident response procedures: check for SAD, securely delete/migrate data, identify how it arrived, and remediate the leak",
+            "Apply screen masking to the marketing share",
+            "Wait until the next annual QSA audit to review the folder"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "12.10.7"
+    },
+    {
+        "id": 26,
+        "category": "ecosystem",
+        "categoryName": "Ecosystem, Cards & Standards",
+        "examCategory": "PCI Essentials",
+        "weakTopicId": "ess-lifecycle-brands",
+        "cheatSectionId": "cheat-payment-lifecycle-brands",
+        "req": "Authorisation vs Clearing vs Settlement",
+        "title": "'Approves or Declines' (Issuer) vs 'Batch Interchange' (Clearing) vs 'Funds Move' (Settlement)",
+        "clueKeywords": [
+            "approves or declines",
+            "authorisation decision",
+            "clearing",
+            "settlement",
+            "four-party vs three-party"
+        ],
+        "instantHint": "See 'approves/declines transaction' → Issuer ONLY! See 'batch records & interchange calculation' → Clearing! See 'actual transfer of money' → Settlement!",
+        "clueExplanation": "Match the exact lifecycle verb: 'Approves or declines funds/credit in real time' = Card Issuer (cardholder's bank, never gateway/acquirer!). 'Exchanges finalised batch data & calculates interchange' = Clearing. 'Moves actual monetary funds into merchant bank account' = Settlement. Also: Visa/Mastercard = 4-party open-loop; direct Amex/Discover = 3-party closed-loop.",
+        "trapDistractor": "The Payment Gateway or Acquiring Bank approves the transaction during authorisation.",
+        "trapReasoning": "Merchants receive approval codes from their gateway/acquirer, forgetting those entities only route the request to the Card Issuer.",
+        "correctAnswer": "Only the Card Issuer approves or declines authorisation; Clearing exchanges finalised batch transaction details; Settlement transfers the actual funds.",
+        "citation": "PCI Essentials — Payment Card Transaction Lifecycle (Authorisation, Clearing, and Settlement).",
+        "stemExample": "In a four-party payment card transaction, which entity holds the cardholder's account and makes the real-time decision to approve or decline an authorisation request?",
+        "drillChoices": [
+            "The Acquirer (Merchant Bank)",
+            "The Payment Gateway",
+            "The Issuer (Issuing Bank)",
+            "The PCI Security Standards Council"
+        ],
+        "drillCorrectIdx": 2,
+        "searchRel": "Issuer"
+    },
+    {
+        "id": 27,
+        "category": "ecosystem",
+        "categoryName": "Ecosystem, Cards & Standards",
+        "examCategory": "PCI Welcome",
+        "weakTopicId": "wel-council-assessors",
+        "cheatSectionId": "cheat-ecosystem-roles",
+        "req": "PCI SSC vs Payment Brands & Acquirers",
+        "title": "'Enforces Compliance / Fines / Merchant Levels' = Payment Brands & Acquirers (NEVER PCI SSC!)",
+        "clueKeywords": [
+            "levies fines",
+            "enforces compliance",
+            "defines Merchant Levels",
+            "mandates ROC vs SAQ",
+            "PCI SSC role"
+        ],
+        "instantHint": "See 'fines / enforces compliance / sets Merchant Levels 1–4' → Payment Brands & Acquirers! See 'develops standards / qualifies QSAs / lists PTS & P2PE' → PCI SSC!",
+        "clueExplanation": "One of the biggest PCIP exam traps! The PCI SSC is an independent standards body founded by Visa, Mastercard, Amex, Discover, and JCB—it NEVER fines merchants, NEVER enforces compliance, and NEVER defines Merchant Levels (e.g. >6M Merchant L1 / >300k SP L1). Payment Brands and Acquirers own all enforcement, fines, and validation tiers!",
+        "trapDistractor": "The PCI Security Standards Council levies monthly non-compliance fines and assigns Merchant Level 1 status.",
+        "trapReasoning": "Because 'PCI' is in PCI SSC's name, candidates assume the Council acts as the global regulator and fine collector.",
+        "correctAnswer": "PCI SSC develops standards, trains/qualifies assessors (QSA/ISA/ASV/PCIP/PFI/QIR), and maintains validated lists; Payment Brands and Acquirers enforce compliance, set levels, and levy fines.",
+        "citation": "PCI SSC Founding Charter & Governance Overview.",
+        "stemExample": "Which entities hold the authority to enforce PCI DSS compliance deadlines, define Merchant Levels, and levy financial penalties following a data breach?",
+        "drillChoices": [
+            "The PCI Security Standards Council (PCI SSC)",
+            "Qualified Security Assessors (QSAs)",
+            "Individual Payment Brands and Acquirers",
+            "Participating Organisations (POs)"
+        ],
+        "drillCorrectIdx": 2,
+        "searchRel": "enforces"
+    },
+    {
+        "id": 28,
+        "category": "data",
+        "categoryName": "Data Protection & SAD",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-5-6-malware-apps",
+        "cheatSectionId": "cheat-12-requirements",
+        "req": "Req 6.5.5",
+        "title": "'Live PANs' + 'Test / Pre-Production / Staging' = Strictly Prohibited",
+        "clueKeywords": [
+            "live PANs",
+            "production cardholder data",
+            "pre-production",
+            "test or development"
+        ],
+        "instantHint": "See 'live PANs in dev/test/UAT' → Strictly PROHIBITED (Req 6.5.5), even if encrypted (unless that environment is formally scoped & protected as full CDE)!",
+        "clueExplanation": "Copying real customer card databases into QA/staging/dev for load testing is strictly banned under Req 6.5.5—even with AES-256 encryption or NDA-vetted developers. Use synthetic/fictional Luhn-valid test card numbers instead.",
+        "trapDistractor": "Allowed for 48 hours during stress testing if the CISO approves and the database uses AES-256.",
+        "trapReasoning": "Temporary executive sign-off sounds reasonable in corporate IT, but violates Req 6.5.5.",
+        "correctAnswer": "Live PANs must NOT be used in pre-production, test, or development environments (unless formally included in the CDE under all 12 PCI DSS requirements, Req 6.5.5).",
+        "citation": "PCI DSS v4.0.1 Req 6.5.5: Live PANs are not used in pre-production environments.",
+        "stemExample": "Developers ask to clone last month's encrypted production orders table containing live PANs into an isolated QA staging environment to debug a rounding bug. What does Req 6.5.5 state?",
+        "drillChoices": [
+            "Permitted if developers sign confidentiality agreements",
+            "Prohibited — live PANs must not be used in pre-production/test environments (use synthetic test data instead)",
+            "Permitted if CVV2 is stripped first",
+            "Permitted for up to 30 days per year"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "6.5.5"
+    },
+    {
+        "id": 29,
+        "category": "scoping",
+        "categoryName": "Entity Roles & Scoping",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-12-policy-tpsp-ir",
+        "cheatSectionId": "cheat-top-traps",
+        "req": "Req 12.8 vs Req 12.9",
+        "title": "The Mirror Trap: Customer Managing Vendors (`Req 12.8`) vs Vendor Acknowledging to Customers (`Req 12.9`)",
+        "clueKeywords": [
+            "entity engages TPSP",
+            "12.8",
+            "Additional requirement for service providers",
+            "12.9",
+            "responsibility matrix"
+        ],
+        "instantHint": "See 'entity tracks/contracts its TPSPs' → Req 12.8 (outsourcing ≠ outsourcing liability!). See 'TPSP provides written acknowledgment TO its customers' → Req 12.9!",
+        "clueExplanation": "Watch WHO is acting in the stem! Req 12.8 applies to ANY entity using a TPSP (keep inventory 12.8.1, written agreement 12.8.2, pre-engagement due diligence 12.8.3, annual compliance monitoring 12.8.4, responsibility matrix 12.8.5). Req 12.9 is the mirror Service-Provider-Only rule requiring the TPSP to give written security acknowledgment and responsibility info TO its customers!",
+        "trapDistractor": "Using a compliant TPSP transfers compliance liability, OR citing Req 12.8 when the stem asks for the Service-Provider-Only rule to inform customers.",
+        "trapReasoning": "12.8.2 and 12.9.1 contain nearly identical 'written acknowledgment' wording—the only difference is whether the customer (12.8) or the service provider (12.9) is the subject!",
+        "correctAnswer": "Req 12.8 = customer's duty to contract, document responsibility matrices, and monitor TPSPs annually (liability stays with customer). Req 12.9 = Service Provider's duty to acknowledge responsibility to customers.",
+        "citation": "PCI DSS v4.0.1 Req 12.8.1–12.8.5 & Req 12.9.1–12.9.2.",
+        "stemExample": "Which Service-Provider-Only requirement mandates that a Third-Party Service Provider provide written acknowledgment to its customers that it is responsible for the security of account data it possesses?",
+        "drillChoices": [
+            "Requirement 12.8.2",
+            "Requirement 12.9.1",
+            "Requirement 12.5.2",
+            "Requirement 12.6.3"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "12.8"
+    },
+    {
+        "id": 30,
+        "category": "frequencies",
+        "categoryName": "Frequencies & Timeframes",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-7-8-access-mfa",
+        "cheatSectionId": "cheat-v401-changes",
+        "req": "Req 8.3.4, 8.3.6 & 8.3.9",
+        "title": "'12-Char Passwords', '10 Attempts / 30m Lockout' & 'No 90-Day Rotation When MFA Is Active!'",
+        "clueKeywords": [
+            "minimum password length",
+            "90-day password change",
+            "MFA is implemented",
+            "failed login attempts"
+        ],
+        "instantHint": "See 'password length' → 12 chars (or 8 ONLY if hardware can't support 12, 8.3.6). See 'MFA active + 90-day rotation?' → NOT required (8.3.9 applies to password-only access!)!",
+        "clueExplanation": "Three huge v4.0.1 Req 8 upgrades over v3.2.1: (1) minimum password length = 12 characters alphanumeric (8 only if legacy system physically cannot support 12, Req 8.3.6—no TRA needed for that hardware limit); (2) lockout = max 10 failed tries for ≥30 minutes (8.3.4, up from 6); (3) 90-day password rotation (8.3.9) is ONLY required for password-only accounts WITHOUT MFA!",
+        "trapDistractor": "CDE users already protected by MFA must still rotate their 12-character passwords every 90 days.",
+        "trapReasoning": "90-day rotation was universal in v3.2.1; in v4.0.1 Req 8.3.9 applies ONLY where passwords/passphrases are the sole authentication factor without MFA (or use continuous dynamic posture analysis).",
+        "correctAnswer": "12-char passwords (8.3.6), ≤10 tries / ≥30m lockout (8.3.4), 15m idle lock (8.2.8), 90d inactive disable (8.2.6), and 90d rotation (8.3.9) ONLY when MFA is NOT present.",
+        "citation": "PCI DSS v4.0.1 Req 8.3.4, 8.3.6 & 8.3.9.",
+        "stemExample": "All workforce accounts accessing a merchant's CDE use 14-character passwords combined with MFA under Req 8.4.2. Does PCI DSS v4.0.1 Req 8.3.9 still mandate changing those passwords every 90 days?",
+        "drillChoices": [
+            "Yes — every account in scope must rotate passwords every 90 days",
+            "No — Req 8.3.9's 90-day rotation applies only to user access via passwords alone without MFA",
+            "Yes — unless passwords are at least 20 characters long",
+            "Only administrators must rotate every 30 days"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "8.3.9"
+    },
+    {
+        "id": 31,
+        "category": "data",
+        "categoryName": "Data Protection & SAD",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-3-4-crypto-transit",
+        "cheatSectionId": "cheat-v401-changes",
+        "req": "Req 3.5.1.2",
+        "title": "'Full-Disk Encryption (BitLocker/LUKS)' = Valid ONLY on 'Removable Electronic Media'!",
+        "clueKeywords": [
+            "disk-level encryption",
+            "full-disk encryption",
+            "BitLocker / LUKS",
+            "non-removable server",
+            "removable electronic media"
+        ],
+        "instantHint": "See 'standalone full-disk encryption (BitLocker/LUKS)' → Satisfies PAN storage ONLY on removable media (3.5.1.2); FAILS alone on server/laptop fixed drives!",
+        "clueExplanation": "Because full-disk encryption unlocks transparently as soon as the OS boots or a user logs in, PCI DSS v4.0.1 Req 3.5.1.2 bans relying on standalone disk/partition encryption on fixed server/workstation drives! Disk-level encryption alone counts ONLY on removable electronic media (USB drives, backup tapes); fixed disks need separate file/column/app crypto, keyed hashes, truncation, or tokens.",
+        "trapDistractor": "Enabling BitLocker full-disk encryption tied to Windows domain login satisfies Req 3.5.1 for plaintext PAN tables on a production SQL server.",
+        "trapReasoning": "In v3.2.1 full-disk encryption was widely used if keys were separate; v4.0.1 Req 3.5.1.2 dramatically tightens this to removable media only!",
+        "correctAnswer": "Disk- or partition-level encryption alone renders PAN unreadable ONLY on removable electronic media (Req 3.5.1.2); non-removable media must also render PAN unreadable via another Req 3.5.1 method.",
+        "citation": "PCI DSS v4.0.1 Req 3.5.1.2: If disk-level or partition-level encryption is used to render PAN unreadable, it is implemented only on removable electronic media.",
+        "stemExample": "Under PCI DSS v4.0.1 Requirement 3.5.1.2, on which storage medium is standalone full-disk encryption permitted as the sole mechanism to render stored PAN unreadable?",
+        "drillChoices": [
+            "Cloud virtual machine root volumes running Linux",
+            "On-premises SQL database server RAID arrays",
+            "Removable electronic media only (such as portable backup tapes or USB drives)",
+            "Call-centre agent laptop SSDs"
+        ],
+        "drillCorrectIdx": 2,
+        "searchRel": "3.5.1.2"
+    },
+    {
+        "id": 32,
+        "category": "data",
+        "categoryName": "Data Protection & SAD",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-3-4-crypto-transit",
+        "cheatSectionId": "cheat-v401-changes",
+        "req": "Req 3.5.1.1",
+        "title": "'One-Way Hash of PAN' = Must Be a 'Keyed Cryptographic Hash' (`HMAC` + Key Mgmt)",
+        "clueKeywords": [
+            "hashed PAN",
+            "one-way hash",
+            "salted SHA-256",
+            "keyed cryptographic hash",
+            "3.5.1.1"
+        ],
+        "instantHint": "See 'hashing stored PAN' in v4.0.1 → Must be a KEYED cryptographic hash (e.g. HMAC-SHA-256 with secret key management, 3.5.1.1); unkeyed/salted SHA-256 FAILS!",
+        "clueExplanation": "Because 16-digit PANs have a tiny search space (especially knowing BIN + last 4!), GPUs can brute-force plain or salted SHA-256 hashes in minutes. PCI DSS v4.0.1 Req 3.5.1.1 mandates KEYED cryptographic hashes of the entire PAN with secret key management—and never store hashed and truncated versions of the same PAN together without correlation controls!",
+        "trapDistractor": "Standard SHA-256 hashing with a unique random per-record salt stored alongside the hash.",
+        "trapReasoning": "Salted SHA-256 is best practice for user passwords, tricking candidates into thinking a public salt protects predictable 16-digit PANs.",
+        "correctAnswer": "Stored PAN hashes must be keyed cryptographic hashes of the entire PAN (e.g. HMAC) with protected secret keys managed under Req 3.6/3.7 (Req 3.5.1.1).",
+        "citation": "PCI DSS v4.0.1 Req 3.5.1.1: Hashes used to render PAN unreadable are keyed cryptographic hashes of the entire PAN.",
+        "stemExample": "An analytics team renders stored PANs unreadable using SHA-256 with a random salt stored in the same database row (no secret cryptographic key). Does this meet PCI DSS v4.0.1 Req 3.5.1.1?",
+        "drillChoices": [
+            "Yes — salted SHA-256 meets all PCI DSS v4.0.1 hashing requirements",
+            "No — Req 3.5.1.1 requires keyed cryptographic hashes (e.g. HMAC) with secret key management processes",
+            "Yes — provided only the last 4 digits are also stored",
+            "Only if MD5 is disabled"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "3.5.1.1"
+    },
+    {
+        "id": 33,
+        "category": "verbs",
+        "categoryName": "Action Verbs & Controls",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-3-4-crypto-transit",
+        "cheatSectionId": "cheat-top-traps",
+        "req": "Req 4.2.1, 4.2.1.1 & 4.2.2 vs Req 3",
+        "title": "'Open, Public Networks' / 'Email, SMS, Chat' = Requirement 4 (Not Req 3!)",
+        "clueKeywords": [
+            "open, public networks",
+            "in transit",
+            "end-user messaging",
+            "email / SMS / chat",
+            "certificate inventory"
+        ],
+        "instantHint": "See 'transmitted over open, public networks (Internet/Wi-Fi/cellular)' or 'email/SMS/chat' → Requirement 4 (strong TLS + trusted cert inventory 4.2.1.1), NOT Req 3!",
+        "clueExplanation": "Check the data state! 'At rest / stored / displayed / retained' = Requirement 3. 'Transmitted over open, public networks (Internet, wireless, mobile/GSM) or sent via end-user messaging (email, SMS, chat)' = Requirement 4! Also remember v4.0.1 Req 4.2.1.1: maintain an inventory of trusted TLS keys and certificates to prevent expired/rogue certs.",
+        "trapDistractor": "Requirement 3.5.1 governs encrypting PAN transmitted across the public Internet or sent via email.",
+        "trapReasoning": "Both Req 3 and Req 4 mention 'strong cryptography', so candidates who don't check 'stored' vs 'transmitted over open, public networks' pick the wrong requirement number.",
+        "correctAnswer": "Requirement 4: use strong cryptography (e.g. TLS 1.2/1.3, never SSL/early TLS) over open, public networks (4.2.1), keep a trusted cert inventory (4.2.1.1), and never send unprotected PAN via email/SMS/chat (4.2.2).",
+        "citation": "PCI DSS v4.0.1 Req 4.2.1, 4.2.1.1 & 4.2.2.",
+        "stemExample": "Customer support agents occasionally receive full plaintext PANs via customer chat and reply quoting the card number by email. Which PCI DSS Requirement directly governs end-user messaging of PAN?",
+        "drillChoices": [
+            "Requirement 3.4.1",
+            "Requirement 4.2.2",
+            "Requirement 7.2.4",
+            "Requirement 10.5.1"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "4.2.2"
+    },
+    {
+        "id": 34,
+        "category": "verbs",
+        "categoryName": "Action Verbs & Controls",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-7-8-access-mfa",
+        "cheatSectionId": "cheat-top-traps",
+        "req": "Req 7 vs Req 8 ( Plus 8.6 Service Accounts )",
+        "title": "'Least Privilege / 6-Month Access Review' (`Req 7`) vs 'Unique ID / Service Accounts' (`Req 8`)",
+        "clueKeywords": [
+            "need to know",
+            "least privilege",
+            "review user accounts every six months",
+            "unique ID",
+            "application and system accounts"
+        ],
+        "instantHint": "See 'restrict by job need / default deny / 6m privilege review' → Req 7! See 'unique ID / MFA / ban interactive service-account logins & hard-coded script passwords' → Req 8!",
+        "clueExplanation": "Req 7 = Authorisation ('WHAT are you allowed to touch?' — least privilege, default deny-all, 6-monthly review of all user & vendor privileges under 7.2.4). Req 8 = Identification & Authentication ('WHO are you & prove it!' — unique IDs, passwords, MFA, plus v4.0.1 Req 8.6 banning routine interactive human logins to service/app accounts and banning hard-coded passwords in scripts).",
+        "trapDistractor": "Shared 'dbadmin' account is acceptable if SSH logs record the source IP, or user access reviews run every 12 months.",
+        "trapReasoning": "Source IPs behind NAT/VPN don't guarantee individual accountability, and 12 months fails Req 7.2.4's strict 6-month user access review rule.",
+        "correctAnswer": "Req 7 restricts privileges to business need with 6-monthly reviews (7.2.4); Req 8 mandates unique IDs, MFA, and strict Req 8.6 controls on application/system accounts (no routine interactive login, no hard-coded script secrets).",
+        "citation": "PCI DSS v4.0.1 Req 7.2.4, 8.2.1 & 8.6.1–8.6.3.",
+        "stemExample": "Under PCI DSS v4.0.1 Requirement 7.2.4, how frequently must all user accounts and related access privileges (including third-party/vendor accounts) be reviewed by management?",
+        "drillChoices": [
+            "At least once every 12 months",
+            "At least once every six months",
+            "Once every three years",
+            "Weekly via automated FIM"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "7.2.4"
+    },
+    {
+        "id": 35,
+        "category": "frequencies",
+        "categoryName": "Frequencies & Timeframes",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-9-physical-poi",
+        "cheatSectionId": "cheat-12-requirements",
+        "req": "Req 9.2.1.1, 9.3.4 & 9.5.1.2.1",
+        "title": "'Visitor Logs & CCTV' (3 Months / 90 Days) & 'POI Skimming Checks' (Per TRA)",
+        "clueKeywords": [
+            "visitor log",
+            "CCTV / video cameras",
+            "three months",
+            "POI device tampering / skimming",
+            "9.5.1.2.1"
+        ],
+        "instantHint": "See 'visitor logs' OR 'physical CDE CCTV retention' → At least 3 months / 90 days! See 'POI terminal skimming inspection frequency' → Defined by Req 12.3.1 TRA!",
+        "clueExplanation": "Don't confuse digital audit logs (12 months / 3 months immediate in Req 10.5.1) with physical security logs! Physical visitor logs (Req 9.3.4) and CDE entry/exit CCTV footage (Req 9.2.1.1) share the exact same 3-month (90-day) minimum retention. Meanwhile, physical POI terminal skimming inspections (Req 9.5.1.2.1) have no fixed weekly/monthly calendar rule—the entity sets the frequency via its Req 12.3.1 TRA!",
+        "trapDistractor": "Retain CCTV footage for 12 months, or PCI DSS mandates daily physical inspection of every POI card reader.",
+        "trapReasoning": "12 months borrows from Req 10 digital logs, and 'daily POI inspection' sounds cautious whereas PCI DSS delegates POI inspection frequency to the entity's TRA.",
+        "correctAnswer": "Retain visitor logs (9.3.4) and CDE CCTV footage (9.2.1.1) for at least 3 months (unless restricted by law); maintain a POI inventory (9.5.1.1) and inspect POI terminals per Req 12.3.1 TRA (9.5.1.2.1).",
+        "citation": "PCI DSS v4.0.1 Req 9.2.1.1, 9.3.4, 9.5.1.1 & 9.5.1.2.1.",
+        "stemExample": "Under PCI DSS Requirement 9.3.4 and Requirement 9.2.1.1, what is the minimum retention period for physical CDE visitor logs and entry/exit CCTV recordings (where not restricted by law)?",
+        "drillChoices": [
+            "At least 30 days",
+            "At least three months (90 days)",
+            "At least 12 months",
+            "At least three years"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "9.3.4"
+    },
+    {
+        "id": 36,
+        "category": "frequencies",
+        "categoryName": "Frequencies & Timeframes",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-10-logging-ntp",
+        "cheatSectionId": "cheat-table-frequencies",
+        "req": "Req 10.5.1, 10.6 & 10.7.1/10.7.2",
+        "title": "'Audit Log Retention' (12m Total / 3m Immediate) & 'Critical Control Failure' (Merchants Too!)",
+        "clueKeywords": [
+            "audit log history",
+            "immediately available",
+            "12 months",
+            "three months",
+            "critical security control failure"
+        ],
+        "instantHint": "See 'audit trail retention' → ≥12 months total, ≥3 months immediately available (10.5.1)! See 'critical control failure alerting' → BOTH SPs (10.7.1) & Merchants (10.7.2) in v4.0.1!",
+        "clueExplanation": "Memorise the 12 / 3 split in Req 10.5.1: retain audit logs for at least 12 months, with at least the most recent 3 months immediately available for analysis (synchronised via NTP in 10.6). Also watch a classic v4.0.1 trap: detecting and alerting on critical security control failures (firewalls, IDS, AV, FIM, audit logging) used to be Service-Provider-Only in v3.2.1—in v4.0.1 Req 10.7.2 extends it to MERCHANTS too!",
+        "trapDistractor": "Retain logs 3 months total, OR critical security control failure alerting applies only to Service Providers.",
+        "trapReasoning": "In v3.2.1 Req 10.8 was famous as a Service-Provider-Only rule; v4.0.1 added Req 10.7.2 for Merchants!",
+        "correctAnswer": "Retain audit logs ≥12 months with ≥3 months immediately available (10.5.1); promptly detect, alert, and respond to critical security control failures for Service Providers (10.7.1) AND Merchants (10.7.2).",
+        "citation": "PCI DSS v4.0.1 Req 10.5.1, 10.7.1 & 10.7.2.",
+        "stemExample": "Under PCI DSS v4.0.1 Requirement 10.5.1, what are the two mandatory timeframes for retaining system audit log history?",
+        "drillChoices": [
+            "Retain for 90 days total with 30 days immediately available",
+            "Retain for at least 12 months, with at least the most recent three months immediately available for analysis",
+            "Retain for three years with 12 months immediately available",
+            "Retain for six months total"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "10.5.1"
+    },
+    {
+        "id": 37,
+        "category": "assessment",
+        "categoryName": "Assessment & TRA",
+        "examCategory": "Reporting Fundamentals",
+        "weakTopicId": "rep-roc-aoc-sampling",
+        "cheatSectionId": "cheat-reporting-roc-aoc",
+        "req": "ROC 5 Assessment Findings",
+        "title": "'Fixed Before ROC Closed + BAU Fixed' (`In Place with Remediation`) vs `Not Tested` vs `Not Applicable`",
+        "clueKeywords": [
+            "In Place with Remediation",
+            "failed earlier in year",
+            "BAU process updated",
+            "Not Tested",
+            "Partial Assessment"
+        ],
+        "instantHint": "See 'lapsed earlier + fixed before ROC sign-off + BAU root-cause fixed' → In Place with Remediation! See 'Partial Assessment exclusion' → Not Tested (blocks full Compliant AOC)!",
+        "clueExplanation": "Decode all 5 ROC findings by their stem keywords: (1) 'All elements met throughout' = In Place; (2) 'Control failed/lapsed earlier, entity remediated the control AND fixed the BAU process before ROC completed' = In Place with Remediation (new in v4!); (3) 'Technology/data genuinely absent from scope' = Not Applicable (allows full Compliant AOC); (4) 'Excluded in acquirer-agreed Partial Assessment' = Not Tested (prevents full Compliant AOC!); (5) 'Unmet at close' = Not in Place.",
+        "trapDistractor": "Mark 'In Place' silently when a missed quarterly scan was fixed late, OR sign a full Compliant AOC containing 'Not Tested' requirements.",
+        "trapReasoning": "Candidates confuse 'Not Applicable' (still fully Compliant) with 'Not Tested' (Partial Assessment only—cannot yield a full unrestricted Compliant AOC).",
+        "correctAnswer": "'In Place with Remediation' records a control fixed + BAU root-cause addressed prior to ROC close; 'Not Applicable' allows a full Compliant AOC; 'Not Tested' is strictly for Partial Assessments.",
+        "citation": "PCI DSS v4.0.1 ROC Template Instructions — Summary of Assessment Findings.",
+        "stemExample": "During a ROC assessment, a QSA finds a quarterly scan was missed six months ago, but before the assessment closed the entity ran passing scans AND fixed its BAU scheduling governance. Which ROC finding applies?",
+        "drillChoices": [
+            "Not in Place",
+            "Not Tested",
+            "In Place with Remediation",
+            "In Place with CCW"
+        ],
+        "drillCorrectIdx": 2,
+        "searchRel": "In Place with Remediation"
+    },
+    {
+        "id": 38,
+        "category": "assessment",
+        "categoryName": "Assessment & TRA",
+        "examCategory": "Reporting Fundamentals",
+        "weakTopicId": "rep-roc-aoc-sampling",
+        "cheatSectionId": "cheat-reporting-roc-aoc",
+        "req": "ROC Sampling Rules",
+        "title": "'One Sampled Item Fails' = Fix the Whole Population (Assessor Picks Sample > 1)",
+        "clueKeywords": [
+            "representative sample",
+            "standardised BAU processes",
+            "one sampled server fails",
+            "select another sample"
+        ],
+        "instantHint": "See 'sampling' → Assessor (never client!) picks fresh sample > 1 only where standardised BAU exists; if 1 item fails → investigate BAU & remediate ENTIRE population!",
+        "clueExplanation": "Four sampling giveaways: (1) Sampling is optional and permitted ONLY where standardised centralised BAU processes apply uniformly; (2) the ASSESSOR (never the client) selects a new sample > 1 every year; (3) you sample system components, NEVER skip PCI DSS requirements; (4) if even 1 sampled server fails, NEVER just draw a cleaner replacement sample—the entity must fix the BAU breakdown across the ENTIRE population!",
+        "trapDistractor": "If 1 out of 20 sampled servers lacks critical patches, draw 5 extra servers and pass if those 5 are patched.",
+        "trapReasoning": "Statistical quality sampling in manufacturing allows minor defect thresholds, tempting candidates—but in PCI DSS a failed sample proves the shared BAU process failed!",
+        "correctAnswer": "Assessor independently selects samples (>1, refreshed annually) only across standardised BAU populations; any sample failure requires remediating the root cause across the entire population.",
+        "citation": "PCI DSS v4.0.1 Section 6 — Sampling in PCI DSS Assessments.",
+        "stemExample": "A QSA samples 15 identically managed Linux servers and discovers 1 server is missing a 45-day-old critical security patch. What is the required action?",
+        "drillChoices": [
+            "Pass the requirement because 93% of the sample passed (above 75%)",
+            "Allow the client to pick a replacement server",
+            "Investigate the BAU patch-management failure, remediate across the entire server population, and re-verify",
+            "Mark the requirement Not Applicable"
+        ],
+        "drillCorrectIdx": 2,
+        "searchRel": "sampling"
+    },
+    {
+        "id": 39,
+        "category": "assessment",
+        "categoryName": "Assessment & TRA",
+        "examCategory": "Reporting Fundamentals",
+        "weakTopicId": "rep-roc-aoc-sampling",
+        "cheatSectionId": "cheat-reporting-roc-aoc",
+        "req": "TPSP Validation Options & AOC Rules",
+        "title": "'SOC 2 / ISO 27001' Never Substitute — TPSPs Have Only 2 PCI DSS Validation Paths!",
+        "clueKeywords": [
+            "SOC 2 Type II",
+            "ISO 27001 certificate",
+            "TPSP validation",
+            "Option 1 vs Option 2",
+            "75% compliant AOC"
+        ],
+        "instantHint": "See 'SOC 2 / ISO 27001 instead of PCI AOC' → NEVER valid! TPSP has ONLY 2 paths: (1) Own annual PCI DSS AOC, or (2) On-demand testing inside every customer's PCI audit!",
+        "clueExplanation": "Reject any distractor claiming ISO 27001, SOC 1/2, or HIPAA substitutes for PCI DSS, or claiming an AOC has a 'percentage pass mark'! An AOC (signed by an executive officer for BOTH ROCs and SAQs, with QSA workpapers kept ≥3 years) has only 3 outcomes: Compliant, Non-Compliant, or Compliant with Legal Exception. And a TPSP has only 2 validation options: own annual PCI AOC, or on-demand review during each customer's audit.",
+        "trapDistractor": "Accepting a cloud vendor's clean ISO 27001 certificate and SOC 2 Type II report in place of PCI DSS validation.",
+        "trapReasoning": "Enterprise vendor-risk teams routinely collect SOC 2 and ISO 27001 reports, making this a top real-world distractor.",
+        "correctAnswer": "TPSPs must either (1) undergo their own annual PCI DSS assessment and provide a Service Provider AOC, or (2) have their relevant controls tested on-demand during each customer's PCI DSS assessment.",
+        "citation": "PCI DSS v4.0.1 Section 7 — Third-Party Service Providers & AOC Instructions.",
+        "stemExample": "A merchant engages a TPSP to store encrypted cardholder backups. The TPSP holds ISO 27001 and SOC 2 Type II reports, but has not completed its own PCI DSS assessment. How can the merchant achieve PCI DSS compliance?",
+        "drillChoices": [
+            "Map the ISO 27001 annex controls into Appendix D",
+            "The TPSP's relevant environment and controls must be assessed on-demand as part of the merchant's own PCI DSS assessment (or the TPSP must obtain a PCI DSS AOC)",
+            "File a financial Compensating Control Worksheet",
+            "Mark Requirement 12.8 Not Applicable"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "SOC 2"
+    },
+    {
+        "id": 40,
+        "category": "scoping",
+        "categoryName": "Entity Roles & Scoping",
+        "examCategory": "PCI DSS Overview",
+        "weakTopicId": "ov-scoping-cde",
+        "cheatSectionId": "cheat-scoping-segmentation",
+        "req": "Section 4 Scoping Buckets & VoIP / VLAN Traps",
+        "title": "'Separate VLAN Without Firewall' ≠ Segmentation & 'AD / DNS / NTP / VoIP' Are IN Scope!",
+        "clueKeywords": [
+            "VLAN",
+            "Active Directory / DNS / NTP / SIEM",
+            "jump host",
+            "VoIP telephone call",
+            "out of scope"
+        ],
+        "instantHint": "See 'VLAN tags alone without firewall ACLs' → Flat network stays IN SCOPE! See 'AD, DNS, NTP, SIEM, firewalls, jump box, VoIP spoken PAN' → ALL IN PCI DSS SCOPE!",
+        "clueExplanation": "PCI DSS scope has 3 buckets: (1) CDE systems (storing/processing/transmitting CHD/SAD—including digitised VoIP voice packets carrying spoken card numbers and everything on an unsegmented flat LAN!), (2) Connected-To systems (jump servers, VPN admin endpoints), and (3) Security-Impacting systems (AD/LDAP, DNS, NTP, SIEM, firewalls, patch servers). Separate VLAN numbers without strict Layer-3 firewall/ACL isolation NEVER descope a subnet!",
+        "trapDistractor": "Corporate Active Directory, NTP, and DNS servers are out of scope because they never store PANs, or assigning VLAN 20 descopes office PCs on a default-routed switch.",
+        "trapReasoning": "Candidates look only for 'stores PAN' and forget Connected-To and Security-Impacting systems!",
+        "correctAnswer": "Scope includes CDE + Connected-To + Security-Impacting systems (AD, DNS, NTP, SIEM, NSCs) plus digitised VoIP card streams; segmentation requires strict enforced traffic isolation, not mere VLAN IDs.",
+        "citation": "PCI DSS v4.0.1 Section 4 — Scope of PCI DSS Requirements & VoIP Guidance.",
+        "stemExample": "A corporate Active Directory server stores zero cardholder data, but authenticates administrators logging into CDE database servers. How is this Active Directory server classified for PCI DSS scoping?",
+        "drillChoices": [
+            "Out of scope because it stores, processes, and transmits zero PANs",
+            "In scope as a Security-Impacting / Connected-To system component",
+            "In scope only for Requirement 9 physical controls",
+            "Exempt if running on a separate VLAN tag"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "Security-Impacting"
+    },
+    {
+        "id": 41,
+        "category": "ecosystem",
+        "categoryName": "Ecosystem, Cards & Standards",
+        "examCategory": "PCI Essentials",
+        "weakTopicId": "ess-emv-card-tech",
+        "cheatSectionId": "cheat-payment-lifecycle-brands",
+        "req": "Service Code vs CVV vs EMV vs Luhn vs AVS",
+        "title": "'3-Digit Service Code' (CHD!) vs 'CVV2' (SAD!) & 'EMV Dynamic Cryptogram' ≠ PAN Encryption!",
+        "clueKeywords": [
+            "3-digit Service Code",
+            "CVV1 / iCVV / CVV2",
+            "EMV chip cryptogram",
+            "Luhn Mod-10",
+            "AVS postcode"
+        ],
+        "instantHint": "See '3-digit Service Code' → CHD (storable)! See 'CVV1/iCVV/CVV2' → SAD (never store)! See 'EMV chip' → Dynamic cryptogram stops cloning, does NOT encrypt PAN!",
+        "clueExplanation": "Five rapid card-anatomy tell-tales: (1) 3-digit Service Code on track data defines acceptance rules (chip/PIN/international) = CHD (may store if protected); (2) CVV1 (magstripe), iCVV (chip), CVV2/CID (printed on card) = SAD (never store post-auth); (3) EMV generates a dynamic per-transaction cryptogram preventing counterfeit cloning, NOT PAN encryption (PAN stays readable, so PCI DSS still applies!); (4) final PAN digit = Luhn Mod-10 typo check (not security); (5) AVS billing address/postcode = neither CHD nor SAD.",
+        "trapDistractor": "3-digit Service Code is SAD that can never be stored, OR accepting 100% EMV chip cards encrypts the PAN and removes PCI DSS scope.",
+        "trapReasoning": "Both Service Code and CVV2 are '3-digit codes', and 'EMV chip cryptogram' sounds like end-to-end PAN encryption!",
+        "correctAnswer": "Service Code = CHD; CVV1/iCVV/CVV2 = SAD; EMV dynamic cryptogram prevents card cloning without encrypting PAN; Luhn checks data-entry typos; AVS postcode is not account data.",
+        "citation": "PCI DSS v4.0.1 Table 2 (Account Data) & PCI Essentials Card Technology.",
+        "stemExample": "Which three-digit value encoded in magnetic-stripe track data specifies card acceptance rules (such as chip usage or international validity) and is classified as Cardholder Data (CHD) rather than SAD?",
+        "drillChoices": [
+            "CVV2 / CVC2",
+            "iCVV",
+            "The three-digit Service Code",
+            "The Luhn check digit"
+        ],
+        "drillCorrectIdx": 2,
+        "searchRel": "Service Code"
+    },
+    {
+        "id": 42,
+        "category": "ecosystem",
+        "categoryName": "Ecosystem, Cards & Standards",
+        "examCategory": "PCI Welcome",
+        "weakTopicId": "wel-pcip-ethics",
+        "cheatSectionId": "cheat-payment-lifecycle-brands",
+        "req": "PCIP vs ISA vs QSA & 30 CPE Rule",
+        "title": "'Leaves Employer' (`PCIP` Portable vs `ISA` Terminates) & '30 CPEs / 3 Yrs (Min 10/Yr)'",
+        "clueKeywords": [
+            "PCIP requalification",
+            "CPE hours",
+            "changes employer",
+            "ISA vs PCIP",
+            "sign external ROC"
+        ],
+        "instantHint": "See 'PCIP term & CPEs' → 3 years, 30 total CPEs (min 10 CPEs/yr, keep proof 12m), portable across jobs, CANNOT sign external ROCs! See 'leaves company' → ISA terminates!",
+        "clueExplanation": "Contrast PCIP vs ISA vs QSA: PCIP is an INDIVIDUAL, portable 3-year foundation qualification requiring 30 CPE hours over 3 years (minimum 10 CPEs each year + annual fee, CPE records kept ≥12 months)—a PCIP stays valid when changing employers, but CANNOT sign external ROCs like a QSA. By contrast, an ISA is SPONSORED by a specific employer and terminates the moment the individual leaves that employer! Also: Info Supplements / SIG guidance never supersede PCI DSS.",
+        "trapDistractor": "PCIP requires 40 or 120 CPEs, OR a PCIP loses their credential when switching employers, OR a PCIP can sign third-party ROCs.",
+        "trapReasoning": "CISSP uses 120 CPEs and QSA uses annual CPEs, so exam distractors swap 40/60/120 CPEs or swap ISA employer-sponsorship onto PCIP.",
+        "correctAnswer": "PCIP is individual & portable across employers, valid for 3 years requiring 30 total CPEs (at least 10 CPEs/year), and does not authorise signing external ROCs; ISA is employer-bound.",
+        "citation": "PCI SSC PCIP Program Guide & Code of Professional Responsibility.",
+        "stemExample": "A certified PCIP resigns from Retailer A to join Consultancy B. How does changing employers affect their PCIP qualification, and what CPE requirement maintains it?",
+        "drillChoices": [
+            "The PCIP credential terminates immediately upon leaving Retailer A",
+            "The PCIP credential remains with the individual (portable) and requires 30 CPE hours over its 3-year term with at least 10 CPEs per year",
+            "It converts automatically into a QSA licence allowing external ROC sign-off",
+            "It requires 120 CPE hours every year"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "PCIP"
+    },
+    {
+        "id": 43,
+        "category": "ecosystem",
+        "categoryName": "Ecosystem, Cards & Standards",
+        "examCategory": "PCI Standard Overview",
+        "weakTopicId": "std-companion-standards",
+        "cheatSectionId": "cheat-scoping-segmentation",
+        "req": "PTS POI (SRED), SSF, MPoC, PIN & 'No PCI-Certified Firewalls'",
+        "title": "'PCI-Certified Firewall / Antivirus' (DOES NOT EXIST!) vs `PTS SRED`, `SSF`, `MPoC` & `PCI PIN`",
+        "clueKeywords": [
+            "PCI-certified firewall",
+            "PTS POI / SRED",
+            "Software Security Framework / SSF",
+            "MPoC / COTS tap-to-phone",
+            " bespoke merchant code"
+        ],
+        "instantHint": "See 'PCI-certified firewall/OS/AV' → FALSE (doesn't exist)! Hardware terminals = PTS (SRED); commercial payment apps = SSF (bespoke merchant code exempt); tap-on-phone = MPoC!",
+        "clueExplanation": "Memorise what PCI SSC DOES and DOES NOT list! PCI SSC NEVER certifies general IT firewalls, operating systems, cloud platforms, or anti-malware. Official companion standards: (1) PTS POI (with SRED module) = tamper-resistant POI hardware terminals; (2) SSF (Secure SLC + Secure Software, replacing retired PA-DSS) = commercial payment software handling cleartext CHD (in-house bespoke software written for 1 merchant is exempt from SSF listing, assessed under Req 6 instead!); (3) MPoC = commercial off-the-shelf (COTS) phone/tablet NFC payment acceptance; (4) PCI PIN = symmetric PIN crypto at ATMs/POS (assessed by QPA).",
+        "trapDistractor": "Requirement 1 mandates installing a firewall from the official PCI SSC Approved Firewalls List, or bespoke single-merchant apps must be SSF-listed.",
+        "trapReasoning": "'PCI-approved firewall' sounds completely official alongside 'PCI-approved PTS terminal' and 'PCI-approved ASV'!",
+        "correctAnswer": "No 'PCI-certified firewall/OS/AV' list exists! Companion PCI standards cover PTS POI/SRED (hardware terminals), P2PE, SSF (commercial payment software, excluding single-merchant bespoke code), MPoC (COTS mobile tap), PIN, 3DS SDK/Core, and Card Production.",
+        "citation": "PCI SSC Standards Overview (PTS, P2PE, SSF, MPoC, PIN, 3DS).",
+        "stemExample": "A firewall vendor advertises its appliance as 'Officially PCI SSC Certified Hardware under Requirement 1'. How should a PCIP evaluate this claim?",
+        "drillChoices": [
+            "Verify the firewall serial number on the PCI SSC PTS POI list",
+            "Recognise the claim is false — the PCI SSC does not certify or list general network firewalls, operating systems, or antivirus products",
+            "Accept the firewall automatically without reviewing Req 1 rulesets",
+            "Check the firewall on the PCI SSF Validated Payment Software list"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "SSF"
+    },
+    {
+        "id": 44,
+        "category": "frequencies",
+        "categoryName": "Frequencies & Timeframes",
+        "examCategory": "Requirements",
+        "weakTopicId": "req-1-2-network-hardening",
+        "cheatSectionId": "cheat-table-frequencies",
+        "req": "Req 1.2.7, 3.2.1, 11.2.1, 12.3.3 & 12.3.4",
+        "title": "Frequency Keyword Trio: 'NSC Rulesets' (6m) vs 'Wireless & CHD Disposal' (3m) vs 'Cipher & EOL' (12m)",
+        "clueKeywords": [
+            "NSC configuration review",
+            "unauthorised wireless access points",
+            "quarterly data disposal",
+            "cryptographic cipher suites",
+            "end-of-life"
+        ],
+        "instantHint": "See 'NSC/firewall ruleset review' → Every 6 months (1.2.7)! See 'rogue wireless test' OR 'stored CHD disposal check' → Every 3 months! See 'cipher review / hardware-software EOL review' → Every 12 months!",
+        "clueExplanation": "Group these high-yield calendar keywords so you never mix 3m, 6m, and 12m: Every 3 months (quarterly) = rogue wireless detection even if Wi-Fi is banned by policy (11.2.1) + deleting stored account data exceeding retention (3.2.1) + internal/ASV scans. Every 6 months = NSC firewall/cloud-SG ruleset review (1.2.7) + user access review (7.2.4) + SP scope/seg tests. Every 12 months = crypto cipher review (12.3.3) + hardware/software EOL review (12.3.4) + policy/IRP/TPSP/pen-test/media inventory.",
+        "trapDistractor": "Having a written 'No Wi-Fi Policy' eliminates quarterly rogue wireless testing under Req 11.2.1, or firewall rulesets are reviewed annually.",
+        "trapReasoning": "Employees can plug a cheap rogue Wi-Fi router into a wired switch port regardless of policy—so a written policy alone NEVER replaces quarterly wireless detection!",
+        "correctAnswer": "3 months: rogue wireless checks (11.2.1, even with a no-Wi-Fi policy!) & stored CHD disposal (3.2.1). 6 months: NSC ruleset reviews (1.2.7) & user access reviews (7.2.4). 12 months: crypto cipher suite (12.3.3) & EOL reviews (12.3.4).",
+        "citation": "PCI DSS v4.0.1 Reqs 1.2.7, 3.2.1, 11.2.1, 12.3.3 & 12.3.4.",
+        "stemExample": "A retailer has zero wireless networks in its CDE and enforces a strict 'No Wireless Devices' policy. Under Requirement 11.2.1, what wireless testing is still required?",
+        "drillChoices": [
+            "None — Requirement 11.2.1 is marked Not Applicable when a written no-wireless policy exists",
+            "Test/detect unauthorised wireless access points at least once every three months despite the no-wireless policy",
+            "Test only once every three years",
+            "Run an external ASV scan instead"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "11.2.1"
+    },
+    {
+        "id": 45,
+        "category": "ecosystem",
+        "categoryName": "Ecosystem, Cards & Standards",
+        "examCategory": "PCI Essentials",
+        "weakTopicId": "ess-lifecycle-brands",
+        "cheatSectionId": "cheat-payment-lifecycle-brands",
+        "req": "Brand Programmes, Level 1 Thresholds & PayFacs / Appendices A1–A3",
+        "title": "'>6M Merchant L1 / >300k SP L1', Brand Programmes (`CISP/SDP/DSOP/DISC`) & Appendices `A1/A2/A3`",
+        "clueKeywords": [
+            "6 million transactions",
+            "300,000 transactions",
+            "CISP / SDP / DSOP / DISC",
+            "Appendix A1 / A2 / A3",
+            "PayFac"
+        ],
+        "instantHint": "See '>6M annual brand txns (all channels) or breach' → Merchant L1! See '>300k txns' → Service Provider L1! A1 = Multi-Tenant Hosting, A2 = Legacy SSL/POS only, A3 = DESV!",
+        "clueExplanation": "Spot these rapid programme & appendix keywords: Brand compliance names: Visa = CISP, Mastercard = SDP, Amex = DSOP, Discover = DISC (plus Founding Member JCB; UnionPay = Strategic Member). Typical Level 1 ROC thresholds: >6M annual brand transactions aggregated across ALL channels (or post-breach) for Merchants; >300,000 annual brand transactions for Service Providers (PayFacs are Service Providers!). Appendices: A1 = Multi-Tenant Service Providers; A2 = POS POI terminals only (SSL/early TLS never allowed on e-commerce!); A3 = Designated Entities Supplemental Validation (DESV, when mandated by a brand/acquirer).",
+        "trapDistractor": "Appendix A2 allows temporary SSL/early TLS on public e-commerce websites with a Risk Mitigation Plan, or Merchant Level 1 threshold is 300,000 transactions.",
+        "trapReasoning": "300,000 is the Service Provider L1 threshold (swapped onto Merchants!), and Appendix A2 applies strictly to card-present POS POI terminals verified not susceptible to known exploits—NEVER e-commerce!",
+        "correctAnswer": "Merchant L1 typically >6M brand txns/yr (all channels) or breached; Service Provider L1 >300k brand txns/yr; Visa CISP / MC SDP / Amex DSOP / Discover DISC; A1 = Multi-Tenant SP, A2 = POS POI only, A3 = DESV.",
+        "citation": "PCI DSS v4.0.1 Appendices A1–A3 & Payment Brand Compliance Programmes.",
+        "stemExample": "Across Visa (CISP) and Mastercard (SDP) compliance programmes, what typical annual brand transaction threshold classifies a Third-Party Service Provider as Level 1 requiring an annual ROC?",
+        "drillChoices": [
+            "Over 20,000 e-commerce transactions per year",
+            "Over 300,000 brand transactions per year",
+            "Over 6 million transactions per year",
+            "Any service provider with more than 10 employees"
+        ],
+        "drillCorrectIdx": 1,
+        "searchRel": "300,000"
     }
-  ];
-
-
+];
 
   let telltaleSearchTerm = '';
   let telltaleSelectedCategory = 'all';
-  let telltaleExpandedCards = new Set([1]);
+  let telltaleSelectedExamCat = 'all';
+  let telltaleExpandedCards = new Set([1, 3, 16]);
+
+  // Interactive Stem Keyword Spotter Mini-Drill state (Zero main stat impact)
+  let telltaleDrillIdx = 0;
+  let telltaleDrillOrder = telltalesData.map(x => x.id);
+  let telltaleDrillShowClues = false;
+  let telltaleDrillChosenOpt = null;
+  let telltaleDrillWeakOnly = false;
 
   const telltaleSearchInput = document.getElementById('telltale-search-input');
+  const telltaleExamCatSelect = document.getElementById('telltale-exam-cat-select');
   const telltaleCountBadge = document.getElementById('telltale-count-badge');
   const telltaleToggleAllBtn = document.getElementById('telltale-toggle-all-btn');
   const telltalesCardsContainer = document.getElementById('telltales-cards-container');
@@ -5971,21 +7045,203 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggleTelltaleDrillBtn = document.getElementById('toggle-telltale-drill-btn');
   const telltaleDrillContainer = document.getElementById('telltale-drill-container');
 
+  function escapeRegexStr(s) {
+    return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function highlightStemKeywordsHtml(stemText, keywords, forceHighlight = true) {
+    let out = String(stemText || '');
+    if (!forceHighlight || !Array.isArray(keywords)) return out;
+    // Extract clean searchable phrases/tokens (2+ chars) sorted longest-first
+    const tokens = [];
+    keywords.forEach(kw => {
+      String(kw || '').split(/\s*\/\s*|\s+vs\s+/i).forEach(part => {
+        const clean = part.trim();
+        if (clean.length >= 3) tokens.push(clean);
+      });
+    });
+    tokens.sort((a, b) => b.length - a.length);
+    const used = new Set();
+    tokens.forEach(tok => {
+      const key = tok.toLowerCase();
+      if (used.has(key)) return;
+      used.add(key);
+      try {
+        const re = new RegExp(`(${escapeRegexStr(tok)})`, 'gi');
+        out = out.replace(re, '<mark class="bg-amber-200 text-slate-950 px-1 rounded font-extrabold">$1</mark>');
+      } catch (_) {}
+    });
+    return out;
+  }
+
+  function getActiveWeakTopicIdSet() {
+    const activeWeak = computeDynamicWeakTopics(false);
+    return new Set(activeWeak.map(t => t.id));
+  }
+
+  function isTelltaleInWeakAreas(item) {
+    const weakTopicIds = getActiveWeakTopicIdSet();
+    if (item.weakTopicId && weakTopicIds.has(item.weakTopicId)) return true;
+    const catDef = OFFICIAL_CATEGORY_MAP[item.examCategory];
+    const catStats = catDef ? getOfficialCategoryStats(catDef.id) : null;
+    if (catStats && catStats.attempted >= 2 && catStats.accPct !== null && catStats.accPct < 80) return true;
+    if ((!catStats || catStats.attempted < 3) && catDef && catDef.prevExamPct < 70) return true;
+    return false;
+  }
+
+  function rebuildTelltaleDrillPool(shuffleNow = false) {
+    let pool = telltaleDrillWeakOnly
+      ? telltalesData.filter(isTelltaleInWeakAreas)
+      : [...telltalesData];
+    if (!pool.length) pool = [...telltalesData];
+    let ids = pool.map(x => x.id);
+    if (shuffleNow) ids = shuffleArrayCopy(ids);
+    telltaleDrillOrder = ids;
+    telltaleDrillIdx = 0;
+    telltaleDrillShowClues = false;
+    telltaleDrillChosenOpt = null;
+  }
+
+  window.toggleTelltaleDrillClues = function() {
+    telltaleDrillShowClues = !telltaleDrillShowClues;
+    renderTelltaleSpotterDrill();
+  };
+
+  window.answerTelltaleDrill = function(optIdx) {
+    if (telltaleDrillChosenOpt !== null) return;
+    telltaleDrillChosenOpt = Number(optIdx);
+    telltaleDrillShowClues = true;
+    renderTelltaleSpotterDrill();
+  };
+
+  window.nextTelltaleDrillItem = function(delta = 1) {
+    if (!telltaleDrillOrder.length) rebuildTelltaleDrillPool(false);
+    telltaleDrillIdx = (telltaleDrillIdx + delta + telltaleDrillOrder.length) % telltaleDrillOrder.length;
+    telltaleDrillShowClues = false;
+    telltaleDrillChosenOpt = null;
+    renderTelltaleSpotterDrill();
+  };
+
+  window.shuffleTelltaleDrill = function() {
+    rebuildTelltaleDrillPool(true);
+    renderTelltaleSpotterDrill();
+  };
+
+  window.toggleTelltaleDrillWeakMode = function() {
+    telltaleDrillWeakOnly = !telltaleDrillWeakOnly;
+    rebuildTelltaleDrillPool(true);
+    renderTelltaleSpotterDrill();
+  };
+
+  function renderTelltaleSpotterDrill() {
+    if (!telltaleDrillContainer) return;
+    if (!telltaleDrillOrder.length) rebuildTelltaleDrillPool(false);
+    const curId = telltaleDrillOrder[telltaleDrillIdx] || telltalesData[0].id;
+    const item = telltalesData.find(x => x.id === curId) || telltalesData[0];
+    const letters = ['A', 'B', 'C', 'D'];
+    const answered = telltaleDrillChosenOpt !== null;
+    const isCorrect = answered && telltaleDrillChosenOpt === item.drillCorrectIdx;
+    const stemHtml = highlightStemKeywordsHtml(item.stemExample, item.clueKeywords, telltaleDrillShowClues || answered);
+
+    telltaleDrillContainer.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-200/80 pb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[11px] font-black uppercase">🎯 Stem Keyword Spotter (${telltaleDrillIdx + 1} / ${telltaleDrillOrder.length})</span>
+          <span class="px-2 py-0.5 rounded bg-white border border-indigo-200 text-indigo-900 text-xs font-bold">${item.examCategory}</span>
+          <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600 text-xs font-mono font-bold">${item.req}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button type="button" onclick="window.toggleTelltaleDrillWeakMode()" class="px-2.5 py-1.5 rounded-xl font-bold cursor-pointer ${telltaleDrillWeakOnly ? 'bg-rose-600 text-white' : 'bg-white text-rose-800 border border-rose-200 hover:bg-rose-50'}">
+            ⚡ ${telltaleDrillWeakOnly ? 'Weak Areas Only (On)' : 'Filter to Weak Areas'}
+          </button>
+          <button type="button" onclick="window.toggleTelltaleDrillClues()" class="px-2.5 py-1.5 rounded-xl font-bold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 cursor-pointer">
+            💡 ${telltaleDrillShowClues ? 'Hide Keyword Hints' : 'Spot Giveaway Keywords'}
+          </button>
+          <button type="button" onclick="window.shuffleTelltaleDrill()" class="px-2.5 py-1.5 rounded-xl font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer">🔀 Shuffle</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-indigo-100 space-y-4">
+        <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${stemHtml}</p>
+
+        ${telltaleDrillShowClues ? `
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-black text-amber-950 uppercase">🔑 Giveaway Stem Keywords:</span>
+              ${item.clueKeywords.map(kw => `<span class="px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-950 font-extrabold">"${kw}"</span>`).join('')}
+            </div>
+            <p class="text-amber-950 font-semibold">${item.instantHint}</p>
+          </div>
+        ` : ''}
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${(item.drillChoices || []).map((choice, idx) => {
+            let cls = 'border-slate-200 bg-slate-50 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800';
+            if (answered) {
+              if (idx === item.drillCorrectIdx) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold';
+              else if (idx === telltaleDrillChosenOpt) cls = 'border-rose-400 bg-rose-50 text-rose-950 line-through';
+              else cls = 'border-slate-200 bg-white text-slate-500 opacity-75';
+            }
+            return `
+              <button type="button" onclick="window.answerTelltaleDrill(${idx})" class="text-left p-3 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${cls}">
+                <span class="font-black mr-1.5">${letters[idx]}.</span> ${choice}
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${answered ? `
+          <div class="p-3.5 rounded-xl ${isCorrect ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-rose-50 border border-rose-200 text-rose-950'} space-y-1.5 text-xs">
+            <p class="font-black">${isCorrect ? '✓ Spot on — you caught the tell-tale clue!' : '✕ Watch the stem keyword trap!'}</p>
+            <p><strong>Why the keywords gave it away:</strong> ${item.clueExplanation}</p>
+            <p class="text-rose-800"><strong>Classic Trap to Reject:</strong> ${item.trapDistractor}</p>
+          </div>
+        ` : ''}
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="window.listenToTelltaleAudio('${item.weakTopicId}')" class="px-3 py-1.5 rounded-xl font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 cursor-pointer">🔊 Listen (Neural HD)</button>
+            <button type="button" onclick="window.openCheatSheetSection('${item.cheatSectionId}')" class="px-3 py-1.5 rounded-xl font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">📋 Cheat Sheet</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="window.nextTelltaleDrillItem(-1)" class="px-3 py-1.5 rounded-xl font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">← Prev</button>
+            <button type="button" onclick="window.nextTelltaleDrillItem(1)" class="px-4 py-1.5 rounded-xl font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">Next Stem Clue →</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   if (toggleTelltaleDrillBtn && telltaleDrillContainer) {
     toggleTelltaleDrillBtn.addEventListener('click', () => {
       telltaleDrillContainer.classList.toggle('hidden');
+      if (!telltaleDrillContainer.classList.contains('hidden')) {
+        renderTelltaleSpotterDrill();
+      }
     });
   }
+
   if (telltaleSearchInput) {
     telltaleSearchInput.addEventListener('input', e => {
       telltaleSearchTerm = (e.target.value || '').trim().toLowerCase();
       renderTelltalesView();
     });
   }
+
+  if (telltaleExamCatSelect) {
+    telltaleExamCatSelect.addEventListener('change', e => {
+      telltaleSelectedExamCat = e.target.value || 'all';
+      renderTelltalesView();
+    });
+  }
+
   telltaleCategoryPills.forEach(pill => {
     pill.addEventListener('click', () => {
       telltaleCategoryPills.forEach(p => {
-        p.className = 'telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 whitespace-nowrap cursor-pointer';
+        const pCat = p.getAttribute('data-cat');
+        p.className = pCat === 'weak'
+          ? 'telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 whitespace-nowrap cursor-pointer'
+          : 'telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 whitespace-nowrap cursor-pointer';
       });
       pill.className = 'telltale-cat-pill active px-3 py-1.5 rounded-lg font-bold bg-indigo-600 text-white whitespace-nowrap cursor-pointer';
       telltaleSelectedCategory = pill.getAttribute('data-cat') || 'all';
@@ -5995,9 +7251,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function getFilteredTelltales() {
     return telltalesData.filter(item => {
-      if (telltaleSelectedCategory !== 'all' && item.category !== telltaleSelectedCategory) return false;
+      if (telltaleSelectedCategory === 'weak') {
+        if (!isTelltaleInWeakAreas(item)) return false;
+      } else if (telltaleSelectedCategory !== 'all' && item.category !== telltaleSelectedCategory) {
+        return false;
+      }
+      if (telltaleSelectedExamCat !== 'all' && item.examCategory !== telltaleSelectedExamCat) {
+        return false;
+      }
       if (telltaleSearchTerm) {
-        const blob = [item.title, item.req, item.categoryName, item.clueKeywords.join(' '), item.clueExplanation, item.trapDistractor, item.correctAnswer].join(' ').toLowerCase();
+        const blob = [
+          item.title,
+          item.req,
+          item.categoryName,
+          item.examCategory,
+          item.instantHint,
+          item.clueKeywords.join(' '),
+          item.clueExplanation,
+          item.trapDistractor,
+          item.correctAnswer,
+          item.stemExample
+        ].join(' ').toLowerCase();
         if (!blob.includes(telltaleSearchTerm)) return false;
       }
       return true;
@@ -6007,7 +7281,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (telltaleToggleAllBtn) {
     telltaleToggleAllBtn.addEventListener('click', () => {
       const f = getFilteredTelltales();
-      if (telltaleExpandedCards.size >= f.length) telltaleExpandedCards.clear();
+      const allExpanded = f.length > 0 && f.every(i => telltaleExpandedCards.has(i.id));
+      if (allExpanded) f.forEach(i => telltaleExpandedCards.delete(i.id));
       else f.forEach(i => telltaleExpandedCards.add(i.id));
       renderTelltalesView();
     });
@@ -6033,35 +7308,80 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderTelltalesView() {
     if (!telltalesCardsContainer) return;
     const filtered = getFilteredTelltales();
-    if (telltaleCountBadge) telltaleCountBadge.textContent = `${filtered.length} Tell-Tales`;
+    if (telltaleCountBadge) telltaleCountBadge.textContent = `${filtered.length} Tell-Tale${filtered.length === 1 ? '' : 's'}`;
+    if (telltaleToggleAllBtn) {
+      const allExp = filtered.length > 0 && filtered.every(i => telltaleExpandedCards.has(i.id));
+      telltaleToggleAllBtn.textContent = allExp ? 'Collapse All' : 'Expand All';
+    }
+
+    if (!filtered.length) {
+      telltalesCardsContainer.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+          <p class="text-sm font-bold text-slate-800">No keyword tell-tales match your current filter.</p>
+          <p class="text-xs text-slate-500">Clear the search box or switch back to "All 45 Clues".</p>
+        </div>
+      `;
+      return;
+    }
+
     telltalesCardsContainer.innerHTML = filtered.map(item => {
       const isExp = telltaleExpandedCards.has(item.id);
+      const isWeak = isTelltaleInWeakAreas(item);
+      const highlightedStem = highlightStemKeywordsHtml(item.stemExample, item.clueKeywords, true);
+
       return `
-        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-          <div class="p-5 cursor-pointer flex items-center justify-between gap-4" onclick="window.toggleTelltaleCard(${item.id})">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2 text-xs">
+        <div class="bg-white rounded-2xl border ${isWeak ? 'border-rose-200' : 'border-slate-200'} shadow-2xs overflow-hidden">
+          <div class="p-4 sm:p-5 cursor-pointer flex items-start justify-between gap-4 hover:bg-slate-50/70 transition" onclick="window.toggleTelltaleCard(${item.id})">
+            <div class="space-y-2 flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="px-2 py-0.5 rounded bg-slate-900 text-white font-extrabold text-[11px]">#${item.id} · ${item.examCategory}</span>
+                ${isWeak ? `<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-200 font-extrabold text-[11px]">⚡ Priority Weak Area</span>` : ''}
                 <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-bold">${item.categoryName}</span>
                 <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono font-bold">${item.req}</span>
               </div>
-              <h3 class="text-base font-black text-slate-900">${item.title}</h3>
+
+              <h3 class="text-sm sm:text-base font-black text-slate-900">${item.title}</h3>
+
+              <!-- Trigger Keyword Chips + Instant 1-Line Hint Always Visible for Rapid Scanning! -->
+              <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                <span class="text-[11px] font-black uppercase tracking-wide text-amber-800">🔑 Stem Words:</span>
+                ${(item.clueKeywords || []).map(kw => `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-950 border border-amber-200 text-[11px] font-extrabold">"${kw}"</span>`).join('')}
+              </div>
+              <p class="text-xs font-bold text-indigo-950 bg-indigo-50/70 border border-indigo-100 rounded-xl px-3 py-2">
+                ⚡ ${item.instantHint}
+              </p>
             </div>
-            <span class="text-xs font-bold text-slate-500">${isExp ? '▲' : '▼'}</span>
+            <span class="text-xs font-bold text-slate-500 pt-1 shrink-0">${isExp ? '▲ Hide' : '▼ Details'}</span>
           </div>
+
           ${isExp ? `
-            <div class="px-5 pb-5 pt-2 border-t border-slate-100 space-y-3 text-xs">
-              <p class="text-slate-700"><strong>Clue Logic:</strong> ${item.clueExplanation}</p>
+            <div class="px-4 sm:px-5 pb-5 pt-3 border-t border-slate-100 space-y-3.5 text-xs leading-relaxed">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <span class="text-[11px] font-black uppercase tracking-wide text-slate-500 block">📝 Example Exam Question Stem (Keywords Highlighted)</span>
+                <p class="font-semibold text-slate-900 text-xs sm:text-sm">"${highlightedStem}"</p>
+              </div>
+
+              <p class="text-slate-700"><strong>Why Those Keywords Give Away the Answer:</strong> ${item.clueExplanation}</p>
+
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-950">
-                  <strong class="block text-rose-800 mb-1">✕ Plausible Distractor:</strong> ${item.trapDistractor}
+                <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 space-y-1">
+                  <strong class="block text-rose-800">✕ Plausible Exam Trap to Eliminate:</strong>
+                  <p class="font-semibold">${item.trapDistractor}</p>
+                  <p class="text-[11px] text-rose-800/90"><em>Why people fall for it:</em> ${item.trapReasoning}</p>
                 </div>
-                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950">
-                  <strong class="block text-emerald-800 mb-1">✓ PCI DSS v4.0.1 Rule:</strong> ${item.correctAnswer}
+                <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-1">
+                  <strong class="block text-emerald-800">✓ Winning PCI DSS v4.0.1 Answer:</strong>
+                  <p class="font-semibold">${item.correctAnswer}</p>
                 </div>
               </div>
-              <div class="flex justify-between items-center pt-1">
+
+              <div class="flex flex-wrap justify-between items-center gap-2 pt-1">
                 <span class="text-slate-500">${item.citation}</span>
-                <button type="button" onclick="window.jumpToPracticeSearch('${item.searchRel}')" class="px-3 py-1.5 rounded-xl font-bold bg-indigo-600 text-white cursor-pointer">Practise Related Questions →</button>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="window.listenToTelltaleAudio('${item.weakTopicId}')" class="px-3 py-1.5 rounded-xl font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 cursor-pointer">🔊 Listen (Neural HD)</button>
+                  <button type="button" onclick="window.openCheatSheetSection('${item.cheatSectionId}')" class="px-3 py-1.5 rounded-xl font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">📋 Open in Cheat Sheet</button>
+                  <button type="button" onclick="window.jumpToPracticeSearch('${item.searchRel}')" class="px-3.5 py-1.5 rounded-xl font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">🎯 Practise Questions →</button>
+                </div>
               </div>
             </div>
           ` : ''}

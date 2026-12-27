@@ -1,6 +1,6 @@
-// Auto-generated Studio British Neural Audio Manifest (Sections A-J + 24 Live Adaptive Weak-Area Modules)
+// Auto-generated Studio British Neural Audio Manifest (Quick Section + Sections A-J + 24 Live Adaptive Weak-Area Modules)
 window.PCIP_CHEAT_AUDIO_MANIFEST = {
-  "version": "6.1.0",
+  "version": "6.2.0",
   "voices": {
     "hollie": {
       "label": "🎙️ Hollie — Studio British Female (Neural HD)",
@@ -12,6 +12,7 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
     }
   },
   "sectionOrder": [
+    "cheat-quick-telltales",
     "cheat-12-requirements",
     "cheat-table-frequencies",
     "cheat-saq-decision",
@@ -921,6 +922,71 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "label": "Authenticated Scans, Automated Logs, Unexpected PAN & Service Providers",
               "start": 196.992,
               "end": 268.944
+            }
+          ]
+        }
+      }
+    },
+    "cheat-quick-telltales": {
+      "title": "⚡ Quick Section: Stem Keyword Tell-Tales & 60s Numbers",
+      "voices": {
+        "hollie": {
+          "src": "audio/hollie/cheat-quick-telltales.mp3",
+          "duration": 398.616,
+          "cues": [
+            {
+              "segId": "q-intro",
+              "label": "Quick Section: Stem Keyword Tell-Tales & 60-Second Numbers",
+              "start": 0.0,
+              "end": 15.912
+            },
+            {
+              "segId": "q-numbers",
+              "label": "60-Second PCI DSS v4.0.1 Numbers & Thresholds",
+              "start": 15.912,
+              "end": 125.304
+            },
+            {
+              "segId": "q-keywords-data-saq",
+              "label": "Stem Keywords → Data, Crypto & SAQ Answers",
+              "start": 125.304,
+              "end": 268.68
+            },
+            {
+              "segId": "q-keywords-controls-gov",
+              "label": "Stem Keywords → Action Verbs, Roles & Reporting Answers",
+              "start": 268.68,
+              "end": 398.616
+            }
+          ]
+        },
+        "oliver": {
+          "src": "audio/oliver/cheat-quick-telltales.mp3",
+          "duration": 362.688,
+          "cues": [
+            {
+              "segId": "q-intro",
+              "label": "Quick Section: Stem Keyword Tell-Tales & 60-Second Numbers",
+              "start": 0.0,
+              "end": 14.64
+            },
+            {
+              "segId": "q-numbers",
+              "label": "60-Second PCI DSS v4.0.1 Numbers & Thresholds",
+              "start": 14.64,
+              "end": 113.112
+            },
+            {
+              "segId": "q-keywords-data-saq",
+              "label": "Stem Keywords → Data, Crypto & SAQ Answers",
+              "start": 113.112,
+              "end": 244.344
+            },
+            {
+              "segId": "q-keywords-controls-gov",
+              "label": "Stem Keywords → Action Verbs, Roles & Reporting Answers",
+              "start": 244.344,
+              "end": 362.688
             }
           ]
         }

@@ -493,9 +493,10 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <select id="tts-section-select" aria-label="Cheat sheet section to read" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[215px]">
-              <option value="all">📖 Entire Cheat Sheet (A–J)</option>
-              <option value="dynamic-weak">⚡ My Dynamic Weak Areas (Live Neural Playlist)</option>
+            <select id="tts-section-select" aria-label="Cheat sheet section to read" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[225px]">
+              <option value="all">📖 Entire Cheat Sheet (Quick + A–J)</option>
+              <option value="cheat-quick-telltales">⚡ Quick Tell-Tales &amp; 60s Numbers</option>
+              <option value="dynamic-weak">🎯 My Dynamic Weak Areas (Live Neural Playlist)</option>
               <option value="cheat-12-requirements">A. The 12 PCI DSS Requirements</option>
               <option value="cheat-table-frequencies">B. Important Frequencies &amp; Exceptions</option>
               <option value="cheat-saq-decision">C. SAQ Comparison &amp; Scenarios</option>
@@ -539,6 +540,7 @@
           <button id="cheatsheet-search-clear" type="button" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">✕ Clear</button>
         </div>
         <div class="flex flex-wrap gap-2 text-xs font-bold">
+          <a href="#cheat-quick-telltales" class="px-3 py-2 bg-amber-50 rounded-xl border border-amber-300 hover:border-amber-500 text-amber-900">⚡ Quick Tell-Tales &amp; Numbers</a>
           <a href="#cheat-12-requirements" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">A. 12 Requirements</a>
           <a href="#cheat-table-frequencies" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">B. Frequencies</a>
           <a href="#cheat-saq-decision" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">C. SAQ Comparison</a>
@@ -549,9 +551,64 @@
           <a href="#cheat-reporting-roc-aoc" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">H. ROC, AOC &amp; Sampling</a>
           <a href="#cheat-payment-lifecycle-brands" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">I. Payment Flow &amp; CPEs</a>
           <a href="#cheat-v401-changes" class="px-3 py-2 bg-emerald-50 rounded-xl border border-emerald-200 hover:border-emerald-500 text-emerald-800">J. v4.0.1 Upgrades</a>
-          <a href="#cheatsheet-weak-areas-section" class="px-3 py-2 bg-indigo-600 rounded-xl border border-indigo-600 hover:bg-indigo-700 text-white">⚡ K. Live Weak-Area Tutor</a>
+          <a href="#cheatsheet-weak-areas-section" class="px-3 py-2 bg-indigo-600 rounded-xl border border-indigo-600 hover:bg-indigo-700 text-white">🎯 K. Live Weak-Area Tutor</a>
         </div>
       </div>
+
+      <!-- ⚡ QUICK SECTION: STEM KEYWORD TELL-TALES & 60-SECOND NUMBERS CRAM -->
+      <section id="cheat-quick-telltales" class="cheat-section bg-amber-50/50 rounded-3xl border border-amber-200 shadow-xs p-6 sm:p-8 space-y-5">
+        <div data-audio-seg="q-intro" class="border-b border-amber-200/80 pb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-amber-200/80 text-amber-950 text-[10px] font-black uppercase tracking-wider">⚡ 2-Minute Exam Cram &amp; Stem Keyword Spotter</span>
+            <h3 class="text-lg sm:text-xl font-black text-slate-900 mt-1">Quick Section: Question Keyword Tell-Tales &amp; Must-Know Numbers</h3>
+            <p class="text-xs text-slate-600">Spot the giveaway trigger words inside the exam question stem that point straight to the PCI DSS v4.0.1 answer.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="window.switchAppTab('telltales')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">🎯 Open All 45 Stem Clues &amp; Drill →</button>
+            <button type="button" data-target="cheat-quick-telltales" class="section-audio-btn text-xs font-bold text-indigo-700 bg-white border border-indigo-200 px-2.5 py-1.5 rounded-xl cursor-pointer">🔊 Listen</button>
+          </div>
+        </div>
+
+        <!-- 60-Second Numbers Strip -->
+        <div data-audio-seg="q-numbers" class="p-4 rounded-2xl bg-white border border-amber-200 space-y-2.5">
+          <h4 class="text-xs sm:text-sm font-black text-slate-900 uppercase tracking-wide">⏱️ 60-Second PCI DSS v4.0.1 Numbers &amp; Thresholds</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-slate-700">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>12 chars</strong> min password (or 8 ONLY if legacy hardware cannot support 12 · <code>8.3.6</code>); <strong>≤10 tries / ≥30m</strong> lockout (<code>8.3.4</code>); <strong>15m</strong> idle lock (<code>8.2.8</code>).</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Daily (Automated):</strong> CDE, security-function &amp; critical system log reviews (<code>10.4.1.1</code>). <strong>Weekly (or TRA):</strong> FIM (<code>11.5.2</code>) &amp; payment-page script tamper alerts (<code>11.6.1</code>).</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>1 Month (30d):</strong> Critical/high security patches (<code>6.3.3</code>). <strong>90 Days (3m):</strong> Disable inactive IDs (<code>8.2.6</code>), keep CCTV &amp; visitor logs (<code>9.2/9.3</code>), password-only rotation when NO MFA (<code>8.3.9</code>).</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Every 3 Months:</strong> Rogue wireless checks even with no-Wi-Fi policy (<code>11.2.1</code>), stored CHD disposal (<code>3.2.1</code>), authenticated internal scans (<code>11.3.1.2</code>), external ASV scans <strong>CVSS &lt; 4.0</strong> (<code>11.3.2</code>).</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Every 6 Months:</strong> NSC firewall ruleset review (<code>1.2.7</code>), user access review (<code>7.2.4</code>), <strong>Service Provider</strong> scope confirmation (<code>12.5.2.1</code>) &amp; <strong>SP</strong> segmentation pen test (<code>11.4.6</code>).</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><strong>12m / 3yr / Tiers:</strong> Logs <strong>≥12m (3m immediate)</strong>; annual policy, pen-test, TRA, cipher (<code>12.3.3</code>), EOL (<code>12.3.4</code>), TPSP &amp; IRP test; <strong>3 yrs</strong> PCIP (<strong>30 CPEs, ≥10/yr</strong>) &amp; QSA workpapers; <strong>&gt;6M</strong> Merch L1 / <strong>&gt;300k</strong> SP L1.</div>
+          </div>
+        </div>
+
+        <!-- Two-Column Stem Keyword Decoder -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs text-slate-800 leading-relaxed">
+          <div data-audio-seg="q-keywords-data-saq" class="p-4 rounded-2xl bg-white border border-amber-200 space-y-2">
+            <h4 class="text-xs sm:text-sm font-black text-indigo-950">🔑 Stem Keywords → Data, Crypto &amp; SAQ Answers</h4>
+            <p>• <mark class="bg-amber-100 px-1 rounded font-bold">"after authorisation"</mark> + CVV2/Track/PIN → <strong>NEVER store</strong> even encrypted (<code>3.3.1</code>; Issuer-only exception <code>3.3.3</code>; Customised Approach banned).</p>
+            <p>• <mark class="bg-amber-100 px-1 rounded font-bold">"prior to authorisation"</mark> + electronic SAD → Strong encryption required (<code>3.3.2</code>), purge immediately once authorised.</p>
+            <p>• <mark class="bg-amber-100 px-1 rounded font-bold">"displayed / screen / receipt"</mark> → Masking max <strong>BIN (6–8) + last 4</strong> (<code>3.4.1</code>) vs <mark class="bg-amber-100 px-1 rounded font-bold">"stored"</mark> → Crypto, <strong>Keyed Hash</strong> (<code>3.5.1.1</code>), Truncation, or Index Token (<code>3.5.1</code>).</p>
+            <p>• <mark class="bg-amber-100 px-1 rounded font-bold">"full-disk encryption (BitLocker/LUKS)"</mark> → Valid <strong>ONLY on removable media</strong> (<code>3.5.1.2</code>); fails alone on fixed server/laptop disks!</p>
+            <p>• <mark class="bg-amber-100 px-1 rounded font-bold">"3-digit Service Code"</mark> → <strong>CHD</strong> (storable) vs <mark class="bg-amber-100 px-1 rounded font-bold">"CVV1 / iCVV / CVV2"</mark> → <strong>SAD</strong>; <mark class="bg-amber-100 px-1 rounded font-bold">"EMV chip"</mark> → Dynamic cryptogram stops cloning (does <strong>NOT</strong> encrypt PAN!).</p>
+            <p>• <mark class="bg-amber-100 px-1 rounded font-bold">"redirect / TPSP iframe"</mark> → <strong>SAQ A</strong> (e-comm &amp; MOTO; v4.0.1 confirms script-attack protection) vs <mark class="bg-amber-100 px-1 rounded font-bold">"merchant serves HTML / Direct Post / JS"</mark> → <strong>SAQ A-EP</strong> (e-comm ONLY) vs <mark class="bg-amber-100 px-1 rounded font-bold">"touches server RAM"</mark> → <strong>SAQ D</strong>!</p>
+            <p>• <mark class="bg-amber-100 px-1 rounded font-bold">"analogue landline"</mark> → <strong>SAQ B</strong> (<em>VoIP adapter kills B!</em>) · <mark class="bg-amber-100 px-1 rounded font-bold">"4G SIM / IP standalone"</mark> → <strong>SAQ B-IP</strong> (<em>PC link kills B-IP!</em>) · <mark class="bg-amber-100 px-1 rounded font-bold">"browser Virtual Terminal"</mark> → <strong>SAQ C-VT</strong> (<em>USB reader kills C-VT!</em>).</p>
+            <p>• <mark class="bg-amber-100 px-1 rounded font-bold">"PCI SSC-listed + PIM"</mark> → <strong>SAQ P2PE</strong> (<em>proprietary non-listed E2EE fails!</em>) · <mark class="bg-amber-100 px-1 rounded font-bold">"paper receipts / PSP tokens"</mark> → Keeps short SAQ vs <mark class="bg-amber-100 px-1 rounded font-bold">"encrypted PAN / .mp3"</mark> or <mark class="bg-amber-100 px-1 rounded font-bold">"Service Provider"</mark> → <strong>SAQ D</strong>!</p>
+          </div>
+
+          <div data-audio-seg="q-keywords-controls-gov" class="p-4 rounded-2xl bg-white border border-amber-200 space-y-2">
+            <h4 class="text-xs sm:text-sm font-black text-indigo-950">🔑 Stem Keywords → Verbs, Roles &amp; Reporting Answers</h4>
+            <p>• <mark class="bg-amber-100 px-1 rounded font-bold">"detect &amp; protect phishing"</mark> → Automated tech SPF/DKIM/DMARC (<code>5.4.1</code>) vs <mark class="bg-amber-100 px-1 rounded font-bold">"awareness / recognise"</mark> → Human training (<code>12.6.3.1</code>).</p>
+            <p>• <mark class="bg-amber-100 px-1 rounded font-bold">"consumer's browser scripts"</mark> → Script inventory/integrity (<code>6.4.3</code>) + weekly tamper check (<code>11.6.1</code>) vs <mark class="bg-amber-100 px-1 rounded font-bold">"public web app"</mark> → Mandatory automated <strong>WAF</strong> (<code>6.4.2</code>).</p>
+            <p>• <mark class="bg-amber-100 px-1 rounded font-bold">"MFA active + 90-day password change?"</mark> → <strong>NOT required</strong> (<code>8.3.9</code> applies strictly to password-only access without MFA!).</p>
+            <p>• <mark class="bg-amber-100 px-1 rounded font-bold">"unexpected stored PAN outside CDE"</mark> → Trigger Incident Response: check for SAD, delete/migrate, trace &amp; close leak (<code>12.10.7</code>).</p>
+            <p>• <mark class="bg-amber-100 px-1 rounded font-bold">"customer manages TPSP"</mark> → <code>Req 12.8</code> (keeps liability!) vs <mark class="bg-amber-100 px-1 rounded font-bold">"TPSP acknowledges to customer"</mark> → <code>Req 12.9</code> · <mark class="bg-amber-100 px-1 rounded font-bold">"AD / DNS / NTP / VoIP / flat VLAN"</mark> → <strong>IN scope</strong>!</p>
+            <p>• <mark class="bg-amber-100 px-1 rounded font-bold">"cost-prohibitive"</mark> → <strong>Invalid</strong> CCW · <mark class="bg-amber-100 px-1 rounded font-bold">"Customised Approach"</mark> → No constraint, Controls Matrix + <code>12.3.2</code> TRA, QSA derives tests, <strong>ROC ONLY (banned on SAQs!)</strong> · <mark class="bg-amber-100 px-1 rounded font-bold">"flexible Defined frequency"</mark> → <code>12.3.1</code> TRA.</p>
+            <p>• <mark class="bg-amber-100 px-1 rounded font-bold">"fixed + BAU fixed before ROC closed"</mark> → <strong>In Place with Remediation</strong> · <mark class="bg-amber-100 px-1 rounded font-bold">"Partial Assessment"</mark> → <strong>Not Tested</strong> (no full Compliant AOC) · <mark class="bg-amber-100 px-1 rounded font-bold">"1 sample fails"</mark> → Fix <strong>entire population</strong> · <mark class="bg-amber-100 px-1 rounded font-bold">"SOC 2 / ISO 27001"</mark> → Never replaces PCI AOC!</p>
+            <p>• <mark class="bg-amber-100 px-1 rounded font-bold">"approves/declines"</mark> → <strong>Issuer</strong> · <mark class="bg-amber-100 px-1 rounded font-bold">"fines / enforces / Merchant Levels"</mark> → <strong>Brands &amp; Acquirers</strong> (never PCI SSC!) · <mark class="bg-amber-100 px-1 rounded font-bold">"leaves employer"</mark> → <strong>PCIP portable</strong> vs <strong>ISA terminates</strong> · <mark class="bg-amber-100 px-1 rounded font-bold">"PCI-certified firewall"</mark> → <strong>False!</strong></p>
+          </div>
+        </div>
+      </section>
 
       <!-- A. THE 12 PCI DSS REQUIREMENTS -->
       <section id="cheat-12-requirements" class="cheat-section bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-8 space-y-4">
@@ -1087,62 +1144,68 @@
     </div>
 
     <!-- ========================================================== -->
-    <!-- VIEW 6: QUESTION TELL-TALES & STEM DECODER (PRESERVED)     -->
+    <!-- VIEW 6: QUESTION TELL-TALES & STEM KEYWORD DECODER         -->
     <!-- ========================================================== -->
     <div id="view-telltales" class="hidden space-y-6">
       <div class="bg-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xs border border-slate-800">
-        <div class="max-w-4xl space-y-2">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-bold">
-            🎯 Exam Question Stem Decoder
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-black text-white">Question Tell-Tales &amp; Keyword Clues</h2>
-          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            Spot key action verbs, entity roles (Merchant vs Service Provider), and data states (at rest vs in transit vs post-authorisation) to rule out plausible distractors quickly.
-          </p>
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="max-w-3xl space-y-2">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-bold">
+              🔑 45 Exam Question Keyword Tell-Tales · All 7 PCIP Categories
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">Question Tell-Tales &amp; Stem Keyword Clues</h2>
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+              Every PCIP question stem plants specific giveaway words — like <em>"detect and protect"</em>, <em>"prior to authorisation"</em>, <em>"removable media"</em>, <em>"Service Provider"</em>, or <em>"listed on PCI SSC website"</em> — that point straight to the right answer and expose the trap option.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="toggle-telltale-drill-btn" type="button" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 whitespace-nowrap cursor-pointer shadow-xs">
+              🎯 Interactive Keyword Spotter Drill
+            </button>
+            <button type="button" onclick="window.openCheatSheetSection('cheat-quick-telltales')" class="px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 cursor-pointer">
+              📋 Cheat Sheet Quick Summary
+            </button>
+          </div>
         </div>
       </div>
 
-      <div class="bg-indigo-50/80 rounded-2xl p-5 border border-indigo-200/80">
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <span class="text-indigo-700 font-black text-xs uppercase tracking-wide">💡 Golden Clue Example: Req 5.4.1 vs Req 12.6.3</span>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              When a stem asks for controls to <strong>"detect and protect"</strong> against phishing (Req 5.4.1), <em>"Annual staff awareness training"</em> (Req 12.6.3) is a distractor — Req 5.4.1 requires <strong>automated technical anti-phishing mechanisms</strong>.
-            </p>
-          </div>
-          <button id="toggle-telltale-drill-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white whitespace-nowrap cursor-pointer">
-            🎯 Show Example Stem
-          </button>
-        </div>
-        <div id="telltale-drill-container" class="hidden mt-4 pt-4 border-t border-indigo-200/60">
-          <div class="bg-white rounded-xl p-4 border border-indigo-100 space-y-2 text-xs">
-            <p class="font-semibold text-slate-800">"Under PCI DSS Requirement 5.4.1, what controls must an entity implement to <mark class="bg-amber-200 px-1 rounded font-bold">detect and protect</mark> personnel against phishing attacks?"</p>
-            <p class="text-rose-700"><strong>✕ Distractor:</strong> Annual security awareness training covering phishing emails (Req 12.6.3).</p>
-            <p class="text-emerald-700"><strong>✓ Correct:</strong> Automated technical mechanisms such as anti-spoofing (SPF, DKIM, DMARC) and email filtering.</p>
-          </div>
-        </div>
+      <!-- Interactive Stem Keyword Spotter Mini-Drill -->
+      <div id="telltale-drill-container" class="hidden bg-indigo-50/90 rounded-3xl p-5 sm:p-6 border border-indigo-200 space-y-4">
+        <!-- Populated dynamically by renderTelltaleSpotterDrill() in app.js -->
       </div>
 
       <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200 space-y-4">
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           <div class="relative flex-1">
-            <input type="text" id="telltale-search-input" placeholder="Search keywords, distractors, or requirement numbers..." class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <input type="text" id="telltale-search-input" placeholder="Search stem keywords (e.g. VoIP, removable, Service Code, 12.10.7, Customised, P2PE, MFA)..." class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
             <span class="absolute left-3.5 top-3 text-slate-400 text-sm">🔍</span>
           </div>
-          <div class="flex items-center gap-2 self-end sm:self-auto">
-            <span id="telltale-count-badge" class="text-xs font-bold px-3 py-2 rounded-xl bg-slate-100 text-slate-700">25 Tell-Tales</span>
+          <div class="flex flex-wrap items-center gap-2 self-end md:self-auto">
+            <select id="telltale-exam-cat-select" aria-label="Filter tell-tales by official PCIP exam category" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800">
+              <option value="all">All 7 Exam Categories</option>
+              <option value="PCI DSS Overview">PCI DSS Overview (50% Prev)</option>
+              <option value="SAQ Reporting">SAQ Reporting (57% Prev)</option>
+              <option value="Requirements">Requirements (60% Prev)</option>
+              <option value="PCI Welcome">PCI Welcome (66% Prev)</option>
+              <option value="PCI Essentials">PCI Essentials (80% Prev)</option>
+              <option value="PCI Standard Overview">PCI Standard Overview (80% Prev)</option>
+              <option value="Reporting Fundamentals">Reporting Fundamentals (100% Prev)</option>
+            </select>
+            <span id="telltale-count-badge" class="text-xs font-bold px-3 py-2 rounded-xl bg-slate-100 text-slate-700">45 Tell-Tales</span>
             <button id="telltale-toggle-all-btn" type="button" class="text-xs font-bold px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Expand All</button>
           </div>
         </div>
 
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs" id="telltale-category-pills">
-          <button type="button" class="telltale-cat-pill active px-3 py-1.5 rounded-lg font-bold bg-indigo-600 text-white whitespace-nowrap cursor-pointer" data-cat="all">All Categories</button>
+          <button type="button" class="telltale-cat-pill active px-3 py-1.5 rounded-lg font-bold bg-indigo-600 text-white whitespace-nowrap cursor-pointer" data-cat="all">All 45 Clues</button>
+          <button type="button" class="telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 whitespace-nowrap cursor-pointer" data-cat="weak">⚡ My Weak Areas</button>
           <button type="button" class="telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 whitespace-nowrap cursor-pointer" data-cat="verbs">Action Verbs &amp; Controls</button>
-          <button type="button" class="telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 whitespace-nowrap cursor-pointer" data-cat="scoping">Entity Roles &amp; Scoping</button>
           <button type="button" class="telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 whitespace-nowrap cursor-pointer" data-cat="data">Data Protection &amp; SAD</button>
-          <button type="button" class="telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 whitespace-nowrap cursor-pointer" data-cat="frequencies">Frequencies &amp; Timeframes</button>
           <button type="button" class="telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 whitespace-nowrap cursor-pointer" data-cat="saq">SAQ Disqualifiers</button>
-          <button type="button" class="telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 whitespace-nowrap cursor-pointer" data-cat="assessment">Assessment &amp; TRA</button>
+          <button type="button" class="telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 whitespace-nowrap cursor-pointer" data-cat="scoping">Entity Roles &amp; Scoping</button>
+          <button type="button" class="telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 whitespace-nowrap cursor-pointer" data-cat="frequencies">Frequencies &amp; Timeframes</button>
+          <button type="button" class="telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 whitespace-nowrap cursor-pointer" data-cat="assessment">Assessment, ROC &amp; TRA</button>
+          <button type="button" class="telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 whitespace-nowrap cursor-pointer" data-cat="ecosystem">Ecosystem, Cards &amp; Standards</button>
         </div>
       </div>
 
@@ -1239,8 +1302,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="questions.js?v=6.1.0"></script>
-  <script src="audio/cheat-audio-manifest.js?v=6.1.0"></script>
-  <script src="app.js?v=6.1.0"></script>
+  <script src="questions.js?v=6.2.0"></script>
+  <script src="audio/cheat-audio-manifest.js?v=6.2.0"></script>
+  <script src="app.js?v=6.2.0"></script>
 </body>
 </html>
