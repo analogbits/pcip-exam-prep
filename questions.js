@@ -740,7 +740,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 19,
-    "question": "Under PCI DSS Requirement 3.2, which of the following data elements is classified as Sensitive Authentication Data that must NOT be stored post-authorization?",
+    "question": "Under Requirement 3.3.1, which of the following data elements is classified as Sensitive Authentication Data that must NOT be stored post-authorization?",
     "options": [
       "Full magnetic stripe data including track 1, track 2, or chip equivalents",
       "Primary Account Number rendered unreadable using keyed cryptographic hashes",
@@ -752,9 +752,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
-    "explanation": "Requirement 3.2 strictly forbids storing Sensitive Authentication Data (SAD) after transaction authorization, which includes full magnetic stripe (track 1 and 2) or chip equivalent data, card verification codes (CAV2/CVC2/CVV2/CID), and PIN/PIN blocks.",
+    "explanation": "Requirement 3.3.1 strictly forbids storing Sensitive Authentication Data (SAD) after transaction authorization, which includes full magnetic stripe (track 1 and 2) or chip equivalent data, card verification codes (CAV2/CVC2/CVV2/CID), and PIN/PIN blocks.",
     "tip": "SAD can NEVER be stored post-authorization by merchants or acquirers, even if encrypted.",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
@@ -767,7 +767,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Requirement 3.3 (3.3.1)",
+    "pciReference": "PCI DSS v4.0.1 Req 3.3.1",
     "whyCorrect": "Full magnetic stripe data (track 1, track 2, or equivalent chip data) is Sensitive Authentication Data (SAD), which cannot be stored after transaction authorisation—even if encrypted. By contrast, PAN, cardholder name, and expiry date are Cardholder Data (CHD) that may be retained when there is a legitimate business need and appropriate protection.",
     "optionReasons": [
       "Correct: Full magnetic stripe data (track 1, track 2, or chip equivalent) is Sensitive Authentication Data and must not be retained after authorisation.",
@@ -1273,7 +1273,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 32,
-    "question": "Under PCI DSS Requirement 6.2, which practice is mandatory when managing development and testing environments for custom software?",
+    "question": "Under Requirements 6.5.3 & 6.5.4, which practice is mandatory when managing development and testing environments for custom software?",
     "options": [
       "Development and test environments may mirror production environments provided that database administrator credentials match.",
       "Development, testing, and production environments must be separated, and production cardholder data must not be used in test.",
@@ -1285,9 +1285,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 5 & 6: Malware & Secure Systems",
-    "explanation": "Requirements 6.2.3 and 6.2.4 mandate that development and test environments must be strictly separated from production environments, with access controlled, and production account data (live PAN/SAD) must NEVER be used in pre-production development or testing.",
+    "explanation": "Requirements 6.5.3 & 6.5.4 mandate that development and test environments must be strictly separated from production environments, with access controlled, and production account data (live PAN/SAD) must NEVER be used in pre-production development or testing.",
     "tip": "Development/testing must be separated from production, and live PAN/SAD is strictly prohibited in test environments.",
-    "v4_ref": "PCI DSS v4.0.1 Req 6.2.3 & 6.2.4",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 6.5.3 & 6.5.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 5 & 6: Malware & Secure Systems",
@@ -1300,7 +1300,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 6.5.3 & 6.5.5",
+    "pciReference": "PCI DSS v4.0.1 Reqs 6.5.3 & 6.5.4",
     "whyCorrect": "Separating development and testing environments from production prevents unapproved code or weaknesses from affecting live payment systems. Prohibiting live cardholder data in non-production environments ensures that less tightly controlled test systems do not expose real account data.",
     "optionReasons": [
       "Pre-production environments must be separated from production with enforced access controls, and sharing database administrator credentials undermines accountability and separation.",
@@ -2094,7 +2094,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 52,
-    "question": "How often must an organization's overall information security policy and operational procedures be formally reviewed under Requirement 12.1.1?",
+    "question": "How often must an organization's overall information security policy and operational procedures be formally reviewed under Requirement 12.1.2?",
     "options": [
       "At least once every six months and following each scheduled internal vulnerability assessment",
       "At least once every 12 months and following any significant change in the operating environment",
@@ -2106,9 +2106,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 12.1.1 mandates that the information security policy and supporting operational procedures must be reviewed at least once every 12 months (annually) and updated as necessary when significant environmental or organizational changes occur.",
+    "explanation": "Requirement 12.1.2 mandates that the information security policy and supporting operational procedures must be reviewed at least once every 12 months (annually) and updated as necessary when significant environmental or organizational changes occur.",
     "tip": "Security policies must be reviewed at least once every 12 months and whenever significant changes occur.",
-    "v4_ref": "PCI DSS Req 12.1.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.1.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -2922,7 +2922,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 72,
-    "question": "Under Requirements 2.1.2 and 4.2.1, what is required when deploying wireless networks that connect to or transmit data within the cardholder data environment?",
+    "question": "Under Requirements 2.3.1, 2.3.2 and 4.2.1, what is required when deploying wireless networks that connect to or transmit data within the cardholder data environment?",
     "options": [
       "Employing legacy WEP encryption paired with MAC address filtering to accommodate older barcode inventory hardware",
       "Implementing industry-accepted strong encryption protocols and changing all default encryption keys and passwords",
@@ -2934,9 +2934,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 2.1.2 and Requirement 4.2.1 require that wireless networks transmitting cardholder data or connected to the CDE use industry-accepted strong cryptography (e.g. WPA2-Enterprise or WPA3) and that vendor defaults (passwords, encryption keys) are changed prior to deployment.",
+    "explanation": "Requirements 2.3.1, 2.3.2 and 4.2.1 and Requirement 4.2.1 require that wireless networks transmitting cardholder data or connected to the CDE use industry-accepted strong cryptography (e.g. WPA2-Enterprise or WPA3) and that vendor defaults (passwords, encryption keys) are changed prior to deployment.",
     "tip": "Wireless CDE networks require strong encryption (WPA2/WPA3-Enterprise) and changing all vendor default keys.",
-    "v4_ref": "PCI DSS Req 2.1.2 & 4.2.1",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 2.3.1, 2.3.2 & 4.2.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -2949,7 +2949,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 2.3.1 & Requirement 4.2.1 (4.2.1.2)",
+    "pciReference": "PCI DSS v4.0.1 Reqs 2.3.1, 2.3.2 & 4.2.1",
     "whyCorrect": "When wireless networks connect to the CDE or transmit account data, PCI DSS requires changing all wireless vendor defaults (including default encryption keys, passwords, and SNMP community strings) at installation under Requirement 2.3.1, and enforcing strong cryptography for authentication and transmission under Requirement 4.2.1.2.",
     "optionReasons": [
       "WEP is a broken cryptographic algorithm and MAC filtering offers weak access control; neither satisfies PCI DSS strong cryptography requirements.",
@@ -3100,7 +3100,7 @@ var PCIP_QUESTIONS = [
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
     "explanation": "Requirement 12.3.1 mandates an enterprise risk assessment process that identifies critical assets, threats, and vulnerabilities, assesses likelihood and impact, documents risk treatment decisions, and is performed at least once every 12 months.",
     "tip": "Formal risk assessment under Req 12.3.1 must be conducted at least annually and after significant changes.",
-    "v4_ref": "PCI DSS Req 12.3.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -3113,7 +3113,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 12.3.1 (replaces v3.2.1 Requirement 12.2)",
+    "pciReference": "PCI DSS v4.0.1 Requirement 12.3.1 (Targeted Risk Analysis)",
     "whyCorrect": "While PCI DSS v4.0.1 shifted from an enterprise-wide risk assessment (formerly v3.2.1 Requirement 12.2) to Targeted Risk Analyses under Requirement 12.3.1 for flexible-frequency controls, both processes require identifying assets, threats, and vulnerabilities, evaluating likelihood and impact, and reviewing the analysis at least once every 12 months.",
     "optionReasons": [
       "ASV scans are external vulnerability scans performed quarterly on external-facing CDE targets under Requirement 11.3.2, not weekly scans of corporate email servers.",
@@ -3122,8 +3122,8 @@ var PCIP_QUESTIONS = [
       "Entities do not submit risk registers to the PCI SSC; compliance validation documents are submitted to acquirers or payment brands as requested."
     ],
     "memoryTip": "PCI DSS v4.0.1 replaced the broad enterprise risk assessment with Targeted Risk Analyses (TRAs) under Req 12.3.1.",
-    "reviewFlag": true,
-    "reviewReason": "The question stem and explanation refer to a formal enterprise-wide risk assessment under Requirement 12.3.1, which reflects legacy PCI DSS v3.2.1 Requirement 12.2; PCI DSS v4.0.1 removed the broad enterprise-wide risk assessment mandate and instead uses Requirement 12.3.1 specifically for Targeted Risk Analyses supporting flexible requirement frequencies."
+    "reviewFlag": false,
+    "reviewReason": ""
   },
   {
     "id": 77,
@@ -3292,7 +3292,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 81,
-    "question": "Under Requirement 10.5, how must an entity protect audit log files and audit trails from unauthorized modifications or deletions?",
+    "question": "Under Requirement 10.3, how must an entity protect audit log files and audit trails from unauthorized modifications or deletions?",
     "options": [
       "Distribute log read-and-write permissions to all system users to ensure continuous transparency and accountability",
       "Store log files solely on local endpoint disk partitions without automated replication or centralized log retention",
@@ -3304,9 +3304,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 10.5 mandates that audit log trails are protected from unauthorized tampering and deletion by limiting viewing access to authorized individuals, offloading logs immediately to a centralized log server or SIEM, and using write-once media or file integrity monitoring / cryptographic hashing.",
+    "explanation": "Requirement 10.3 mandates that audit log trails are protected from unauthorized tampering and deletion by limiting viewing access to authorized individuals, offloading logs immediately to a centralized log server or SIEM, and using write-once media or file integrity monitoring / cryptographic hashing.",
     "tip": "Audit logs must be centralized, read-restricted, and protected with tamper-detection controls (Req 10.5).",
-    "v4_ref": "PCI DSS Req 10.5.1 - 10.5.4",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 10.3.1–10.3.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -3319,7 +3319,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 10.3 (10.3.1–10.3.4)",
+    "pciReference": "PCI DSS v4.0.1 Reqs 10.3.1–10.3.4",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 10.3, audit logs must be safeguarded against destruction and unauthorised modification by restricting read access based on job need (10.3.1), preventing user modification (10.3.2), backing logs up promptly to a central, secure server or write-once media (10.3.3), and monitoring logs with file integrity monitoring or change-detection tools (10.3.4).",
     "optionReasons": [
       "Granting broad read-and-write permissions to all users would allow unauthorised viewing and tampering with audit trails, violating Requirement 10.3.1 and 10.3.2.",
@@ -3374,7 +3374,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 83,
-    "question": "Under PCI DSS Requirement 12.11, which additional obligation applies specifically to Third-Party Service Providers (TPSPs)?",
+    "question": "Under PCI DSS Requirement 12.4.2, which additional obligation applies specifically to Third-Party Service Providers (TPSPs)?",
     "options": [
       "Perform quarterly operational reviews to verify that personnel are actively following security policies and procedures",
       "Undergo on-site compliance examinations conducted by PCI SSC internal auditors at least once every calendar quarter",
@@ -3386,9 +3386,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 12.11 applies specifically to service providers: they must perform reviews at least once every three months (quarterly) to confirm that personnel are performing their tasks in accordance with security policies and operational procedures.",
-    "tip": "Requirement 12.11 is a service provider-only requirement: quarterly operational policy compliance reviews.",
-    "v4_ref": "PCI DSS Req 12.11",
+    "explanation": "Requirement 12.4.2 applies specifically to service providers: they must perform reviews at least once every three months (quarterly) to confirm that personnel are performing their tasks in accordance with security policies and operational procedures.",
+    "tip": "Requirement 12.4.2 is a service provider-only requirement: quarterly operational policy compliance reviews.",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.4.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -3401,8 +3401,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 12.4.2 (formerly v3.2.1 Requirement 12.11)",
-    "whyCorrect": "PCI DSS v4.0.1 Requirement 12.4.2 (formerly Requirement 12.11 in v3.2.1) applies exclusively to service providers, requiring them to conduct reviews at least once every three months to confirm that personnel perform tasks in line with security policies and operational procedures, and to document those reviews under Requirement 12.4.2.1.",
+    "pciReference": "PCI DSS v4.0.1 Req 12.4.2",
+    "whyCorrect": "PCI DSS v4.0.1 Requirement 12.4.2 (formerly Requirement 12.4.2 in v3.2.1) applies exclusively to service providers, requiring them to conduct reviews at least once every three months to confirm that personnel perform tasks in line with security policies and operational procedures, and to document those reviews under Requirement 12.4.2.1.",
     "optionReasons": [
       "Correct: Third-Party Service Providers must perform reviews at least once every three months (quarterly) to verify that personnel are following security policies and operational procedures (Requirement 12.4.2 in v4.0.1).",
       "The PCI SSC does not send internal auditors to conduct quarterly on-site examinations of service providers.",
@@ -3456,7 +3456,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 85,
-    "question": "Under Requirement 11.5.1, what type of security tool must be deployed to alert personnel to unauthorized modifications of critical system files?",
+    "question": "Under Requirement 11.5.2, what type of security tool must be deployed to alert personnel to unauthorized modifications of critical system files?",
     "options": [
       "An automated endpoint performance monitor that tracks system memory usage and network bandwidth limits",
       "A centralized patch distribution manager that deploys operating system updates without testing baselines",
@@ -3468,9 +3468,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 11.5.1 requires deploying a change-detection mechanism (such as File Integrity Monitoring / FIM) to alert personnel to unauthorized modification, addition, or deletion of critical system files, configuration files, or content files.",
+    "explanation": "Requirement 11.5.2 requires deploying a change-detection mechanism (such as File Integrity Monitoring / FIM) to alert personnel to unauthorized modification, addition, or deletion of critical system files, configuration files, or content files.",
     "tip": "File Integrity Monitoring (FIM) or change-detection mechanisms alert on unauthorized critical file changes.",
-    "v4_ref": "PCI DSS Req 11.5.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 11.5.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -3483,7 +3483,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Requirement 11.5.2",
+    "pciReference": "PCI DSS v4.0.1 Req 11.5.2",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 11.5.2 (formerly Requirement 11.5 in v3.2.1), entities must deploy a change-detection mechanism—such as file integrity monitoring (FIM) software—configured to alert personnel to unauthorised modification, addition, or deletion of critical system, configuration, or content files.",
     "optionReasons": [
       "System performance monitors track resource utilisation such as CPU, memory, and bandwidth, not unauthorised modifications to critical files.",
@@ -4444,7 +4444,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 109,
-    "question": "Under PCI DSS v4.0 Requirement 8.4.3, what technical control must be enforced on Multi-Factor Authentication (MFA) implementations?",
+    "question": "Under PCI DSS v4.0 Requirement 8.5.1, what technical control must be enforced on Multi-Factor Authentication (MFA) implementations?",
     "options": [
       "MFA mechanisms must be resistant to replay attacks and ensure that neither factor can be bypassed by an unauthorized user.",
       "MFA mechanisms must require physical biometric verification for all system logins rather than software-based one-time codes.",
@@ -4456,9 +4456,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 7 & 8: Access Control & Authentication",
-    "explanation": "Requirement 8.4.3 mandates that MFA systems: 1) Are not susceptible to replay attacks, 2) Do not allow factors to be bypassed, 3) Cannot be compromised by the compromise of one factor, and 4) Require successful validation of all factors prior to granting access.",
-    "tip": "Requirement 8.4.3 prevents replay attacks and ensures factors cannot be bypassed or compromised sequentially.",
-    "v4_ref": "PCI DSS v4.0 Req 8.4.3",
+    "explanation": "Requirement 8.5.1 mandates that MFA systems: 1) Are not susceptible to replay attacks, 2) Do not allow factors to be bypassed, 3) Cannot be compromised by the compromise of one factor, and 4) Require successful validation of all factors prior to granting access.",
+    "tip": "Requirement 8.5.1 prevents replay attacks and ensures factors cannot be bypassed or compromised sequentially.",
+    "v4_ref": "PCI DSS v4.0.1 Req 8.5.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 7 & 8: Access Control & Authentication",
@@ -4471,7 +4471,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Exam-Level",
-    "pciReference": "PCI DSS v4.0.1 Req 8.5.1 (stem cites Req 8.4.3)",
+    "pciReference": "PCI DSS v4.0.1 Req 8.5.1",
     "whyCorrect": "PCI DSS v4.0.1 Requirement 8.5.1 specifies strict technical controls for MFA systems: they must not be susceptible to replay attacks, cannot be bypassed (unless documented as a time-limited management-approved exception), must use at least two distinct factor types, and must succeed on all factors before granting access.",
     "optionReasons": [
       "Correct: PCI DSS requires MFA implementations to resist replay attacks, prevent bypass of any factor, and validate all factors before granting access.",
@@ -4526,7 +4526,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 111,
-    "question": "How does PCI DSS Requirement 8.2.2 and 8.3.7 regulate the use of shared or generic administrative user accounts?",
+    "question": "How does PCI DSS Requirement 8.2.2 regulate the use of shared or generic administrative user accounts?",
     "options": [
       "Shared administrative accounts are permitted across systems provided the shared password is rotated every thirty calendar days.",
       "Shared accounts are acceptable for third-party vendors provided connections are established over encrypted secure shell sessions.",
@@ -4538,9 +4538,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 7 & 8: Access Control & Authentication",
-    "explanation": "Requirement 8.2.2 and 8.3.7 mandate individual accountability by strictly prohibiting shared or generic administrative credentials. They are only allowed on an exceptional basis where documented business justification exists, explicit management approval is granted, and individual identity is confirmed prior to access.",
+    "explanation": "Requirement 8.2.2 mandate individual accountability by strictly prohibiting shared or generic administrative credentials. They are only allowed on an exceptional basis where documented business justification exists, explicit management approval is granted, and individual identity is confirmed prior to access.",
     "tip": "Individual accountability is foundational in PCI DSS: shared and generic accounts are prohibited with very narrow exceptions.",
-    "v4_ref": "PCI DSS Req 8.2.2 & 8.3.7",
+    "v4_ref": "PCI DSS v4.0.1 Req 8.2.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 7 & 8: Access Control & Authentication",
@@ -4553,7 +4553,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 8.2.1 & Req 8.2.2 (stem also cites Req 8.3.7)",
+    "pciReference": "PCI DSS v4.0.1 Req 8.2.2",
     "whyCorrect": "Requirement 8.2.1 requires unique user IDs for individual accountability, and Requirement 8.2.2 prohibits group, shared, or generic accounts except when necessary on an exception basis. Any permitted exception requires documented business justification, explicit management approval, and controls to identify the individual using the account.",
     "optionReasons": [
       "Rotating a shared password every 30 days does not legitimise routine use of shared administrative accounts; individual accountability is mandatory.",
@@ -4567,7 +4567,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 112,
-    "question": "Under PCI DSS Requirement 10.4.1.1 (an additional requirement for Service Providers), what must a service provider do when a critical security control system fails?",
+    "question": "Under PCI DSS Requirement 10.7.1 (an additional requirement for Service Providers), what must a service provider do when a critical security control system fails?",
     "options": [
       "Document the failure in the next annual Report on Compliance without implementing immediate operational remediation measures.",
       "Disable automated alerting mechanisms temporarily to prevent log buffer exhaustion while technicians troubleshoot the issue.",
@@ -4579,9 +4579,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 10.4.1.1 mandates that service providers have processes in place to promptly detect, alert on, and respond to failures of critical security control systems (including firewalls, IDS/IPS, FIM, anti-malware, and physical access controls), and restore security operations quickly.",
+    "explanation": "Requirement 10.7.1 mandates that service providers have processes in place to promptly detect, alert on, and respond to failures of critical security control systems (including firewalls, IDS/IPS, FIM, anti-malware, and physical access controls), and restore security operations quickly.",
     "tip": "Service providers must promptly detect, alert, and respond to failures in critical security control systems.",
-    "v4_ref": "PCI DSS Req 10.4.1.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 10.7.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -4595,7 +4595,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": true,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 10.7.1 (stem incorrectly cites Req 10.4.1.1)",
+    "pciReference": "PCI DSS v4.0.1 Req 10.7.1",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 10.7.1 (and Requirements 10.7.2–10.7.3 for all entities), service providers must have processes to promptly detect, alert, and respond to failures of critical security controls—such as firewalls, IDS/IPS, FIM, anti-malware, and audit logging. They must restore security functions, identify root causes, and document lessons learned without delay.",
     "optionReasons": [
       "Deferring remediation until the annual ROC assessment leaves critical protections offline and exposes cardholder data to undetected attack.",
@@ -4609,7 +4609,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 113,
-    "question": "Under Requirements 12.5.2 and 12.5.3, what is the mandatory frequency for Service Providers to confirm their PCI DSS scope and test segmentation controls?",
+    "question": "Under Requirement 12.5.2.1, what is the mandatory frequency for Service Providers to confirm their PCI DSS scope and test segmentation controls?",
     "options": [
       "At least once every six months and upon any significant change to the environment, network architecture, or scope boundaries.",
       "At least once every twelve months and following major commercial product updates or annual corporate restructuring events.",
@@ -4621,9 +4621,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Scope & Segmentation",
-    "explanation": "Under Requirements 12.5.2 and 12.5.3, service providers must confirm PCI DSS scope and perform penetration testing of segmentation controls at least once every six months and following any significant change. In contrast, merchants perform segmentation testing annually.",
+    "explanation": "Under Requirement 12.5.2.1, service providers must confirm PCI DSS scope and perform penetration testing of segmentation controls at least once every six months and following any significant change. In contrast, merchants perform segmentation testing annually.",
     "tip": "Service providers must confirm scope and test segmentation every 6 months; merchants test segmentation annually.",
-    "v4_ref": "PCI DSS Req 12.5.2 & 12.5.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.5.2.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Scope & Segmentation",
@@ -4636,7 +4636,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Exam-Level",
-    "pciReference": "PCI DSS v4.0.1 Req 12.5.2.1 & Req 11.4.6",
+    "pciReference": "PCI DSS v4.0.1 Req 12.5.2.1",
     "whyCorrect": "In PCI DSS v4.0.1, service providers are held to a higher validation cadence than merchants. Under Requirement 12.5.2.1, they must confirm PCI DSS scope at least once every six months and upon significant change, and under Requirement 11.4.6, they must penetration test segmentation controls every six months and after segmentation changes.",
     "optionReasons": [
       "Correct: Service providers must confirm PCI DSS scope and perform penetration testing on segmentation controls at least every six months and upon significant changes.",
@@ -4691,7 +4691,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 115,
-    "question": "Under Requirement 3.5.1.1, what must Service Providers maintain regarding their cryptographic architecture?",
+    "question": "Under Requirement 3.6.1.1, what must Service Providers maintain regarding their cryptographic architecture?",
     "options": [
       "A secure escrow repository containing unencrypted copies of all customer private keys maintained on offline backup media.",
       "A signed executive affidavit certifying that no asymmetric cryptographic ciphers are deployed within production facilities.",
@@ -4703,9 +4703,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Requirement 3.5.1.1 (an additional requirement for service providers) requires maintaining detailed documentation of the cryptographic architecture. This includes details of all algorithms, protocols, key lengths, cryptoperiods, key usage descriptions, and key inventory management.",
+    "explanation": "Requirement 3.6.1.1 (an additional requirement for service providers) requires maintaining detailed documentation of the cryptographic architecture. This includes details of all algorithms, protocols, key lengths, cryptoperiods, key usage descriptions, and key inventory management.",
     "tip": "Service providers must maintain documented cryptographic architecture including algorithms, keys, and cryptoperiods.",
-    "v4_ref": "PCI DSS Req 3.5.1.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.6.1.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -4718,7 +4718,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Exam-Level",
-    "pciReference": "PCI DSS v4.0.1 Req 3.6.1.1 (formerly Req 3.5.1 in v3.2.1; stem cites Req 3.5.1.1)",
+    "pciReference": "PCI DSS v4.0.1 Req 3.6.1.1",
     "whyCorrect": "PCI DSS v4.0.1 Requirement 3.6.1.1 (an additional requirement for service providers) mandates maintaining a documented description of the cryptographic architecture. This documentation must detail all algorithms, protocols, keys, key strengths, expiry dates (cryptoperiods), key usage, preventative and detective controls, and HSM or SCD inventories.",
     "optionReasons": [
       "Storing unencrypted copies of all customer private keys in an escrow repository creates an unacceptable concentration of compromise risk and violates key security rules.",
@@ -5022,7 +5022,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 123,
-    "question": "Under Requirement 1.4.2, what network security control applies to personnel connecting to the CDE from mobile or remote devices?",
+    "question": "Under Requirement 1.5.1, what network security control applies to personnel connecting to the CDE from mobile or remote devices?",
     "options": [
       "Remote devices are exempt from firewall controls provided personnel connect over multi-factor authenticated remote desktop sessions.",
       "Remote devices must disable local operating system protections to permit corporate network monitoring agents complete inspection.",
@@ -5034,9 +5034,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 1.4.2 mandates that client-based Network Security Controls (such as host-based firewalls) must be installed, operational, and configured such that they cannot be disabled by users on all mobile and employee-owned devices that connect to the CDE.",
-    "tip": "Requirement 1.4.2 mandates client-based NSCs (personal/host firewalls) on mobile/remote devices connecting to the CDE.",
-    "v4_ref": "PCI DSS Req 1.4.2",
+    "explanation": "Requirement 1.5.1 mandates that client-based Network Security Controls (such as host-based firewalls) must be installed, operational, and configured such that they cannot be disabled by users on all mobile and employee-owned devices that connect to the CDE.",
+    "tip": "Requirement 1.5.1 mandates client-based NSCs (personal/host firewalls) on mobile/remote devices connecting to the CDE.",
+    "v4_ref": "PCI DSS v4.0.1 Req 1.5.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -5049,7 +5049,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 1.5.1",
+    "pciReference": "PCI DSS v4.0.1 Req 1.5.1",
     "whyCorrect": "Computing devices (including mobile and employee-owned devices) that connect to both untrusted networks such as the internet and the CDE must run active security controls, such as host-based firewalls. These controls must be configured so that users cannot disable or alter them unless specifically authorised by management on a limited, case-by-case basis.",
     "optionReasons": [
       "Using multi-factor authentication or remote desktop sessions does not exempt mobile or remote devices from endpoint security controls.",
@@ -5063,7 +5063,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 124,
-    "question": "Under Requirement 2.2.4, what configuration standard must be followed regarding system management parameters?",
+    "question": "Under Requirement 2.2.6, what configuration standard must be followed regarding system management parameters?",
     "options": [
       "System management parameters must permit unauthenticated remote administration from any internal host within the corporate network.",
       "Default vendor cryptographic keys and account passwords must be retained for six months following initial production deployment.",
@@ -5075,9 +5075,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 2.2.4 requires that system configuration standards define system management parameters to prevent insecure configurations, ensuring that only necessary and secure parameters are enabled, default credentials are removed, and settings are validated prior to connection to a network.",
+    "explanation": "Requirement 2.2.6 requires that system configuration standards define system management parameters to prevent insecure configurations, ensuring that only necessary and secure parameters are enabled, default credentials are removed, and settings are validated prior to connection to a network.",
     "tip": "System management parameters must be hardened and defined in configuration standards prior to production deployment.",
-    "v4_ref": "PCI DSS Req 2.2.4",
+    "v4_ref": "PCI DSS v4.0.1 Req 2.2.6",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -5090,7 +5090,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 2.2.6 (and Requirement 2.2.1)",
+    "pciReference": "PCI DSS v4.0.1 Req 2.2.6",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirements 2.2.1 and 2.2.6, organisations must maintain configuration standards that define system security parameters to prevent misuse. Hardening these parameters before connecting systems to the network ensures insecure defaults are eliminated prior to production use.",
     "optionReasons": [
       "Unauthenticated remote administration from arbitrary internal hosts violates access control and secure configuration requirements.",
@@ -5474,7 +5474,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 134,
-    "question": "Under Requirement 11.5.1, what is the primary operational role of File Integrity Monitoring (FIM) or change-detection mechanisms?",
+    "question": "Under Requirement 11.5.2, what is the primary operational role of File Integrity Monitoring (FIM) or change-detection mechanisms?",
     "options": [
       "To automatically compress and archive older system event logs into long-term immutable cloud storage repositories.",
       "To monitor critical system files, configuration files, and application binaries, alerting on unauthorized changes.",
@@ -5486,9 +5486,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 11.5.1 mandates deploying a change-detection mechanism (such as File Integrity Monitoring / FIM) to alert personnel to unauthorized modifications (additions, modifications, and deletions) of critical operating system files, configuration files, and application libraries at least weekly.",
+    "explanation": "Requirement 11.5.2 mandates deploying a change-detection mechanism (such as File Integrity Monitoring / FIM) to alert personnel to unauthorized modifications (additions, modifications, and deletions) of critical operating system files, configuration files, and application libraries at least weekly.",
     "tip": "FIM monitors critical operating system and configuration files to detect and alert on unauthorized modifications.",
-    "v4_ref": "PCI DSS Req 11.5.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 11.5.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -5501,7 +5501,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Requirement 11.5.2",
+    "pciReference": "PCI DSS v4.0.1 Req 11.5.2",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 11.5.2, a change-detection mechanism such as File Integrity Monitoring (FIM) must be deployed to alert personnel to unauthorised additions, modifications, or deletions of critical files. It must perform critical file comparisons at least once every week.",
     "optionReasons": [
       "Compressing and archiving system event logs is a log retention and storage function, not the role of File Integrity Monitoring.",
@@ -5930,7 +5930,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 145,
-    "question": "Under Requirement 9.5.2, what essential training must personnel with access to Point of Interaction (POI) devices receive?",
+    "question": "Under Requirement 9.5.1.3, what essential training must personnel with access to Point of Interaction (POI) devices receive?",
     "options": [
       "Verifying the identity of third-party technicians before granting device access and recognizing signs of tampering or skimmers.",
       "Disassembling terminal enclosures to repair damaged internal circuitry and replacing depleted cryptographic battery cells.",
@@ -5942,9 +5942,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 9.5.2 requires personnel with access to POI devices to be trained to: 1) Verify the identity of third-party repair personnel or technicians before granting access, 2) Be aware of suspicious behavior around devices, and 3) Report suspicious behavior and device tampering immediately.",
+    "explanation": "Requirement 9.5.1.3 requires personnel with access to POI devices to be trained to: 1) Verify the identity of third-party repair personnel or technicians before granting access, 2) Be aware of suspicious behavior around devices, and 3) Report suspicious behavior and device tampering immediately.",
     "tip": "POI personnel training covers verifying technician identities, recognizing tampering/skimmers, and immediate reporting.",
-    "v4_ref": "PCI DSS Req 9.5.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 9.5.1.3",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -5957,7 +5957,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Requirement 9.5.1.3",
+    "pciReference": "PCI DSS v4.0.1 Req 9.5.1.3",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 9.5.1.3, personnel working in POI environments must be trained to verify the identity of any third-party technicians before allowing them to access or service payment terminals. They must also be trained to recognise suspicious behaviour, check for tampering or skimmers, and report concerns immediately.",
     "optionReasons": [
       "Correct: Requirement 9.5.1.3 requires training personnel in POI environments to verify third-party repair personnel identities before granting access, watch for suspicious behaviour, and recognise and report signs of device tampering or substitution.",
@@ -6012,7 +6012,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 147,
-    "question": "Under PCI DSS Requirement 10.3.3, what data element must NEVER be written to audit logs or system diagnostic logs under any circumstance?",
+    "question": "Under PCI DSS Requirements 3.3.1 & 3.5.1, what data element must NEVER be written to audit logs or system diagnostic logs under any circumstance?",
     "options": [
       "The date, time stamp, and source IP address associated with an administrative login attempt on a CDE jump server.",
       "The success or failure status and user ID associated with an elevation of privileges on an authentication server.",
@@ -6024,9 +6024,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 10.3.3 strictly prohibits recording Sensitive Authentication Data (SAD) or unprotected Primary Account Numbers (PANs) in audit logs. Logging cleartext cardholder account data or authentication elements creates severe security exposure.",
+    "explanation": "Requirements 3.3.1 & 3.5.1 strictly prohibits recording Sensitive Authentication Data (SAD) or unprotected Primary Account Numbers (PANs) in audit logs. Logging cleartext cardholder account data or authentication elements creates severe security exposure.",
     "tip": "SAD and unmasked PAN must never be written to audit logs, debug logs, or error traces under Req 10.3.3.",
-    "v4_ref": "PCI DSS Req 10.3.3",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 3.3.1 & 3.5.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -6039,7 +6039,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Requirements 3.3.1, 3.5.1 & 10.2.2 Guidance",
+    "pciReference": "PCI DSS v4.0.1 Reqs 3.3.1 & 3.5.1",
     "whyCorrect": "Writing Sensitive Authentication Data (SAD) or unprotected Primary Account Numbers (PANs) into audit logs, debug traces, or error logs is strictly prohibited because it exposes account data to anyone with log access and violates storage restrictions under Requirements 3.3.1 and 3.5.1. Audit logs must capture event metadata without leaking sensitive payment credentials.",
     "optionReasons": [
       "Date, timestamp, and source IP address are mandatory audit log details required under Requirement 10.2.2 to trace access events.",
@@ -6094,7 +6094,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 149,
-    "question": "Under Requirement 9.4.4, how must physical media containing cardholder data be protected when transported outside the facility?",
+    "question": "Under Requirements 9.4.3 & 9.4.4, how must physical media containing cardholder data be protected when transported outside the facility?",
     "options": [
       "Sent via a secure courier or other delivery method that can be accurately tracked and requires signed confirmation of delivery.",
       "Shipped via standard untracked postal services provided the media is enclosed in tamper-evident plastic security envelopes.",
@@ -6106,9 +6106,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 9.4.4 requires that physical media containing cardholder data transported outside the facility is sent via a secure courier or other delivery method that can be accurately tracked, requiring documented chain of custody and signed proof of delivery.",
+    "explanation": "Requirements 9.4.3 & 9.4.4 requires that physical media containing cardholder data transported outside the facility is sent via a secure courier or other delivery method that can be accurately tracked, requiring documented chain of custody and signed proof of delivery.",
     "tip": "Off-site transport of media with CHD requires secure courier, tracking, and signed confirmation of delivery.",
-    "v4_ref": "PCI DSS Req 9.4.4",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 9.4.3 & 9.4.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -6121,7 +6121,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 9.4.3",
+    "pciReference": "PCI DSS v4.0.1 Reqs 9.4.3 & 9.4.4",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 9.4.3, whenever physical media containing cardholder data is sent outside a facility, the shipment must be logged and dispatched via a secured courier or another delivery method that can be accurately tracked. Maintaining documented chain-of-custody and delivery confirmation ensures media cannot go missing unaccounted for.",
     "optionReasons": [
       "Correct: Media containing cardholder data sent outside the facility must be logged and transported via a secured courier or other accurately trackable delivery method with chain-of-custody confirmation.",
@@ -6177,7 +6177,7 @@ var PCIP_QUESTIONS = [
   {
     "id": 151,
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "question": "After penetration testing identifies exploitable security vulnerabilities in the CDE, what action is required under Requirement 11.4.3?",
+    "question": "After penetration testing identifies exploitable security vulnerabilities in the CDE, what action is required under Requirement 11.4.4?",
     "options": [
       "Remediate identified vulnerabilities according to risk ranking and repeat penetration testing to confirm successful resolution.",
       "Document the identified vulnerabilities within the risk register and schedule remediation during the subsequent annual test cycle.",
@@ -6188,9 +6188,9 @@ var PCIP_QUESTIONS = [
       0
     ],
     "type": "single",
-    "explanation": "Requirement 11.4.3 mandates that exploitable vulnerabilities identified during penetration testing are remediated according to risk ranking, and testing is repeated until vulnerabilities are verified as resolved.",
+    "explanation": "Requirement 11.4.4 mandates that exploitable vulnerabilities identified during penetration testing are remediated according to risk ranking, and testing is repeated until vulnerabilities are verified as resolved.",
     "tip": "Vulnerabilities found during pen testing must be remediated AND re-tested to verify resolution.",
-    "v4_ref": "PCI DSS Req 11.4.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 11.4.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -6203,7 +6203,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 11.4.4 (stem cites 11.4.3, which covers external penetration testing)",
+    "pciReference": "PCI DSS v4.0.1 Req 11.4.4",
     "whyCorrect": "PCI DSS requires any exploitable vulnerabilities or security weaknesses discovered during penetration testing to be corrected in line with the entity's risk ranking and then re-tested. Repeating the penetration test confirms that the remediation actually eliminated the exposure.",
     "optionReasons": [
       "Correct: Exploitable weaknesses found during penetration testing must be remediated according to risk ranking and re-tested to verify resolution.",
@@ -6341,7 +6341,7 @@ var PCIP_QUESTIONS = [
   {
     "id": 155,
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "question": "Under Requirement 12.1.2, what action must an organization take to verify that personnel understand and commit to security policies?",
+    "question": "Under Requirement 12.6.3, what action must an organization take to verify that personnel understand and commit to security policies?",
     "options": [
       "Require all relevant personnel to confirm in writing or electronically that they adhere to security policies at least annually.",
       "Mandate that third-party contractors sign non-disclosure agreements prior to reviewing operational architectural diagrams.",
@@ -6352,9 +6352,9 @@ var PCIP_QUESTIONS = [
       0
     ],
     "type": "single",
-    "explanation": "Requirement 12.1.2 requires that personnel formally acknowledge in writing or electronically that they have read, understood, and agreed to follow the security policy upon hire and at least once every 12 months.",
+    "explanation": "Requirement 12.6.3 requires that personnel formally acknowledge in writing or electronically that they have read, understood, and agreed to follow the security policy upon hire and at least once every 12 months.",
     "tip": "Security policy acknowledgment must be documented annually in writing or electronically.",
-    "v4_ref": "PCI DSS Req 12.1.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.6.3",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -6367,7 +6367,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 12.1.3 (stem cites 12.1.2, which covers annual policy review)",
+    "pciReference": "PCI DSS v4.0.1 Req 12.6.3",
     "whyCorrect": "Organisations must ensure that all personnel are aware of and formally acknowledge their information security responsibilities, both in writing or electronically, upon hire and at least once every 12 months. This establishes individual accountability for complying with the organisation's security policies.",
     "optionReasons": [
       "Correct: Personnel must formally acknowledge in writing or electronically upon hire and at least annually that they understand and follow security policies.",
@@ -6711,7 +6711,7 @@ var PCIP_QUESTIONS = [
   {
     "id": 164,
     "category": "Req 1 & 2: Network & Configurations",
-    "question": "How frequently must an entity review and confirm the accuracy of its network diagrams under PCI DSS Requirement 1.2.5?",
+    "question": "How frequently must an entity review and confirm the accuracy of its network diagrams under Requirement 1.2.3?",
     "options": [
       "At least once every six months and immediately after any routine perimeter firewall access rule change.",
       "At least once every 12 months and immediately following any significant network architecture modification.",
@@ -6722,9 +6722,9 @@ var PCIP_QUESTIONS = [
       1
     ],
     "type": "single",
-    "explanation": "Requirement 1.2.5 requires that network diagrams (depicting network connections, boundaries between CDE and other networks, and wireless networks) be kept current and reviewed at least once every 12 months and after any significant change.",
+    "explanation": "Requirement 1.2.3 requires that network diagrams (depicting network connections, boundaries between CDE and other networks, and wireless networks) be kept current and reviewed at least once every 12 months and after any significant change.",
     "tip": "Network diagrams must be reviewed at least once every 12 months and after any significant network changes.",
-    "v4_ref": "PCI DSS Req 1.2.5",
+    "v4_ref": "PCI DSS v4.0.1 Req 1.2.3",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -6737,7 +6737,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 1.2.3 (stem cites 1.2.5, which covers allowed services, protocols, and ports)",
+    "pciReference": "PCI DSS v4.0.1 Req 1.2.3",
     "whyCorrect": "Network diagrams depicting connections between the CDE and other networks, including wireless networks, must be kept accurate and updated whenever significant network changes occur. Reviewing them at least once every 12 months and after any major change ensures scope and segmentation boundaries remain documented accurately.",
     "optionReasons": [
       "Six-monthly reviews apply to network security control configurations under Requirement 1.2.7 rather than network diagram reviews.",
@@ -6876,7 +6876,7 @@ var PCIP_QUESTIONS = [
   {
     "id": 168,
     "category": "Req 7 & 8: Access Control & Authentication",
-    "question": "Under PCI DSS Requirement 8.3.9, what minimum password history control must be enforced to prevent users from reusing recent passwords?",
+    "question": "Under PCI DSS Requirement 8.3.7, what minimum password history control must be enforced to prevent users from reusing recent passwords?",
     "options": [
       "New passwords must not match any of the previous two passwords used by that individual account.",
       "New passwords must not match any of the previous four passwords used by that individual account.",
@@ -6887,9 +6887,9 @@ var PCIP_QUESTIONS = [
       1
     ],
     "type": "single",
-    "explanation": "Requirement 8.3.9 mandates that new passwords cannot match any of the previous four (4) passwords used for that account.",
+    "explanation": "Requirement 8.3.7 mandates that new passwords cannot match any of the previous four (4) passwords used for that account.",
     "tip": "Password history minimum: Cannot reuse the last 4 passwords.",
-    "v4_ref": "PCI DSS Req 8.3.9",
+    "v4_ref": "PCI DSS v4.0.1 Req 8.3.7",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 7 & 8: Access Control & Authentication",
@@ -6902,7 +6902,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Requirement 8.3.7 (stem cites 8.3.9, which covers 90-day rotation or dynamic posture analysis)",
+    "pciReference": "PCI DSS v4.0.1 Req 8.3.7",
     "whyCorrect": "PCI DSS requires password history controls that prevent users from submitting a new password or passphrase that matches any of the last four passwords used for that account. This stops users from cycling between a small set of familiar passwords.",
     "optionReasons": [
       "Blocking only the previous two passwords falls short of the four-password history minimum required by PCI DSS.",
@@ -6999,7 +6999,7 @@ var PCIP_QUESTIONS = [
   {
     "id": 171,
     "category": "Req 5 & 6: Vulnerability & Secure Systems",
-    "question": "Under Requirement 5.3.3, what scanning mechanism must be deployed on system components commonly affected by malicious software?",
+    "question": "Under Requirement 5.3.2, what scanning mechanism must be deployed on system components commonly affected by malicious software?",
     "options": [
       "Continuous behavioral monitoring or periodic automated malware scans to detect and prevent malicious code execution.",
       "Manual file system scans conducted by administrative staff following quarterly operating system maintenance cycles.",
@@ -7010,9 +7010,9 @@ var PCIP_QUESTIONS = [
       0
     ],
     "type": "single",
-    "explanation": "Requirement 5.3.3 requires anti-malware mechanisms to perform continuous behavioral analysis of systems or periodic automated malware scans to detect and neutralize threats.",
+    "explanation": "Requirement 5.3.2 requires anti-malware mechanisms to perform continuous behavioral analysis of systems or periodic automated malware scans to detect and neutralize threats.",
     "tip": "Anti-malware execution: Continuous behavioral analysis OR periodic automated scanning.",
-    "v4_ref": "PCI DSS Req 5.3.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 5.3.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 5 & 6: Vulnerability & Secure Systems",
@@ -7025,7 +7025,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 5.3.2 (stem cites 5.3.3, which covers removable electronic media scanning)",
+    "pciReference": "PCI DSS v4.0.1 Req 5.3.2",
     "whyCorrect": "PCI DSS requires anti-malware solutions deployed on systems at risk for malware to perform either periodic and active/real-time scans or continuous behavioural analysis of systems and processes. This ensures malicious software is detected and prevented during ongoing operations rather than only at deployment.",
     "optionReasons": [
       "Correct: Anti-malware mechanisms must perform periodic and active/real-time scans or continuous behavioural analysis to detect and stop malicious code.",
@@ -7163,7 +7163,7 @@ var PCIP_QUESTIONS = [
   {
     "id": 175,
     "category": "Req 9 & 10: Physical & Logging",
-    "question": "Under Requirement 9.1.2, what is the minimum retention period for video surveillance recordings monitoring sensitive CDE areas?",
+    "question": "Under Requirement 9.2.1.1, what is the minimum retention period for video surveillance recordings monitoring sensitive CDE areas?",
     "options": [
       "At least three months (90 days), unless strictly prohibited by applicable sovereign data privacy legislation.",
       "At least thirty days, provided motion-detection alerts are archived on centralized physical backup repositories.",
@@ -7174,9 +7174,9 @@ var PCIP_QUESTIONS = [
       0
     ],
     "type": "single",
-    "explanation": "Requirement 9.1.2 mandates that video monitoring recordings and physical access control logs for sensitive areas be retained for at least three (3) months, unless otherwise restricted by local sovereign law.",
+    "explanation": "Requirement 9.2.1.1 mandates that video monitoring recordings and physical access control logs for sensitive areas be retained for at least three (3) months, unless otherwise restricted by local sovereign law.",
     "tip": "Physical video surveillance retention = At least 3 months (90 days).",
-    "v4_ref": "PCI DSS Req 9.1.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 9.2.1.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -7189,7 +7189,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 9.2.1.1 (stem cites 9.1.2, which covers roles and responsibilities for Requirement 9)",
+    "pciReference": "PCI DSS v4.0.1 Req 9.2.1.1",
     "whyCorrect": "PCI DSS requires video monitoring recordings and physical access control logs for sensitive areas within the CDE to be retained for at least three months, unless otherwise restricted by law. This preserves physical access evidence long enough to support incident investigations.",
     "optionReasons": [
       "Correct: Video surveillance and physical access monitoring data for sensitive CDE areas must be stored for at least three months, unless restricted by local law.",
@@ -7369,7 +7369,7 @@ var PCIP_QUESTIONS = [
   {
     "id": 180,
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "question": "Under PCI DSS Requirement 12.10.4, what availability standard applies to personnel designated to respond to security incidents?",
+    "question": "Under PCI DSS Requirement 12.10.3, what availability standard applies to personnel designated to respond to security incidents?",
     "options": [
       "Designated responders must be on duty during standard operational corporate business hours on weekdays.",
       "Designated personnel must be available on a 24/7 basis to respond immediately to suspected security alerts.",
@@ -7380,9 +7380,9 @@ var PCIP_QUESTIONS = [
       1
     ],
     "type": "single",
-    "explanation": "Requirement 12.10.4 mandates that designated incident response personnel must be available 24/7 to respond to alerts indicating potential security incidents.",
+    "explanation": "Requirement 12.10.3 mandates that designated incident response personnel must be available 24/7 to respond to alerts indicating potential security incidents.",
     "tip": "Incident response personnel must be available on a 24/7 basis.",
-    "v4_ref": "PCI DSS Req 12.10.4",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.10.3",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -7395,7 +7395,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Requirement 12.10.3 (stem cites 12.10.4, which covers incident response personnel training)",
+    "pciReference": "PCI DSS v4.0.1 Req 12.10.3",
     "whyCorrect": "PCI DSS requires organisations to designate specific personnel who are available on a 24/7 basis to respond to suspected or confirmed security incidents. Continuous availability ensures security alerts can be investigated and contained immediately regardless of when an attack occurs.",
     "optionReasons": [
       "Restricting response availability to weekday business hours leaves the CDE unmonitored and undefended during evenings, weekends, and holidays.",
@@ -7410,7 +7410,7 @@ var PCIP_QUESTIONS = [
   {
     "id": 181,
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "question": "Under PCI DSS Requirement 12.6.2, which specific threat vector must be addressed within the personnel security awareness training program?",
+    "question": "Under PCI DSS Requirement 12.6.3.1, which specific threat vector must be addressed within the personnel security awareness training program?",
     "options": [
       "Advanced techniques for decompiling proprietary firmware microcode deployed on network perimeter switches.",
       "Mathematical methodologies for deriving symmetric keys from intercepted elliptic curve cipher exchanges.",
@@ -7421,9 +7421,9 @@ var PCIP_QUESTIONS = [
       2
     ],
     "type": "single",
-    "explanation": "Requirement 12.6.2 explicitly requires that security awareness training educate personnel on recognizing and reporting social engineering attacks, such as phishing, spear-phishing, and vishing.",
+    "explanation": "Requirement 12.6.3.1 explicitly requires that security awareness training educate personnel on recognizing and reporting social engineering attacks, such as phishing, spear-phishing, and vishing.",
     "tip": "Security awareness training must specifically cover social engineering (phishing, vishing, impersonation).",
-    "v4_ref": "PCI DSS Req 12.6.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.6.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -7436,8 +7436,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Req 12.6.3.1 (stem cites Req 12.6.2)",
-    "whyCorrect": "Personnel are routinely targeted by manipulation tactics, so PCI DSS requires security awareness training to cover social engineering attacks such as phishing, spear-phishing, and vishing. Under PCI DSS v4.0.1, this specific training content is mandated by Requirement 12.6.3.1 rather than Requirement 12.6.2.",
+    "pciReference": "PCI DSS v4.0.1 Req 12.6.3.1",
+    "whyCorrect": "Personnel are routinely targeted by manipulation tactics, so PCI DSS requires security awareness training to cover social engineering attacks such as phishing, spear-phishing, and vishing. Under PCI DSS v4.0.1, this specific training content is mandated by Requirement 12.6.3.1.1 rather than Requirement 12.6.3.1.",
     "optionReasons": [
       "Network switch firmware decompilation is a specialist reverse-engineering skill rather than general personnel security awareness training.",
       "Deriving symmetric keys from elliptic curve exchanges is an advanced cryptanalysis topic outside staff awareness requirements.",
@@ -7616,7 +7616,7 @@ var PCIP_QUESTIONS = [
   {
     "id": 186,
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "question": "Under PCI DSS Requirement 3.4.1, how must an entity prevent unauthorized personnel from copying cardholder data to removable electronic media?",
+    "question": "Under PCI DSS Requirement 3.4.2, how must an entity prevent unauthorized personnel from copying cardholder data to removable electronic media?",
     "options": [
       "Require personnel to sign a physical property acknowledgment form each time they exit corporate office facilities.",
       "Conduct unannounced monthly manual searches of employee backpacks, personal computing bags, and storage items.",
@@ -7627,9 +7627,9 @@ var PCIP_QUESTIONS = [
       3
     ],
     "type": "single",
-    "explanation": "Requirement 3.4.1 mandates technical controls (such as endpoint DLP or USB port disabling) to prevent unauthorized copying of PAN to removable electronic media unless explicitly authorized for defined business needs.",
+    "explanation": "Requirement 3.4.2 mandates technical controls (such as endpoint DLP or USB port disabling) to prevent unauthorized copying of PAN to removable electronic media unless explicitly authorized for defined business needs.",
     "tip": "Copying PAN to removable media must be technically prevented or strictly restricted and authorized.",
-    "v4_ref": "PCI DSS Req 3.4.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.4.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -7642,7 +7642,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 3.4.2 & Req 9.4 (stem cites Req 3.4.1)",
+    "pciReference": "PCI DSS v4.0.1 Req 3.4.2",
     "whyCorrect": "Preventing unauthorised copying of cardholder data relies on technical controls—such as endpoint restrictions, port blocking, or data loss prevention—to restrict copying strictly to authorised business needs. In PCI DSS v4.0.1, technical controls blocking PAN copying apply to remote-access technologies under Requirement 3.4.2, whilst media handling and protection fall under Requirement 9.4.",
     "optionReasons": [
       "Signed exit acknowledgements are administrative paperwork that cannot technically prevent personnel from copying data to removable media.",
@@ -7739,7 +7739,7 @@ var PCIP_QUESTIONS = [
   {
     "id": 189,
     "category": "Req 7 & 8: Access Control & Authentication",
-    "question": "Under PCI DSS Requirement 8.2.7, what visual display control must be enforced when an individual enters an authentication credential on a screen?",
+    "question": "Under PCI DSS Requirement 8.3.1, what visual display control must be enforced when an individual enters an authentication credential on a screen?",
     "options": [
       "Display credentials in cleartext for three seconds to ensure user accuracy before automatically obscuring them.",
       "Require users to input credentials exclusively via encrypted on-screen touch keyboards rather than keyboards.",
@@ -7750,9 +7750,9 @@ var PCIP_QUESTIONS = [
       2
     ],
     "type": "single",
-    "explanation": "Requirement 8.2.7 mandates that authentication credentials (passwords, passphrases, PINs) must be masked during entry on screens to protect against observation and shoulder-surfing.",
+    "explanation": "Requirement 8.3.1 mandates that authentication credentials (passwords, passphrases, PINs) must be masked during entry on screens to protect against observation and shoulder-surfing.",
     "tip": "Passwords must be masked during entry on display screens.",
-    "v4_ref": "PCI DSS Req 8.2.7",
+    "v4_ref": "PCI DSS v4.0.1 Req 8.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 7 & 8: Access Control & Authentication",
@@ -7765,22 +7765,22 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 8.2.7 (unverified mapping; Req 8.2.7 covers third-party remote-access accounts)",
-    "whyCorrect": "Masking passwords, passphrases, and PINs on screen as they are typed is standard security practice to stop shoulder-surfing. However, note that PCI DSS v4.0.1 Requirement 8.2.7 actually regulates third-party remote-access accounts rather than on-screen credential masking.",
+    "pciReference": "PCI DSS v4.0.1 Req 8.3.1",
+    "whyCorrect": "Masking passwords, passphrases, and PINs on screen as they are typed is standard security practice to stop shoulder-surfing. However, note that PCI DSS v4.0.1 Requirement 8.3.1 actually regulates third-party remote-access accounts rather than on-screen credential masking.",
     "optionReasons": [
       "Displaying credentials in cleartext, even for three seconds, exposes them to anyone looking at the screen.",
       "PCI DSS does not mandate on-screen touch keyboards instead of physical keyboards for credential entry.",
       "Correct: Masking credentials during on-screen entry prevents nearby observers from reading passwords or PINs via shoulder-surfing.",
       "Warning banners do not technically prevent observers from seeing credentials if the characters are shown unmasked."
     ],
-    "memoryTip": "Masking credentials during entry prevents shoulder-surfing, though note Requirement 8.2.7 in v4.0.1 actually covers third-party remote access.",
+    "memoryTip": "Masking credentials during entry prevents shoulder-surfing, though note Requirement 8.3.1 in v4.0.1 actually covers third-party remote access.",
     "reviewFlag": true,
     "reviewReason": "In PCI DSS v4.0.1, Requirement 8.2.7 governs managing accounts used by third parties for remote access (enabling them only when needed and monitoring them), not masking authentication credentials during on-screen entry."
   },
   {
     "id": 190,
     "category": "Req 9 & 10: Physical & Logging",
-    "question": "Under PCI DSS Requirement 10.5.2, how must an organization safeguard audit log files against local system failure or server compromise?",
+    "question": "Under PCI DSS Requirement 10.3, how must an organization safeguard audit log files against local system failure or server compromise?",
     "options": [
       "Compress local audit files into password-protected archives stored on the local operating system boot partition.",
       "Retain audit records in memory-resident cache buffers and purge them automatically every twenty-four hours.",
@@ -7791,9 +7791,9 @@ var PCIP_QUESTIONS = [
       3
     ],
     "type": "single",
-    "explanation": "Requirement 10.5.2 requires that audit log files are offloaded promptly to a secure centralized log server or media that is difficult to alter, ensuring availability even if the originating host fails or is compromised.",
+    "explanation": "Requirement 10.3 requires that audit log files are offloaded promptly to a secure centralized log server or media that is difficult to alter, ensuring availability even if the originating host fails or is compromised.",
     "tip": "Audit logs must be offloaded promptly to a secure, centralized log server.",
-    "v4_ref": "PCI DSS Req 10.5.2",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 10.3.1–10.3.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -7806,7 +7806,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 10.3.3 (stem cites Req 10.5.2)",
+    "pciReference": "PCI DSS v4.0.1 Reqs 10.3.1–10.3.4",
     "whyCorrect": "If audit logs remain solely on the originating host, an attacker who compromises that server or a disk failure could destroy the evidence. Promptly offloading logs to a secure centralised log server or difficult-to-alter media—required under PCI DSS v4.0.1 Requirement 10.3.3—ensures log integrity and availability.",
     "optionReasons": [
       "Storing compressed archives on the local boot partition leaves logs vulnerable to local system failure or attacker tampering.",
@@ -7821,7 +7821,7 @@ var PCIP_QUESTIONS = [
   {
     "id": 191,
     "category": "Req 1 & 2: Network & Configurations",
-    "question": "Under Requirement 2.2.5, what configuration standard must be enforced regarding unnecessary functions, scripts, and software drivers on CDE systems?",
+    "question": "Under Requirement 2.2.4, what configuration standard must be enforced regarding unnecessary functions, scripts, and software drivers on CDE systems?",
     "options": [
       "Remove or disable all unnecessary functions, scripts, drivers, features, and file systems to minimize attack surfaces.",
       "Reconfigure unnecessary system daemons to execute under administrative service accounts with elevated privileges.",
@@ -7832,9 +7832,9 @@ var PCIP_QUESTIONS = [
       0
     ],
     "type": "single",
-    "explanation": "Requirement 2.2.5 mandates removing or disabling all unnecessary functions, scripts, drivers, features, subsystems, and file systems to reduce the attack surface on system components in scope.",
+    "explanation": "Requirement 2.2.4 mandates removing or disabling all unnecessary functions, scripts, drivers, features, subsystems, and file systems to reduce the attack surface on system components in scope.",
     "tip": "Hardening: Remove or disable all unnecessary functions, scripts, and software drivers.",
-    "v4_ref": "PCI DSS Req 2.2.5",
+    "v4_ref": "PCI DSS v4.0.1 Req 2.2.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -7847,8 +7847,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Req 2.2.4 (stem cites v3.2.1 Req 2.2.5)",
-    "whyCorrect": "System hardening reduces potential entry points for attackers by ensuring only components required for the system's intended purpose remain active. Under PCI DSS v4.0.1 Requirement 2.2.4 (formerly v3.2.1 Requirement 2.2.5), all unnecessary functions, scripts, drivers, features, and file systems must be removed or disabled.",
+    "pciReference": "PCI DSS v4.0.1 Req 2.2.4",
+    "whyCorrect": "System hardening reduces potential entry points for attackers by ensuring only components required for the system's intended purpose remain active. Under PCI DSS v4.0.1 Requirement 2.2.4 (formerly v3.2.1 Requirement 2.2.4), all unnecessary functions, scripts, drivers, features, and file systems must be removed or disabled.",
     "optionReasons": [
       "Correct: Removing or disabling all unnecessary functions, scripts, drivers, features, and file systems minimises the attack surface on in-scope systems.",
       "Running unnecessary daemons under elevated administrative accounts increases privilege-escalation risk rather than reducing it.",
@@ -7903,7 +7903,7 @@ var PCIP_QUESTIONS = [
   {
     "id": 193,
     "category": "Req 1 & 2: Network & Configurations",
-    "question": "Under PCI DSS Requirement 1.3.2, which rule strictly regulates inbound network traffic originating from untrusted networks into the CDE?",
+    "question": "Under PCI DSS Requirement 1.3.1, which rule strictly regulates inbound network traffic originating from untrusted networks into the CDE?",
     "options": [
       "Inbound network traffic is permitted across any network port provided source IP packets utilize secure TLS tunnels.",
       "Inbound administrative connections from public networks directly into internal database servers are permitted via SSH.",
@@ -7914,9 +7914,9 @@ var PCIP_QUESTIONS = [
       2
     ],
     "type": "single",
-    "explanation": "Requirement 1.3.2 requires inbound traffic from untrusted networks to be restricted to only explicitly authorized IP addresses, ports, and protocols. Direct inbound connections from untrusted networks to databases storing cardholder data are strictly prohibited.",
+    "explanation": "Requirement 1.3.1 requires inbound traffic from untrusted networks to be restricted to only explicitly authorized IP addresses, ports, and protocols. Direct inbound connections from untrusted networks to databases storing cardholder data are strictly prohibited.",
     "tip": "Inbound traffic must be restricted to authorized ports/protocols; direct inbound access to databases is forbidden.",
-    "v4_ref": "PCI DSS Req 1.3.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 1.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -7929,8 +7929,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 1.3.1, Req 1.4.2 & Req 1.4.4 (stem cites Req 1.3.2)",
-    "whyCorrect": "Network security controls must restrict inbound traffic to only explicitly authorised ports and protocols while denying everything else, and system components storing cardholder data must never be directly reachable from untrusted networks. In PCI DSS v4.0.1, these controls are defined in Requirements 1.3.1, 1.4.2, and 1.4.4 rather than Requirement 1.3.2 (which covers outbound traffic).",
+    "pciReference": "PCI DSS v4.0.1 Req 1.3.1",
+    "whyCorrect": "Network security controls must restrict inbound traffic to only explicitly authorised ports and protocols while denying everything else, and system components storing cardholder data must never be directly reachable from untrusted networks. In PCI DSS v4.0.1, these controls are defined in Requirements 1.3.1, 1.4.2, and 1.4.4 rather than Requirement 1.3.1 (which covers outbound traffic).",
     "optionReasons": [
       "Using TLS tunnels does not permit unrestricted inbound traffic across arbitrary network ports.",
       "Direct inbound administrative SSH connections from public networks to internal database servers are strictly forbidden.",
@@ -8080,7 +8080,7 @@ var PCIP_QUESTIONS = [
     "type": "single",
     "explanation": "Requirement 12.3.1 outlines the mandatory elements of a Targeted Risk Analysis (TRA): asset identification, threats evaluated, vulnerabilities considered, likelihood and impact assessment, risk mitigations, and justification for the defined control frequency.",
     "tip": "TRA components: Assets, threats, vulnerabilities, impact/likelihood, mitigations, and frequency justification.",
-    "v4_ref": "PCI DSS v4.0 Req 12.3.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -8093,7 +8093,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 12.3.1",
+    "pciReference": "PCI DSS v4.0.1 Requirement 12.3.1 (Targeted Risk Analysis)",
     "whyCorrect": "Requirement 12.3.1 standardises how organisations justify flexible control frequencies across PCI DSS v4.0.1. A valid Targeted Risk Analysis must identify the assets protected, the threats addressed, the factors influencing likelihood and impact, and the resulting justification for how frequently the control is performed, plus undergo review at least every 12 months.",
     "optionReasons": [
       "Compensation tables, insurance limits, and legal retainers are corporate business records rather than components of a PCI DSS Targeted Risk Analysis.",
@@ -8148,7 +8148,7 @@ var PCIP_QUESTIONS = [
   {
     "id": 199,
     "category": "Req 7 & 8: Access Control & Authentication",
-    "question": "Under PCI DSS Requirement 8.3.5, if passwords are used as an authentication factor, what minimum complexity rule must be enforced?",
+    "question": "Under PCI DSS Requirement 8.3.6, if passwords are used as an authentication factor, what minimum complexity rule must be enforced?",
     "options": [
       "Passwords must contain both numeric and alphabetic characters, requiring a combination of letters and numbers.",
       "Passwords must contain at least three uppercase letters, three lowercase letters, and two unique symbols.",
@@ -8159,9 +8159,9 @@ var PCIP_QUESTIONS = [
       0
     ],
     "type": "single",
-    "explanation": "Requirement 8.3.5 requires passwords/passphrases used for user authentication to contain both numeric and alphabetic characters.",
+    "explanation": "Requirement 8.3.6 requires passwords/passphrases used for user authentication to contain both numeric and alphabetic characters.",
     "tip": "Password complexity: Must contain both numeric and alphabetic characters.",
-    "v4_ref": "PCI DSS Req 8.3.5",
+    "v4_ref": "PCI DSS v4.0.1 Req 8.3.6",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 7 & 8: Access Control & Authentication",
@@ -8174,8 +8174,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 8.3.6 (stem cites Req 8.3.5)",
-    "whyCorrect": "Under PCI DSS password complexity rules, passwords and passphrases must contain both numeric and alphabetic characters. In PCI DSS v4.0.1, this complexity requirement sits in Requirement 8.3.6 (not Requirement 8.3.5) and also requires a minimum length of 12 characters, or at least 8 characters if the system cannot support 12.",
+    "pciReference": "PCI DSS v4.0.1 Req 8.3.6",
+    "whyCorrect": "Under PCI DSS password complexity rules, passwords and passphrases must contain both numeric and alphabetic characters. In PCI DSS v4.0.1, this complexity requirement sits in Requirement 8.3.6 (not Requirement 8.3.6) and also requires a minimum length of 12 characters, or at least 8 characters if the system cannot support 12.",
     "optionReasons": [
       "Correct: Passwords must include both numeric and alphabetic characters, though note Requirement 8.3.6 also mandates a minimum length of 12 characters (or 8 if unsupported).",
       "PCI DSS does not mandate three uppercase letters, three lowercase letters, and two special symbols.",
@@ -8189,7 +8189,7 @@ var PCIP_QUESTIONS = [
   {
     "id": 200,
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "question": "How does PCI DSS Requirement 12.2 define organizational governance and executive responsibility for information security?",
+    "question": "How does PCI DSS Requirements 12.1.3 & 12.1.4 define organizational governance and executive responsibility for information security?",
     "options": [
       "Operational security responsibilities may be delegated entirely to external third-party cloud hosting vendors.",
       "Executive management must assign formal security responsibilities to designated roles and maintain ongoing oversight.",
@@ -8200,9 +8200,9 @@ var PCIP_QUESTIONS = [
       1
     ],
     "type": "single",
-    "explanation": "Requirement 12.2 requires executive management to formally assign information security responsibilities to specific roles and maintain documented governance and accountability for the overall PCI DSS compliance program.",
-    "tip": "Requirement 12.2 mandates executive management assignment of security roles and active governance oversight.",
-    "v4_ref": "PCI DSS Req 12.2",
+    "explanation": "Requirements 12.1.3 & 12.1.4 requires executive management to formally assign information security responsibilities to specific roles and maintain documented governance and accountability for the overall PCI DSS compliance program.",
+    "tip": "Requirements 12.1.3 & 12.1.4 mandates executive management assignment of security roles and active governance oversight.",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 12.1.3 & 12.1.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -8215,15 +8215,15 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 12.1.3 & Req 12.1.4 (stem cites Req 12.2)",
-    "whyCorrect": "PCI DSS requires executive management to establish clear accountability by assigning security responsibilities to a CISO or another security-knowledgeable executive and ensuring all personnel understand their roles. Under PCI DSS v4.0.1, these governance controls reside in Requirements 12.1.3 and 12.1.4 rather than Requirement 12.2.",
+    "pciReference": "PCI DSS v4.0.1 Reqs 12.1.3 & 12.1.4",
+    "whyCorrect": "PCI DSS requires executive management to establish clear accountability by assigning security responsibilities to a CISO or another security-knowledgeable executive and ensuring all personnel understand their roles. Under PCI DSS v4.0.1, these governance controls reside in Requirements 12.1.3 and 12.1.4 rather than Requirements 12.1.3 & 12.1.4.",
     "optionReasons": [
       "Even when using cloud hosting vendors, the entity retains ultimate governance accountability for its own PCI DSS compliance.",
       "Correct: Executive management must formally assign information security responsibilities to designated roles and maintain active governance oversight.",
       "Front-line administrators and helpdesk staff execute operational tasks but do not hold ultimate executive governance accountability.",
       "Appointing external legal counsel does not replace assigning formal responsibility to a CISO or security-knowledgeable executive under Requirement 12.1.4."
     ],
-    "memoryTip": "Executive responsibility and security roles sit in Requirements 12.1.3 and 12.1.4; Requirement 12.2 covers acceptable use policies.",
+    "memoryTip": "Executive responsibility and security roles sit in Requirements 12.1.3 and 12.1.4; Requirements 12.1.3 & 12.1.4 covers acceptable use policies.",
     "reviewFlag": true,
     "reviewReason": "The question stem cites Requirement 12.2, which in PCI DSS v4.0.1 governs acceptable use policies for end-user technologies; defining security roles and assigning executive responsibility to a CISO or security-knowledgeable executive is covered under Requirements 12.1.3 and 12.1.4."
   },
@@ -8270,7 +8270,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 202,
-    "question": "Under Requirement 1.2.1, what must configuration standards for Network Security Controls (NSCs) establish?",
+    "question": "Under Requirement 1.2.2, what must configuration standards for Network Security Controls (NSCs) establish?",
     "options": [
       "Automatic synchronization of firewall rules with commercial threat intelligence vulnerability feeds.",
       "A formal process for approving and testing all network connections and changes to configurations.",
@@ -8282,9 +8282,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 1.2.1 requires configuration standards for NSCs that establish a formal approval and testing process for all network connections and rule modifications.",
+    "explanation": "Requirement 1.2.2 requires configuration standards for NSCs that establish a formal approval and testing process for all network connections and rule modifications.",
     "tip": "All changes to firewall and router configurations require formal testing and management approval.",
-    "v4_ref": "PCI DSS v4.0.1 Req 1.2.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 1.2.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -8297,8 +8297,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 1.2.1 & Req 1.2.2 (stem cites Req 1.2.1)",
-    "whyCorrect": "All new network connections and modifications to Network Security Control (NSC) rulesets must undergo formal review, testing, and approval before deployment to prevent unintended exposure of the CDE. In PCI DSS v4.0.1, Requirement 1.2.1 establishes NSC ruleset configuration standards while Requirement 1.2.2 governs formal change approval per Requirement 6.5.1.",
+    "pciReference": "PCI DSS v4.0.1 Req 1.2.2",
+    "whyCorrect": "All new network connections and modifications to Network Security Control (NSC) rulesets must undergo formal review, testing, and approval before deployment to prevent unintended exposure of the CDE. In PCI DSS v4.0.1, Requirement 1.2.2 establishes NSC ruleset configuration standards while Requirement 1.2.2 governs formal change approval per Requirement 6.5.1.",
     "optionReasons": [
       "Automated syncing of firewall rules with threat intelligence feeds is not a requirement of NSC configuration standards.",
       "Correct: Network connections and changes to NSC configurations must follow a formal approval and change-testing process, governed under Requirement 1.2.2 and Requirement 6.5.1.",
@@ -8311,7 +8311,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 203,
-    "question": "Under Requirement 1.2.2, which requirement applies to all permitted network services, protocols, and ports across NSCs?",
+    "question": "Under Requirement 1.2.5, which requirement applies to all permitted network services, protocols, and ports across NSCs?",
     "options": [
       "All outbound ports below 1024 must be permitted by default to support standard operating systems.",
       "All legacy remote administration ports may remain active if protected by perimeter rate limiting.",
@@ -8323,9 +8323,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 1.2.2 mandates that every allowed service, protocol, and port must have documented business justification. Any port without justification must be closed.",
+    "explanation": "Requirement 1.2.5 mandates that every allowed service, protocol, and port must have documented business justification. Any port without justification must be closed.",
     "tip": "Every permitted port/service must have a documented business justification.",
-    "v4_ref": "PCI DSS v4.0.1 Req 1.2.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 1.2.5",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -8338,8 +8338,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Req 1.2.5 (stem cites Req 1.2.2)",
-    "whyCorrect": "Every service, protocol, and port permitted through Network Security Controls must be explicitly identified, approved, and tied to a defined business justification so unnecessary access can be eliminated. In PCI DSS v4.0.1, this control is Requirement 1.2.5 rather than Requirement 1.2.2.",
+    "pciReference": "PCI DSS v4.0.1 Req 1.2.5",
+    "whyCorrect": "Every service, protocol, and port permitted through Network Security Controls must be explicitly identified, approved, and tied to a defined business justification so unnecessary access can be eliminated. In PCI DSS v4.0.1, this control is Requirement 1.2.5 rather than Requirement 1.2.5.",
     "optionReasons": [
       "Permitting all ports below 1024 by default violates the principle of least functionality and exposes unnecessary services.",
       "Legacy remote administration ports must not remain active without documented business justification and risk-mitigating controls.",
@@ -8352,21 +8352,21 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 204,
-    "question": "Under Requirement 1.2.3, what must an entity do if an insecure service, protocol, or daemon is required for business purposes?",
+    "question": "Under PCI DSS Requirement 1.2.6, what must an entity do if an insecure service, protocol, or port is necessary for business operations?",
     "options": [
       "Reclassify the affected system component as out-of-scope through a signed executive policy waiver.",
       "Restrict traffic transmission to internal local subnets while disabling boundary packet inspection.",
       "Maintain unencrypted protocol streams provided that authentication occurs through active directory.",
-      "Document the business justification and implement compensating security controls to mitigate risk."
+      "Document the business justification and define and implement explicit security features to mitigate risk."
     ],
     "correct": [
       3
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 1.2.3 specifies that if an insecure protocol is required for business purposes, the organization must implement additional mitigating controls to reduce the associated risk.",
+    "explanation": "Requirement 1.2.6 mandates that for all services, protocols, and ports in use that are considered insecure, business need is documented and security features are defined and implemented to mitigate the associated risks.",
     "tip": "Insecure services must be justified and secured with mitigating controls (e.g., SSH tunneling or IPsec).",
-    "v4_ref": "PCI DSS v4.0.1 Req 1.2.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 1.2.6",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -8379,13 +8379,13 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 1.2.6 (stem cites Req 1.2.3)",
-    "whyCorrect": "When a business genuinely cannot avoid an insecure service, protocol, or port, PCI DSS requires documented justification alongside additional security features—such as wrapping traffic inside an encrypted tunnel—to mitigate the risk. In PCI DSS v4.0.1, this is Requirement 1.2.6 (not Requirement 1.2.3, which covers network diagrams), and these built-in mitigations differ from formal Compensating Controls.",
+    "pciReference": "PCI DSS v4.0.1 Requirement 1.2.6",
+    "whyCorrect": "Requirement 1.2.6 mandates that for all services, protocols, and ports in use that are considered insecure, business need is documented and security features are defined and implemented to mitigate the associated risks.",
     "optionReasons": [
       "Executive waivers cannot reclassify an in-scope system component as out of scope.",
       "Restricting traffic to local subnets without packet inspection does not mitigate the risks of an insecure protocol.",
       "Active Directory authentication alone does not secure an unencrypted or insecure network protocol stream.",
-      "Correct: Insecure services or protocols required for business must have documented justification and additional mitigating security features implemented to reduce risk."
+      "Correct: Under Requirement 1.2.6, any insecure service, protocol, or port in use must have an approved business justification and defined security features implemented."
     ],
     "memoryTip": "Insecure services or ports in use require documented justification and mitigating security features under Requirement 1.2.6.",
     "reviewFlag": true,
@@ -8434,7 +8434,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 206,
-    "question": "Under Requirement 1.3.1, what network boundary architecture must be implemented between untrusted networks and the internal network?",
+    "question": "Under Requirement 1.4.1, what network boundary architecture must be implemented between untrusted networks and the internal network?",
     "options": [
       "A stateless packet filter establishing direct socket connections to internal database clusters.",
       "A demilitarized zone (DMZ) to inspect, manage, and filter inbound traffic before internal entry.",
@@ -8446,9 +8446,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 1.3.1 mandates the implementation of a DMZ to manage all connections between untrusted networks and the internal network. Direct traffic from the Internet to internal zones is prohibited.",
+    "explanation": "Requirement 1.4.1 mandates the implementation of a DMZ to manage all connections between untrusted networks and the internal network. Direct traffic from the Internet to internal zones is prohibited.",
     "tip": "All inbound traffic from untrusted networks must pass through a DMZ; no direct internet connections to internal networks are permitted.",
-    "v4_ref": "PCI DSS v4.0.1 Req 1.3.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 1.4.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -8461,7 +8461,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Req 1.4.1 & Req 1.4.2 (stem cites v3.2.1 Req 1.3.1)",
+    "pciReference": "PCI DSS v4.0.1 Req 1.4.1",
     "whyCorrect": "Untrusted networks such as the Internet must never connect directly to internal systems. Implementing a DMZ (demilitarised zone) ensures inbound untrusted traffic is restricted to authorised, publicly accessible components and filtered before reaching internal networks, governed under PCI DSS v4.0.1 Requirements 1.4.1 and 1.4.2.",
     "optionReasons": [
       "A stateless filter establishing direct socket connections to internal database clusters violates network segmentation and DMZ isolation.",
@@ -8475,7 +8475,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 207,
-    "question": "Under Requirement 1.3.3, what restriction applies to direct public internet access into databases storing cardholder data?",
+    "question": "Under Requirement 1.4.4, what restriction applies to direct public internet access into databases storing cardholder data?",
     "options": [
       "Direct access is allowed if database administrators connect through cryptographically secure TLS.",
       "Direct access is permitted provided multi-factor authentication is enforced at the network edge.",
@@ -8487,9 +8487,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 1.3.3 states that direct public internet routes to system components storing cardholder data are completely forbidden. Intermediary application tiers or proxies in the DMZ must handle connections.",
+    "explanation": "Requirement 1.4.4 states that direct public internet routes to system components storing cardholder data are completely forbidden. Intermediary application tiers or proxies in the DMZ must handle connections.",
     "tip": "Databases storing CHD must never be directly accessible from the internet.",
-    "v4_ref": "PCI DSS v4.0.1 Req 1.3.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 1.4.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -8502,8 +8502,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Req 1.4.4 (stem cites Req 1.3.3)",
-    "whyCorrect": "Databases and other system components storing cardholder data must be isolated from untrusted networks such as the public Internet. Under PCI DSS v4.0.1 Requirement 1.4.4 (not Requirement 1.3.3, which covers wireless-to-CDE isolation), all public-facing requests must terminate in an intermediary tier such as a DMZ proxy or web server.",
+    "pciReference": "PCI DSS v4.0.1 Req 1.4.4",
+    "whyCorrect": "Databases and other system components storing cardholder data must be isolated from untrusted networks such as the public Internet. Under PCI DSS v4.0.1 Requirement 1.4.4 (not Requirement 1.4.4, which covers wireless-to-CDE isolation), all public-facing requests must terminate in an intermediary tier such as a DMZ proxy or web server.",
     "optionReasons": [
       "Even with TLS encryption, direct public internet access to databases storing cardholder data is strictly prohibited.",
       "Multi-factor authentication at the network edge does not permit direct internet routes into cardholder data databases.",
@@ -8516,7 +8516,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 208,
-    "question": "Under Requirement 1.4.1, how must Network Security Controls be implemented between wireless networks and the Cardholder Data Environment?",
+    "question": "Under Requirement 1.3.3, how must Network Security Controls be implemented between wireless networks and the Cardholder Data Environment?",
     "options": [
       "Wireless networks must be connected to internal switches using dedicated VLAN tags without firewalls.",
       "Wireless traffic may route directly into the CDE if WPA3 Enterprise authentication is implemented.",
@@ -8528,9 +8528,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 1.4.1 mandates that all wireless networks (regardless of whether they transmit CHD) are separated from the CDE using NSCs that deny all traffic by default.",
+    "explanation": "Requirement 1.3.3 mandates that all wireless networks (regardless of whether they transmit CHD) are separated from the CDE using NSCs that deny all traffic by default.",
     "tip": "All wireless networks must be separated from the CDE by NSCs that deny all traffic by default.",
-    "v4_ref": "PCI DSS v4.0.1 Req 1.4.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 1.3.3",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -8543,8 +8543,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 1.3.3 (stem cites Req 1.4.1)",
-    "whyCorrect": "Because wireless networks carry elevated interception and unauthorised access risks, PCI DSS requires Network Security Controls between every wireless network and the CDE. Under PCI DSS v4.0.1 Requirement 1.3.3 (rather than Requirement 1.4.1), these controls must deny all wireless traffic into the CDE by default and allow only traffic with an authorised business purpose.",
+    "pciReference": "PCI DSS v4.0.1 Req 1.3.3",
+    "whyCorrect": "Because wireless networks carry elevated interception and unauthorised access risks, PCI DSS requires Network Security Controls between every wireless network and the CDE. Under PCI DSS v4.0.1 Requirement 1.3.3 (rather than Requirement 1.3.3), these controls must deny all wireless traffic into the CDE by default and allow only traffic with an authorised business purpose.",
     "optionReasons": [
       "VLAN tags on switches without Network Security Controls do not provide the mandatory firewalling and default-deny boundary.",
       "Even with WPA3 Enterprise encryption, wireless traffic cannot route directly into the CDE without NSC inspection and default-deny rules.",
@@ -8557,7 +8557,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 209,
-    "question": "Under Requirement 1.4.3, what restriction applies to mobile or remote computing devices that connect to both the CDE and untrusted networks?",
+    "question": "Under Requirement 1.5.1, what restriction applies to mobile or remote computing devices that connect to both the CDE and untrusted networks?",
     "options": [
       "Split-tunneling must be prohibited unless traffic is explicitly controlled, monitored, and secured.",
       "Split-tunneling is automatically permitted if endpoint anti-malware definitions are kept current.",
@@ -8569,9 +8569,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 1.4.3 requires that split-tunneling for remote devices connecting to the CDE is prohibited unless the entity demonstrates that traffic is isolated and secured.",
+    "explanation": "Requirement 1.5.1 requires that split-tunneling for remote devices connecting to the CDE is prohibited unless the entity demonstrates that traffic is isolated and secured.",
     "tip": "Split-tunneling must be prohibited unless strictly controlled and secured.",
-    "v4_ref": "PCI DSS v4.0.1 Req 1.4.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 1.5.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -8584,8 +8584,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 1.5.1 (stem cites Req 1.4.3)",
-    "whyCorrect": "When a remote laptop or mobile device connects simultaneously to an untrusted network and the CDE via split-tunnelling, it can act as a bridge bypassing perimeter defences. Under PCI DSS v4.0.1 Requirement 1.5.1 (not Requirement 1.4.3, which covers anti-spoofing), security controls must mitigate this risk by prohibiting or strictly controlling and securing dual-connected traffic.",
+    "pciReference": "PCI DSS v4.0.1 Req 1.5.1",
+    "whyCorrect": "When a remote laptop or mobile device connects simultaneously to an untrusted network and the CDE via split-tunnelling, it can act as a bridge bypassing perimeter defences. Under PCI DSS v4.0.1 Requirement 1.5.1 (not Requirement 1.5.1, which covers anti-spoofing), security controls must mitigate this risk by prohibiting or strictly controlling and securing dual-connected traffic.",
     "optionReasons": [
       "Correct: Dual-connected devices pose bridging risks, so split-tunnelling must be prohibited unless traffic is explicitly controlled, monitored, and secured.",
       "Up-to-date anti-malware definitions alone do not prevent an untrusted network from bridging into the CDE through split-tunnelling.",
@@ -8598,7 +8598,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 210,
-    "question": "Under Requirement 1.5.1, what protection must be applied to Network Security Control (NSC) configuration files and rule sets?",
+    "question": "Under Requirement 1.2.8, what protection must be applied to Network Security Control (NSC) configuration files and rule sets?",
     "options": [
       "Distributed to all IT administrative workstations to maintain decentralized configuration redundancy.",
       "Secured from unauthorized access, modification, or exposure, with changes tracked and backed up.",
@@ -8610,9 +8610,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 1.5.1 requires that NSC configuration files and rules are protected from unauthorized access and backed up regularly.",
+    "explanation": "Requirement 1.2.8 requires that NSC configuration files and rules are protected from unauthorized access and backed up regularly.",
     "tip": "Configuration files and rule sets contain sensitive architectural intelligence and must be strictly safeguarded.",
-    "v4_ref": "PCI DSS v4.0.1 Req 1.5.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 1.2.8",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -8625,8 +8625,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 1.2.8 (stem cites Req 1.5.1)",
-    "whyCorrect": "NSC configuration files reveal permitted paths, firewall rules, and network topology, making them high-value targets for attackers. Under PCI DSS v4.0.1 Requirement 1.2.8 (not Requirement 1.5.1), configuration files must be secured against unauthorised access and kept synchronised with active configurations, supported by change tracking and backups.",
+    "pciReference": "PCI DSS v4.0.1 Req 1.2.8",
+    "whyCorrect": "NSC configuration files reveal permitted paths, firewall rules, and network topology, making them high-value targets for attackers. Under PCI DSS v4.0.1 Requirement 1.2.8 (not Requirement 1.2.8), configuration files must be secured against unauthorised access and kept synchronised with active configurations, supported by change tracking and backups.",
     "optionReasons": [
       "Distributing firewall configuration files across general IT workstations needlessly exposes sensitive network architecture details.",
       "Correct: NSC configuration files and rulesets must be protected from unauthorised access or modification, kept consistent with active rules, and properly tracked and backed up.",
@@ -8639,7 +8639,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 211,
-    "question": "Under Requirement 2.1.1, what must be done with vendor-supplied default accounts and passwords prior to deploying a system component into production?",
+    "question": "Under Requirement 2.2.2, what must be done with vendor-supplied default accounts and passwords prior to deploying a system component into production?",
     "options": [
       "Vendor-supplied passwords must be rotated annually, and default administrative accounts left enabled.",
       "Default credentials may remain active if systems are placed behind an external network firewall.",
@@ -8651,9 +8651,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 2.1.1 requires changing vendor default passwords and removing or disabling unneeded default accounts before placing any device into production.",
+    "explanation": "Requirement 2.2.2 requires changing vendor default passwords and removing or disabling unneeded default accounts before placing any device into production.",
     "tip": "Always change vendor defaults before installing a system on the network.",
-    "v4_ref": "PCI DSS v4.0.1 Req 2.1.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 2.2.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -8803,7 +8803,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 215,
-    "question": "Under Requirement 2.3.1, what encryption standards must be enforced for all non-console administrative access to system components?",
+    "question": "Under Requirement 2.2.7, what encryption standards must be enforced for all non-console administrative access to system components?",
     "options": [
       "Cryptographic protection is optional if administrators connect from within the physical office LAN.",
       "Password hashing via SHA-256 is sufficient without requiring transport-layer session encryption.",
@@ -8815,9 +8815,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 2.3.1 requires that all remote or non-console administrative sessions (e.g. SSH, RDP over TLS, HTTPS admin portals) are protected with strong cryptography.",
+    "explanation": "Requirement 2.2.7 requires that all remote or non-console administrative sessions (e.g. SSH, RDP over TLS, HTTPS admin portals) are protected with strong cryptography.",
     "tip": "All non-console administrative access must use strong cryptography (SSH, TLS, IPsec).",
-    "v4_ref": "PCI DSS v4.0.1 Req 2.3.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 2.2.7",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -8844,7 +8844,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 216,
-    "question": "Under Requirement 3.1.1, what is required regarding the retention and disposal of Cardholder Data (CHD)?",
+    "question": "Under Requirement 3.2.1, what is required regarding the retention and disposal of Cardholder Data (CHD)?",
     "options": [
       "CHD may be retained indefinitely provided it is encrypted with AES-256 and stored off-site.",
       "Retention periods are determined entirely by third-party storage vendor volume limitations.",
@@ -8856,9 +8856,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Requirement 3.1.1 requires a formal data retention and disposal policy limiting CHD storage to only what is strictly necessary for business, legal, or regulatory requirements.",
+    "explanation": "Requirement 3.2.1 requires a formal data retention and disposal policy limiting CHD storage to only what is strictly necessary for business, legal, or regulatory requirements.",
     "tip": "Data retention must be minimized to only what is strictly necessary for legal, regulatory, or business needs.",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.1.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.2.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -9049,7 +9049,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 221,
-    "question": "Under Requirement 3.6.1.1, what security controls must be implemented when cryptographic keys used to protect cardholder data are generated?",
+    "question": "Under Requirement 3.7.1, what security controls must be implemented when cryptographic keys used to protect cardholder data are generated?",
     "options": [
       "Keys must be generated using industry-accepted algorithms and approved pseudorandom number generators.",
       "Keys must be generated using proprietary algorithms created and maintained by internal developers.",
@@ -9061,9 +9061,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Requirement 3.6.1.1 requires key generation to use strong, industry-accepted cryptographic algorithms and secure random number generators with sufficient entropy.",
+    "explanation": "Requirement 3.7.1 requires key generation to use strong, industry-accepted cryptographic algorithms and secure random number generators with sufficient entropy.",
     "tip": "Cryptographic key generation must use industry-accepted algorithms and approved PRNGs.",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.6.1.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.7.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -9090,7 +9090,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 222,
-    "question": "Under Requirement 3.6.1.2, how must secret and private cryptographic keys used for cardholder data encryption be distributed to key custodians?",
+    "question": "Under Requirement 3.7.2, how must secret and private cryptographic keys used for cardholder data encryption be distributed to key custodians?",
     "options": [
       "Transmitted via password-protected email attachments to designated cryptographic administrators.",
       "Distributed securely using split knowledge and dual control or secure key-transport protocols.",
@@ -9102,9 +9102,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Requirement 3.6.1.2 requires key distribution to occur securely, using split knowledge and dual control or secure key-transport protocols.",
+    "explanation": "Requirement 3.7.2 requires key distribution to occur securely, using split knowledge and dual control or secure key-transport protocols.",
     "tip": "Key distribution requires split knowledge and dual control, or secure automated key exchange protocols.",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.6.1.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.7.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -9117,7 +9117,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 3.7.2, Req 3.7.6",
+    "pciReference": "PCI DSS v4.0.1 Req 3.7.2",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 3.7.2 (and Requirement 3.7.6 for manual cleartext operations), secret and private cryptographic keys must be distributed securely using automated key-transport protocols or manual split knowledge and dual control. This ensures no single individual can access or compromise a complete cleartext key during distribution.",
     "optionReasons": [
       "Sending cryptographic keys via password-protected email exposes keys to interception and does not satisfy secure key distribution or dual control requirements.",
@@ -9172,7 +9172,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 224,
-    "question": "Under Requirement 4.1.2, what inventory must an entity maintain regarding cryptographic keys and certificates used to protect cardholder data in transit?",
+    "question": "Under Requirement 4.2.1.1, what inventory must an entity maintain regarding cryptographic keys and certificates used to protect cardholder data in transit?",
     "options": [
       "A list of hardware security modules deployed across perimeter networks and their firmware revisions.",
       "An informal repository of public key fingerprints retained on internal developer documentation wikis.",
@@ -9184,9 +9184,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Requirement 4.1.2 mandates an inventory of all trusted keys and certificates used for transmission of CHD, tracking expiration dates to ensure timely renewal before expiration.",
+    "explanation": "Requirement 4.2.1.1 mandates an inventory of all trusted keys and certificates used for transmission of CHD, tracking expiration dates to ensure timely renewal before expiration.",
     "tip": "Maintain an inventory of all trusted keys/certificates to track CA, usage, and expiration dates.",
-    "v4_ref": "PCI DSS v4.0.1 Req 4.1.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 4.2.1.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -9254,7 +9254,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 226,
-    "question": "Under Requirement 4.2.1.1, what must an entity do regarding weak or deprecated cipher suites in TLS configurations on payment systems?",
+    "question": "Under Requirement 4.2.1, what must an entity do regarding weak or deprecated cipher suites in TLS configurations on payment systems?",
     "options": [
       "Maintain deprecated cipher suites to guarantee backward compatibility with legacy customer browsers.",
       "Configure servers to support only secure cipher suites and disable insecure or deprecated ciphers.",
@@ -9266,9 +9266,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Requirement 4.2.1.1 requires that only secure cipher suites are enabled in TLS configurations. Deprecated ciphers (RC4, DES, export ciphers) must be explicitly disabled.",
+    "explanation": "Requirement 4.2.1 requires that only secure cipher suites are enabled in TLS configurations. Deprecated ciphers (RC4, DES, export ciphers) must be explicitly disabled.",
     "tip": "Configure systems to only accept secure cipher suites and reject deprecated or weak algorithms.",
-    "v4_ref": "PCI DSS v4.0.1 Req 4.2.1.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 4.2.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -9336,7 +9336,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 228,
-    "question": "Under Requirement 5.3.2.1, how must audit logs generated by anti-malware mechanisms be maintained and reviewed?",
+    "question": "Under Requirement 5.3.4, how must audit logs generated by anti-malware mechanisms be maintained and reviewed?",
     "options": [
       "Retained for thirty days in volatile memory and purged automatically once scans complete cleanly.",
       "Archived in offline tape backup systems without requiring ongoing log monitoring or inspection.",
@@ -9348,9 +9348,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 5 & 6: Vulnerability & Secure Systems",
-    "explanation": "Requirement 5.3.2.1 mandates that anti-malware logs are collected and retained per Requirement 10 (1 year total, 3 months immediately online) and reviewed per Req 10.4.",
+    "explanation": "Requirement 5.3.4 mandates that anti-malware logs are collected and retained per Requirement 10 (1 year total, 3 months immediately online) and reviewed per Req 10.4.",
     "tip": "Anti-malware logs must be retained and reviewed in accordance with Requirement 10 standards.",
-    "v4_ref": "PCI DSS v4.0.1 Req 5.3.2.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 5.3.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 5 & 6: Vulnerability & Secure Systems",
@@ -9363,7 +9363,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 5.3.4, Req 10.4, Req 10.5.1",
+    "pciReference": "PCI DSS v4.0.1 Req 5.3.4",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 5.3.4, anti-malware audit logs must be enabled and retained in accordance with Requirement 10.5.1 (at least 12 months total, with the most recent 3 months immediately available for analysis) and reviewed regularly under Requirement 10.4 to detect and investigate malicious activity promptly.",
     "optionReasons": [
       "Retaining logs for only 30 days in volatile memory falls far short of the 12-month retention requirement (with 3 months immediately available) in Requirement 10.5.1.",
@@ -9377,7 +9377,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 229,
-    "question": "Under Requirement 5.3.5, what protection must be applied to removable electronic media (such as USB drives) connected to in-scope systems?",
+    "question": "Under Requirement 5.3.3, what protection must be applied to removable electronic media (such as USB drives) connected to in-scope systems?",
     "options": [
       "Anti-malware solutions must actively scan removable media upon connection, or media must be blocked.",
       "Removable media must be pre-formatted using proprietary file systems prior to physical insertion.",
@@ -9389,9 +9389,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 5 & 6: Vulnerability & Secure Systems",
-    "explanation": "Requirement 5.3.5 requires that anti-malware mechanisms scan all removable media upon insertion, or the system must technically prohibit connecting removable media.",
+    "explanation": "Requirement 5.3.3 requires that anti-malware mechanisms scan all removable media upon insertion, or the system must technically prohibit connecting removable media.",
     "tip": "Removable electronic media must be scanned upon connection or prohibited completely.",
-    "v4_ref": "PCI DSS v4.0.1 Req 5.3.5",
+    "v4_ref": "PCI DSS v4.0.1 Req 5.3.3",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 5 & 6: Vulnerability & Secure Systems",
@@ -9541,7 +9541,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 233,
-    "question": "Under Requirement 6.5.2, what separation of duties must be enforced between development/test environments and production environments?",
+    "question": "Under Requirements 6.5.3 & 6.5.4, what separation of duties must be enforced between development/test environments and production environments?",
     "options": [
       "Development and test environments must be separated from production, with developers restricted.",
       "Developers may possess full production root credentials if changes are logged to an audit file.",
@@ -9553,9 +9553,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 5 & 6: Vulnerability & Secure Systems",
-    "explanation": "Requirement 6.5.2 mandates separation of duties between personnel who develop code and personnel who manage and deploy code to production, preventing unauthorized code tampering.",
+    "explanation": "Requirements 6.5.3 & 6.5.4 mandates separation of duties between personnel who develop code and personnel who manage and deploy code to production, preventing unauthorized code tampering.",
     "tip": "Enforce separation between dev/test and prod; developers should not have unmonitored prod access.",
-    "v4_ref": "PCI DSS v4.0.1 Req 6.5.2",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 6.5.3 & 6.5.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 5 & 6: Vulnerability & Secure Systems",
@@ -9568,7 +9568,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 6.5.3, Req 6.5.4",
+    "pciReference": "PCI DSS v4.0.1 Reqs 6.5.3 & 6.5.4",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 6.5.3, pre-production environments must be separated from production environments with access controls, and Requirement 6.5.4 requires separating roles and functions between them. This ensures only properly reviewed and approved code changes are deployed into production.",
     "optionReasons": [
       "Correct: Pre-production environments must be separated from production with enforced access controls, and roles separated so developers cannot push unreviewed changes directly to production.",
@@ -9582,7 +9582,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 234,
-    "question": "Under Requirement 6.5.5, what documentation and procedural controls are required for software and infrastructure changes deployed to the CDE?",
+    "question": "Under Requirement 6.5.1, what documentation and procedural controls are required for software and infrastructure changes deployed to the CDE?",
     "options": [
       "Informal peer notifications sent via enterprise messaging platforms prior to production rollout.",
       "Documented impact analysis, formal management approval, testing results, and back-out procedures.",
@@ -9594,9 +9594,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 5 & 6: Vulnerability & Secure Systems",
-    "explanation": "Requirement 6.5.5 mandates formal change control documentation: business impact analysis, testing verification, management sign-off, and back-out/rollback plans.",
+    "explanation": "Requirement 6.5.1 mandates formal change control documentation: business impact analysis, testing verification, management sign-off, and back-out/rollback plans.",
     "tip": "Production changes require impact analysis, approval, testing documentation, and back-out procedures.",
-    "v4_ref": "PCI DSS v4.0.1 Req 6.5.5",
+    "v4_ref": "PCI DSS v4.0.1 Req 6.5.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 5 & 6: Vulnerability & Secure Systems",
@@ -9664,7 +9664,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 236,
-    "question": "Under Requirement 7.2.3, what default access setting must be configured on all access control systems governing CDE resources?",
+    "question": "Under Requirement 7.3.1, what default access setting must be configured on all access control systems governing CDE resources?",
     "options": [
       "Default permit for internal network subnets while enforcing strict perimeter firewall filters.",
       "Implicit allow for all domain authenticated users with granular restrictions on export tools.",
@@ -9676,9 +9676,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 7 & 8: Access Control & Authentication",
-    "explanation": "Requirement 7.2.3 mandates that access control systems must be set to 'default deny'—all access is denied unless explicitly authorized.",
+    "explanation": "Requirement 7.3.1 mandates that access control systems must be set to 'default deny'—all access is denied unless explicitly authorized.",
     "tip": "Access control systems must be set to 'default deny' for all accounts and network routes.",
-    "v4_ref": "PCI DSS v4.0.1 Req 7.2.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 7.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 7 & 8: Access Control & Authentication",
@@ -9691,7 +9691,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Req 7.3.3",
+    "pciReference": "PCI DSS v4.0.1 Req 7.3.1",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 7.3.3, access control systems must be configured to \"deny all\" by default. This ensures that all access to system components and cardholder data is blocked unless explicitly authorised based on documented business need.",
     "optionReasons": [
       "Permitting internal subnets by default allows unrestricted lateral movement inside the network if an internal host is compromised.",
@@ -9705,7 +9705,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 237,
-    "question": "Under Requirement 7.2.6, how must temporary access granted to third-party vendors or external contractors be managed?",
+    "question": "Under Requirement 8.2.7, how must temporary access granted to third-party vendors or external contractors be managed?",
     "options": [
       "Enabled only for the duration needed, monitored while active, and disabled immediately after use.",
       "Maintained permanently active with passwords expiring every ninety days to ensure continuity.",
@@ -9717,9 +9717,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 7 & 8: Access Control & Authentication",
-    "explanation": "Requirement 7.2.6 requires that vendor access is enabled only when strictly necessary, monitored during use, and disabled immediately afterward.",
+    "explanation": "Requirement 8.2.7 requires that vendor access is enabled only when strictly necessary, monitored during use, and disabled immediately afterward.",
     "tip": "Vendor access must be enabled only on-demand, monitored actively, and disabled right after use.",
-    "v4_ref": "PCI DSS v4.0.1 Req 7.2.6",
+    "v4_ref": "PCI DSS v4.0.1 Req 8.2.7",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 7 & 8: Access Control & Authentication",
@@ -9787,7 +9787,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 239,
-    "question": "Under Requirement 8.3.2, what verification must occur before an administrator resets a user's password or authentication credential?",
+    "question": "Under Requirement 8.3.3, what verification must occur before an administrator resets a user's password or authentication credential?",
     "options": [
       "The administrator must confirm the user has an active corporate email address without challenge.",
       "The user must submit a written request co-signed by an external Qualified Security Assessor.",
@@ -9799,9 +9799,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 7 & 8: Access Control & Authentication",
-    "explanation": "Requirement 8.3.2 requires positive verification of a user's identity (e.g. out-of-band challenge, callback) before resetting passwords or MFA tokens to prevent social engineering helpdesk takeovers.",
+    "explanation": "Requirement 8.3.3 requires positive verification of a user's identity (e.g. out-of-band challenge, callback) before resetting passwords or MFA tokens to prevent social engineering helpdesk takeovers.",
     "tip": "User identity must be positively verified before performing any credential or token reset.",
-    "v4_ref": "PCI DSS v4.0.1 Req 8.3.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 8.3.3",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 7 & 8: Access Control & Authentication",
@@ -9828,7 +9828,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 240,
-    "question": "Under Requirement 8.2.2, what action must occur when an employee transfers to a different department within the organization?",
+    "question": "Under Requirements 7.2.2 & 8.2.4, what action must occur when an employee transfers to a different department within the organization?",
     "options": [
       "Access privileges remain active for thirty days to facilitate knowledge transfer to successors.",
       "All system credentials must be permanently deleted, requiring creation of new domain accounts.",
@@ -9840,9 +9840,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 7 & 8: Access Control & Authentication",
-    "explanation": "Requirement 8.2.2 mandates revoking or adjusting access privileges immediately when personnel change job roles within an organization to prevent privilege creep.",
+    "explanation": "Requirements 7.2.2 & 8.2.4 mandates revoking or adjusting access privileges immediately when personnel change job roles within an organization to prevent privilege creep.",
     "tip": "When an employee changes roles, review and adjust privileges immediately to prevent privilege creep.",
-    "v4_ref": "PCI DSS v4.0.1 Req 8.2.2",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 7.2.2 & 8.2.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 7 & 8: Access Control & Authentication",
@@ -9856,7 +9856,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": true,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 7.2.2, Req 8.2.4",
+    "pciReference": "PCI DSS v4.0.1 Reqs 7.2.2 & 8.2.4",
     "whyCorrect": "When an employee transfers to a different department, Requirement 7.2.2 (assigning access based on job classification and least privilege) and Requirement 8.2.4 (managing modifications to user access with proper authorisation) require reviewing and modifying or revoking previous privileges promptly so the user only holds access needed for their new role.",
     "optionReasons": [
       "Leaving old privileges active for 30 days after a role transfer creates unnecessary privilege creep and violates least privilege.",
@@ -9911,7 +9911,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 242,
-    "question": "Under Requirement 9.4.2, what strict controls apply to visitors attempting to access areas where hard-copy cardholder data is stored?",
+    "question": "Under Requirement 9.3.2, what strict controls apply to visitors attempting to access areas where hard-copy cardholder data is stored?",
     "options": [
       "Visitors must be issued unescorted electronic access cards valid solely during normal office hours.",
       "Visitors must be authorized, identified, and continuously escorted by designated personnel at all times.",
@@ -9923,9 +9923,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 9.4.2 requires that visitors in areas where hard-copy cardholder data is held are authorized and constantly escorted to prevent unauthorized data access.",
+    "explanation": "Requirement 9.3.2 requires that visitors in areas where hard-copy cardholder data is held are authorized and constantly escorted to prevent unauthorized data access.",
     "tip": "Visitors in physical cardholder data storage areas must be continuously escorted.",
-    "v4_ref": "PCI DSS v4.0.1 Req 9.4.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 9.3.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -9952,7 +9952,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 243,
-    "question": "Under Requirement 9.4.5, what are the approved methods for destroying hard-copy cardholder data materials when no longer needed?",
+    "question": "Under Requirement 9.4.6, what are the approved methods for destroying hard-copy cardholder data materials when no longer needed?",
     "options": [
       "Standard strip shredding into uniform vertical ribbons discarded in commercial paper bins.",
       "Manual tearing of paper documents followed by disposal in standard corporate recycling carts.",
@@ -9964,9 +9964,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 9.4.5 requires permanent destruction: cross-cut shredding (strip shredding is insufficient), incineration, or pulping so cardholder data cannot be recovered.",
+    "explanation": "Requirement 9.4.6 requires permanent destruction: cross-cut shredding (strip shredding is insufficient), incineration, or pulping so cardholder data cannot be recovered.",
     "tip": "Hard copy destruction requires cross-cut shredding, incineration, or pulping (strip shredding is non-compliant).",
-    "v4_ref": "PCI DSS v4.0.1 Req 9.4.5",
+    "v4_ref": "PCI DSS v4.0.1 Req 9.4.6",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -9993,7 +9993,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 244,
-    "question": "Under Requirement 9.4.6, how must electronic media containing cardholder data be destroyed when decommissioned or retired?",
+    "question": "Under Requirement 9.4.7, how must electronic media containing cardholder data be destroyed when decommissioned or retired?",
     "options": [
       "Formatting storage volumes using standard operating system rapid drive partitioning utilities.",
       "Reallocating storage drives to non-CDE internal testing environments without prior sanitization.",
@@ -10005,9 +10005,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 9.4.6 requires electronic media to be rendered permanently unrecoverable via physical destruction (degaussing, shredding, crushing) or secure wiping per NIST SP 800-88 guidelines.",
+    "explanation": "Requirement 9.4.7 requires electronic media to be rendered permanently unrecoverable via physical destruction (degaussing, shredding, crushing) or secure wiping per NIST SP 800-88 guidelines.",
     "tip": "Destroy or securely sanitize electronic media per industry standards (NIST SP 800-88, degaussing).",
-    "v4_ref": "PCI DSS v4.0.1 Req 9.4.6",
+    "v4_ref": "PCI DSS v4.0.1 Req 9.4.7",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -10034,7 +10034,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 245,
-    "question": "Under Requirement 9.2.2, how must physical access badges for employees and contractors entering sensitive areas be managed?",
+    "question": "Under Requirement 9.3.1, how must physical access badges for employees and contractors entering sensitive areas be managed?",
     "options": [
       "Clearly identify individuals, be revoked upon termination, and modified when job roles change.",
       "Issued as generic department visitor badges that are shared among team members during shifts.",
@@ -10046,9 +10046,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 9.2.2 requires strict physical badge controls: individual identification, revocation upon termination, and immediate return upon departure.",
+    "explanation": "Requirement 9.3.1 requires strict physical badge controls: individual identification, revocation upon termination, and immediate return upon departure.",
     "tip": "Access badges must identify individuals and be revoked immediately upon role change or termination.",
-    "v4_ref": "PCI DSS v4.0.1 Req 9.2.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 9.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -10061,7 +10061,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 9.3.1, 9.3.1.1",
+    "pciReference": "PCI DSS v4.0.1 Req 9.3.1",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirements 9.3.1 and 9.3.1.1, physical access to sensitive areas within the CDE must be restricted to authorised personnel, with individual access mechanisms managed throughout employment. Access must be updated promptly when job roles change and immediately revoked upon termination.",
     "optionReasons": [
       "Correct: Physical access controls and badges for personnel must identify individuals, be modified when job responsibilities change, and be revoked immediately upon termination.",
@@ -10075,7 +10075,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 246,
-    "question": "Under Requirement 9.5.3, what training must personnel receive regarding third-party service personnel seeking access to Point of Interaction (POI) devices?",
+    "question": "Under Requirement 9.5.1.3, what training must personnel receive regarding third-party service personnel seeking access to Point of Interaction (POI) devices?",
     "options": [
       "Permit device maintenance if technicians provide verbal assurance of third-party employment.",
       "Verify identity and credentials before granting access, and check work orders with management.",
@@ -10087,9 +10087,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 9.5.3 mandates that personnel must verify the identity and authorization of any third party before allowing them to inspect, maintain, or replace payment terminals.",
+    "explanation": "Requirement 9.5.1.3 mandates that personnel must verify the identity and authorization of any third party before allowing them to inspect, maintain, or replace payment terminals.",
     "tip": "Always verify identity and authorization before letting third-party service personnel near POI devices.",
-    "v4_ref": "PCI DSS v4.0.1 Req 9.5.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 9.5.1.3",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -10280,7 +10280,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 251,
-    "question": "Under Requirement 10.3.1, what type of user activity must be recorded in audit logs?",
+    "question": "Under Requirements 10.2.1 & 10.2.2, what type of user activity must be recorded in audit logs?",
     "options": [
       "All individual user access to cardholder data environments and account data records.",
       "Only administrative user access to perimeter firewalls and border routing devices.",
@@ -10292,9 +10292,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 10.3.1 states that all individual access to cardholder data must be logged to ensure traceability for every query, view, or export of cardholder data.",
-    "tip": "Requirement 10.3.1 requires logging of all individual user access to cardholder data.",
-    "v4_ref": "PCI DSS Req 10.3.1",
+    "explanation": "Requirements 10.2.1 & 10.2.2 states that all individual access to cardholder data must be logged to ensure traceability for every query, view, or export of cardholder data.",
+    "tip": "Requirements 10.2.1 & 10.2.2 requires logging of all individual user access to cardholder data.",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 10.2.1 & 10.2.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -10307,7 +10307,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Req 10.2.1.1",
+    "pciReference": "PCI DSS v4.0.1 Reqs 10.2.1 & 10.2.2",
     "whyCorrect": "PCI DSS v4.0.1 Requirement 10.2.1.1 requires audit logs to capture all individual user access to cardholder data. Recording every view, query, or retrieval by a unique user ID ensures complete traceability if account data is compromised.",
     "optionReasons": [
       "Correct: Audit logs must capture all individual user access to cardholder data and account data records to maintain full accountability.",
@@ -10321,7 +10321,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 252,
-    "question": "Under Requirement 10.5.3, what protection must be applied to audit logs to ensure they cannot be altered after being recorded?",
+    "question": "Under Requirement 10.3, what protection must be applied to audit logs to ensure they cannot be altered after being recorded?",
     "options": [
       "Storing audit logs locally on endpoints with daily manual reviews by security personnel.",
       "Promptly copying audit logs to centralized write-once media or tamper-resistant servers.",
@@ -10333,9 +10333,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 10.5.3 mandates that current and archive audit logs are protected from unauthorized modification and tampering using write-once media, centralized log servers with FIM, or cryptographic protection.",
+    "explanation": "Requirement 10.3 mandates that current and archive audit logs are protected from unauthorized modification and tampering using write-once media, centralized log servers with FIM, or cryptographic protection.",
     "tip": "Audit logs must be protected from tampering via write-once media or secure centralized log servers.",
-    "v4_ref": "PCI DSS Req 10.5.3",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 10.3.1–10.3.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -10348,7 +10348,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 10.3.3",
+    "pciReference": "PCI DSS v4.0.1 Reqs 10.3.1–10.3.4",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 10.3.3, audit log files must be promptly backed up to a central, internal log server or other media that is difficult to modify, such as write-once storage. This prevents an attacker who compromises a local system from erasing or altering log history.",
     "optionReasons": [
       "Storing audit logs solely on local endpoints allows an attacker who compromises that host to delete or alter the evidence.",
@@ -10444,7 +10444,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 255,
-    "question": "Under Requirement 11.2.2, what action is required if an unauthorized (rogue) wireless access point is detected?",
+    "question": "Under Requirements 11.2.1 & 12.10.5, what action is required if an unauthorized (rogue) wireless access point is detected?",
     "options": [
       "Initiate the incident response plan immediately to locate, isolate, and remove the unauthorized device.",
       "Document the rogue access point in the risk register and review its activity during the next annual assessment.",
@@ -10456,9 +10456,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 11.2.2 mandates that unauthorized wireless access points are detected and handled through immediate incident response procedures to locate, isolate, and physically remove the unauthorized device.",
+    "explanation": "Requirements 11.2.1 & 12.10.5 mandates that unauthorized wireless access points are detected and handled through immediate incident response procedures to locate, isolate, and physically remove the unauthorized device.",
     "tip": "Detecting an unauthorized wireless access point triggers immediate incident response to locate and remove it.",
-    "v4_ref": "PCI DSS Req 11.2.2",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 11.2.1 & 12.10.5",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -10471,7 +10471,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 11.2.1, Req 12.10.5",
+    "pciReference": "PCI DSS v4.0.1 Reqs 11.2.1 & 12.10.5",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirements 11.2.1 and 12.10.5, organisations must test for and detect unauthorised wireless access points at least quarterly and maintain incident response procedures to respond immediately to alerts. When a rogue access point is found, staff must swiftly locate, isolate, and remove it.",
     "optionReasons": [
       "Correct: Detecting an unauthorised wireless access point requires activating incident response procedures immediately to locate, isolate, and remove the rogue device.",
@@ -10649,7 +10649,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 260,
-    "question": "Under Requirement 11.5.1.1, what must a Service Provider do when change-detection mechanisms detect unauthorized modifications?",
+    "question": "Under Requirement 11.5.2, what must a Service Provider do when change-detection mechanisms detect unauthorized modifications?",
     "options": [
       "Suppress recurring monitoring alerts until confirmed during quarterly vulnerability scan reviews.",
       "Promptly respond to and investigate unauthorized file modifications according to incident procedures.",
@@ -10661,9 +10661,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 11.5.1.1 (an additional requirement for service providers) mandates prompt response to and investigation of alerts generated by change-detection mechanisms according to incident response procedures.",
+    "explanation": "Requirement 11.5.2 (an additional requirement for service providers) mandates prompt response to and investigation of alerts generated by change-detection mechanisms according to incident response procedures.",
     "tip": "Service providers must promptly investigate unauthorized file modification alerts generated by FIM.",
-    "v4_ref": "PCI DSS Req 11.5.1.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 11.5.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -10677,7 +10677,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": true,
     "difficulty": "Exam-Level",
-    "pciReference": "PCI DSS v4.0.1 Req 11.5.2, Req 12.10.5",
+    "pciReference": "PCI DSS v4.0.1 Req 11.5.2",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirements 11.5.2 and 12.10.5, change-detection mechanisms (such as file integrity monitoring) must alert personnel to unauthorised modification of critical files, and incident response procedures must include monitoring and promptly investigating those alerts. This ensures potential system compromises are contained quickly.",
     "optionReasons": [
       "Suppressing change-detection alerts until quarterly scan reviews leaves potential file tampering or malware undetected for months.",
@@ -10691,7 +10691,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 261,
-    "question": "Under Requirement 12.1.3, which of the following requirements must be explicitly defined in the acceptable use policy for end-user technologies?",
+    "question": "Under Requirement 12.2.1, which of the following requirements must be explicitly defined in the acceptable use policy for end-user technologies?",
     "options": [
       "Mandatory quarterly hardware upgrades for all remote workstations and mobile processing devices.",
       "Automatic encryption of all non-cardholder administrative data stored on shared network storage.",
@@ -10703,9 +10703,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 12.1.3 requires acceptable use policies for end-user technologies to define explicit approval, authentication requirements, approved products, and explicit prohibition of unauthorized copying or moving of cardholder data.",
+    "explanation": "Requirement 12.2.1 requires acceptable use policies for end-user technologies to define explicit approval, authentication requirements, approved products, and explicit prohibition of unauthorized copying or moving of cardholder data.",
     "tip": "Acceptable use policies must explicitly prohibit unauthorized copying, moving, or storing of CHD.",
-    "v4_ref": "PCI DSS Req 12.1.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.2.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -10732,7 +10732,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 262,
-    "question": "Under Requirement 12.4.1, who is responsible for establishing and communicating information security policies and operational procedures across an organization?",
+    "question": "Under Requirements 12.1.3 & 12.1.4, who is responsible for establishing and communicating information security policies and operational procedures across an organization?",
     "options": [
       "The external Qualified Security Assessor engaged to conduct the annual compliance assessment.",
       "The procurement department manager overseeing software licensing contracts and equipment leases.",
@@ -10744,9 +10744,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 12.4.1 establishes that executive management holds ultimate responsibility for establishing, communicating, and maintaining security policies and assigning formal governance roles.",
+    "explanation": "Requirements 12.1.3 & 12.1.4 establishes that executive management holds ultimate responsibility for establishing, communicating, and maintaining security policies and assigning formal governance roles.",
     "tip": "Executive management must establish, communicate, and assign responsibility for the security program.",
-    "v4_ref": "PCI DSS Req 12.4.1",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 12.1.3 & 12.1.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -10759,8 +10759,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 12.1.4 (and Req 12.4.1 for Service Providers)",
-    "whyCorrect": "Under PCI DSS v4.0.1 Requirements 12.1.1 and 12.1.4 (and Requirement 12.4.1 for service providers), executive management is responsible for establishing information security governance and formally assigning overall accountability to a CISO or other security-knowledgeable executive. This ensures security policies carry top-level organisational authority.",
+    "pciReference": "PCI DSS v4.0.1 Reqs 12.1.3 & 12.1.4",
+    "whyCorrect": "Under PCI DSS v4.0.1 Requirements 12.1.1 and 12.1.4 (and Requirements 12.1.3 & 12.1.4 for service providers), executive management is responsible for establishing information security governance and formally assigning overall accountability to a CISO or other security-knowledgeable executive. This ensures security policies carry top-level organisational authority.",
     "optionReasons": [
       "An external QSA assesses compliance independently and has no authority or responsibility for establishing internal corporate policies.",
       "Procurement managers handle vendor purchasing contracts rather than setting enterprise information security governance.",
@@ -10896,7 +10896,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 266,
-    "question": "Under Requirement 12.10.3, what elements must be included in an entity's incident response plan regarding business recovery?",
+    "question": "Under Requirement 12.10.1, what elements must be included in an entity's incident response plan regarding business recovery?",
     "options": [
       "Procedures for reallocating marketing budgets toward post-incident brand management and media campaigns.",
       "Protocols for filing immediate commercial insurance reimbursement claims for reported hardware damages.",
@@ -10908,9 +10908,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 12.10.3 requires incident response plans to include business recovery and continuity procedures to ensure operations are restored securely without re-introducing vulnerabilities.",
+    "explanation": "Requirement 12.10.1 requires incident response plans to include business recovery and continuity procedures to ensure operations are restored securely without re-introducing vulnerabilities.",
     "tip": "Incident response plans must incorporate business recovery and continuity workflows to securely restore systems.",
-    "v4_ref": "PCI DSS Req 12.10.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.10.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -11919,7 +11919,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 291,
-    "question": "Under Requirement 2.2.2, what action must an entity take regarding system services, daemons, and unnecessary utilities?",
+    "question": "Under Requirement 2.2.4, what action must an entity take regarding system services, daemons, and unnecessary utilities?",
     "options": [
       "Remove or disable all unnecessary services, protocols, daemons, and scripts across in-scope system components.",
       "Configure automated system monitoring alerts to notify administrators whenever any background daemon is executed.",
@@ -11931,9 +11931,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 2.2.2 mandates enabling only necessary services, protocols, daemons, and functions, and removing or disabling all unneeded services to minimize the attack surface.",
+    "explanation": "Requirement 2.2.4 mandates enabling only necessary services, protocols, daemons, and functions, and removing or disabling all unneeded services to minimize the attack surface.",
     "tip": "Only necessary services and functions must be enabled; all unneeded daemons and scripts must be removed or disabled.",
-    "v4_ref": "PCI DSS Req 2.2.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 2.2.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -11946,8 +11946,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 2.2.4 (formerly v3.2.1 Req 2.2.2 / 2.2.5)",
-    "whyCorrect": "To minimise the attack surface on in-scope system components, only services, protocols, daemons, and functions required for the system's intended role may be enabled, and all unnecessary functionality must be removed or disabled. Note that in PCI DSS v4.0.1, this control is Requirement 2.2.4 (consolidated from v3.2.1 Requirements 2.2.2 and 2.2.5), whereas v4.0.1 Requirement 2.2.2 addresses vendor default accounts.",
+    "pciReference": "PCI DSS v4.0.1 Req 2.2.4",
+    "whyCorrect": "To minimise the attack surface on in-scope system components, only services, protocols, daemons, and functions required for the system's intended role may be enabled, and all unnecessary functionality must be removed or disabled. Note that in PCI DSS v4.0.1, this control is Requirement 2.2.4 (consolidated from v3.2.1 Requirements 2.2.2 and 2.2.5), whereas v4.0.1 Requirement 2.2.4 addresses vendor default accounts.",
     "optionReasons": [
       "Correct: PCI DSS requires enabling only necessary services, protocols, daemons, and functions, while removing or disabling all unnecessary services and scripts across in-scope system components.",
       "Simply alerting administrators when unnecessary background daemons execute does not reduce the attack surface as required by system hardening controls.",
@@ -11960,7 +11960,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 292,
-    "question": "Under Requirement 3.4.1.1, how must Primary Account Numbers (PANs) be masked when displayed to personnel?",
+    "question": "Under Requirement 3.4.1, how must Primary Account Numbers (PANs) be masked when displayed to personnel?",
     "options": [
       "Display only the final two digits of the account number while replacing all preceding numbers with asterisks.",
       "Display no more than the first six and last four digits unless a documented business justification requires more.",
@@ -11972,9 +11972,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Requirement 3.4.1.1 states that displayed PANs must be masked showing at maximum the first six and last four digits (BIN and last 4), unless documented business justification requires otherwise.",
+    "explanation": "Requirement 3.4.1 states that displayed PANs must be masked showing at maximum the first six and last four digits (BIN and last 4), unless documented business justification requires otherwise.",
     "tip": "Mask displayed PAN to no more than the first six and last four digits unless business needs require otherwise.",
-    "v4_ref": "PCI DSS Req 3.4.1.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.4.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -11988,7 +11988,7 @@ var PCIP_QUESTIONS = [
     "isScenario": false,
     "difficulty": "Foundation",
     "pciReference": "PCI DSS v4.0.1 Req 3.4.1",
-    "whyCorrect": "Under PCI DSS v4.0.1 Requirement 3.4.1, displayed Primary Account Numbers (PANs) must be masked so that no more than the Bank Identification Number (BIN, commonly the first six digits) and the last four digits are shown, unless personnel have a documented legitimate business need. Note that the question stem cites Requirement 3.4.1.1, which does not exist in v4.0.1.",
+    "whyCorrect": "Under PCI DSS v4.0.1 Requirement 3.4.1, displayed Primary Account Numbers (PANs) must be masked so that no more than the Bank Identification Number (BIN, commonly the first six digits) and the last four digits are shown, unless personnel have a documented legitimate business need. Note that the question stem cites Requirement 3.4.1, which does not exist in v4.0.1.",
     "optionReasons": [
       "Showing only the final two digits is unnecessarily restrictive and is not the PCI DSS masking threshold.",
       "Correct: PAN must be masked when displayed so that at most the BIN (traditionally first six digits) and last four digits are visible, unless personnel have a documented legitimate business need to see more.",
@@ -12042,7 +12042,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 294,
-    "question": "Under Requirement 3.6.1.4, how must cryptographic keys used for cardholder data protection be securely stored?",
+    "question": "Under Requirement 3.6.1.2 & 3.7.3, how must cryptographic keys used for cardholder data protection be securely stored?",
     "options": [
       "Within encrypted database tables using identical algorithms and symmetric keys as the protected account data.",
       "On dedicated external USB flash drives locked inside the corporate security office fire-resistant safe box.",
@@ -12054,9 +12054,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Requirement 3.6.1.4 states that cryptographic keys must be stored in secure cryptographic devices (HSMs) or encrypted with a key-encrypting key (KEK) of equal or greater strength.",
+    "explanation": "Requirement 3.6.1.2 & 3.7.3 states that cryptographic keys must be stored in secure cryptographic devices (HSMs) or encrypted with a key-encrypting key (KEK) of equal or greater strength.",
     "tip": "Store keys in secure cryptographic devices or encrypt them with a key-encrypting key of equal or greater strength.",
-    "v4_ref": "PCI DSS Req 3.6.1.4",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 3.6.1.2 & 3.7.3",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -12069,8 +12069,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 3.6.1.2 (stem cites Req 3.6.1.4, which covers storing keys in the fewest possible locations)",
-    "whyCorrect": "To prevent unauthorised disclosure or misuse, secret and private keys protecting stored account data must be stored inside a secure cryptographic device (such as an HSM), encrypted with a separately stored key-encrypting key at least as strong as the data-encrypting key, or maintained as at least two full-length key components. In PCI DSS v4.0.1, this rule is Requirement 3.6.1.2 (while Requirement 3.6.1.4 covers storing keys in the fewest possible locations).",
+    "pciReference": "PCI DSS v4.0.1 Reqs 3.6.1.2 & 3.7.3",
+    "whyCorrect": "To prevent unauthorised disclosure or misuse, secret and private keys protecting stored account data must be stored inside a secure cryptographic device (such as an HSM), encrypted with a separately stored key-encrypting key at least as strong as the data-encrypting key, or maintained as at least two full-length key components. In PCI DSS v4.0.1, this rule is Requirement 3.6.1.2 (while Requirement 3.6.1.2 & 3.7.3 covers storing keys in the fewest possible locations).",
     "optionReasons": [
       "Storing cryptographic keys encrypted with the same key and algorithm as the protected data compromises both the keys and the account data together.",
       "Saving cryptographic keys in cleartext on USB flash drives in a safe does not satisfy PCI DSS key-storage requirements unless split into full-length key components or encrypted with a stronger key-encrypting key.",
@@ -12124,7 +12124,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 296,
-    "question": "Under Requirement 5.2.2, how often must an entity evaluate system components that are not protected by anti-malware software?",
+    "question": "Under Requirement 5.2.3.1, how often must an entity evaluate system components that are not protected by anti-malware software?",
     "options": [
       "Weekly through automated signature vulnerability scans conducted across all unmanaged endpoint hosts.",
       "Periodically based on a targeted risk analysis or at least annually to confirm continued low risk.",
@@ -12136,9 +12136,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 5 & 6: Vulnerability & Secure Systems",
-    "explanation": "Requirement 5.2.2 requires periodic documented evaluations (justified via targeted risk analysis or at least annually) for systems not running anti-malware to confirm they remain safe from emerging malware threats.",
+    "explanation": "Requirement 5.2.3.1 requires periodic documented evaluations (justified via targeted risk analysis or at least annually) for systems not running anti-malware to confirm they remain safe from emerging malware threats.",
     "tip": "Systems not running anti-malware must be evaluated periodically (justified via TRA or at least annually).",
-    "v4_ref": "PCI DSS Req 5.2.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 5.2.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 5 & 6: Vulnerability & Secure Systems",
@@ -12151,7 +12151,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 5.2.3 & Req 5.2.3.1 (with Req 12.3.1)",
+    "pciReference": "PCI DSS v4.0.1 Req 5.2.3.1",
     "whyCorrect": "System components identified as not at risk from malware—and therefore not running anti-malware software—must be periodically re-evaluated to verify that evolving malware threats have not placed them at risk. Under PCI DSS v4.0.1 Requirements 5.2.3 and 5.2.3.1, the evaluation frequency is defined via a Targeted Risk Analysis performed per Requirement 12.3.1 (which itself is reviewed at least annually).",
     "optionReasons": [
       "Weekly automated vulnerability scans do not replace the documented periodic evaluation of evolving malware threats required for systems without anti-malware.",
@@ -12206,21 +12206,21 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 298,
-    "question": "Under Requirement 6.4.1, which of the following is an approved method for protecting public-facing web applications against attacks?",
+    "question": "Under PCI DSS v4.0.1 Requirement 6.4.2, which security control is mandatory for protecting public-facing web applications against web-based attacks?",
     "options": [
       "Enforcing multi-factor authentication for all customer e-commerce account logins across web interfaces.",
       "Restricting public web traffic exclusively to registered corporate Internet Protocol address allocations.",
       "Deploying network-level stateful packet filtering firewalls between external clients and web servers.",
-      "Deploying an automated Web Application Firewall or conducting manual or automated security code reviews."
+      "Deploying an automated technical solution (such as a WAF) continually in front of public-facing web apps."
     ],
     "correct": [
       3
     ],
     "type": "single",
     "category": "Req 5 & 6: Vulnerability & Secure Systems",
-    "explanation": "Requirement 6.4.1 allows protecting public-facing web apps by either reviewing public-facing web apps via manual or automated vulnerability assessments after changes, or installing an automated technical solution (such as a WAF).",
-    "tip": "Protect public web applications by automated technical solutions (WAF) or code reviews/assessments.",
-    "v4_ref": "PCI DSS Req 6.4.1",
+    "explanation": "Under PCI DSS v4.0.1 Requirement 6.4.2 (which superseded Requirement 6.4.1 from 31 March 2025), an automated technical solution that continually detects and prevents web-based attacks—such as a Web Application Firewall (WAF)—must be deployed in front of all public-facing web applications. Manual or periodic vulnerability reviews alone are no longer an acceptable alternative.",
+    "tip": "Under v4.0.1 Req 6.4.2, an automated technical solution (WAF) in front of public-facing web apps is mandatory—periodic code reviews alone no longer satisfy this control.",
+    "v4_ref": "PCI DSS v4.0.1 Req 6.4.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 5 & 6: Vulnerability & Secure Systems",
@@ -12233,15 +12233,15 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 6.4.1 (superseded by Req 6.4.2 effective 31 March 2025)",
-    "whyCorrect": "PCI DSS v4.0.1 Requirement 6.4.1 allows organisations to protect public-facing web applications either by installing an automated technical solution (such as a Web Application Firewall) or by performing manual or automated application security assessments/reviews after changes and at least annually. Note that from 31 March 2025, Requirement 6.4.2 supersedes 6.4.1 and makes an automated technical solution mandatory.",
+    "pciReference": "PCI DSS v4.0.1 Requirement 6.4.2",
+    "whyCorrect": "Under PCI DSS v4.0.1 Requirement 6.4.2 (which superseded Requirement 6.4.1 from 31 March 2025), an automated technical solution that continually detects and prevents web-based attacks—such as a Web Application Firewall (WAF)—must be deployed in front of all public-facing web applications. Manual or periodic vulnerability reviews alone are no longer an acceptable alternative.",
     "optionReasons": [
       "Enforcing MFA for customer logins addresses user authentication rather than protecting the public-facing web application layer from web attacks such as SQL injection or cross-site scripting.",
       "Restricting traffic strictly to corporate IP addresses is incompatible with public-facing web applications serving general customers.",
       "Standard network-level stateful firewalls inspect ports and protocols rather than HTTP/application-layer payloads and cannot detect web application attacks.",
-      "Correct: Requirement 6.4.1 permits protecting public-facing web applications either by deploying an automated technical solution that detects and prevents web-based attacks (such as a WAF) or by conducting manual or automated application vulnerability security assessments/reviews."
+      "Correct: Requirement 6.4.2 mandates deploying an automated technical solution (such as a Web Application Firewall) in front of public-facing web applications to continually detect and prevent web-based attacks."
     ],
-    "memoryTip": "Under Req 6.4.1, protect public web apps with an automated solution (like a WAF) or application security reviews—noting Req 6.4.2 makes the automated solution mandatory from March 2025.",
+    "memoryTip": "Under v4.0.1 Req 6.4.2, an automated technical solution (WAF) in front of public-facing web apps is mandatory—periodic code reviews alone no longer satisfy this control.",
     "reviewFlag": false,
     "reviewReason": ""
   },
@@ -12370,7 +12370,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 302,
-    "question": "Under Requirement 9.3.2, what physical access restriction applies to publicly accessible network jacks located in visitor areas or retail store floors?",
+    "question": "Under Requirement 9.2.3, what physical access restriction applies to publicly accessible network jacks located in visitor areas or retail store floors?",
     "options": [
       "They must require 802.1X certificate authentication and maintain continuous automated intrusion detection sensors.",
       "They must be physically disabled, kept logically isolated, or routed to non-CDE networks to stop unauthorized connections.",
@@ -12382,9 +12382,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 9.3.2 mandates that network jacks located in public or easily accessible visitor areas must be physically disabled or logically segregated from the cardholder data environment to prevent unauthorized devices from connecting directly to sensitive networks.",
+    "explanation": "Requirement 9.2.3 mandates that network jacks located in public or easily accessible visitor areas must be physically disabled or logically segregated from the cardholder data environment to prevent unauthorized devices from connecting directly to sensitive networks.",
     "tip": "Publicly accessible network jacks must be disabled or isolated from the CDE.",
-    "v4_ref": "PCI DSS v4.0.1 Req 9.3.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 9.2.3",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -12397,7 +12397,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 9.2.2",
+    "pciReference": "PCI DSS v4.0.1 Req 9.2.3",
     "whyCorrect": "Publicly accessible network jacks in visitor areas or retail floors pose a risk of someone plugging in an unauthorised device to access internal systems. Under PCI DSS v4.0.1, these jacks must be physically disabled or restricted via logical controls so they cannot connect to the cardholder data environment.",
     "optionReasons": [
       "Requirement 9.2.2 does not mandate 802.1X certificate authentication or automated intrusion detection sensors on public jacks.",
@@ -12452,7 +12452,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 304,
-    "question": "Under Requirement 11.3.1.2, what vulnerability severity threshold requires remediation and rescanning in internal vulnerability scans?",
+    "question": "Under Requirement 11.3.1, what vulnerability severity threshold requires remediation and rescanning in internal vulnerability scans?",
     "options": [
       "Only vulnerabilities categorized with a CVSS score of 9.0 or higher indicating imminent zero-day exploitability.",
       "Any vulnerability identified as medium risk or higher having an active public exploit circulating in the wild.",
@@ -12464,9 +12464,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 11.3.1.2 mandates that entities remediate all high-risk vulnerabilities identified in internal scans (based on the risk ranking defined in Req 6.3.1) and perform rescans to verify remediation.",
+    "explanation": "Requirement 11.3.1 mandates that entities remediate all high-risk vulnerabilities identified in internal scans (based on the risk ranking defined in Req 6.3.1) and perform rescans to verify remediation.",
     "tip": "Internal scans require remediation of all 'high-risk' vulnerabilities; external ASV scans require CVSS < 4.0.",
-    "v4_ref": "PCI DSS v4.0.1 Req 11.3.1.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 11.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -12575,7 +12575,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 307,
-    "question": "Under Requirement 12.10.6, what must an entity do regarding incident response personnel and training?",
+    "question": "Under Requirement 12.10.4, what must an entity do regarding incident response personnel and training?",
     "options": [
       "Provide mandatory secure development training covering OWASP Top 10 vulnerabilities to all technical managers.",
       "Conduct unannounced simulated phishing campaigns every 90 days across all corporate employees and contractors.",
@@ -12587,9 +12587,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 12.10.6 states that personnel assigned to the incident response team must receive training regarding their responsibilities at least once every 12 months.",
+    "explanation": "Requirement 12.10.4 states that personnel assigned to the incident response team must receive training regarding their responsibilities at least once every 12 months.",
     "tip": "Incident response training for designated response personnel is required at least once every 12 months.",
-    "v4_ref": "PCI DSS v4.0.1 Req 12.10.6",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.10.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -12602,7 +12602,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 12.10.4 & Req 12.10.4.1",
+    "pciReference": "PCI DSS v4.0.1 Req 12.10.4",
     "whyCorrect": "Designated incident response personnel must be trained on their specific incident response duties so they can act effectively during a suspected or confirmed security incident. In PCI DSS v4.0.1, this training requirement sits under Requirement 12.10.4, with the training frequency established via a Targeted Risk Analysis under Requirement 12.10.4.1.",
     "optionReasons": [
       "Secure development training covering common coding flaws applies to software developers under Requirement 6.2.1, not incident response personnel under Requirement 12.10.",
@@ -12616,7 +12616,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 308,
-    "question": "Under Requirement 1.2.8, what documentation must exist for all third-party software connections and services across firewalls?",
+    "question": "Under Requirement 1.2.5, what documentation must exist for all third-party software connections and services across firewalls?",
     "options": [
       "A non-disclosure agreement and cyber insurance certificate detailing minimum third-party indemnity limits.",
       "A cryptographic verification hash of the external software binary signed by the primary software distributor.",
@@ -12628,9 +12628,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 1.2.8 mandates that third-party connections into the CDE or across network security controls must have a documented business justification, including approved ports, protocols, and services.",
+    "explanation": "Requirement 1.2.5 mandates that third-party connections into the CDE or across network security controls must have a documented business justification, including approved ports, protocols, and services.",
     "tip": "All third-party connections require documented business justification and authorized protocols/ports.",
-    "v4_ref": "PCI DSS v4.0.1 Req 1.2.8",
+    "v4_ref": "PCI DSS v4.0.1 Req 1.2.5",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -12657,7 +12657,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 309,
-    "question": "Under Requirement 1.3.4, what network control prevents untrusted devices from directly addressing internal CDE components?",
+    "question": "Under Requirement 1.4.5, what network control prevents untrusted devices from directly addressing internal CDE components?",
     "options": [
       "Network Address Translation (NAT) and strict routing rules that prevent direct addressing of internal CDE IPs.",
       "Mandatory deployment of TLS 1.3 mutual client certificate authentication across all internal workstation hosts.",
@@ -12669,9 +12669,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 1.3.4 requires entities to implement Network Address Translation (NAT) or other technologies to prevent direct routing and conceal internal IP addresses of the cardholder data environment from unauthorized networks.",
+    "explanation": "Requirement 1.4.5 requires entities to implement Network Address Translation (NAT) or other technologies to prevent direct routing and conceal internal IP addresses of the cardholder data environment from unauthorized networks.",
     "tip": "NAT and routing controls prevent external networks from directly addressing internal CDE IP schemes.",
-    "v4_ref": "PCI DSS v4.0.1 Req 1.3.4",
+    "v4_ref": "PCI DSS v4.0.1 Req 1.4.5",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -12684,7 +12684,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 1.4.5 (and Req 1.4.4)",
+    "pciReference": "PCI DSS v4.0.1 Req 1.4.5",
     "whyCorrect": "Using Network Address Translation (NAT) and strict routing rules limits the disclosure of internal IP addresses and prevents untrusted networks from directly addressing internal CDE components. This shields cardholder data systems from direct external exposure.",
     "optionReasons": [
       "Correct: Implementing NAT and strict routing controls prevents untrusted external devices from directly addressing or seeing internal CDE IP addresses.",
@@ -12821,7 +12821,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 313,
-    "question": "Under Requirement 5.3.4, who is permitted to disable anti-malware mechanisms on a system component, and under what conditions?",
+    "question": "Under Requirement 5.3.5, who is permitted to disable anti-malware mechanisms on a system component, and under what conditions?",
     "options": [
       "Only authorized personnel, on an exceptional and temporary basis, with explicit documented management approval.",
       "Any certified system administrator troubleshooting production server latency without requiring formal approvals.",
@@ -12833,9 +12833,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 5 & 6: Vulnerability & Secure Systems",
-    "explanation": "Requirement 5.3.4 dictates that anti-malware mechanisms must not be disabled or altered by users unless specifically authorized by management on a case-by-case basis for a limited, documented period.",
+    "explanation": "Requirement 5.3.5 dictates that anti-malware mechanisms must not be disabled or altered by users unless specifically authorized by management on a case-by-case basis for a limited, documented period.",
     "tip": "Disabling anti-malware requires management approval on an exceptional, temporary basis with documented justification.",
-    "v4_ref": "PCI DSS v4.0.1 Req 5.3.4",
+    "v4_ref": "PCI DSS v4.0.1 Req 5.3.5",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 5 & 6: Vulnerability & Secure Systems",
@@ -12903,7 +12903,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 315,
-    "question": "Under Requirement 6.5.3, what data must NEVER be used in pre-production, development, or test environments?",
+    "question": "Under Requirement 6.5.5, what data must NEVER be used in pre-production, development, or test environments?",
     "options": [
       "Synthetic payment card account records created by automated software testing frameworks for load evaluations.",
       "Test Primary Account Numbers specifically provisioned by payment brands for sandbox payment authorization flows.",
@@ -12915,9 +12915,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 5 & 6: Vulnerability & Secure Systems",
-    "explanation": "Requirement 6.5.3 strictly forbids using live production cardholder data (CHD) or sensitive authentication data (SAD) in pre-production, development, or test environments.",
+    "explanation": "Requirement 6.5.5 strictly forbids using live production cardholder data (CHD) or sensitive authentication data (SAD) in pre-production, development, or test environments.",
     "tip": "Live production CHD/SAD must NEVER be used in test or development environments.",
-    "v4_ref": "PCI DSS v4.0.1 Req 6.5.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 6.5.5",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 5 & 6: Vulnerability & Secure Systems",
@@ -12985,7 +12985,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 317,
-    "question": "Under Requirement 8.2.4, how must accounts provisioned for third-party vendors and remote service providers be managed?",
+    "question": "Under Requirement 8.2.7, how must accounts provisioned for third-party vendors and remote service providers be managed?",
     "options": [
       "Enabled only for the specific duration needed for services, and disabled immediately when access is finished.",
       "Permanently enabled with static credentials provided that the vendor signs an annual confidentiality agreement.",
@@ -12997,9 +12997,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 7 & 8: Access Control & Authentication",
-    "explanation": "Requirement 8.2.4 requires that vendor remote access accounts are enabled only during the time period needed for a specific task and disabled immediately when not in active use.",
+    "explanation": "Requirement 8.2.7 requires that vendor remote access accounts are enabled only during the time period needed for a specific task and disabled immediately when not in active use.",
     "tip": "Vendor remote access accounts must be enabled only on-demand and disabled immediately after use.",
-    "v4_ref": "PCI DSS v4.0.1 Req 8.2.4",
+    "v4_ref": "PCI DSS v4.0.1 Req 8.2.7",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 7 & 8: Access Control & Authentication",
@@ -13026,7 +13026,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 318,
-    "question": "Under Requirement 8.3.7, what is required if shared administrative accounts are used on legacy systems that cannot support individual user accounts?",
+    "question": "Under Requirement 8.2.2, what is required if shared administrative accounts are used on legacy systems that cannot support individual user accounts?",
     "options": [
       "The legacy systems must be formally documented as compensating controls with no additional identity monitoring.",
       "Every administrative action must be uniquely attributable to an individual user via explicit secondary controls.",
@@ -13038,9 +13038,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 7 & 8: Access Control & Authentication",
-    "explanation": "Requirement 8.3.7 allows shared administrative accounts only on an exceptional basis where individual accounts are not technically feasible, provided that actions taken can be explicitly traced and attributed to an individual user.",
+    "explanation": "Requirement 8.2.2 allows shared administrative accounts only on an exceptional basis where individual accounts are not technically feasible, provided that actions taken can be explicitly traced and attributed to an individual user.",
     "tip": "Shared administrative accounts require secondary mechanisms to trace actions back to a unique individual.",
-    "v4_ref": "PCI DSS v4.0.1 Req 8.3.7",
+    "v4_ref": "PCI DSS v4.0.1 Req 8.2.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 7 & 8: Access Control & Authentication",
@@ -13108,7 +13108,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 320,
-    "question": "Under Requirement 10.3.2, what user identification detail must be recorded in audit logs for every system event?",
+    "question": "Under Requirements 10.2.1 & 10.2.2, what user identification detail must be recorded in audit logs for every system event?",
     "options": [
       "The network IP address and hardware MAC address of the workstation initiating the specific transaction event.",
       "The department cost center code and job classification title associated with the user performing the command.",
@@ -13120,9 +13120,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 10.3.2 requires audit logs to record the unique user identification (User ID) for all logged events, ensuring individual accountability for every action performed on in-scope systems.",
+    "explanation": "Requirements 10.2.1 & 10.2.2 requires audit logs to record the unique user identification (User ID) for all logged events, ensuring individual accountability for every action performed on in-scope systems.",
     "tip": "Audit logs must capture unique user identification (User ID) for every event to maintain accountability.",
-    "v4_ref": "PCI DSS v4.0.1 Req 10.3.2",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 10.2.1 & 10.2.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -13135,7 +13135,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Req 10.2.2",
+    "pciReference": "PCI DSS v4.0.1 Reqs 10.2.1 & 10.2.2",
     "whyCorrect": "Audit logs must record six essential elements for every auditable event, starting with the unique user identification (User ID). Capturing the User ID ensures every change, access, or administrative action can be traced directly to the responsible individual.",
     "optionReasons": [
       "While origination IP addresses can help trace an event, they do not identify the individual user if multiple people share a terminal or jump host.",
@@ -14142,9 +14142,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Telnet transmits user IDs, passwords, and commands in cleartext, violating Requirement 2.2.6/2.2.7. Encrypted protocols such as SSH or HTTPS must be used for non-console administrative access.",
+    "explanation": "Telnet transmits user IDs, passwords, and commands in cleartext, violating Requirement 2.2.7/2.2.7. Encrypted protocols such as SSH or HTTPS must be used for non-console administrative access.",
     "tip": "Telnet, rlogin, and cleartext HTTP are prohibited for non-console administrative access; use SSH or HTTPS.",
-    "v4_ref": "PCI DSS v4.0.1 Req 2.2.6",
+    "v4_ref": "PCI DSS v4.0.1 Req 2.2.7",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -14171,7 +14171,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 346,
-    "question": "Under Requirement 3.1.1, how must an entity handle cardholder data retention and disposal?",
+    "question": "Under Requirement 3.2.1, how must an entity handle cardholder data retention and disposal?",
     "options": [
       "Retain all cardholder data records indefinitely in secondary storage archives for longitudinal data mining.",
       "Implement a formal retention policy and quarterly purge process to remove data exceeding defined business needs.",
@@ -14183,9 +14183,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Requirement 3.1.1 requires a formal data retention and disposal policy, including limiting storage amount and retention time to strictly necessary business/legal needs, and executing a quarterly purge process.",
+    "explanation": "Requirement 3.2.1 requires a formal data retention and disposal policy, including limiting storage amount and retention time to strictly necessary business/legal needs, and executing a quarterly purge process.",
     "tip": "Cardholder data retention must be minimized, with a quarterly process to purge data exceeding retention periods.",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.1.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.2.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -14224,9 +14224,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Under Requirement 3.2.1, Sensitive Authentication Data (SAD)—including CVV2, CVC2, CID, and CAV2—must NEVER be retained after transaction authorization, even if encrypted. No customer consent or encryption allows post-authorization SAD storage for merchants.",
+    "explanation": "Under Requirement 3.3.1, Sensitive Authentication Data (SAD)—including CVV2, CVC2, CID, and CAV2—must NEVER be retained after transaction authorization, even if encrypted. No customer consent or encryption allows post-authorization SAD storage for merchants.",
     "tip": "SAD (CVV2/CVC2/PIN/track data) must NEVER be stored post-authorization, even if encrypted.",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.2.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -14240,7 +14240,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": true,
     "difficulty": "Exam-Level",
-    "pciReference": "PCI DSS v4.0.1 Req 3.3.1 and Req 3.3.1.2",
+    "pciReference": "PCI DSS v4.0.1 Req 3.3.1",
     "whyCorrect": "Requirement 3.3.1 (and specifically Requirement 3.3.1.2 for card verification codes such as CVV2 and CVC2) strictly forbids storing Sensitive Authentication Data after authorisation, even if it is encrypted. Merchants do not need CVV2 for recurring billing or returns and must never retain it once the authorisation response is received.",
     "optionReasons": [
       "Encryption and HSM storage do not make post-authorisation retention of CVV2 permissible for merchants or service providers.",
@@ -14266,9 +14266,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "PCI DSS Requirement 3.2 allows only card issuers and entities supporting issuing services to retain Sensitive Authentication Data (SAD) post-authorization, and only if there is a legitimate business need and the data is secured.",
+    "explanation": "Requirement 3.3.3 allows only card issuers and entities supporting issuing services to retain Sensitive Authentication Data (SAD) post-authorization, and only if there is a legitimate business need and the data is secured.",
     "tip": "Only card issuers (and issuing processors) may store SAD post-authorization with legitimate business need.",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.3.3",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -14281,7 +14281,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 3.3.3 (under Req 3.3)",
+    "pciReference": "PCI DSS v4.0.1 Req 3.3.3",
     "whyCorrect": "Under Requirement 3.3.3, only issuers and companies supporting issuing services are permitted to store Sensitive Authentication Data (SAD) after authorisation. Even then, they must have a legitimate business need to do so and must protect the data with strong cryptography.",
     "optionReasons": [
       "Level 1 merchants are strictly prohibited from retaining SAD after authorisation regardless of transaction volume.",
@@ -14295,7 +14295,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 349,
-    "question": "What is the maximum number of digits of a Primary Account Number (PAN) that may generally be displayed to personnel without a documented business need under Requirement 3.3.1?",
+    "question": "What is the maximum number of digits of a Primary Account Number (PAN) that may generally be displayed to personnel without a documented business need under Requirement 3.4.1?",
     "options": [
       "No more than the first six and last four digits (BIN and last 4), or the BIN length plus last 4 digits for 8-digit BINs.",
       "No more than the first twelve digits, ensuring that the final four digits are masked across all user workstations.",
@@ -14307,9 +14307,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Requirement 3.3.1 states that PAN displays must be masked so that only personnel with a legitimate business need can view more than the BIN (first six or eight digits) and the last four digits.",
+    "explanation": "Requirement 3.4.1 states that PAN displays must be masked so that only personnel with a legitimate business need can view more than the BIN (first six or eight digits) and the last four digits.",
     "tip": "PAN display masking: Show no more than the first 6 (or 8 for newer BINs) and last 4 digits unless business need exists.",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.3.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.4.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -14336,7 +14336,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 350,
-    "question": "Under PCI DSS v4.0 Requirement 3.5.1.2, if an entity uses one-way hashing to render PAN unreadable, what additional control is required?",
+    "question": "Under PCI DSS v4.0 Requirement 3.5.1.1, if an entity uses one-way hashing to render PAN unreadable, what additional control is required?",
     "options": [
       "The hashing algorithm must be standard MD5 or SHA-1 executed without secret keys to ensure global cross-system lookup.",
       "The hash must be a keyed cryptographic hash (such as HMAC) using strong cryptography and secure cryptographic keys.",
@@ -14348,9 +14348,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "PCI DSS v4.0 Requirement 3.5.1.2 mandates that if one-way hashing is used to render PAN unreadable, it must be a keyed cryptographic hash (e.g., HMAC) with secret key management, or salted with an entity-wide secret.",
-    "tip": "v4.0 Requirement 3.5.1.2 requires keyed cryptographic hashes (HMAC) with key management for PAN hashing.",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.5.1.2",
+    "explanation": "PCI DSS v4.0 Requirement 3.5.1.1 mandates that if one-way hashing is used to render PAN unreadable, it must be a keyed cryptographic hash (e.g., HMAC) with secret key management, or salted with an entity-wide secret.",
+    "tip": "v4.0 Requirement 3.5.1.1 requires keyed cryptographic hashes (HMAC) with key management for PAN hashing.",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.5.1.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -14419,7 +14419,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 352,
-    "question": "Under Requirement 3.6.1.4, cryptographic keys must be retired or rotated when:",
+    "question": "Under Requirements 3.7.4 & 3.7.5, cryptographic keys must be retired or rotated when:",
     "options": [
       "The underlying physical server hosting the HSM undergoes major operating system kernel patching.",
       "The key reaches the end of its defined cryptoperiod or when key integrity is suspected compromised.",
@@ -14431,9 +14431,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Requirement 3.6.1.4 requires periodic key rotation at the end of the key's defined cryptoperiod (defined in accordance with industry standards like NIST SP 800-57) and immediate retirement upon suspicion of compromise.",
+    "explanation": "Requirements 3.7.4 & 3.7.5 requires periodic key rotation at the end of the key's defined cryptoperiod (defined in accordance with industry standards like NIST SP 800-57) and immediate retirement upon suspicion of compromise.",
     "tip": "Key rotation: End of cryptoperiod OR upon suspected compromise.",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.6.1.4",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 3.7.4 & 3.7.5",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -14446,7 +14446,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 3.7.4 and Req 3.7.5",
+    "pciReference": "PCI DSS v4.0.1 Reqs 3.7.4 & 3.7.5",
     "whyCorrect": "PCI DSS v4.0.1 requires cryptographic keys to be rotated at the end of their defined cryptoperiod (Requirement 3.7.4) and retired, replaced, or destroyed if their integrity is weakened or suspected of being compromised (Requirement 3.7.5). Rotating keys limits the amount of data encrypted under a single key and contains exposure if a key is ever breached.",
     "optionReasons": [
       "Routine operating system patching on an HSM host does not automatically mandate retiring cryptographic keys unless key integrity is affected.",
@@ -14542,7 +14542,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 355,
-    "question": "What is the key management requirement regarding split knowledge and dual control (Req 3.6.1.3)?",
+    "question": "What is the key management requirement regarding split knowledge and dual control (Requirement 3.7.6)?",
     "options": [
       "Two individuals must operate key controls together, with components split so no single person knows the whole key.",
       "Two system administrators must independently approve key rotation schedules through an automated ticketing system.",
@@ -14554,9 +14554,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Requirement 3.6.1.3 mandates that manual key management operations enforce dual control (two people must participate) and split knowledge (no individual possesses the entire key or key password).",
+    "explanation": "Requirement 3.7.6 mandates that manual key management operations enforce dual control (two people must participate) and split knowledge (no individual possesses the entire key or key password).",
     "tip": "Dual control = 2 people needed; Split knowledge = no single person knows the whole key.",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.6.1.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.7.6",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -14624,7 +14624,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 357,
-    "question": "Requirement 5.3.3 mandates that anti-malware mechanisms must:",
+    "question": "Requirement 5.3.5 mandates that anti-malware mechanisms must:",
     "options": [
       "Be configured to permit local desktop users to suspend signature engine updates during peak sales.",
       "Be configured to execute full file system integrity scans only during scheduled maintenance halts.",
@@ -14636,9 +14636,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 5 & 6: Vulnerability & Secure Systems",
-    "explanation": "Requirement 5.3.3 states anti-malware mechanisms must be actively running and protected against unauthorized disablement. Temporary suspension requires documented management approval.",
+    "explanation": "Requirement 5.3.5 states anti-malware mechanisms must be actively running and protected against unauthorized disablement. Temporary suspension requires documented management approval.",
     "tip": "Anti-malware must be actively running and protected from user tampering/disablement.",
-    "v4_ref": "PCI DSS v4.0.1 Req 5.3.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 5.3.5",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 5 & 6: Vulnerability & Secure Systems",
@@ -14651,7 +14651,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 5.3.5 (and Req 5.3.2)",
+    "pciReference": "PCI DSS v4.0.1 Req 5.3.5",
     "whyCorrect": "Requirement 5.3.2 requires active or periodic anti-malware scanning, and Requirement 5.3.5 specifically mandates that anti-malware mechanisms cannot be disabled or altered by users unless documented and authorised by management on a case-by-case basis for a limited time. This prevents users or malware from turning off endpoint protection.",
     "optionReasons": [
       "Allowing desktop users to suspend signature updates during busy periods creates an unacceptable security gap and violates anti-malware protection rules.",
@@ -14829,7 +14829,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 362,
-    "question": "Under Requirement 6.5.1, what separation of environments is strictly required during the software development lifecycle?",
+    "question": "Under Requirements 6.5.3 & 6.5.4, what separation of environments is strictly required during the software development lifecycle?",
     "options": [
       "Staging environments must share the same network segment as production systems to ensure test parity.",
       "Development systems may reside within production if database schemas utilize column-level masking.",
@@ -14841,9 +14841,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 5 & 6: Vulnerability & Secure Systems",
-    "explanation": "Requirement 6.5.1 requires complete logical or physical separation between development/test environments and production environments to prevent untested code or compromised dev tools from affecting production.",
+    "explanation": "Requirements 6.5.3 & 6.5.4 requires complete logical or physical separation between development/test environments and production environments to prevent untested code or compromised dev tools from affecting production.",
     "tip": "Dev and test environments must be strictly separated from production.",
-    "v4_ref": "PCI DSS v4.0.1 Req 6.5.1",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 6.5.3 & 6.5.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 5 & 6: Vulnerability & Secure Systems",
@@ -14856,7 +14856,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Requirement 6.5.3",
+    "pciReference": "PCI DSS v4.0.1 Reqs 6.5.3 & 6.5.4",
     "whyCorrect": "Pre-production environments must be separated from production environments, and that separation must be enforced through access controls. This prevents unverified changes, debugging tools, or lower-security test configurations from impacting live cardholder data systems.",
     "optionReasons": [
       "Sharing a network segment between staging and production violates the environment separation requirement and exposes production to untested or insecure code.",
@@ -14870,7 +14870,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 363,
-    "question": "Under Requirement 6.5.3, what data is strictly forbidden from being used in pre-production test environments?",
+    "question": "Under Requirement 6.5.5, what data is strictly forbidden from being used in pre-production test environments?",
     "options": [
       "Live production cardholder data or sensitive authentication data.",
       "Synthetically generated cardholder numbers with valid Luhn checks.",
@@ -14882,9 +14882,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 5 & 6: Vulnerability & Secure Systems",
-    "explanation": "Requirement 6.5.3 forbids using live production Cardholder Data or Sensitive Authentication Data in development or test environments. Test environments typically lack production-grade security.",
+    "explanation": "Requirement 6.5.5 forbids using live production Cardholder Data or Sensitive Authentication Data in development or test environments. Test environments typically lack production-grade security.",
     "tip": "Production cardholder data and SAD are strictly forbidden in test/dev environments.",
-    "v4_ref": "PCI DSS v4.0.1 Req 6.5.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 6.5.5",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 5 & 6: Vulnerability & Secure Systems",
@@ -14897,7 +14897,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 6.5.5",
+    "pciReference": "PCI DSS v4.0.1 Req 6.5.5",
     "whyCorrect": "Live production cardholder data and sensitive authentication data must not be used in pre-production development or testing environments unless, for live PANs, the pre-production environment is brought into the CDE and fully protected under PCI DSS. Using synthetic or anonymised test data avoids exposing real customer accounts in environments with weaker controls.",
     "optionReasons": [
       "Correct: Live primary account numbers (PANs) and sensitive authentication data must not be used in pre-production test environments, as those environments typically lack full production controls.",
@@ -15116,7 +15116,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 369,
-    "question": "How must accounts allocated to third-party vendors and service providers for remote maintenance be managed under Requirement 8.2.4?",
+    "question": "How must accounts allocated to third-party vendors and service providers for remote maintenance be managed under Requirement 8.2.7?",
     "options": [
       "Maintained active permanently to allow vendor support personnel to address unexpected outages immediately.",
       "Configured with shared enterprise credentials that rotate automatically on a semi-annual scheduled window.",
@@ -15128,9 +15128,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 7 & 8: Access Control & Authentication",
-    "explanation": "Requirement 8.2.4 mandates that vendor remote access accounts are enabled only during the approved maintenance window, monitored while active, and disabled immediately upon completion.",
+    "explanation": "Requirement 8.2.7 mandates that vendor remote access accounts are enabled only during the approved maintenance window, monitored while active, and disabled immediately upon completion.",
     "tip": "Vendor remote access accounts: Enabled ONLY when needed, disabled immediately after.",
-    "v4_ref": "PCI DSS v4.0.1 Req 8.2.4",
+    "v4_ref": "PCI DSS v4.0.1 Req 8.2.7",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 7 & 8: Access Control & Authentication",
@@ -15143,7 +15143,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 8.2.7",
+    "pciReference": "PCI DSS v4.0.1 Req 8.2.7",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 8.2.7, accounts used by third parties to access, support, or maintain system components via remote access must only be enabled during the required time period and disabled immediately once the work finishes. They must also be monitored while active.",
     "optionReasons": [
       "Leaving vendor remote access accounts permanently active exposes the environment to continuous third-party risk outside approved maintenance windows.",
@@ -15239,7 +15239,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 372,
-    "question": "Under Requirement 8.3.5, once an account is locked out due to excessive failed attempts, how long must the lockout duration be enforced?",
+    "question": "Under Requirement 8.3.4, once an account is locked out due to excessive failed attempts, how long must the lockout duration be enforced?",
     "options": [
       "For at least 15 minutes, or until an automated password reset verification link is emailed.",
       "For at least 30 minutes, or until an authorized administrator explicitly unlocks the user.",
@@ -15251,9 +15251,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 7 & 8: Access Control & Authentication",
-    "explanation": "Requirement 8.3.5 states that the lockout duration must be at least 30 minutes, or require manual administrator intervention to unlock.",
+    "explanation": "Requirement 8.3.4 states that the lockout duration must be at least 30 minutes, or require manual administrator intervention to unlock.",
     "tip": "Lockout duration = at least 30 minutes, or until unlocked by an administrator.",
-    "v4_ref": "PCI DSS v4.0.1 Req 8.3.5",
+    "v4_ref": "PCI DSS v4.0.1 Req 8.3.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 7 & 8: Access Control & Authentication",
@@ -15266,12 +15266,12 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Requirement 8.3.5",
-    "whyCorrect": "PCI DSS v4.0.1 Requirement 8.3.5 requires locked-out accounts to remain locked for a minimum of 30 minutes or until an authorised administrator resets and enables the user ID. This slows down brute-force attempts while providing an administrative recovery path.",
+    "pciReference": "PCI DSS v4.0.1 Req 8.3.4",
+    "whyCorrect": "PCI DSS v4.0.1 Requirement 8.3.4 requires locked-out accounts to remain locked for a minimum of 30 minutes or until an authorised administrator resets and enables the user ID. This slows down brute-force attempts while providing an administrative recovery path.",
     "optionReasons": [
-      "A 15-minute lockout is half the minimum duration required by Requirement 8.3.5 and allows automated attacks to resume too quickly.",
-      "Correct: Requirement 8.3.5 specifies that the lockout duration must be set to a minimum of 30 minutes or remain locked until an administrator explicitly enables the user ID.",
-      "Sixty minutes exceeds the minimum 30-minute threshold, and Requirement 8.3.5 does not mandate waiting a full hour.",
+      "A 15-minute lockout is half the minimum duration required by Requirement 8.3.4 and allows automated attacks to resume too quickly.",
+      "Correct: Requirement 8.3.4 specifies that the lockout duration must be set to a minimum of 30 minutes or remain locked until an administrator explicitly enables the user ID.",
+      "Sixty minutes exceeds the minimum 30-minute threshold, and Requirement 8.3.4 does not mandate waiting a full hour.",
       "A 24-hour lockout is not mandated by PCI DSS; the standard requires at least 30 minutes or administrator intervention."
     ],
     "memoryTip": "Account lockout duration = at least 30 minutes, or until an administrator unlocks the account (Req 8.3.5).",
@@ -15772,7 +15772,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 385,
-    "question": "How must audit log files be protected from tampering or deletion under Requirement 10.5?",
+    "question": "How must audit log files be protected from tampering or deletion under Requirement 10.3?",
     "options": [
       "Granting full write privileges to systems engineers while encrypting log archives on local workstation drives.",
       "Storing log files in decentralized local directories while restricting access to senior developers and testers.",
@@ -15784,9 +15784,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 10.5 requires securing audit trails to prevent alteration or deletion. Controls include centralized logging, read-only permissions, and cryptographic hashing/file integrity monitoring.",
+    "explanation": "Requirement 10.3 requires securing audit trails to prevent alteration or deletion. Controls include centralized logging, read-only permissions, and cryptographic hashing/file integrity monitoring.",
     "tip": "Log security: Read-only access, offload to centralized servers, FIM to detect tampering.",
-    "v4_ref": "PCI DSS v4.0.1 Req 10.5",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 10.3.1–10.3.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -15799,7 +15799,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 10.3 (10.3.1–10.3.4)",
+    "pciReference": "PCI DSS v4.0.1 Reqs 10.3.1–10.3.4",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 10.3, audit logs must be protected against destruction and unauthorised modification. Controls include restricting read access on a need-to-know basis, enforcing read-only protections, promptly backing up logs to a secure central log server, and monitoring log integrity with FIM or change-detection tools.",
     "optionReasons": [
       "Granting write privileges to engineers allows logs to be altered or deleted, directly violating Requirement 10.3.2.",
@@ -16018,7 +16018,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 391,
-    "question": "Under Requirement 11.4.3.1, what specific attack surface must application-layer penetration testing evaluate?",
+    "question": "Under Requirements 11.4.2 & 11.4.3, what specific attack surface must application-layer penetration testing evaluate?",
     "options": [
       "Application vulnerabilities including injection flaws, broken access control, and business logic flaws.",
       "Perimeter router packet filtering tables, border gateway routing convergence, and transit link MTU sizes.",
@@ -16030,9 +16030,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 11.4.3.1 requires penetration testing at the application layer to validate defenses against application-specific vulnerabilities (e.g., OWASP Top 10 vulnerabilities, injection, broken access control) in bespoke software.",
+    "explanation": "Requirements 11.4.2 & 11.4.3 requires penetration testing at the application layer to validate defenses against application-specific vulnerabilities (e.g., OWASP Top 10 vulnerabilities, injection, broken access control) in bespoke software.",
     "tip": "Application penetration testing must cover OWASP/6.2.4 application-layer attack vectors.",
-    "v4_ref": "PCI DSS v4.0.1 Req 11.4.3.1",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 11.4.2 & 11.4.3",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -16045,7 +16045,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 11.4.1 (and Req 6.2.4)",
+    "pciReference": "PCI DSS v4.0.1 Reqs 11.4.2 & 11.4.3",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 11.4.1, an entity's penetration testing methodology must include application-layer testing covering, at a minimum, the vulnerabilities in Requirement 6.2.4. This evaluates application-specific risks such as injection attacks, broken access control, and business logic flaws rather than purely network or physical controls.",
     "optionReasons": [
       "Correct: Application-layer penetration testing under Requirement 11.4.1 must evaluate software vulnerabilities such as those listed in Requirement 6.2.4, including injection flaws, broken access control, and business logic flaws.",
@@ -16223,7 +16223,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 396,
-    "question": "Under Requirement 12.1.1, how often must an entity review and update its overall information security policy?",
+    "question": "Under Requirement 12.1.2, how often must an entity review and update its overall information security policy?",
     "options": [
       "At least once every 6 months and upon each minor internal software patch deployment.",
       "At least once every 12 months and upon significant environmental or operational changes.",
@@ -16235,9 +16235,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 12.1.1 requires that the information security policy is published, disseminated to all relevant personnel, and reviewed at least once every 12 months.",
+    "explanation": "Requirement 12.1.2 requires that the information security policy is published, disseminated to all relevant personnel, and reviewed at least once every 12 months.",
     "tip": "Security policy review = at least annually (every 12 months).",
-    "v4_ref": "PCI DSS v4.0.1 Req 12.1.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.1.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -16264,7 +16264,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 397,
-    "question": "Under Requirement 12.1.2, how frequently must a formal risk assessment process be performed?",
+    "question": "Under Targeted Risk Analysis (Requirement 12.3.1), how frequently must a Targeted Risk Analysis (Requirement 12.3.1) be performed?",
     "options": [
       "At least once every 30 days and upon any minor network firewall configuration change.",
       "At least once every 6 months and following any major internal employee reorganization.",
@@ -16276,9 +16276,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 12.1.2 requires an annual formal risk assessment process that identifies critical assets, threats, and vulnerabilities.",
+    "explanation": "Targeted Risk Analysis (Requirement 12.3.1) requires an annual Targeted Risk Analysis (Requirement 12.3.1) that identifies critical assets, threats, and vulnerabilities.",
     "tip": "Formal risk assessment = at least annually.",
-    "v4_ref": "PCI DSS v4.0.1 Req 12.1.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -16291,7 +16291,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 12.3 (Req 12.3.1–12.3.4; formerly v3.2.1 Req 12.2)",
+    "pciReference": "PCI DSS v4.0.1 Requirement 12.3.1 (Targeted Risk Analysis)",
     "whyCorrect": "Under traditional PCI DSS risk management rules, formal risk assessments were required at least once every 12 months and following significant changes to the cardholder data environment. In PCI DSS v4.0.1, this evolved into Targeted Risk Analyses and annual cryptographic and technology reviews under Requirement 12.3.",
     "optionReasons": [
       "Performing a full risk assessment every 30 days or on every minor firewall rule change is not required by PCI DSS.",
@@ -16300,8 +16300,8 @@ var PCIP_QUESTIONS = [
       "Conducting risk assessments only every 24 months or at a processor's request fails to meet the mandatory 12-month PCI DSS cadence."
     ],
     "memoryTip": "Formal risk reviews in PCI DSS occur at least once every 12 months and upon significant environmental changes.",
-    "reviewFlag": true,
-    "reviewReason": "The question stem and original reference incorrectly cite Requirement 12.1.2 (which in PCI DSS v4.0.1 governs the annual review of the information security policy, not risk assessments). Additionally, the broad annual formal risk assessment from PCI DSS v3.2.1 (former Req 12.2) was retired in v4.0 and replaced by Targeted Risk Analyses and annual technology/cryptographic reviews under Requirement 12.3."
+    "reviewFlag": false,
+    "reviewReason": ""
   },
   {
     "id": 398,
@@ -16346,7 +16346,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 399,
-    "question": "What specific threat awareness topic was explicitly added to Requirement 12.6.3 in PCI DSS v4.0?",
+    "question": "What specific threat awareness topic was explicitly added to Requirement 12.6.3.1 in PCI DSS v4.0?",
     "options": [
       "Phishing, spear phishing, social engineering, and acceptable use of end-user technologies.",
       "Secure application programming against buffer overflows and memory allocation vulnerabilities.",
@@ -16358,9 +16358,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 12.6.3 emphasizes training personnel on detecting social engineering techniques, specifically including phishing and spear phishing, which represent primary initial access vectors.",
+    "explanation": "Requirement 12.6.3.1 emphasizes training personnel on detecting social engineering techniques, specifically including phishing and spear phishing, which represent primary initial access vectors.",
     "tip": "Req 12.6.3 explicitly mandates phishing & social engineering awareness training.",
-    "v4_ref": "PCI DSS v4.0.1 Req 12.6.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.6.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -16373,12 +16373,12 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 12.6.3.1 & 12.6.3.2",
-    "whyCorrect": "PCI DSS v4.0 expanded Requirement 12.6.3 with two specific sub-requirements to address common initial compromise vectors. All personnel must now receive explicit training on recognising phishing and social engineering attacks (12.6.3.1) as well as the acceptable use of end-user technologies (12.6.3.2).",
+    "pciReference": "PCI DSS v4.0.1 Req 12.6.3.1",
+    "whyCorrect": "PCI DSS v4.0 expanded Requirement 12.6.3.1 with two specific sub-requirements to address common initial compromise vectors. All personnel must now receive explicit training on recognising phishing and social engineering attacks (12.6.3.1) as well as the acceptable use of end-user technologies (12.6.3.2).",
     "optionReasons": [
       "Correct: Requirements 12.6.3.1 and 12.6.3.2 explicitly added training on phishing and related attacks, social engineering, and the acceptable use of end-user technologies.",
-      "Secure coding against buffer overflows and memory allocation flaws is developer-specific training covered under Requirement 6.2.2 rather than general staff awareness in Requirement 12.6.3.",
-      "Cryptographic hardware installation and switch cabling are specialised engineering tasks not mandated as general staff awareness topics under Requirement 12.6.3.",
+      "Secure coding against buffer overflows and memory allocation flaws is developer-specific training covered under Requirement 6.2.2 rather than general staff awareness in Requirement 12.6.3.1.",
+      "Cryptographic hardware installation and switch cabling are specialised engineering tasks not mandated as general staff awareness topics under Requirement 12.6.3.1.",
       "Forensic disk imaging and legal chain of custody procedures belong to incident response specialist training under Requirement 12.10 rather than general security awareness."
     ],
     "memoryTip": "PCI DSS v4.0 added explicit training topics to Req 12.6.3: phishing/social engineering (12.6.3.1) and acceptable use of end-user technologies (12.6.3.2).",
@@ -16551,7 +16551,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 404,
-    "question": "Under Requirement 12.10.5, what specific detection response procedure must be included in an entity's incident response plan?",
+    "question": "Under Requirement 12.10.7, what specific detection response procedure must be included in an entity's incident response plan?",
     "options": [
       "Automated triggers that isolate administrative workstations when failed login thresholds are met",
       "Escalation protocols for reporting unauthorized physical access attempts to local building security",
@@ -16563,9 +16563,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 12.10.5 mandates that the incident response plan include specific procedures to be initiated immediately upon the detection of Primary Account Numbers (PAN) stored in unauthorized locations.",
+    "explanation": "Requirement 12.10.7 mandates that the incident response plan include specific procedures to be initiated immediately upon the detection of Primary Account Numbers (PAN) stored in unauthorized locations.",
     "tip": "Incident response plans must have explicit procedures for responding to PAN found outside the CDE.",
-    "v4_ref": "PCI DSS v4.0.1 Req 12.10.5",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.10.7",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -16578,7 +16578,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Exam-Level",
-    "pciReference": "PCI DSS v4.0.1 Req 12.10.7",
+    "pciReference": "PCI DSS v4.0.1 Requirement 12.10.7",
     "whyCorrect": "PCI DSS v4.0.1 Requirement 12.10.7 requires specific incident response procedures to be triggered whenever Primary Account Numbers (PAN) are found stored outside the CDE or in unexpected locations. The procedures must address retrieval or secure deletion, checking for SAD, tracing the data's origin, and fixing the leak.",
     "optionReasons": [
       "Automated workstation lockout after failed logins is an authentication control under Requirement 8.3.4 rather than a PAN-leak incident response procedure.",
@@ -17544,7 +17544,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 428,
-    "question": "Under PCI DSS Requirement 3.2, may an entity retain Sensitive Authentication Data (SAD) post-authorization if the cardholder provides explicit consent?",
+    "question": "Under Requirement 3.3.1, may an entity retain Sensitive Authentication Data (SAD) post-authorization if the cardholder provides explicit consent?",
     "options": [
       "Yes, provided explicit written authorization is documented and renewed by the consumer every twelve calendar months",
       "Yes, provided the cardholder data is stored on air-gapped magnetic media within a physically restricted vault",
@@ -17556,9 +17556,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Requirement 3.2 strictly prohibits post-authorization storage of Sensitive Authentication Data (card verification codes, full track data, PIN/PIN block). Customer consent or agreement has zero validity under PCI DSS.",
+    "explanation": "Requirement 3.3.1 strictly prohibits post-authorization storage of Sensitive Authentication Data (card verification codes, full track data, PIN/PIN block). Customer consent or agreement has zero validity under PCI DSS.",
     "tip": "SAD can NEVER be retained post-authorization, regardless of customer consent.",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -17571,7 +17571,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Requirement 3.3.1",
+    "pciReference": "PCI DSS v4.0.1 Req 3.3.1",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 3.3.1, Sensitive Authentication Data (SAD)—such as full track data, card verification codes, and PINs—must not be retained after authorisation, even if encrypted. A cardholder's permission or waiver cannot override PCI DSS compliance rules.",
     "optionReasons": [
       "Written consumer consent does not override PCI DSS; non-issuers are strictly barred from retaining SAD after authorisation.",
@@ -17585,7 +17585,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 429,
-    "question": "When physical media containing cardholder data is moved outside an entity's facility, what mandatory controls are enforced by Requirement 9.6?",
+    "question": "When physical media containing cardholder data is moved outside an entity's facility, what mandatory controls are enforced by Requirements 9.4.3 & 9.4.4?",
     "options": [
       "Securing media during transit, tracking shipments with an authorized log, and obtaining management authorization prior to release",
       "Encrypting media labels with barcode identifiers and conducting real-time GPS tracking across public courier road transport",
@@ -17597,9 +17597,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 9.6 requires that media containing cardholder data is physically secured during transit, tracked with a log, authorized by management prior to release, and sent via secure courier with tracking/signature.",
+    "explanation": "Requirements 9.4.3 & 9.4.4 requires that media containing cardholder data is physically secured during transit, tracked with a log, authorized by management prior to release, and sent via secure courier with tracking/signature.",
     "tip": "Media in transit must be physically secured, logged, authorized by management, and sent via secure courier.",
-    "v4_ref": "PCI DSS v4.0.1 Req 9.6",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 9.4.3 & 9.4.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -17612,7 +17612,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirements 9.4.3, 9.4.4 & 9.4.5",
+    "pciReference": "PCI DSS v4.0.1 Reqs 9.4.3 & 9.4.4",
     "whyCorrect": "When physical media containing cardholder data leaves a facility, PCI DSS requires it to be physically secured, sent via a secured courier or accurately trackable method, approved by management beforehand, and recorded in media inventory logs.",
     "optionReasons": [
       "Correct: Moving media with cardholder data off-site requires securing the media, tracking it via an authorised log and traceable delivery method, and obtaining prior management approval.",
@@ -17626,7 +17626,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 430,
-    "question": "Under PCI DSS Requirement 9.7.1, what destruction method is mandatory when disposing of hard-copy materials containing cardholder data?",
+    "question": "Under PCI DSS Requirement 9.4.6, what destruction method is mandatory when disposing of hard-copy materials containing cardholder data?",
     "options": [
       "Depositing documents in locked municipal recycling bins located within access-controlled office facilities",
       "Cross-cut shredding, incinerating, or pulping materials so that cardholder data cannot be reconstructed",
@@ -17638,9 +17638,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 9.7.1 specifies that hard-copy materials containing cardholder data must be cross-cut shredded, incinerated, or pulped such that there is reasonable assurance the data cannot be reconstructed.",
+    "explanation": "Requirement 9.4.6 specifies that hard-copy materials containing cardholder data must be cross-cut shredded, incinerated, or pulped such that there is reasonable assurance the data cannot be reconstructed.",
     "tip": "Hard-copy card data destruction requires cross-cut shredding, incineration, or pulping.",
-    "v4_ref": "PCI DSS v4.0.1 Req 9.7.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 9.4.6",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -17653,7 +17653,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Requirement 9.4.6",
+    "pciReference": "PCI DSS v4.0.1 Req 9.4.6",
     "whyCorrect": "PCI DSS v4.0.1 Requirement 9.4.6 requires hard-copy materials containing cardholder data to be destroyed when no longer needed for business or legal reasons by cross-cut shredding, incineration, or pulping so that the data cannot be reconstructed.",
     "optionReasons": [
       "Locked municipal recycling bins do not destroy cardholder data and risk exposure during collection or sorting.",
@@ -17667,7 +17667,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 431,
-    "question": "Under PCI DSS Requirement 9.7.2, how must electronic storage media containing cardholder data be sanitized or destroyed prior to disposal?",
+    "question": "Under PCI DSS Requirement 9.4.7, how must electronic storage media containing cardholder data be sanitized or destroyed prior to disposal?",
     "options": [
       "Reformatting drives using standard operating system volume formatting tools before reassigning hardware",
       "Overwriting partition tables and placing storage drives into restricted IT storage pending asset resale",
@@ -17679,9 +17679,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 9.7.2 requires electronic media to be rendered unrecoverable via secure wiping following industry standards (e.g., NIST SP 800-88), degaussing, or physical destruction (shredding, crushing).",
+    "explanation": "Requirement 9.4.7 requires electronic media to be rendered unrecoverable via secure wiping following industry standards (e.g., NIST SP 800-88), degaussing, or physical destruction (shredding, crushing).",
     "tip": "Electronic media must be destroyed via secure wipe (NIST SP 800-88), degaussing, or physical crushing.",
-    "v4_ref": "PCI DSS v4.0.1 Req 9.7.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 9.4.7",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -17694,7 +17694,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Requirement 9.4.7",
+    "pciReference": "PCI DSS v4.0.1 Req 9.4.7",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 9.4.7, electronic media containing cardholder data must be rendered unrecoverable prior to disposal or reuse through secure wiping (such as NIST SP 800-88), degaussing, or physical destruction like crushing or shredding.",
     "optionReasons": [
       "Standard operating system formatting only resets directory pointers and leaves recoverable cardholder data on the drive.",
@@ -17874,7 +17874,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 436,
-    "question": "A customer service call center accepts payments over telephone lines. Under PCI DSS Requirement 3.2, may audio recordings containing card verification codes (CAV2/CVC2/CVV2/CID) be stored post-authorization?",
+    "question": "A customer service call center accepts payments over telephone lines. Under Requirement 3.3.1, may audio recordings containing card verification codes (CAV2/CVC2/CVV2/CID) be stored post-authorization?",
     "options": [
       "Yes, provided the audio recordings are encrypted with AES-256 and stored on write-once optical media",
       "Yes, provided the audio recordings are maintained solely for quality assurance and training purposes",
@@ -17886,9 +17886,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Requirement 3.2 prohibits post-authorization storage of Sensitive Authentication Data, including CVV2/CVC2 in audio recordings. Call recording systems must mute, redact, or prevent the recording of SAD.",
+    "explanation": "Requirement 3.3.1 prohibits post-authorization storage of Sensitive Authentication Data, including CVV2/CVC2 in audio recordings. Call recording systems must mute, redact, or prevent the recording of SAD.",
     "tip": "Audio recordings must never contain CVV2/CVC2 post-authorization; redaction/muting is mandatory.",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -17902,7 +17902,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": true,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 3.3.1 (3.3.1.2)",
+    "pciReference": "PCI DSS v4.0.1 Req 3.3.1",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 3.3.1 (3.3.1.2), card verification codes (CAV2, CVC2, CVV2, CID) must never be retained after authorisation in any medium, including voice recordings. Call centres must therefore mute, pause, or redact recordings when callers state these codes.",
     "optionReasons": [
       "Encrypting audio recordings on write-once media still constitutes prohibited post-authorisation storage of SAD.",
@@ -18162,7 +18162,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 443,
-    "question": "Under PCI DSS Requirement 10.7.2, how must a service provider respond upon detecting the failure of any critical security control?",
+    "question": "Under PCI DSS Requirement 10.7.1 & 10.7.3, how must a service provider respond upon detecting the failure of any critical security control?",
     "options": [
       "Record the failure in annual audit logs and notify acquiring processors during the next scheduled attestation cycle",
       "Reboot affected host servers and suspend external merchant transaction processing until the next scheduled maintenance",
@@ -18174,9 +18174,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 10.7.2 (applicable to Service Providers) requires prompt detection, alerting, and response to failures of critical security control systems (firewalls, IDS/IPS, FIM, AV, audit logging), followed by root-cause remediation and immediate restoration.",
-    "tip": "Service providers must promptly detect, alert on, and restore failed critical security controls (Req 10.7.2).",
-    "v4_ref": "PCI DSS v4.0.1 Req 10.7.2",
+    "explanation": "Requirement 10.7.1 & 10.7.3 (applicable to Service Providers) requires prompt detection, alerting, and response to failures of critical security control systems (firewalls, IDS/IPS, FIM, AV, audit logging), followed by root-cause remediation and immediate restoration.",
+    "tip": "Service providers must promptly detect, alert on, and restore failed critical security controls (Requirement 10.7.1 & 10.7.3).",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 10.7.1 & 10.7.3",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -18190,7 +18190,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": true,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirements 10.7.1, 10.7.2 & 10.7.3",
+    "pciReference": "PCI DSS v4.0.1 Requirements 10.7.1 & 10.7.3 (Service Providers)",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirements 10.7.1–10.7.3, failures of critical security controls (such as firewalls, IDS/IPS, FIM, anti-malware, and audit logging) must trigger prompt alerts and immediate response actions to restore security functions, document the duration, and remediate the root cause.",
     "optionReasons": [
       "Waiting until an annual audit cycle or attestation leaves critical security controls broken and exposes the CDE to ongoing compromise.",
@@ -18245,7 +18245,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 445,
-    "question": "Under PCI DSS Requirement 12.3.1, what core elements must an entity include in its acceptable use policy for end-user technologies?",
+    "question": "Under PCI DSS Requirement 12.2.1, what core elements must an entity include in its acceptable use policy for end-user technologies?",
     "options": [
       "Explicit management approval, acceptable network locations, prohibition of unauthorized card copying, and approved products",
       "Mandatory bring-your-own-device allowances, unrestricted remote software installations, and employee privacy protections",
@@ -18257,9 +18257,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 12.3.1 mandates documented acceptable use policies for end-user technologies covering explicit management authorization, defined acceptable use, acceptable network locations, prohibition of unauthorized card data copying, and an approved list of products.",
+    "explanation": "Requirement 12.2.1 mandates documented acceptable use policies for end-user technologies covering explicit management authorization, defined acceptable use, acceptable network locations, prohibition of unauthorized card data copying, and an approved list of products.",
     "tip": "Acceptable use policies must require explicit management approval, define allowed use, and forbid unauthorized card data copying.",
-    "v4_ref": "PCI DSS v4.0.1 Req 12.3.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.2.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -18272,7 +18272,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 12.2.1",
+    "pciReference": "PCI DSS v4.0.1 Req 12.2.1",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 12.2.1, organisations must establish and implement acceptable use policies for end-user technologies covering explicit management approval, defined acceptable uses and network locations, approved hardware/software lists, and restrictions against unauthorised handling of account data.",
     "optionReasons": [
       "Correct: Acceptable use policies for end-user technologies must require explicit management approval, define acceptable uses and network locations, list approved products, and forbid unauthorised card data copying.",
@@ -18532,7 +18532,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 452,
-    "question": "Under Requirement 12.5.3 (a Service Provider requirement), what cadence is mandated for documenting and confirming PCI DSS scope?",
+    "question": "Under Requirement 12.5.2.1 (a Service Provider requirement), what cadence is mandated for documenting and confirming PCI DSS scope?",
     "options": [
       "Documenting and confirming PCI DSS scope at least once every twelve months and after major structural shifts",
       "Documenting and confirming PCI DSS scope at least once every six months and following any significant changes",
@@ -18544,9 +18544,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Scope & Segmentation",
-    "explanation": "Requirement 12.5.3 requires service providers to document and confirm their PCI DSS scope at least once every six months and upon significant changes. (Note that merchants perform scope confirmation at least annually under Requirement 12.5.2).",
+    "explanation": "Requirement 12.5.2.1 requires service providers to document and confirm their PCI DSS scope at least once every six months and upon significant changes. (Note that merchants perform scope confirmation at least annually under Requirement 12.5.2).",
     "tip": "Service providers must confirm scope at least semi-annually (every 6 months) under Req 12.5.3.",
-    "v4_ref": "PCI DSS v4.0.1 Req 12.5.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.5.2.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Scope & Segmentation",
@@ -18559,13 +18559,13 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": true,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 12.5.3",
-    "whyCorrect": "Requirement 12.5.3 is a service-provider-only control requiring the organisation to document and confirm its PCI DSS scope at least once every six months and upon any significant change. This semi-annual cadence reflects the heightened risk and multi-customer impact of service provider environments compared with standard merchants under Requirement 12.5.2.",
+    "pciReference": "PCI DSS v4.0.1 Req 12.5.2.1",
+    "whyCorrect": "Requirement 12.5.2.1 is a service-provider-only control requiring the organisation to document and confirm its PCI DSS scope at least once every six months and upon any significant change. This semi-annual cadence reflects the heightened risk and multi-customer impact of service provider environments compared with standard merchants under Requirement 12.5.2.",
     "optionReasons": [
-      "Annual scope confirmation applies to general entities under Requirement 12.5.2, whereas service providers must confirm scope twice as frequently under Requirement 12.5.3.",
-      "Correct: Requirement 12.5.3 specifically mandates that service providers document and confirm their PCI DSS scope at least once every six months and upon any significant change.",
+      "Annual scope confirmation applies to general entities under Requirement 12.5.2, whereas service providers must confirm scope twice as frequently under Requirement 12.5.2.1.",
+      "Correct: Requirement 12.5.2.1 specifically mandates that service providers document and confirm their PCI DSS scope at least once every six months and upon any significant change.",
       "PCI DSS scope confirmation for service providers is required semi-annually rather than on a quarterly vulnerability scanning schedule.",
-      "Automated 30-day cloud checks may assist with monitoring, but Requirement 12.5.3 specifies a semi-annual and post-significant-change cadence."
+      "Automated 30-day cloud checks may assist with monitoring, but Requirement 12.5.2.1 specifies a semi-annual and post-significant-change cadence."
     ],
     "memoryTip": "Service providers confirm PCI DSS scope every 6 months (Req 12.5.3), whereas general entities do so every 12 months (Req 12.5.2).",
     "reviewFlag": false,
@@ -18736,7 +18736,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 457,
-    "question": "Under Requirement 2.2.4, what must an entity do regarding system security parameters during system component configuration?",
+    "question": "Under Requirement 2.2.6, what must an entity do regarding system security parameters during system component configuration?",
     "options": [
       "Retain vendor default security settings provided perimeter firewalls isolate the host from untrusted external zones",
       "Deploy customized proprietary parameters without referencing recognized industry system hardening benchmarks",
@@ -18748,9 +18748,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 2.2.4 mandates that system security parameters are configured to prevent misuse, consistent with system hardening standards, and any exceptions are formally documented and approved.",
+    "explanation": "Requirement 2.2.6 mandates that system security parameters are configured to prevent misuse, consistent with system hardening standards, and any exceptions are formally documented and approved.",
     "tip": "System security parameters must align with recognized hardening standards, with exceptions formally documented.",
-    "v4_ref": "PCI DSS v4.0.1 Req 2.2.4",
+    "v4_ref": "PCI DSS v4.0.1 Req 2.2.6",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -18763,8 +18763,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 2.2.6 (was Req 2.2.4 in v3.2.1)",
-    "whyCorrect": "PCI DSS requires system security parameters to be configured to prevent misuse, consistent with the organisation's industry-aligned configuration standards, with any exceptions formally documented and justified. In PCI DSS v4.0.1, this control is Requirement 2.2.6 (having been Requirement 2.2.4 in v3.2.1).",
+    "pciReference": "PCI DSS v4.0.1 Req 2.2.6",
+    "whyCorrect": "PCI DSS requires system security parameters to be configured to prevent misuse, consistent with the organisation's industry-aligned configuration standards, with any exceptions formally documented and justified. In PCI DSS v4.0.1, this control is Requirement 2.2.6 (having been Requirement 2.2.6 in v3.2.1).",
     "optionReasons": [
       "Vendor default settings often leave systems exposed and insecure, so they must not be retained even behind perimeter firewalls.",
       "Hardening standards must align with industry-accepted benchmarks (such as CIS, ISO, NIST, or SANS) rather than arbitrary proprietary settings.",
@@ -18777,7 +18777,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 458,
-    "question": "Under Requirement 3.4.1, if Primary Account Numbers (PAN) and sensitive data exist in temporary storage or volatile memory, what requirement applies?",
+    "question": "Under Requirements 3.3.1 & 3.5.1, if Primary Account Numbers (PAN) and sensitive data exist in temporary storage or volatile memory, what requirement applies?",
     "options": [
       "Temporary files may remain unencrypted in volatile caches provided operating system root access is strictly restricted",
       "Cardholder data stored in temporary swap partitions is exempt from encryption if systems reboot every twenty-four hours",
@@ -18789,9 +18789,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Under Requirement 3.4.1, any temporary files, memory caches, or swap spaces containing PAN or SAD must be protected with strong cryptography or securely purged immediately upon completion of processing.",
+    "explanation": "Under Requirements 3.3.1 & 3.5.1, any temporary files, memory caches, or swap spaces containing PAN or SAD must be protected with strong cryptography or securely purged immediately upon completion of processing.",
     "tip": "Temporary files containing account data must be protected or securely deleted immediately after use.",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.4.1",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 3.3.1 & 3.5.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -18804,7 +18804,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 3.5.1 & Req 3.3.1 (Req 3.4.1 in v4.0.1 covers PAN masking on display)",
+    "pciReference": "PCI DSS v4.0.1 Reqs 3.3.1 & 3.5.1",
     "whyCorrect": "Under PCI DSS v4.0.1, PAN must be rendered unreadable anywhere it is stored (Requirement 3.5.1), and Sensitive Authentication Data (SAD) must not be retained after authorisation even if encrypted (Requirement 3.3.1). Consequently, any temporary files or swap areas holding account data must be securely deleted immediately after use or, for PAN, protected with strong cryptography.",
     "optionReasons": [
       "Restricting root access does not excuse leaving stored account data unencrypted in temporary files on disk.",
@@ -18818,7 +18818,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 459,
-    "question": "Under Requirement 3.7.1, what must an entity do regarding cryptographic architecture documentation across the organization?",
+    "question": "Under Requirement 3.6.1.1, what must an entity do regarding cryptographic architecture documentation across the organization?",
     "options": [
       "Maintain documented procedures describing all cryptographic architecture, algorithms, key lengths, and cryptoperiods",
       "Retain proprietary encryption source code under non-disclosure agreements strictly for internal software developer review",
@@ -18830,9 +18830,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Requirement 3.7.1 mandates that entities maintain documented procedures describing all cryptographic architecture, including algorithms, key lengths, cryptoperiods, and key management systems across the organization.",
+    "explanation": "Requirement 3.6.1.1 mandates that entities maintain documented procedures describing all cryptographic architecture, including algorithms, key lengths, cryptoperiods, and key management systems across the organization.",
     "tip": "Cryptographic architecture documentation must detail all algorithms, key lengths, and cryptoperiods.",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.7.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.6.1.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -18845,7 +18845,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Exam-Level",
-    "pciReference": "PCI DSS v4.0.1 Req 3.6.1.1 (service providers) & Req 3.7.1–3.7.9; also Req 12.3.3",
+    "pciReference": "PCI DSS v4.0.1 Req 3.6.1.1",
     "whyCorrect": "Maintaining a documented description of the cryptographic architecture—detailing all algorithms, protocols, keys, key strengths, and expiry dates or cryptoperiods used to protect stored account data—ensures cryptographic implementations remain verifiable and well governed. Under PCI DSS v4.0.1, this cryptographic architecture documentation requirement sits at Requirement 3.6.1.1 for service providers, supported by key-management lifecycle procedures under Requirement 3.7.",
     "optionReasons": [
       "Correct: Documented procedures and descriptions of cryptographic architecture must specify all algorithms, protocols, key strengths, and cryptoperiods or expiry dates.",
@@ -18859,7 +18859,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 460,
-    "question": "Under Requirement 5.2.2, how frequently must anti-malware signatures and definitions be updated on in-scope system components?",
+    "question": "Under Requirement 5.3.1, how frequently must anti-malware signatures and definitions be updated on in-scope system components?",
     "options": [
       "Updated manually on a predetermined calendar monthly schedule following approval by the technical advisory board",
       "Updated automatically and continuously to ensure defense against recent malicious software threats and exploits",
@@ -18871,9 +18871,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 5 & 6: Vulnerability & Secure Systems",
-    "explanation": "Requirement 5.2.2 requires anti-malware mechanisms to be kept current via automatic updates and regular scans to protect against current and evolving malware threats.",
+    "explanation": "Requirement 5.3.1 requires anti-malware mechanisms to be kept current via automatic updates and regular scans to protect against current and evolving malware threats.",
     "tip": "Anti-malware signatures/definitions must update automatically and continuously.",
-    "v4_ref": "PCI DSS v4.0.1 Req 5.2.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 5.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 5 & 6: Vulnerability & Secure Systems",
@@ -18886,7 +18886,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Req 5.3.1 (Req 5.2.2 covers malware detection and removal/blocking)",
+    "pciReference": "PCI DSS v4.0.1 Req 5.3.1",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 5.3.1, anti-malware solutions must be kept current through automatic updates. Continuous automatic updating ensures that signatures and detection engines can identify and block newly discovered malicious software without waiting for manual maintenance schedules.",
     "optionReasons": [
       "Monthly manual signature updates leave systems exposed to newly emerging malware between update cycles.",
@@ -18900,11 +18900,11 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 461,
-    "question": "Under Requirement 6.4.1, how must public-facing web applications be defended against injection and software vulnerabilities?",
+    "question": "Under PCI DSS v4.0.1 Requirement 6.4.2, how must public-facing web applications be continually defended against injection and web-layer attacks?",
     "options": [
-      "By isolating all web servers in a demilitarized zone and disabling external directory browsing functionality",
+      "By isolating all web servers in a demilitarised zone and disabling external directory browsing functionality",
       "By restricting all web application administrative access to encrypted multi-factor virtual private networks",
-      "By deploying an automated technical solution such as a WAF or conducting application vulnerability assessments",
+      "By deploying an automated technical solution such as a WAF that continually detects and prevents web attacks",
       "By executing quarterly network-layer port scans combined with weekly automated operating system patch cycles"
     ],
     "correct": [
@@ -18912,9 +18912,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 5 & 6: Vulnerability & Secure Systems",
-    "explanation": "Requirement 6.4.1 requires public-facing web applications to address new threats continually through an automated technical solution (e.g., Web Application Firewall - WAF) or by conducting manual/automated application vulnerability assessments at least annually and after any changes.",
-    "tip": "Public-facing web apps must be protected by an automated solution (WAF) or regular vulnerability reviews.",
-    "v4_ref": "PCI DSS v4.0.1 Req 6.4.1",
+    "explanation": "Requirement 6.4.2 mandates deploying an automated technical solution—such as a Web Application Firewall (WAF)—in front of public-facing web applications to continually detect and prevent web-based attacks (superseding the legacy Requirement 6.4.1 option of relying solely on periodic vulnerability assessments).",
+    "tip": "Req 6.4.2 mandates a continually active automated technical solution (e.g. WAF) in front of public-facing web applications.",
+    "v4_ref": "PCI DSS v4.0.1 Req 6.4.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 5 & 6: Vulnerability & Secure Systems",
@@ -18927,15 +18927,15 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 6.4.1 (and Req 6.4.2)",
-    "whyCorrect": "Requirement 6.4.1 requires public-facing web applications to be defended against new threats and known attacks either by conducting manual or automated application vulnerability assessments at least once every 12 months and after changes, or by deploying an automated technical solution such as a web application firewall (WAF). Note that under Requirement 6.4.2 (mandatory from 31 March 2025), an automated technical solution continuously detecting and preventing web-based attacks becomes mandatory.",
+    "pciReference": "PCI DSS v4.0.1 Requirement 6.4.2",
+    "whyCorrect": "Requirement 6.4.2 mandates deploying an automated technical solution—such as a Web Application Firewall (WAF)—in front of public-facing web applications to continually detect and prevent web-based attacks (superseding the legacy Requirement 6.4.1 option of relying solely on periodic vulnerability assessments).",
     "optionReasons": [
       "Placing web servers in a DMZ and disabling directory browsing reduces basic exposure but does not inspect or defend against application-layer injection flaws.",
       "Administrative VPN access secures management sessions rather than protecting public-facing web application interfaces used by customers.",
-      "Correct: Under Requirement 6.4.1, public-facing web applications are protected against known attacks either through an automated technical solution such as a WAF or by conducting application vulnerability reviews at least annually and after changes.",
+      "Correct: Under Requirement 6.4.2, public-facing web applications must be protected by an automated technical solution (such as a WAF) configured to continually detect and prevent web-based attacks.",
       "Network-layer port scans and OS patching do not detect or block web application vulnerabilities such as SQL injection or cross-site scripting."
     ],
-    "memoryTip": "Under Req 6.4.1, public-facing web apps require either an automated WAF-style control or regular vulnerability assessments (with Req 6.4.2 mandating automated solutions from March 2025).",
+    "memoryTip": "Req 6.4.2 mandates a continually active automated technical solution (e.g. WAF) in front of public-facing web applications.",
     "reviewFlag": false,
     "reviewReason": ""
   },
@@ -19146,21 +19146,21 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 467,
-    "question": "Under Requirement 10.7.1, what failover procedure is required when audit logging systems encounter a critical operational failure?",
+    "question": "Under PCI DSS v4.0.1 Requirements 10.7.1–10.7.3, what actions are required when an audit logging mechanism or other critical security control encounters an operational failure?",
     "options": [
-      "Promptly generate critical alerts to designated personnel and halt transaction processing if required",
-      "Silently truncate legacy audit entries to maintain uninterrupted cardholder payment transaction flows",
-      "Route pending audit log records to local unencrypted workstation drives until disk space is restored",
-      "Disable security information and event management alerts while operating in temporary degraded modes"
+      "Promptly detect and alert personnel, restore security functions, and document failure duration and root cause",
+      "Silently truncate older audit entries to preserve disk capacity and keep payment transaction queues running",
+      "Redirect pending audit log records to local unencrypted workstation drives until central storage recovers",
+      "Disable security information and event management alerts whilst operating in temporary degraded maintenance"
     ],
     "correct": [
       0
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 10.7.1 requires that failures of critical security control systems (including audit logging mechanisms) are detected, alerted, and addressed promptly. Systems should alert personnel immediately and halt transaction processing if unlogged activity cannot be tolerated.",
+    "explanation": "Under PCI DSS v4.0.1 Requirements 10.7.1 (service providers) and 10.7.2 (all other entities), failures of critical security control systems—including audit logging—must be detected, alerted, and addressed promptly. Requirement 10.7.3 mandates restoring security functions promptly, identifying and documenting the duration and cause of the failure, addressing security issues, and resuming monitoring.",
     "tip": "Logging system failures must generate immediate alerts to prevent unmonitored processing.",
-    "v4_ref": "PCI DSS v4.0.1 Req 10.7.1",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 10.7.1, 10.7.2 & 10.7.3",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -19173,21 +19173,21 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 10.7.1 (service providers) & Req 10.7.2 (all entities)",
-    "whyCorrect": "Critical security control systems—including audit logging mechanisms—must be monitored so failures are detected, alerted promptly, and resolved without leaving systems unlogged. Under PCI DSS v4.0.1, Requirement 10.7.1 mandates this specifically for service providers, while Requirement 10.7.2 extends the same control to all entities from 31 March 2025.",
+    "pciReference": "PCI DSS v4.0.1 Requirements 10.7.1, 10.7.2, and 10.7.3",
+    "whyCorrect": "Under PCI DSS v4.0.1 Requirements 10.7.1 (service providers) and 10.7.2 (all other entities), failures of critical security control systems—including audit logging—must be detected, alerted, and addressed promptly. Requirement 10.7.3 mandates restoring security functions promptly, identifying and documenting the duration and cause of the failure, addressing security issues, and resuming monitoring.",
     "optionReasons": [
-      "Correct: Failures of critical security control systems such as audit logging must be detected, alerted promptly to designated personnel, and addressed immediately, including halting unmonitored processing where necessary.",
+      "Correct: Requirements 10.7.1–10.7.3 require prompt detection and alerting of critical security control failures, prompt restoration of security functions, and documented identification of the cause and duration.",
       "Silently truncating log records masks security failures and leaves cardholder data processing unmonitored.",
       "Writing audit logs to unencrypted local workstation drives risks exposing sensitive system information and compromising log integrity.",
       "Disabling SIEM alerts during degraded operation removes visibility at the very moment systems are most vulnerable."
     ],
     "memoryTip": "Critical security control failures (including logging failures) must trigger prompt detection, alerting, and response under Req 10.7.1 (service providers) and Req 10.7.2 (all entities).",
-    "reviewFlag": true,
-    "reviewReason": "Missing eligibility condition in the question stem: Requirement 10.7.1 applies specifically to service providers only, whereas Requirement 10.7.2 extends the detection, alerting, and prompt remediation of critical security control failures to all entities (mandatory from 31 March 2025). Additionally, halting transaction processing is a risk-based response measure rather than an explicit universal mandate in the clause text."
+    "reviewFlag": false,
+    "reviewReason": ""
   },
   {
     "id": 468,
-    "question": "Under Requirement 11.3.1.3, what must an entity do regarding internal vulnerability scan findings ranked as High or Critical?",
+    "question": "Under Requirement 11.3.1, what must an entity do regarding internal vulnerability scan findings ranked as High or Critical?",
     "options": [
       "Document the findings in the risk register and review remediation status during the next annual assessment",
       "Remediate the identified vulnerabilities according to risk ranking and perform rescans to verify resolution",
@@ -19199,9 +19199,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 11.3.1.3 dictates that internal vulnerability scan findings ranked as high-risk or critical (based on Requirement 6.3.1 risk rankings) must be remediated, and rescans must be conducted to confirm the vulnerabilities have been successfully resolved.",
+    "explanation": "Requirement 11.3.1 dictates that internal vulnerability scan findings ranked as high-risk or critical (based on Requirement 6.3.1 risk rankings) must be remediated, and rescans must be conducted to confirm the vulnerabilities have been successfully resolved.",
     "tip": "Internal scan vulnerabilities must be resolved based on risk ranking, with rescans verifying remediation.",
-    "v4_ref": "PCI DSS v4.0.1 Req 11.3.1.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 11.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -19214,8 +19214,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 11.3.1.3 (and Req 11.3.1)",
-    "whyCorrect": "Under Requirement 11.3.1.3 (for internal scans after significant changes) and Requirement 11.3.1 (for quarterly internal scans), any vulnerabilities ranked as high-risk or critical according to the entity's Requirement 6.3.1 risk rankings must be resolved. Rescans must then be performed to verify that all high-risk and critical findings have been successfully remediated.",
+    "pciReference": "PCI DSS v4.0.1 Req 11.3.1",
+    "whyCorrect": "Under Requirement 11.3.1 (for internal scans after significant changes) and Requirement 11.3.1 (for quarterly internal scans), any vulnerabilities ranked as high-risk or critical according to the entity's Requirement 6.3.1 risk rankings must be resolved. Rescans must then be performed to verify that all high-risk and critical findings have been successfully remediated.",
     "optionReasons": [
       "Logging High or Critical vulnerabilities for annual review leaves exploitable weaknesses open for months instead of resolving them promptly.",
       "Correct: High-risk and critical vulnerabilities identified in internal scans must be resolved and verified as remediated through rescans.",
@@ -19228,7 +19228,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 469,
-    "question": "Under Requirement 11.4.6, what must be done with all exploitable vulnerabilities identified during penetration testing?",
+    "question": "Under Requirement 11.4.4, what must be done with all exploitable vulnerabilities identified during penetration testing?",
     "options": [
       "Logged as residual risk exceptions provided firewall configurations filter inbound traffic from the internet",
       "Forwarded to executive management for quarterly review while deferring technical fixes to next major release",
@@ -19240,9 +19240,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 11.4.6 requires that exploitable vulnerabilities found during penetration testing are remediated according to the entity's risk ranking, and repeated testing is performed until the vulnerabilities are verified as corrected.",
+    "explanation": "Requirement 11.4.4 requires that exploitable vulnerabilities found during penetration testing are remediated according to the entity's risk ranking, and repeated testing is performed until the vulnerabilities are verified as corrected.",
     "tip": "Penetration test exploitable findings must be remediated and retested until verified fixed.",
-    "v4_ref": "PCI DSS v4.0.1 Req 11.4.6",
+    "v4_ref": "PCI DSS v4.0.1 Req 11.4.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -19255,8 +19255,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 11.4.4 (Req 11.4.6 covers 6-monthly segmentation penetration testing for service providers)",
-    "whyCorrect": "All exploitable vulnerabilities and security weaknesses uncovered during penetration testing must be corrected in line with the entity's risk assessment under Requirement 6.3.1, followed by repeat penetration testing to confirm the fixes are effective. In PCI DSS v4.0.1, this remediation and retesting requirement sits at Requirement 11.4.4 (whereas Requirement 11.4.6 addresses six-monthly segmentation testing for service providers).",
+    "pciReference": "PCI DSS v4.0.1 Req 11.4.4",
+    "whyCorrect": "All exploitable vulnerabilities and security weaknesses uncovered during penetration testing must be corrected in line with the entity's risk assessment under Requirement 6.3.1, followed by repeat penetration testing to confirm the fixes are effective. In PCI DSS v4.0.1, this remediation and retesting requirement sits at Requirement 11.4.4 (whereas Requirement 11.4.4 addresses six-monthly segmentation testing for service providers).",
     "optionReasons": [
       "Perimeter firewall filtering does not justify leaving exploitable vulnerabilities unaddressed inside or at the boundary of the CDE.",
       "Deferring exploitable vulnerabilities until a future software release leaves the CDE exposed to real-world compromise.",
@@ -19269,7 +19269,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 470,
-    "question": "Under Requirement 12.10.3, what must an entity's incident response plan include regarding payment card brand notifications?",
+    "question": "Under Requirement 12.10.1, what must an entity's incident response plan include regarding payment card brand notifications?",
     "options": [
       "Procedures to notify affected cardholders directly prior to alerting acquiring banks or law enforcement agencies",
       "Mandatory reporting protocols that require notification only when a breach exceeds fifty thousand account records",
@@ -19281,9 +19281,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 12.10.3 requires incident response plans to include procedures for the immediate notification of acquiring banks and payment card brands in the event of a suspected or confirmed cardholder data compromise.",
+    "explanation": "Requirement 12.10.1 requires incident response plans to include procedures for the immediate notification of acquiring banks and payment card brands in the event of a suspected or confirmed cardholder data compromise.",
     "tip": "Incident response plan must mandate immediate notification to acquirers and payment brands upon compromise.",
-    "v4_ref": "PCI DSS v4.0.1 Req 12.10.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.10.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -19296,8 +19296,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 12.10.1 (Req 12.10.3 covers designating 24/7 incident response personnel)",
-    "whyCorrect": "PCI DSS requires an entity's incident response plan to define roles, responsibilities, and communication procedures—including notifying payment brands and acquirers—so compromises are reported without delay. Under PCI DSS v4.0.1, this requirement is Requirement 12.10.1 (while Requirement 12.10.3 requires designating 24/7 incident response personnel).",
+    "pciReference": "PCI DSS v4.0.1 Req 12.10.1",
+    "whyCorrect": "PCI DSS requires an entity's incident response plan to define roles, responsibilities, and communication procedures—including notifying payment brands and acquirers—so compromises are reported without delay. Under PCI DSS v4.0.1, this requirement is Requirement 12.10.1 (while Requirement 12.10.1 requires designating 24/7 incident response personnel).",
     "optionReasons": [
       "Cardholder notification follows legal and brand rules rather than taking precedence over notifying acquiring banks and payment card brands.",
       "PCI DSS requires incident response plans to cover notification of payment brands and acquirers upon any suspected or confirmed security incident, with no minimum record threshold.",
@@ -19310,7 +19310,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 471,
-    "question": "Under Requirement 12.10.4, how often must an entity monitor incident alert sources such as IDS/IPS and file integrity monitoring alerts?",
+    "question": "Under Requirement 12.10.5, how often must an entity monitor incident alert sources such as IDS/IPS and file integrity monitoring alerts?",
     "options": [
       "Continually through automated monitoring tools with procedures to respond promptly to critical security alerts",
       "Once every business day during morning operational reviews conducted by senior network engineering personnel",
@@ -19322,9 +19322,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 12.10.4 requires security alerts (including IDS/IPS, FIM, anti-malware, and automated log alerts) to be monitored continually / 24/7, with established procedures to respond to alerts immediately.",
+    "explanation": "Requirement 12.10.5 requires security alerts (including IDS/IPS, FIM, anti-malware, and automated log alerts) to be monitored continually / 24/7, with established procedures to respond to alerts immediately.",
     "tip": "Incident alert sources must be monitored continually/24x7 to ensure immediate response.",
-    "v4_ref": "PCI DSS v4.0.1 Req 12.10.4",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.10.5",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -19337,8 +19337,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Req 12.10.5 (Req 12.10.4 covers periodic training for incident response personnel)",
-    "whyCorrect": "Security alerts generated by intrusion detection/prevention systems, file integrity monitoring, anti-malware, and log management tools must be monitored and acted upon continuously so suspicious activity is contained swiftly. In PCI DSS v4.0.1, alert monitoring and response within the incident response plan is governed by Requirement 12.10.5 (while Requirement 12.10.4 covers incident response training).",
+    "pciReference": "PCI DSS v4.0.1 Req 12.10.5",
+    "whyCorrect": "Security alerts generated by intrusion detection/prevention systems, file integrity monitoring, anti-malware, and log management tools must be monitored and acted upon continuously so suspicious activity is contained swiftly. In PCI DSS v4.0.1, alert monitoring and response within the incident response plan is governed by Requirement 12.10.5 (while Requirement 12.10.5 covers incident response training).",
     "optionReasons": [
       "Correct: Security monitoring alerts—including IDS/IPS, FIM, anti-malware, and automated log alerts—must be monitored and responded to on an ongoing, 24/7 basis.",
       "Reviewing alerts only once per business day leaves critical compromises undetected overnight and across weekends.",
@@ -19434,7 +19434,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 474,
-    "question": "Under Requirement 8.3.3, what security control must be applied to initial passwords distributed to new users and temporary reset passwords?",
+    "question": "Under Requirement 8.3.5, what security control must be applied to initial passwords distributed to new users and temporary reset passwords?",
     "options": [
       "Configured to expire automatically after thirty days if the account owner does not initiate an interactive login session",
       "Generated from standard organizational role templates and encrypted using public-key credentials issued by directory services",
@@ -19446,9 +19446,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 7 & 8: Access Control & Authentication",
-    "explanation": "Requirement 8.3.3 requires that initial passwords distributed to new users and temporary passwords distributed during password resets are set to a unique value for each user and must be forced to change immediately upon first use.",
+    "explanation": "Requirement 8.3.5 requires that initial passwords distributed to new users and temporary passwords distributed during password resets are set to a unique value for each user and must be forced to change immediately upon first use.",
     "tip": "Initial/temporary passwords must be unique per user and forced to change immediately on first login.",
-    "v4_ref": "PCI DSS v4.0.1 Req 8.3.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 8.3.5",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 7 & 8: Access Control & Authentication",
@@ -19461,8 +19461,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 8.3.5 (Req 8.3.3 covers verifying user identity before modifying an authentication factor)",
-    "whyCorrect": "Every first-time or reset password must be unique to the individual user and configured so the user is forced to change it immediately on first login. This prevents attackers or administrators who issued the temporary credential from continuing to use it. In PCI DSS v4.0.1, this rule is Requirement 8.3.5 (while Requirement 8.3.3 covers verifying user identity prior to modifying an authentication factor).",
+    "pciReference": "PCI DSS v4.0.1 Req 8.3.5",
+    "whyCorrect": "Every first-time or reset password must be unique to the individual user and configured so the user is forced to change it immediately on first login. This prevents attackers or administrators who issued the temporary credential from continuing to use it. In PCI DSS v4.0.1, this rule is Requirement 8.3.5 (while Requirement 8.3.5 covers verifying user identity prior to modifying an authentication factor).",
     "optionReasons": [
       "Allowing a temporary password to remain valid for 30 days without an immediate change leaves an issued credential exposed.",
       "Using standard role templates creates shared or predictable passwords rather than unique values per individual user.",
@@ -19557,7 +19557,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 477,
-    "question": "Under Requirement 1.4.1, how must mobile and employee laptops connecting remotely to the entity's network and CDE be protected?",
+    "question": "Under Requirement 1.5.1, how must mobile and employee laptops connecting remotely to the entity's network and CDE be protected?",
     "options": [
       "Configured to enforce biometric user authentication prior to establishing secure browser sessions with payment apps",
       "Restricted to read-only virtual desktop infrastructure sessions with file transfer and clipboard functions disabled",
@@ -19569,9 +19569,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 1.4.1 requires personal firewall software or equivalent host-based endpoint protection software to be installed on any mobile or employee laptop that connects to the internet outside the CDE and also connects to the network. The software must be actively running and not alterable by users.",
+    "explanation": "Requirement 1.5.1 requires personal firewall software or equivalent host-based endpoint protection software to be installed on any mobile or employee laptop that connects to the internet outside the CDE and also connects to the network. The software must be actively running and not alterable by users.",
     "tip": "Remote and mobile laptops connecting to CDE must have active personal firewalls unalterable by users.",
-    "v4_ref": "PCI DSS v4.0.1 Req 1.4.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 1.5.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -19584,7 +19584,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 1.5.1 (was Req 1.4 in v3.2.1; Req 1.4.1 in v4.0.1 covers NSCs between trusted and untrusted networks)",
+    "pciReference": "PCI DSS v4.0.1 Req 1.5.1",
     "whyCorrect": "Company- and employee-owned laptops or mobile devices that connect to untrusted networks such as the internet and also connect to the CDE pose a bridge risk. PCI DSS v4.0.1 Requirement 1.5.1 therefore mandates active security controls—such as personal firewall software—configured so that users cannot disable or alter them (updating the former v3.2.1 Requirement 1.4).",
     "optionReasons": [
       "Biometric login authentication secures local access to the device rather than filtering untrusted network traffic to and from the endpoint.",
@@ -19598,7 +19598,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 478,
-    "question": "Under Requirement 1.5.1, what documentation is required regarding the entity's network architecture?",
+    "question": "Under Requirement 1.2.3, what documentation is required regarding the entity's network architecture?",
     "options": [
       "A complete hardware inventory listing serial numbers and physical rack locations for all switches and routers",
       "A routing configuration export displaying dynamic Border Gateway Protocol peering sessions across datacenters",
@@ -19610,9 +19610,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 1.5.1 mandates maintaining an up-to-date network diagram that depicts all connections between the CDE and other networks, including any wireless networks.",
+    "explanation": "Requirement 1.2.3 mandates maintaining an up-to-date network diagram that depicts all connections between the CDE and other networks, including any wireless networks.",
     "tip": "Req 1.5.1 mandates an up-to-date network diagram showing all connections to/from the CDE.",
-    "v4_ref": "PCI DSS v4.0.1 Req 1.5.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 1.2.3",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -19625,8 +19625,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Req 1.2.3 (Req 1.5.1 covers dual-connected computing devices)",
-    "whyCorrect": "Maintaining an accurate, up-to-date network diagram showing all connections between the CDE and other networks—including wireless connections—ensures network boundaries and segmentation controls are clearly understood and verifiable. Under PCI DSS v4.0.1, this control is Requirement 1.2.3 (not Requirement 1.5.1).",
+    "pciReference": "PCI DSS v4.0.1 Req 1.2.3",
+    "whyCorrect": "Maintaining an accurate, up-to-date network diagram showing all connections between the CDE and other networks—including wireless connections—ensures network boundaries and segmentation controls are clearly understood and verifiable. Under PCI DSS v4.0.1, this control is Requirement 1.2.3 (not Requirement 1.2.3).",
     "optionReasons": [
       "A hardware serial-number and rack-location inventory does not depict logical and physical network connections between the CDE and other networks.",
       "Dynamic BGP routing tables show peering routes rather than providing a comprehensive network architecture diagram of all CDE connections.",
@@ -19639,7 +19639,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 479,
-    "question": "Under Requirement 1.5.2, what data flow documentation is required to validate PCI DSS scope?",
+    "question": "Under Requirement 1.2.4, what data flow documentation is required to validate PCI DSS scope?",
     "options": [
       "An up-to-date data flow diagram illustrating all locations where account data is stored, processed, or transmitted",
       "A network bandwidth utilization matrix tracing transaction packet volume across all internal virtual local area networks",
@@ -19651,9 +19651,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 1.5.2 mandates maintaining an up-to-date data flow diagram that illustrates all locations where account data is stored, processed, or transmitted across all applications, systems, and networks.",
+    "explanation": "Requirement 1.2.4 mandates maintaining an up-to-date data flow diagram that illustrates all locations where account data is stored, processed, or transmitted across all applications, systems, and networks.",
     "tip": "Req 1.5.2 requires an up-to-date data flow diagram mapping all cardholder data flows.",
-    "v4_ref": "PCI DSS v4.0.1 Req 1.5.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 1.2.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -19666,8 +19666,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Req 1.2.4 (Req 1.5.2 does not exist in v4.0.1)",
-    "whyCorrect": "An accurate, up-to-date data-flow diagram maps every point where account data is received, transmitted, processed, or stored across applications, systems, and networks, which is essential for validating PCI DSS scope. In PCI DSS v4.0.1, this requirement is Requirement 1.2.4 (there is no Requirement 1.5.2).",
+    "pciReference": "PCI DSS v4.0.1 Req 1.2.4",
+    "whyCorrect": "An accurate, up-to-date data-flow diagram maps every point where account data is received, transmitted, processed, or stored across applications, systems, and networks, which is essential for validating PCI DSS scope. In PCI DSS v4.0.1, this requirement is Requirement 1.2.4 (there is no Requirement 1.2.4).",
     "optionReasons": [
       "Correct: Entities must maintain an accurate, up-to-date data-flow diagram illustrating all locations and flows where account data is stored, processed, or transmitted.",
       "Network bandwidth utilisation matrices track traffic volume rather than mapping where account data travels and resides.",
@@ -19680,7 +19680,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 480,
-    "question": "Under Requirement 2.2.7, what must an entity do regarding administrative passwords on system components?",
+    "question": "Under Requirements 2.2.2 & 8.2.2, what must an entity do regarding administrative passwords on system components?",
     "options": [
       "Rotate all local administrative account passwords every thirty days across all production and non-production network devices",
       "Ensure system components do not share identical administrative passwords across multiple systems or use privileged access tools",
@@ -19692,9 +19692,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 1 & 2: Network & Configurations",
-    "explanation": "Requirement 2.2.7 requires that system components do not share the same administrative password across multiple systems, or password management tools must be used to ensure uniqueness across systems.",
+    "explanation": "Requirements 2.2.2 & 8.2.2 requires that system components do not share the same administrative password across multiple systems, or password management tools must be used to ensure uniqueness across systems.",
     "tip": "Administrative accounts must have unique passwords across systems to prevent lateral movement.",
-    "v4_ref": "PCI DSS v4.0.1 Req 2.2.7",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 2.2.2 & 8.2.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 1 & 2: Network & Configurations",
@@ -19707,8 +19707,8 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 8.2.1 & Req 8.2.2 (Req 2.2.7 in v4.0.1 covers encrypting non-console administrative access)",
-    "whyCorrect": "Sharing identical administrative passwords across multiple system components or personnel undermines individual accountability and enables attackers to move laterally after compromising a single host. Under PCI DSS v4.0.1, unique user identification and strict restrictions on shared or generic credentials are governed by Requirements 8.2.1 and 8.2.2 (whereas Requirement 2.2.7 mandates strong cryptography for non-console administrative access).",
+    "pciReference": "PCI DSS v4.0.1 Reqs 2.2.2 & 8.2.2",
+    "whyCorrect": "Sharing identical administrative passwords across multiple system components or personnel undermines individual accountability and enables attackers to move laterally after compromising a single host. Under PCI DSS v4.0.1, unique user identification and strict restrictions on shared or generic credentials are governed by Requirements 8.2.1 and 8.2.2 (whereas Requirements 2.2.2 & 8.2.2 mandates strong cryptography for non-console administrative access).",
     "optionReasons": [
       "Rotating identical administrative passwords every 30 days does not prevent compromise of one system from immediately compromising every other system sharing that password.",
       "Correct: System components must not share identical administrative passwords across systems; unique credentials or privileged access management controls should prevent shared-credential lateral movement.",
@@ -19762,7 +19762,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 482,
-    "question": "Under Requirement 3.5.1.3 (formerly 3.4.1), if both a truncated PAN and a hashed version of the same PAN exist in the same environment, what risk must be addressed?",
+    "question": "Under Requirement 3.5.1, if both a truncated PAN and a hashed version of the same PAN exist in the same environment, what risk must be addressed?",
     "options": [
       "Database indexing latency caused by collisions between truncated account strings and fixed cryptographic hash digests",
       "Accidental overwriting of full account records during scheduled database replication and synchronization operations",
@@ -19774,9 +19774,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Requirement 3.5.1.3 states that if an entity stores both hashed and truncated versions of the same PAN, controls must be implemented to prevent correlation of the two that would allow reconstruction of the full original PAN.",
+    "explanation": "Requirement 3.5.1 states that if an entity stores both hashed and truncated versions of the same PAN, controls must be implemented to prevent correlation of the two that would allow reconstruction of the full original PAN.",
     "tip": "Storing both hashed and truncated PAN in the same environment creates a correlation risk to reconstruct the PAN.",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.5.1.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.5.1 Guidance",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -19789,7 +19789,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 3.5.1 & Req 3.5.1.1 (stem cites Req 3.5.1.3 / 3.4.1)",
+    "pciReference": "PCI DSS v4.0.1 Req 3.5.1 Guidance",
     "whyCorrect": "When both a truncated PAN and a hashed version of the same PAN are stored in the same environment, an attacker only needs to guess the missing middle digits and test them against the hash to reconstruct the complete original PAN. Additional controls (such as keyed cryptographic hashes under Requirement 3.5.1.1) are needed to prevent this correlation.",
     "optionReasons": [
       "Database indexing latency from digest collisions is an operational performance issue rather than the security risk created by storing both formats together.",
@@ -19803,7 +19803,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 483,
-    "question": "Under Requirement 5.3.1, how must anti-malware software perform scanning activities across in-scope system components?",
+    "question": "Under Requirement 5.3.2, how must anti-malware software perform scanning activities across in-scope system components?",
     "options": [
       "Conduct continuous behavioral monitoring and either perform periodic scans or active real-time scanning of all files",
       "Execute scheduled batch scans exclusively during off-peak maintenance windows without real-time file monitoring",
@@ -19815,9 +19815,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 5 & 6: Vulnerability & Secure Systems",
-    "explanation": "Requirement 5.3.1 dictates that anti-malware mechanisms must perform continuous behavioral analysis of systems and either perform periodic malware scans or active, real-time scans of files on all system components.",
+    "explanation": "Requirement 5.3.2 dictates that anti-malware mechanisms must perform continuous behavioral analysis of systems and either perform periodic malware scans or active, real-time scans of files on all system components.",
     "tip": "Req 5.3.1 requires continuous behavioral monitoring and either active real-time scanning or periodic scans.",
-    "v4_ref": "PCI DSS v4.0.1 Req 5.3.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 5.3.2",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 5 & 6: Vulnerability & Secure Systems",
@@ -19830,7 +19830,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 5.3.2 (stem cites Req 5.3.1)",
+    "pciReference": "PCI DSS v4.0.1 Req 5.3.2",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 5.3.2, deployed anti-malware solutions must protect in-scope system components either by performing both periodic scans and active or real-time scans, or by performing continuous behavioural analysis of systems and processes.",
     "optionReasons": [
       "Correct: PCI DSS v4.0.1 specifies continuous behavioural analysis or periodic scans alongside active, real-time scanning across all in-scope system components.",
@@ -20008,7 +20008,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 488,
-    "question": "Under Requirement 8.3.10.1, what authentication requirement applies when multi-factor authentication (MFA) tokens or security keys are used?",
+    "question": "Under Requirement 8.5.1, what authentication requirement applies when multi-factor authentication (MFA) tokens or security keys are used?",
     "options": [
       "Hardware tokens may be shared among operational shift workers provided physical badge checkout times are documented",
       "Tokens and security keys must be assigned to an individual user, and access revoked immediately upon loss or departure",
@@ -20020,9 +20020,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 7 & 8: Access Control & Authentication",
-    "explanation": "Requirement 8.3.10.1 dictates that MFA tokens, smart cards, or security keys must be assigned to an individual user, never shared, and access to revoked, expired, or lost tokens must be disabled immediately.",
+    "explanation": "Requirement 8.5.1 dictates that MFA tokens, smart cards, or security keys must be assigned to an individual user, never shared, and access to revoked, expired, or lost tokens must be disabled immediately.",
     "tip": "MFA devices/tokens must be assigned to an individual user and revoked immediately if lost or compromised.",
-    "v4_ref": "PCI DSS v4.0.1 Req 8.3.10.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 8.5.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 7 & 8: Access Control & Authentication",
@@ -20035,7 +20035,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 8.2.1, Req 8.2.5 & Req 8.5.1 (stem cites Req 8.3.10.1)",
+    "pciReference": "PCI DSS v4.0.1 Req 8.5.1",
     "whyCorrect": "To preserve individual accountability and prevent unauthorised access, authentication tokens and security keys must be assigned to an individual user—never shared—and promptly revoked if the user leaves the organisation or the token is lost or compromised.",
     "optionReasons": [
       "Sharing hardware tokens among shift workers breaks individual accountability and prevents attribution of user actions in audit logs.",
@@ -20049,7 +20049,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 489,
-    "question": "Under Requirement 9.1.2, what physical security controls are required at physical perimeter entry points such as facility doors and loading docks?",
+    "question": "Under Requirement 9.2.1, what physical security controls are required at physical perimeter entry points such as facility doors and loading docks?",
     "options": [
       "Security guard checkpoints stationed exclusively during scheduled courier delivery and equipment freight transfer windows",
       "Biometric palm scanners installed at loading dock bays with secondary video surveillance reviewed on a quarterly cadence",
@@ -20061,9 +20061,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 9.1.2 requires facility entry controls at physical perimeter entry points to restrict physical access to authorized personnel and detect/prevent unauthorized access (e.g., tailgating, forced entry).",
+    "explanation": "Requirement 9.2.1 requires facility entry controls at physical perimeter entry points to restrict physical access to authorized personnel and detect/prevent unauthorized access (e.g., tailgating, forced entry).",
     "tip": "Perimeter entry points must restrict entry to authorized individuals and detect unauthorized access.",
-    "v4_ref": "PCI DSS v4.0.1 Req 9.1.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 9.2.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -20076,7 +20076,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Req 9.2.1 & Req 9.2.1.1 (stem cites Req 9.1.2)",
+    "pciReference": "PCI DSS v4.0.1 Req 9.2.1",
     "whyCorrect": "Physical perimeter entry points to facilities housing in-scope systems must enforce entry controls that limit access to authorised individuals, paired with monitoring mechanisms such as CCTV or physical access control systems to detect unauthorised entry.",
     "optionReasons": [
       "Stationing guards only during scheduled deliveries leaves physical perimeter doors and loading docks unprotected outside those narrow windows.",
@@ -20090,7 +20090,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 490,
-    "question": "Under Requirement 9.4.3, how must physical media containing cardholder data be stored prior to formal destruction?",
+    "question": "Under Requirement 9.4.1, how must physical media containing cardholder data be stored prior to formal destruction?",
     "options": [
       "Placed in tamper-evident plastic bags stored in general office supply rooms awaiting vendor courier pickup",
       "Retained on open staging shelves inside administrative IT departments with badge-controlled door access",
@@ -20102,9 +20102,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 9 & 10: Physical & Logging",
-    "explanation": "Requirement 9.4.3 mandates that physical media containing cardholder data is securely stored in locked bins or containers labeled for destruction to prevent theft or unauthorized access prior to destruction.",
+    "explanation": "Requirement 9.4.1 mandates that physical media containing cardholder data is securely stored in locked bins or containers labeled for destruction to prevent theft or unauthorized access prior to destruction.",
     "tip": "Physical media awaiting destruction must be stored in locked bins or secure containers.",
-    "v4_ref": "PCI DSS v4.0.1 Req 9.4.3",
+    "v4_ref": "PCI DSS v4.0.1 Req 9.4.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 9 & 10: Physical & Logging",
@@ -20117,7 +20117,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Req 9.4.6 (stem cites Req 9.4.3)",
+    "pciReference": "PCI DSS v4.0.1 Req 9.4.1",
     "whyCorrect": "Physical media and hard-copy documents containing cardholder data remain sensitive until destroyed; therefore, they must be kept inside locked bins or designated secure containers so that unauthorised individuals cannot access them before destruction occurs.",
     "optionReasons": [
       "Plastic bags in general office supply rooms are easily accessed by unauthorised staff and do not provide physical lock protection.",
@@ -20214,7 +20214,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 493,
-    "question": "Under Requirement 11.3.1.1, when must vulnerability scans be performed outside the normal quarterly schedule?",
+    "question": "Under Requirement 11.3.1.3, when must vulnerability scans be performed outside the normal quarterly schedule?",
     "options": [
       "Only upon the formal recommendation of an internal audit committee during semi-annual risk governance meetings",
       "Following the release of major commercial operating system updates regardless of whether changes impact the CDE",
@@ -20226,9 +20226,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 11.3.1.1 dictates that internal vulnerability scans must be executed at least quarterly AND after any significant change to systems or networks (e.g., new system component installations, changes in network topology, firewall modifications, product upgrades).",
+    "explanation": "Requirement 11.3.1.3 dictates that internal vulnerability scans must be executed at least quarterly AND after any significant change to systems or networks (e.g., new system component installations, changes in network topology, firewall modifications, product upgrades).",
     "tip": "Vulnerability scans are required quarterly AND after any significant change.",
-    "v4_ref": "PCI DSS v4.0.1 Req 11.3.1.1",
+    "v4_ref": "PCI DSS v4.0.1 Req 11.3.1.3",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -20241,7 +20241,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 11.3.1.3 & Req 11.3.2.1 (stem cites Req 11.3.1.1)",
+    "pciReference": "PCI DSS v4.0.1 Req 11.3.1.3",
     "whyCorrect": "In addition to quarterly schedules, PCI DSS requires internal and external vulnerability scans to be conducted after any significant change—such as new system deployments, network topology changes, firewall rule updates, or major upgrades—to verify that no new vulnerabilities were introduced.",
     "optionReasons": [
       "Entities cannot wait for a semi-annual audit committee recommendation to scan after infrastructure changes that may introduce new exposures.",
@@ -20296,7 +20296,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 495,
-    "question": "Under Requirement 12.4.1, who in executive management must be assigned overall responsibility for the entity's information security program?",
+    "question": "Under Requirements 12.1.3 & 12.1.4, who in executive management must be assigned overall responsibility for the entity's information security program?",
     "options": [
       "A designated executive officer or senior management role formally assigned with authority and accountability",
       "The external Qualified Security Assessor who signs the annual Report on Compliance or Self-Assessment Questionnaire",
@@ -20308,9 +20308,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 12.4.1 requires executive management to establish overall responsibility for information security and assign it to a designated executive or other senior management role with appropriate authority.",
+    "explanation": "Requirements 12.1.3 & 12.1.4 requires executive management to establish overall responsibility for information security and assign it to a designated executive or other senior management role with appropriate authority.",
     "tip": "Formal information security program ownership must be assigned to an executive or senior management individual.",
-    "v4_ref": "PCI DSS v4.0.1 Req 12.4.1",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 12.1.3 & 12.1.4",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -20323,7 +20323,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI DSS v4.0.1 Req 12.1.4 & Req 12.4.1",
+    "pciReference": "PCI DSS v4.0.1 Reqs 12.1.3 & 12.1.4",
     "whyCorrect": "PCI DSS requires senior leadership to assign overall responsibility and accountability for information security—and, for service providers, the PCI DSS compliance programme—to a designated executive or security-knowledgeable member of senior management.",
     "optionReasons": [
       "Correct: Formal responsibility must be assigned to a designated executive officer or senior management role (such as a CISO) with appropriate authority and accountability.",
@@ -20378,7 +20378,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 497,
-    "question": "Under Requirement 12.10.7 (new in v4.0), what must an entity do regarding security incidents involving payment card account data compromises?",
+    "question": "Under Requirement 12.10.6, what must an entity do regarding security incidents involving payment card account data compromises?",
     "options": [
       "Retain third-party public relations counsel and notify affected cardholders prior to initiating technical mitigation",
       "Submit quarterly forensic telemetry directly to payment card brand representatives until formal remediation sign-off",
@@ -20390,9 +20390,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 11 & 12: Testing, Monitoring & Policy",
-    "explanation": "Requirement 12.10.7 requires incident response procedures to include containment, mitigation, post-incident review, and incorporating lessons learned into the incident response plan and operational security controls.",
+    "explanation": "Requirement 12.10.6 requires incident response procedures to include containment, mitigation, post-incident review, and incorporating lessons learned into the incident response plan and operational security controls.",
     "tip": "Post-incident reviews and lessons learned must be integrated into the incident response plan.",
-    "v4_ref": "PCI DSS v4.0.1 Req 12.10.7",
+    "v4_ref": "PCI DSS v4.0.1 Req 12.10.6",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 11 & 12: Testing, Monitoring & Policy",
@@ -20405,7 +20405,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 12.10.6 (stem cites Req 12.10.7)",
+    "pciReference": "PCI DSS v4.0.1 Requirement 12.10.6",
     "whyCorrect": "After a security incident, entities must review what occurred, identify the root cause, and incorporate those lessons learned into their incident response procedures and controls so future responses are more effective.",
     "optionReasons": [
       "Notifying cardholders and engaging public relations before containing and mitigating a breach would delay technical response and worsen data exposure.",
@@ -20413,7 +20413,7 @@ var PCIP_QUESTIONS = [
       "Correct: Conducting post-incident reviews and updating incident response procedures with lessons learned is essential to prevent recurrence and strengthen security controls.",
       "PCI DSS does not automatically require replacing all network infrastructure after an incident, as containment, eradication, and targeted remediation depend on the forensic findings."
     ],
-    "memoryTip": "Incident response procedures must evolve using post-incident lessons learned under Req 12.10.6 (while unexpected PAN discovery falls under Req 12.10.7).",
+    "memoryTip": "Incident response procedures must evolve using post-incident lessons learned under Req 12.10.6 (while unexpected PAN discovery falls under Requirement 12.10.6).",
     "reviewFlag": true,
     "reviewReason": "The question stem cites Requirement 12.10.7 (new in v4.0), which specifically requires incident response procedures when stored PAN is detected anywhere it is not expected (such as outside the CDE). Modifying and evolving incident response procedures according to lessons learned is covered under Requirement 12.10.6."
   },
@@ -20474,7 +20474,7 @@ var PCIP_QUESTIONS = [
     "category": "PCI DSS Foundations & Roles",
     "explanation": "Storing prohibited SAD post-authorization is considered an egregious violation by payment card brands. Penalties include substantial fines, mandatory PCI Forensic Investigator (PFI) audits at entity expense, potential loss of payment card acceptance privileges, and elevation to higher compliance tiers.",
     "tip": "SAD storage violations trigger maximum brand fines, mandatory PFI investigations, and severe merchant sanctions.",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.2 & Brand Rules",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.3.1",
     "examCategory": "PCI Essentials",
     "secondaryTags": [
       "PCI DSS Foundations & Roles",
@@ -20488,7 +20488,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": true,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Req 3.3.1 & Payment Brand Compliance Programmes",
+    "pciReference": "PCI DSS v4.0.1 Req 3.3.1",
     "whyCorrect": "Storing Sensitive Authentication Data (such as CVV/CVC or full track data) after authorisation is strictly prohibited under Requirement 3.3.1. When uncovered during a breach, payment card brands treat it as a severe violation, imposing substantial financial penalties, mandatory PCI Forensic Investigator (PFI) engagements, and stricter compliance validation requirements.",
     "optionReasons": [
       "Correct: Retaining prohibited Sensitive Authentication Data (SAD) after authorisation violates card brand rules and can lead to heavy fines, mandatory PFI investigations, processing restrictions, and higher compliance tiers.",
@@ -20546,19 +20546,19 @@ var PCIP_QUESTIONS = [
     "id": 501,
     "question": "What is the official term and Continuing Professional Education (CPE) requirement for maintaining the Payment Card Industry Professional (PCIP) qualification?",
     "options": [
-      "A 1-year term requiring 20 CPE hours annually submitted to the acquiring bank",
-      "A 3-year term requiring a total of 40 CPE hours and an annual maintenance fee",
-      "A 5-year term requiring 120 CPE hours and a mandatory formal audit submission",
-      "A lifetime qualification requiring no CPEs once the initial examination is passed"
+      "A 1-year term requiring 20 CPE hours annually submitted directly to the acquiring bank",
+      "A 3-year term requiring 30 total CPE hours (minimum 10 per year) and an annual maintenance fee",
+      "A 5-year term requiring 120 CPE hours and a mandatory third-party on-site audit submission",
+      "A lifetime qualification requiring no ongoing CPE hours once the initial examination is passed"
     ],
     "correct": [
       1
     ],
     "type": "single",
     "category": "PCI DSS Foundations & Roles",
-    "explanation": "The PCIP credential is valid for a three-year period. To maintain active standing, credential holders must earn and submit 40 CPE hours over the three-year term, comply with the PCI SSC Code of Professional Responsibility, and pay the annual qualification maintenance fee.",
-    "tip": "Remember: 3-year term, 40 total CPEs. Individual credential.",
-    "v4_ref": "PCI SSC PCIP Qualification Program Guide",
+    "explanation": "The PCIP qualification is valid for a 3-year rolling term. To maintain active standing, credential holders must earn and report at least 30 CPE hours across the 3-year term (with a minimum of 10 CPE hours each year), adhere to the PCI SSC Code of Professional Responsibility, and pay the annual maintenance fee.",
+    "tip": "Remember the official PCIP numbers: 3-year term, 30 total CPE hours (minimum 10 per year), plus annual maintenance fee.",
+    "v4_ref": "PCI SSC PCIP Qualification Requirements & CPE Maintenance Guide",
     "examCategory": "PCI Welcome",
     "secondaryTags": [
       "PCI DSS Foundations & Roles",
@@ -20571,15 +20571,15 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Foundation",
-    "pciReference": "PCI SSC PCIP Qualification Program Guide",
-    "whyCorrect": "The PCI SSC grants the PCIP qualification for a three-year period. To maintain active status, credential holders must earn and submit 40 CPE hours over the three-year term, pay the annual maintenance fee, and abide by the Code of Professional Responsibility.",
+    "pciReference": "PCI SSC PCIP Qualification Requirements & CPE Maintenance Guide",
+    "whyCorrect": "The PCIP qualification is valid for a 3-year rolling term. To maintain active standing, credential holders must earn and report at least 30 CPE hours across the 3-year term (with a minimum of 10 CPE hours each year), adhere to the PCI SSC Code of Professional Responsibility, and pay the annual maintenance fee.",
     "optionReasons": [
-      "The PCIP qualification does not operate on a 1-year cycle, and CPE hours are submitted to the PCI SSC rather than an acquiring bank.",
-      "Correct: A PCIP qualification is valid for three years and requires 40 Continuing Professional Education (CPE) hours across the term alongside annual maintenance fees.",
-      "The credential term is three years with 40 CPE hours, not five years with 120 CPE hours, and it does not require a formal audit submission for routine renewal.",
-      "PCIP is not a lifetime credential; holders must earn CPEs, pay annual maintenance fees, and adhere to the Code of Professional Responsibility to keep it active."
+      "PCIP operates on a 3-year term rather than a 1-year term, requires a minimum of 10 CPE hours per year (not 20), and CPEs are reported via the PCI SSC Portal rather than to an acquiring bank.",
+      "Correct: Under official PCI SSC qualification rules, PCIP is valid for a 3-year term and requires 30 total Continuing Professional Education (CPE) hours (at least 10 CPE hours annually), adherence to the Code of Professional Responsibility, and an annual maintenance fee.",
+      "120 CPE hours over 3 years is the QSA requirement rather than PCIP, the term is 3 years (not 5), and routine PCIP renewal does not involve an on-site audit.",
+      "PCIP is not a lifetime credential; failure to submit annual CPEs and maintenance fees causes the qualification to expire."
     ],
-    "memoryTip": "Remember the PCIP numbers: 3-year term, 40 total CPE hours, and an annual maintenance fee.",
+    "memoryTip": "Remember the official PCIP numbers: 3-year term, 30 total CPE hours (minimum 10 per year), plus annual maintenance fee.",
     "reviewFlag": false,
     "reviewReason": ""
   },
@@ -20712,10 +20712,10 @@ var PCIP_QUESTIONS = [
     "id": 505,
     "question": "What is the key structural distinction between the Payment Card Industry Professional (PCIP) and the Internal Security Assessor (ISA) credentials?",
     "options": [
-      "PCIP requires a computer science degree; ISA requires law enforcement experience",
+      "PCIP is an employer-sponsored corporate licence that grants authority to sign external third-party Reports on Compliance, whereas ISA is an individual entry-level badge",
       "ISA is company-sponsored and authorizes internal assessment sign-off for that company; PCIP is an individual portable credential that does not confer assessment sign-off authority",
-      "PCIP applies only to e-commerce merchants; ISA applies only to financial institution issuers",
-      "ISA credentials never expire; PCIP credentials must be renewed every calendar quarter"
+      "Both PCIP and ISA are strictly identical individual credentials that carry full QSA external third-party auditing and ROC sign-off privileges across all payment brands",
+      "ISA is an unaccredited merchant self-study certificate requiring no PCI SSC examination, whereas PCIP requires annual sponsorship by a Qualified Security Assessor company"
     ],
     "correct": [
       1
@@ -21000,21 +21000,21 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 512,
-    "question": "Under PCI DSS v4.0, which two technical requirements were newly added to SAQ A to address modern e-commerce web threats like Magecart and formjacking?",
+    "question": "Which two PCI DSS v4.0.1 requirements specifically counter browser-based e-skimming (Magecart/formjacking) on e-commerce payment pages (such as in SAQ A-EP and SAQ D, and addressed via script-protection eligibility confirmation in SAQ A)?",
     "options": [
-      "Requirement 3.5.1 (HSM key protection) and Requirement 11.4.2 (internal penetration testing)",
-      "Requirement 6.4.3 (payment page script authorization and integrity) and Requirement 11.6.1 (tamper and change detection for payment pages)",
-      "Requirement 8.4.2 (MFA for all administrative console access) and Requirement 10.2.1 (syslog streaming)",
-      "Requirement 9.3.1 (physical badge visitor logging) and Requirement 1.3.1 (inbound border filtering)"
+      "Requirement 3.5.1 (HSM key protection for stored PANs) and Requirement 11.4.2 (internal network penetration testing)",
+      "Requirement 6.4.3 (payment-page script authorisation and integrity) and Requirement 11.6.1 (payment-page tamper detection)",
+      "Requirement 8.4.2 (multi-factor authentication into the CDE) and Requirement 10.2.1 (automated audit log event capture)",
+      "Requirement 9.3.1 (physical visitor badge identification) and Requirement 1.3.1 (inbound CDE perimeter traffic filtering)"
     ],
     "correct": [
       1
     ],
     "type": "single",
     "category": "SAQs & Assessment Validation",
-    "explanation": "PCI DSS v4.0 introduced Requirements 6.4.3 (managing all scripts loaded into the consumer browser on the checkout page) and 11.6.1 (detecting unauthorized changes or tampering to the payment page) into SAQ A, because malicious script injections on merchant pages can compromise iframe and redirect checkouts.",
-    "tip": "v4.0 SAQ A Additions: Req 6.4.3 (Script integrity) & Req 11.6.1 (Payment page tamper detection).",
-    "v4_ref": "PCI DSS v4.0.1 SAQ A & Reqs 6.4.3, 11.6.1",
+    "explanation": "PCI DSS v4.0.1 introduced Requirement 6.4.3 (authorising, inventorying, and verifying the integrity of all payment-page scripts loaded in the consumer's browser) and Requirement 11.6.1 (deploying tamper- and change-detection mechanisms on payment pages/HTTP headers). Note: Under PCI DSS v4.0.1, these apply directly in SAQ A-EP and SAQ D, whilst SAQ A (Revision 1) requires e-commerce merchants using embedded forms/iframes to confirm in their eligibility criteria that their site is not susceptible to script attacks.",
+    "tip": "E-skimming defences: Req 6.4.3 (script authorisation/inventory/integrity) + Req 11.6.1 (payment-page tamper detection); in v4.0.1 SAQ A (r1), script protection is verified via SAQ A's eligibility criteria.",
+    "v4_ref": "PCI DSS v4.0.1 Reqs 6.4.3 & 11.6.1; SAQ A-EP & SAQ A (r1)",
     "examCategory": "SAQ Reporting",
     "secondaryTags": [
       "SAQs & Assessment Validation",
@@ -21027,15 +21027,15 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 SAQ A; Requirements 6.4.3 and 11.6.1",
-    "whyCorrect": "PCI DSS v4.0 added Requirement 6.4.3 to ensure all payment page scripts loaded in the consumer's browser are authorised and checked for integrity, and Requirement 11.6.1 to detect unauthorised changes or tampering on payment pages. These controls specifically counter client-side skimming attacks such as Magecart and formjacking, even when checkout uses an iframe or redirect.",
+    "pciReference": "PCI DSS v4.0.1 Requirements 6.4.3 & 11.6.1; SAQ A (r1) & SAQ A-EP",
+    "whyCorrect": "PCI DSS v4.0.1 introduced Requirement 6.4.3 (authorising, inventorying, and verifying the integrity of all payment-page scripts loaded in the consumer's browser) and Requirement 11.6.1 (deploying tamper- and change-detection mechanisms on payment pages/HTTP headers). Note: Under PCI DSS v4.0.1, these apply directly in SAQ A-EP and SAQ D, whilst SAQ A (Revision 1) requires e-commerce merchants using embedded forms/iframes to confirm in their eligibility criteria that their site is not susceptible to script attacks.",
     "optionReasons": [
       "Requirement 3.5.1 covers cryptographic key protection for stored PAN and Requirement 11.4.2 covers internal penetration testing, neither of which was added to SAQ A for client-side script attacks.",
-      "Correct: Requirements 6.4.3 and 11.6.1 were introduced in PCI DSS v4.0 and included in SAQ A to manage payment page scripts and detect unauthorised modifications to checkout pages.",
+      "Correct: Requirements 6.4.3 and 11.6.1 specifically defend e-commerce checkout pages against client-side digital skimming and formjacking (tested directly in SAQ A-EP/SAQ D and reflected in SAQ A's script-susceptibility eligibility criterion).",
       "Requirement 8.4.2 addresses multi-factor authentication and Requirement 10.2.1 covers audit log generation, which are not the two client-side e-commerce controls added to SAQ A.",
       "Requirement 9.3.1 concerns physical visitor access and Requirement 1.3.1 covers network security controls, which do not address browser-based Magecart or formjacking threats."
     ],
-    "memoryTip": "Remember the two v4.0 e-commerce script defences in SAQ A: 6.4.3 authorises scripts and 11.6.1 detects page tampering.",
+    "memoryTip": "E-skimming defences: Req 6.4.3 (script authorisation/inventory/integrity) + Req 11.6.1 (payment-page tamper detection); in v4.0.1 SAQ A (r1), script protection is verified via SAQ A's eligibility criteria.",
     "reviewFlag": false,
     "reviewReason": ""
   },
@@ -21043,10 +21043,10 @@ var PCIP_QUESTIONS = [
     "id": 513,
     "question": "An e-commerce merchant generates the payment checkout form on its own web server, but uses an API / Direct Post method so that the customer's browser sends the cardholder data directly to the payment processor. Why is this merchant required to complete SAQ A-EP rather than SAQ A?",
     "options": [
-      "Because the merchant stores cardholder data in an encrypted MySQL database",
+      "Because any e-commerce retailer operating an online storefront is automatically barred from self-assessment and must undergo an annual on-site QSA Report on Compliance",
       "Because the merchant's website creates the payment form and controls the script destination, meaning its web server can affect the security of the payment transaction",
-      "Because SAQ A-EP is required for all merchants with more than 10,000 transactions annually",
-      "Because the merchant processes payments using international foreign currencies"
+      "Because SAQ A is restricted exclusively to mail-order and telephone-order merchants and can never be completed by e-commerce retailers using hosted third-party checkouts",
+      "Because using an application programming interface forces the merchant to retain Sensitive Authentication Data inside local relational databases after authorisation"
     ],
     "correct": [
       1
@@ -21418,10 +21418,10 @@ var PCIP_QUESTIONS = [
     "id": 522,
     "question": "A merchant accepts payments across three distinct channels: an e-commerce website with iframes (SAQ A), physical retail stores with integrated POS systems (SAQ C), and a mail-order back-office database that stores encrypted PANs. Which SAQ must the merchant complete?",
     "options": [
-      "Submit SAQ A and SAQ C separately, ignoring the back-office storage",
+      "SAQ A, because at least one of the merchant's e-commerce checkout channels uses an embedded third-party hosted payment iframe without direct server storage",
       "SAQ D for Merchants, because cardholder data is electronically stored and multiple disparate channels cannot be combined into a lower-tier SAQ",
-      "SAQ P2PE",
-      "SAQ B-IP"
+      "SAQ C, because the retail stores process face-to-face card transactions through networked point-of-sale terminals connected over segmented broadband links",
+      "Separate SAQ A, SAQ C, and SAQ C-VT questionnaires submitted independently for each channel while excluding the shared recurring billing database from scope"
     ],
     "correct": [
       1
@@ -21501,10 +21501,10 @@ var PCIP_QUESTIONS = [
     "id": 524,
     "question": "What is the primary operational difference between a Report on Compliance (ROC) and a Self-Assessment Questionnaire (SAQ)?",
     "options": [
-      "A ROC is for internal non-commercial entities; an SAQ is for banks",
+      "A ROC is a voluntary internal readiness checklist signed solely by the IT manager, whereas an SAQ is a mandatory forensic investigation report authored by a PFI",
       "A ROC is an in-depth audit executed and documented by a QSA or ISA using the full ROC Template for Level 1 entities, while an SAQ is a self-assessment tool for eligible lower-tier merchants",
-      "An SAQ is conducted by law enforcement; a ROC is conducted by software engineers",
-      "A ROC covers only Requirement 1; an SAQ covers Requirements 2 through 12"
+      "A ROC is completed exclusively by small Level 4 merchants with no electronic card storage, whereas an SAQ is reserved strictly for Level 1 global acquiring banks",
+      "There is no operational or structural difference; any assessed organisation may freely substitute a short SAQ for a QSA on-site ROC regardless of acquirer mandates"
     ],
     "correct": [
       1
@@ -21540,21 +21540,21 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 525,
-    "question": "If an e-commerce merchant using SAQ A fails to implement Requirement 11.6.1 (tamper and change detection for payment pages), can their acquiring bank accept the AOC as fully compliant?",
+    "question": "If an e-commerce merchant completing SAQ A-EP fails to implement Requirement 11.6.1 (change- and tamper-detection for payment pages) and has no valid compensating control, can their acquirer accept the AOC as fully Compliant?",
     "options": [
-      "Yes, acquiring banks routinely waive Requirement 11 without condition",
-      "No, the merchant must mark Requirement 11.6.1 as 'No', resulting in a Non-Compliant AOC until an effective tamper-detection mechanism or compensating control is in place",
-      "Yes, because SAQ A merchants are exempt from all monitoring requirements",
-      "No, but the merchant may self-certify compliance if they use strong encryption keys"
+      "Yes, acquiring banks routinely waive Requirement 11 controls without requiring remediation or documented evidence",
+      "No, Requirement 11.6.1 must be marked 'Not in Place', resulting in a Non-Compliant AOC until remediated",
+      "Yes, because e-commerce merchants completing SAQ A-EP are exempt from all payment-page monitoring controls",
+      "No, unless the merchant unilaterally substitutes stronger TLS cipher suites without completing Appendix C"
     ],
     "correct": [
       1
     ],
     "type": "single",
     "category": "SAQs & Assessment Validation",
-    "explanation": "All requirements included in an applicable SAQ are mandatory. Failing to meet Requirement 11.6.1 means the merchant must check 'No', leading to a Non-Compliant finding on the AOC until remediated or covered by an approved compensating control.",
-    "tip": "All controls in an SAQ are mandatory. Missing one = Non-compliant AOC.",
-    "v4_ref": "PCI DSS v4.0.1 Req 11.6.1 & SAQ A",
+    "explanation": "Every applicable requirement in an entity's Self-Assessment Questionnaire is mandatory. If an SAQ A-EP (or SAQ D) merchant has not implemented Requirement 11.6.1 and has no validated compensating control, it must mark the requirement 'Not in Place', meaning it cannot attest full PCI DSS compliance on the AOC until remediated.",
+    "tip": "Every applicable control in an SAQ must be 'In Place' (or legitimately N/A) to sign a Compliant AOC; any 'Not in Place' item yields Non-Compliant.",
+    "v4_ref": "PCI DSS v4.0.1 Req 11.6.1 & SAQ A-EP Instructions",
     "examCategory": "SAQ Reporting",
     "secondaryTags": [
       "SAQs & Assessment Validation",
@@ -21568,26 +21568,26 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": true,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 SAQ A; Requirement 11.6.1",
-    "whyCorrect": "Every control included in an applicable Self-Assessment Questionnaire is mandatory unless legitimately Not Applicable due to the environment's architecture. If a required control such as Requirement 11.6.1 is missing, the merchant must mark it as not implemented and cannot attest to being fully compliant on the AOC until it is resolved.",
+    "pciReference": "PCI DSS v4.0.1 Requirement 11.6.1 & SAQ Instructions and Guidelines",
+    "whyCorrect": "Every applicable requirement in an entity's Self-Assessment Questionnaire is mandatory. If an SAQ A-EP (or SAQ D) merchant has not implemented Requirement 11.6.1 and has no validated compensating control, it must mark the requirement 'Not in Place', meaning it cannot attest full PCI DSS compliance on the AOC until remediated.",
     "optionReasons": [
-      "Acquiring banks cannot unilaterally waive mandatory PCI DSS requirements included in an entity's applicable SAQ.",
-      "Correct: All requirements listed in an applicable SAQ are mandatory, so failing to implement Requirement 11.6.1 means the merchant must record it as not implemented (Not in Place) and submit a Non-Compliant AOC until remediated.",
-      "SAQ A specifically includes payment page tamper-detection monitoring under Requirement 11.6.1 in PCI DSS v4.0, so SAQ A merchants are not exempt from it.",
-      "Using strong encryption keys does not substitute for payment page change and tamper detection or allow an entity to self-certify as compliant when a required control is missing."
+      "Acquirers manage compliance deadlines and enforcement, but an entity cannot falsely attest 'In Place' or 'Compliant' on an AOC when a mandatory requirement is missing.",
+      "Correct: Every applicable requirement in an SAQ must be satisfied; missing Requirement 11.6.1 must be recorded as 'Not in Place', preventing a Compliant AOC until resolved.",
+      "SAQ A-EP explicitly includes Requirements 6.4.3 and 11.6.1 because the merchant's web server delivers pages/scripts that directly affect payment transaction security.",
+      "Stronger TLS protects data in transit (Req 4) rather than browser DOM/header tampering (Req 11.6.1) and cannot be substituted without meeting strict Appendix C compensating control rules."
     ],
-    "memoryTip": "Every requirement in an applicable SAQ is mandatory; failing one results in a Non-Compliant AOC.",
-    "reviewFlag": true,
-    "reviewReason": "Option 1 refers to marking the control as 'No', which is legacy v3.2.1 SAQ terminology instead of the v4.0.1 SAQ label 'Not in Place'. In addition, note that PCI DSS v4.0.1 SAQ A Revision 1 (January 2025) later adjusted how e-commerce script and tamper-detection controls apply to SAQ A eligibility."
+    "memoryTip": "Every applicable control in an SAQ must be 'In Place' (or legitimately N/A) to sign a Compliant AOC; any 'Not in Place' item yields Non-Compliant.",
+    "reviewFlag": false,
+    "reviewReason": ""
   },
   {
     "id": 526,
     "question": "Which of the following correctly defines the full scope of the Cardholder Data Environment (CDE)?",
     "options": [
-      "Only the database server that stores Primary Account Numbers (PAN)",
+      "Exclusively the relational database tables where encrypted Primary Account Numbers are written to persistent disk, excluding connected web and authentication servers",
       "People, processes, and technologies that store, process, or transmit cardholder data (CHD) or sensitive authentication data (SAD), PLUS connected-to systems and security-impacting systems",
-      "All computers and mobile devices located in the company headquarters building",
-      "Only the network perimeter edge firewalls connected to the Internet"
+      "Only external customer-facing e-commerce web servers located inside a public demilitarised zone, excluding internal back-office settlement networks and jump hosts",
+      "Strictly physical point-of-interaction chip-and-PIN card readers operated inside brick-and-mortar retail branches, excluding cloud workloads and administrative laptops"
     ],
     "correct": [
       1
@@ -21705,10 +21705,10 @@ var PCIP_QUESTIONS = [
     "id": 529,
     "question": "Under PCI DSS Requirement 12.3.2, which mandatory component must an entity produce when electing to use the Customized Approach for a specific requirement?",
     "options": [
-      "A signed legal exemption from the payment brand general counsel",
+      "A formal financial hardship waiver signed by the Chief Financial Officer demonstrating that standard Defined Approach security controls exceed the annual IT budget",
       "A documented Targeted Risk Analysis (TRA) and a completed Customized Approach Matrix detailing how the customized objective is met",
-      "A physical hardware security module installed in every office branch",
-      "A commercial cybersecurity insurance policy covering up to $10 million"
+      "An Appendix C Compensating Controls Worksheet proving a legitimate legacy hardware constraint that physically prevents meeting the original PCI DSS requirement",
+      "Direct written pre-approval from the PCI Security Standards Council executive board certifying the bespoke control architecture prior to assessment commencement"
     ],
     "correct": [
       1
@@ -21746,10 +21746,10 @@ var PCIP_QUESTIONS = [
     "id": 530,
     "question": "When is an assessor permitted to use representative sampling across a system population during a PCI DSS compliance assessment?",
     "options": [
-      "Whenever the assessor has limited time and needs to finish the audit quickly",
+      "Whenever an assessor wants to reduce on-site audit hours across heterogeneous, individually configured servers running different operating systems and custom builds",
       "Only when the population of components is standardized, homogeneous, and managed under identical security policies, configurations, and administrative processes",
-      "Assessors may sample across disparate operating systems as long as at least 3 devices are tested",
-      "Sampling is strictly prohibited across all PCI DSS requirements without exception"
+      "Exclusively during self-assessments where a merchant elects to test only ten percent of its manually configured firewall rulesets and bespoke web applications",
+      "Under no circumstances, because PCI DSS v4.0.1 permanently abolished representative sampling and requires testing one hundred percent of every endpoint and workstation"
     ],
     "correct": [
       1
@@ -21788,10 +21788,10 @@ var PCIP_QUESTIONS = [
     "id": 531,
     "question": "What is the fundamental difference between a Compensating Control and the v4.0 Customized Approach?",
     "options": [
-      "Compensating controls are for Level 1 merchants; Customized Approach is for Level 4 merchants",
+      "Compensating controls are prohibited during QSA on-site Reports on Compliance, whereas the Customised Approach is designed specifically for merchant Self-Assessment Questionnaires",
       "Compensating controls require legitimate technical or business constraints that prevent meeting the defined requirement; the Customized Approach does not require constraints and is a deliberate alternative design",
-      "Compensating controls can be used on SAQs; Customized Approach cannot",
-      "Customized Approach requires no testing; Compensating controls require pentesting"
+      "Compensating controls never require annual re-validation or risk analysis, whereas the Customised Approach waives assessor testing procedures for three consecutive years",
+      "There is no functional distinction in PCI DSS v4.0.1; both terms describe identical Appendix C workarounds used whenever security budgets cannot fund standard controls"
     ],
     "correct": [
       1
@@ -21951,9 +21951,9 @@ var PCIP_QUESTIONS = [
     "question": "Which of the following scenarios describes an 'Out-of-Scope' system component?",
     "options": [
       "A server on the corporate network that is separated from the CDE by a properly configured firewall that denies all traffic, has no shared credentials, and cannot impact CDE security",
-      "A database server that stores only truncated card numbers but shares root passwords with CDE servers",
-      "A workstation in the marketing department that can SSH directly into the payment processing cluster",
-      "A network monitoring tool that captures raw CDE packet traffic"
+      "A central enterprise Active Directory domain controller situated on the corporate LAN that authenticates systems administrators logging into cardholder database servers",
+      "An administrative bastion jump workstation situated on an engineering subnet that establishes encrypted SSH management sessions directly into production payment hosts",
+      "A cloud-hosted security information and event management collector receiving real-time audit trail streams and firewall alerts from cardholder environment appliances"
     ],
     "correct": [
       0
@@ -21989,7 +21989,7 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 536,
-    "question": "Under Requirement 3.4.2, what is the strict rule regarding the retention of Sensitive Authentication Data (SAD) after payment authorization?",
+    "question": "Under Requirement 3.3.1, what is the strict rule regarding the retention of Sensitive Authentication Data (SAD) after payment authorization?",
     "options": [
       "SAD may be stored indefinitely if encrypted with AES-256 and stored in an offsite vault",
       "SAD must not be retained after authorization under ANY circumstances, even if encrypted, except for issuers with a documented business need",
@@ -22001,9 +22001,9 @@ var PCIP_QUESTIONS = [
     ],
     "type": "single",
     "category": "Req 3 & 4: Data Protection & Encryption",
-    "explanation": "Requirement 3.4.2 states that Sensitive Authentication Data (SAD: full track data, CVV2/CVC2/CID, PIN/PIN block) must NOT be retained after authorization, even if encrypted. The only exception is for card issuers with an explicit business justification.",
+    "explanation": "Requirement 3.3.1 states that Sensitive Authentication Data (SAD: full track data, CVV2/CVC2/CID, PIN/PIN block) must NOT be retained after authorization, even if encrypted. The only exception is for card issuers with an explicit business justification.",
     "tip": "SAD post-authorization = NEVER RETRAINED, even if encrypted! (Issuers only exception).",
-    "v4_ref": "PCI DSS v4.0.1 Req 3.4.2",
+    "v4_ref": "PCI DSS v4.0.1 Req 3.3.1",
     "examCategory": "Requirements",
     "secondaryTags": [
       "Req 3 & 4: Data Protection & Encryption",
@@ -22016,7 +22016,7 @@ var PCIP_QUESTIONS = [
     ],
     "isScenario": false,
     "difficulty": "Intermediate",
-    "pciReference": "PCI DSS v4.0.1 Requirement 3.3.1 (Note: Requirement 3.4.2 covers preventing copy/relocation of PAN via remote-access technologies)",
+    "pciReference": "PCI DSS v4.0.1 Req 3.3.1",
     "whyCorrect": "Under PCI DSS v4.0.1 Requirement 3.3.1, Sensitive Authentication Data (full track data, card verification codes, and PINs/PIN blocks) must not be stored after authorisation under any circumstances, even if encrypted or hashed. Only card issuers and organisations supporting issuing services with a documented business need are permitted an exception under Requirement 3.3.3.",
     "optionReasons": [
       "Even strong AES-256 encryption and offsite storage do not allow merchants or service providers to retain SAD after authorisation.",
@@ -22030,19 +22030,19 @@ var PCIP_QUESTIONS = [
   },
   {
     "id": 537,
-    "question": "Under PCI DSS v4.0 Requirement 8.3.6, what are the baseline complexity requirements for user passwords used to access the CDE?",
+    "question": "Under PCI DSS v4.0.1 Requirement 8.3.6, what are the baseline length and complexity requirements for user passwords or passphrases?",
     "options": [
-      "Minimum 7 characters, changed every 30 days",
-      "Minimum 12 characters containing both numeric and alphabetic characters (or 8 characters if systems do not support 12 until March 31, 2025)",
-      "Minimum 16 characters containing at least 4 special symbols and emojis",
-      "Minimum 8 characters with no complexity restrictions"
+      "Minimum 7 characters containing letters or numbers, rotated every 30 calendar days across all systems",
+      "Minimum 12 characters containing both numeric and alphabetic characters (or 8 if the system cannot support 12)",
+      "Minimum 16 characters containing uppercase, lowercase, four special symbols, and biometric verification",
+      "Minimum 8 characters with no alphabetic or numeric complexity rules provided session timeouts are active"
     ],
     "correct": [
       1
     ],
     "type": "single",
     "category": "Req 7 & 8: Access Control & Authentication",
-    "explanation": "Requirement 8.3.6 raises the password length standard to a minimum of 12 characters containing both numbers and letters. If an entity has technical systems that cannot support 12 characters, a minimum of 8 characters was permitted until March 31, 2025.",
+    "explanation": "PCI DSS v4.0.1 Requirement 8.3.6 requires user passwords/passphrases to have a minimum length of 12 characters (or, if the system component technically does not support 12 characters, a minimum length of 8 characters) and contain both numeric and alphabetic characters.",
     "tip": "v4.0 Password rule: Min 12 characters, numeric and alphabetic. Max 10 failed attempts lockout.",
     "v4_ref": "PCI DSS v4.0.1 Req 8.3.6",
     "examCategory": "Requirements",
@@ -22058,7 +22058,7 @@ var PCIP_QUESTIONS = [
     "isScenario": false,
     "difficulty": "Intermediate",
     "pciReference": "PCI DSS v4.0.1 Requirement 8.3.6",
-    "whyCorrect": "PCI DSS v4.0.1 Requirement 8.3.6 increased the minimum password or passphrase length from 7 to 12 characters, requiring both numeric and alphabetic characters. Where a system cannot technically support 12 characters, a minimum of 8 characters is permitted.",
+    "whyCorrect": "PCI DSS v4.0.1 Requirement 8.3.6 requires user passwords/passphrases to have a minimum length of 12 characters (or, if the system component technically does not support 12 characters, a minimum length of 8 characters) and contain both numeric and alphabetic characters.",
     "optionReasons": [
       "A 7-character minimum was the legacy PCI DSS v3.2.1 baseline, and PCI DSS v4.0.1 requires password changes at least every 90 days only when passwords are the sole authentication factor (or upon compromise), not every 30 days.",
       "Correct: Requirement 8.3.6 raises the minimum password length to 12 characters containing both alphabetic and numeric characters, or 8 characters if a system cannot technically support 12.",
@@ -22066,17 +22066,17 @@ var PCIP_QUESTIONS = [
       "Requirement 8.3.6 explicitly requires both numeric and alphabetic complexity and sets the baseline length at 12 characters rather than 8 with no complexity rules."
     ],
     "memoryTip": "v4.0.1 password rule (Req 8.3.6): minimum 12 characters (or 8 if the system cannot support 12) with letters and numbers.",
-    "reviewFlag": true,
-    "reviewReason": "Option 1 slightly conflates the two clauses of Requirement 8.3.6: the 8-character minimum for systems unable to support 12 characters is an ongoing technical exception rather than expiring on 31 March 2025, whereas 31 March 2025 was the effective date for Requirement 8.3.6 as a whole."
+    "reviewFlag": false,
+    "reviewReason": ""
   },
   {
     "id": 538,
     "question": "Under Requirement 10.5.1, what are the official retention timeframes for audit logs across the Cardholder Data Environment?",
     "options": [
-      "Retained for 30 days online, then permanently purged",
+      "Retained for at least 6 months in total, with at least the most recent 30 calendar days immediately available online for automated security correlation analysis",
       "Retained for at least 12 months, with at least the most recent 3 months immediately available for analysis",
-      "Retained for 3 years in cold offline magnetic tape backup",
-      "Retained for 6 months on cloud object storage"
+      "Retained for at least 36 months in cold tape storage, with no requirement to keep recent audit trail records immediately available for rapid forensic review",
+      "Retained for at least 90 calendar days in total across local server partitions, matching the physical security CCTV and visitor log minimum retention period"
     ],
     "correct": [
       1
@@ -22155,10 +22155,10 @@ var PCIP_QUESTIONS = [
     "id": 540,
     "question": "Under Requirement 12.8, what documentation and due diligence must an entity maintain regarding its Third-Party Service Providers (TPSPs)?",
     "options": [
-      "A copy of the TPSP's corporate incorporation charter only",
+      "Only a standard commercial non-disclosure agreement and an annual cyber-liability insurance certificate indemnifying the merchant against card brand penalties",
       "An active inventory of all TPSPs, written agreements acknowledging TPSP responsibility for CHD security, and annual monitoring of their PCI DSS compliance status",
-      "A quarterly penetration test report against the TPSP's private corporate headquarters",
-      "A monthly audit of the TPSP CEO's personal expense reports"
+      "Direct quarterly administrative root access into each service provider's internal hosting environment so the merchant can execute independent ASV scans",
+      "Nothing further once the third-party service provider appears on a payment gateway marketing brochure, as outsourcing transfers ultimate compliance liability"
     ],
     "correct": [
       1
@@ -22191,5 +22191,6625 @@ var PCIP_QUESTIONS = [
     "memoryTip": "TPSP due diligence (Req 12.8): Inventory + Written Agreement + Annual (12-month) Compliance Monitoring.",
     "reviewFlag": false,
     "reviewReason": ""
+  },
+  {
+    "id": 541,
+    "question": "A retail call centre uses a corporate VoIP telephone system on an unsegmented internal VLAN to take customer card payments over the phone. Call recordings are paused manually by agents, but VoIP media streams traverse the corporate core switch. How does this affect PCI DSS scope?",
+    "options": [
+      "VoIP phones and call servers are automatically exempt from PCI DSS because voice audio is analogue speech rather than digital account data.",
+      "The VoIP network infrastructure, call servers, and unsegmented VLAN are in PCI DSS scope because spoken cardholder data is transmitted digitally across IP.",
+      "Only the agents' paper notepads are in scope, provided the merchant signs an annual risk acceptance waiver with its telecommunications carrier.",
+      "VoIP infrastructure enters scope only if the call centre processes more than six million telephone card transactions within a twelve-month period."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "PCI DSS Scoping & Network Segmentation",
+    "explanation": "Digitised voice traffic carrying spoken PAN and SAD over an IP network (VoIP) is treated as electronic transmission of account data. Unless suppressed or isolated before entering the corporate network (for example via validated DTMF masking/redirect at the telecom carrier edge), the VoIP phones, call managers, recording servers, and any unsegmented VLAN they share are in PCI DSS scope.",
+    "tip": "Analogue PSTN phone lines alone aren't IP networks, but internal VoIP systems carrying spoken card numbers are in PCI DSS scope unless carrier-edge DTMF isolation prevents card audio reaching your network.",
+    "v4_ref": "PCI DSS v4.0.1 Section 4 (Scope of PCI DSS Requirements) & Telephone-Based Payment Guidance",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Scoping & Network Segmentation",
+      "Scoping",
+      "VoIP",
+      "Call Centre"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Section 4 (Scope of PCI DSS Requirements) & Telephone-Based Payment Guidance",
+    "whyCorrect": "Digitised voice traffic carrying spoken PAN and SAD over an IP network (VoIP) is treated as electronic transmission of account data. Unless suppressed or isolated before entering the corporate network (for example via validated DTMF masking/redirect at the telecom carrier edge), the VoIP phones, call managers, recording servers, and any unsegmented VLAN they share are in PCI DSS scope.",
+    "optionReasons": [
+      "Once voice is packetised over IP (VoIP), spoken account data travels as digital network packets and is fully subject to PCI DSS scoping.",
+      "Correct: VoIP components and any unsegmented network carrying digitised spoken card data transmit account data electronically and fall into PCI DSS scope.",
+      "Telecommunications carrier waivers cannot exempt internal merchant IP infrastructure that transmits or records spoken account data.",
+      "PCI DSS scoping depends on whether systems store, process, transmit, or impact account data—never on annual transaction volume thresholds."
+    ],
+    "memoryTip": "Analogue PSTN phone lines alone aren't IP networks, but internal VoIP systems carrying spoken card numbers are in PCI DSS scope unless carrier-edge DTMF isolation prevents card audio reaching your network.",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 542,
+    "question": "During a scoping workshop, an architect notes that an internal DNS server and an NTP time server sit on a management subnet outside the CDE firewall, providing name resolution and clock synchronisation to CDE payment servers. Are those DNS and NTP servers in scope for PCI DSS?",
+    "options": [
+      "No, because neither server ever stores, processes, or transmits Primary Account Numbers or Sensitive Authentication Data.",
+      "No, provided outbound UDP ports 53 and 123 are documented on the semi-annual network security control review spreadsheet.",
+      "Yes, because systems providing security or operational services that can affect the security of the CDE are in-scope security-impacting systems.",
+      "Yes, but exclusively for Requirement 10 time-synchronisation checks while remaining exempt from patching and access control rules."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "PCI DSS Scoping & Network Segmentation",
+    "explanation": "PCI DSS scope includes not only CDE systems that store, process, or transmit account data, but also connected-to and security-impacting systems—such as authentication servers, firewalls, SIEMs, patch servers, DNS, and NTP servers—whose compromise or misconfiguration could impact the security of the CDE.",
+    "tip": "If compromising a server (AD, DNS, NTP, SIEM, jump box, patch server) could weaken or redirect the CDE, that server is in PCI DSS scope.",
+    "v4_ref": "PCI DSS v4.0.1 Section 4 (Scope of PCI DSS Requirements)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Scoping & Network Segmentation",
+      "Scoping",
+      "Security-Impacting Systems",
+      "DNS & NTP"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Section 4 (Scope of PCI DSS Requirements)",
+    "whyCorrect": "PCI DSS scope includes not only CDE systems that store, process, or transmit account data, but also connected-to and security-impacting systems—such as authentication servers, firewalls, SIEMs, patch servers, DNS, and NTP servers—whose compromise or misconfiguration could impact the security of the CDE.",
+    "optionReasons": [
+      "A system does not need to touch PAN or SAD directly to be in scope if it controls or impacts the security or operation of CDE components.",
+      "Documenting firewall ports satisfies Requirement 1.2.5/1.2.7 but does not remove connected or security-impacting infrastructure from PCI DSS scope.",
+      "Correct: DNS and NTP servers serving the CDE can redirect payment traffic or corrupt forensic timestamps, making them in-scope security-impacting systems.",
+      "In-scope security-impacting systems must meet all applicable PCI DSS requirements (such as hardening, patching, MFA/access controls, and logging), not just a single clause."
+    ],
+    "memoryTip": "If compromising a server (AD, DNS, NTP, SIEM, jump box, patch server) could weaken or redirect the CDE, that server is in PCI DSS scope.",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 543,
+    "question": "A merchant database table stores ONLY customer names and card expiry dates—with no Primary Account Numbers (PANs) stored anywhere in that database or linked environment. How does PCI DSS treat cardholder name and expiry date when stored without the PAN?",
+    "options": [
+      "They remain regulated as Sensitive Authentication Data and must be purged immediately following transaction authorisation.",
+      "Storing cardholder name alongside an expiry date is prohibited for all merchants unless they operate as a card-issuing bank.",
+      "They must always be rendered unreadable using keyed SHA-256 hashes and Hardware Security Modules under Requirement 3.5.1.",
+      "Without the PAN, standalone cardholder name and expiry date do not trigger full Requirement 3 PAN-encryption rules on their own."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+    "explanation": "In the official PCI DSS Account Data table, the Primary Account Number (PAN) is the defining factor of cardholder data. Cardholder name, service code, and expiration date are considered cardholder data when stored, processed, or transmitted alongside the PAN (or in a CDE); when stored completely apart from any PAN, they do not require Requirement 3.5.1 unreadable-PAN transformations.",
+    "tip": "PAN is the defining magnet of Cardholder Data: Requirement 3.5.1 (render unreadable) and 3.4.1 (masking) apply to the PAN itself.",
+    "v4_ref": "PCI DSS v4.0.1 Section 2 (Account Data, Cardholder Data, and Sensitive Authentication Data)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+      "CHD vs SAD",
+      "Account Data Table",
+      "Expiration Date"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 Section 2 (Account Data, Cardholder Data, and Sensitive Authentication Data)",
+    "whyCorrect": "In the official PCI DSS Account Data table, the Primary Account Number (PAN) is the defining factor of cardholder data. Cardholder name, service code, and expiration date are considered cardholder data when stored, processed, or transmitted alongside the PAN (or in a CDE); when stored completely apart from any PAN, they do not require Requirement 3.5.1 unreadable-PAN transformations.",
+    "optionReasons": [
+      "Cardholder name and expiration date are Cardholder Data elements, never Sensitive Authentication Data (SAD).",
+      "Merchants with a documented business need may store CHD elements (including PAN, name, and expiry date) post-authorisation when properly protected; only SAD is forbidden post-authorisation.",
+      "Requirement 3.5.1 hashing, truncation, tokenisation, and strong encryption apply specifically to rendering the PAN unreadable—not to cardholder names or expiry dates.",
+      "Correct: PAN is the defining factor of cardholder data; Requirement 3.5.1 unreadable-storage rules specifically target PAN, and standalone name/expiry without PAN do not constitute a PAN record."
+    ],
+    "memoryTip": "PAN is the defining magnet of Cardholder Data: Requirement 3.5.1 (render unreadable) and 3.4.1 (masking) apply to the PAN itself.",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 544,
+    "question": "An acquiring payment gateway temporarily queues incoming authorisation requests on disk for 45 seconds during peak holiday traffic spikes before forwarding them to card networks. Those queued pre-authorisation records contain the PAN and CVV2. What does PCI DSS v4.0.1 require?",
+    "options": [
+      "SAD stored electronically prior to completion of authorisation must be encrypted using strong cryptography, then securely deleted once authorisation completes.",
+      "Pre-authorisation storage of SAD on disk is strictly illegal under all circumstances, even for milliseconds prior to authorisation.",
+      "SAD may remain in cleartext until the nightly settlement batch runs, provided it is purged within twenty-four hours of capture.",
+      "Pre-authorisation SAD only requires masking the first digit of the CVV2 while awaiting response codes from the issuing bank."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+    "explanation": "Under PCI DSS v4.0.1 Requirement 3.3.2, any Sensitive Authentication Data (SAD) stored electronically prior to completion of authorisation must be encrypted using strong cryptography—and under Requirement 3.3.1, it must not be retained after authorisation completes (even if encrypted).",
+    "tip": "Know the v4.0.1 SAD timeline: BEFORE authorisation finishes -> must be strongly encrypted if stored electronically (Req 3.3.2). AFTER authorisation finishes -> must NEVER be stored, even encrypted (Req 3.3.1)!",
+    "v4_ref": "PCI DSS v4.0.1 Requirements 3.3.1 & 3.3.2",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+      "SAD",
+      "Pre-Authorisation",
+      "Encryption"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Requirements 3.3.1 & 3.3.2",
+    "whyCorrect": "Under PCI DSS v4.0.1 Requirement 3.3.2, any Sensitive Authentication Data (SAD) stored electronically prior to completion of authorisation must be encrypted using strong cryptography—and under Requirement 3.3.1, it must not be retained after authorisation completes (even if encrypted).",
+    "optionReasons": [
+      "Correct: Requirement 3.3.2 mandates strong cryptography for any SAD stored electronically before authorisation finishes, and Requirement 3.3.1 mandates immediate non-retention once authorisation completes.",
+      "Temporary electronic storage *prior* to completion of authorisation is permitted when business workflows require queuing, provided it is strongly encrypted under Req 3.3.2.",
+      "Waiting until a nightly settlement batch violates Requirement 3.3.1 because authorisation has already completed, and leaving pre-authorisation SAD in cleartext violates Requirement 3.3.2.",
+      "Masking applies to displayed PANs (Req 3.4.1), never to stored SAD, which requires strong cryptography pre-authorisation and complete deletion post-authorisation."
+    ],
+    "memoryTip": "Know the v4.0.1 SAD timeline: BEFORE authorisation finishes -> must be strongly encrypted if stored electronically (Req 3.3.2). AFTER authorisation finishes -> must NEVER be stored, even encrypted (Req 3.3.1)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 545,
+    "question": "During a QSA on-site Report on Compliance assessment, a large enterprise wants to validate 95% of PCI DSS requirements using the standard Defined Approach and use the Customised Approach for just three specific technical controls. Is mixing approaches permitted?",
+    "options": [
+      "No, an organisation must commit its entire assessment exclusively to either the Defined Approach or the Customised Approach.",
+      "Yes, eligible ROC-assessed entities may mix the Defined Approach and Customised Approach across different requirements—or even for different system components within the same requirement.",
+      "Yes, provided the enterprise reports those three controls on a separate SAQ A questionnaire alongside its primary Report on Compliance.",
+      "No, unless the enterprise first proves a legitimate legacy hardware constraint preventing compliance with those three Defined Approach controls."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "Compensating Controls & v4.0 Customized Approach",
+    "explanation": "PCI DSS v4.0.1 explicitly permits organisations undergoing a ROC assessment to use both the Defined Approach and the Customised Approach within the same assessment—applying the Defined Approach to most requirements while applying the Customised Approach to specific requirements (or even specific system populations within a single requirement), except where a requirement explicitly prohibits the Customised Approach.",
+    "tip": "In a ROC, you can mix Defined + Customised Approaches per requirement (except clauses like 3.3.1 that forbid Customised Approach)—and no 'constraint' is required for Customised!",
+    "v4_ref": "PCI DSS v4.0.1 Section 8 (Approaches for Implementing and Validating PCI DSS)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "Compensating Controls & v4.0 Customized Approach",
+      "Customised Approach",
+      "Defined Approach",
+      "Mix & Match"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Section 8 (Approaches for Implementing and Validating PCI DSS)",
+    "whyCorrect": "PCI DSS v4.0.1 explicitly permits organisations undergoing a ROC assessment to use both the Defined Approach and the Customised Approach within the same assessment—applying the Defined Approach to most requirements while applying the Customised Approach to specific requirements (or even specific system populations within a single requirement), except where a requirement explicitly prohibits the Customised Approach.",
+    "optionReasons": [
+      "PCI DSS v4.0.1 was deliberately designed so organisations can adopt the Customised Approach selectively on individual controls rather than all-or-nothing.",
+      "Correct: Entities undergoing a ROC can combine the Defined Approach and Customised Approach across different requirements or distinct system groups, unless a clause forbids the Customised Approach.",
+      "The Customised Approach is strictly prohibited on all SAQs; it can only be validated within a formal ROC by a QSA or qualified ISA.",
+      "A documented technical or business constraint is required for Compensating Controls (Appendix B/C), NOT for the Customised Approach (Appendix D/E)."
+    ],
+    "memoryTip": "In a ROC, you can mix Defined + Customised Approaches per requirement (except clauses like 3.3.1 that forbid Customised Approach)—and no 'constraint' is required for Customised!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 546,
+    "question": "Can an assessed organisation use the PCI DSS v4.0.1 Customised Approach to meet Requirement 3.3.1 (the prohibition on retaining Sensitive Authentication Data after authorisation)?",
+    "options": [
+      "Yes, provided a QSA designs bespoke penetration tests verifying that stored CVV2 values remain inside an isolated vault.",
+      "Yes, any organisation completing SAQ D may submit an Appendix E Targeted Risk Analysis to justify retaining encrypted PIN blocks.",
+      "No, certain requirements—including Requirement 3.3.1 on non-retention of SAD—explicitly state that the Customised Approach is not available.",
+      "No, because the Customised Approach is restricted solely to physical security controls under Requirement 9."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "Compensating Controls & v4.0 Customized Approach",
+    "explanation": "While most PCI DSS v4.0.1 requirements include a Customised Approach Objective, a small number of absolute prohibitions—most notably Requirement 3.3.1 (not retaining SAD after authorisation)—explicitly state: 'This requirement is not eligible for the customized approach.'",
+    "tip": "Watch for the classic v4.0.1 exam trap: Requirement 3.3.1 (never store SAD after authorisation) is explicitly NOT eligible for the Customised Approach!",
+    "v4_ref": "PCI DSS v4.0.1 Requirement 3.3.1 Customized Approach Objective",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "Compensating Controls & v4.0 Customized Approach",
+      "Customised Approach",
+      "Prohibited Requirements",
+      "SAD"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview"
+    ],
+    "isScenario": false,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Requirement 3.3.1 Customized Approach Objective",
+    "whyCorrect": "While most PCI DSS v4.0.1 requirements include a Customised Approach Objective, a small number of absolute prohibitions—most notably Requirement 3.3.1 (not retaining SAD after authorisation)—explicitly state: 'This requirement is not eligible for the customized approach.'",
+    "optionReasons": [
+      "Not even a QSA can authorise a Customised Approach where the standard explicitly declares a requirement ineligible.",
+      "SAQ entities can never use the Customised Approach for any requirement, and post-authorisation SAD retention is forbidden regardless.",
+      "Correct: Requirement 3.3.1 explicitly prohibits using the Customised Approach (and similarly prohibits compensating controls for keeping SAD post-authorisation).",
+      "The Customised Approach is available across almost all technical and operational requirements (1–12), except specific excluded clauses such as 3.3.1."
+    ],
+    "memoryTip": "Watch for the classic v4.0.1 exam trap: Requirement 3.3.1 (never store SAD after authorisation) is explicitly NOT eligible for the Customised Approach!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 547,
+    "question": "A retailer replaces all stored PANs in its CRM and analytics servers with irreversible format-preserving tokens generated by an on-premises Token Vault server that the retailer manages internally. Which systems remain in PCI DSS scope?",
+    "options": [
+      "Neither the CRM servers nor the on-premises Token Vault remain in scope once tokens replace fourteen-digit numbers in reports.",
+      "Only external payment brand settlement gateways remain in scope because on-premises token vaults are regulated solely under ISO 27001.",
+      "All CRM and analytics servers remain permanently in scope even if segmented and holding only irreversible tokens with zero detokenisation capability.",
+      "The on-premises Token Vault (and any systems connected to or impacting its security, plus point-of-capture channels handling PAN before tokenisation) remain fully in PCI DSS scope."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "PCI DSS Scoping & Network Segmentation",
+    "explanation": "Tokenisation can remove downstream systems (such as segmented CRM or analytics servers holding only tokens with no ability to detokenise or retrieve PAN) from PCI DSS scope, PROVIDED they are properly segmented. However, the Token Vault itself stores the PAN-to-token mapping (and point-of-capture systems still touch live PAN before tokenisation), so the Token Vault and capture channels remain fully in PCI DSS scope.",
+    "tip": "Tokenisation shrinks scope for isolated downstream token-only apps, NEVER for the Token Vault itself or systems that handle PAN before it is tokenised.",
+    "v4_ref": "PCI DSS v4.0.1 Scoping Guidance & PCI SSC Tokenization Guidelines",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Scoping & Network Segmentation",
+      "Tokenisation",
+      "Scope Reduction",
+      "Token Vault"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Scoping Guidance & PCI SSC Tokenization Guidelines",
+    "whyCorrect": "Tokenisation can remove downstream systems (such as segmented CRM or analytics servers holding only tokens with no ability to detokenise or retrieve PAN) from PCI DSS scope, PROVIDED they are properly segmented. However, the Token Vault itself stores the PAN-to-token mapping (and point-of-capture systems still touch live PAN before tokenisation), so the Token Vault and capture channels remain fully in PCI DSS scope.",
+    "optionReasons": [
+      "An on-premises Token Vault stores live PANs and cryptographic keys/mappings, placing it squarely inside the Cardholder Data Environment.",
+      "On-premises tokenisation servers storing PANs are core CDE components governed directly by PCI DSS.",
+      "If downstream systems store only tokens, cannot retrieve PANs, and are isolated from the CDE/Token Vault, tokenisation successfully removes them from scope.",
+      "Correct: Properly segmented token-only downstream systems can be scoped out, while the on-premises Token Vault, its security-impacting systems, and initial PAN-capture interfaces stay fully in scope."
+    ],
+    "memoryTip": "Tokenisation shrinks scope for isolated downstream token-only apps, NEVER for the Token Vault itself or systems that handle PAN before it is tokenised.",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 548,
+    "question": "A merchant migrates its e-commerce database from an on-premises server room to a PCI DSS–validated Infrastructure-as-a-Service (IaaS) cloud provider. Which PCI DSS responsibilities transfer completely to the IaaS provider?",
+    "options": [
+      "Physical data-centre security and hypervisor hardware controls typically sit with the IaaS provider, whereas guest OS, database encryption, access control, and app security remain with the merchant.",
+      "All twelve PCI DSS requirements transfer automatically once the cloud provider supplies a current Attestation of Compliance.",
+      "Guest operating system patching and web application firewall rule tuning transfer to the IaaS provider, while physical rack locks stay with the merchant.",
+      "None; the merchant must dispatch its own QSA to physically inspect the cloud provider's biometric server-hall doors every quarter."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "PCI DSS Scoping & Network Segmentation",
+    "explanation": "In an IaaS cloud model, responsibility is shared (documented in a Requirement 12.8.5 responsibility matrix): the cloud provider typically manages physical facility security (Requirement 9 for data centres) and underlying hypervisor/hardware infrastructure, while the merchant remains responsible for everything it builds and configures above the hypervisor (guest OS, NSC security groups, data encryption/keys, IAM/MFA, logging, and web applications).",
+    "tip": "IaaS = Provider owns physical racks & hypervisor; Customer owns guest OS, cloud firewall rules, keys, MFA, logs, and apps (always verify the Req 12.8.5 Responsibility Matrix!).",
+    "v4_ref": "PCI DSS v4.0.1 Appendix A1 & Cloud Computing Guidelines",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Scoping & Network Segmentation",
+      "Cloud Shared Responsibility",
+      "SaaS vs IaaS"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Appendix A1 & Cloud Computing Guidelines",
+    "whyCorrect": "In an IaaS cloud model, responsibility is shared (documented in a Requirement 12.8.5 responsibility matrix): the cloud provider typically manages physical facility security (Requirement 9 for data centres) and underlying hypervisor/hardware infrastructure, while the merchant remains responsible for everything it builds and configures above the hypervisor (guest OS, NSC security groups, data encryption/keys, IAM/MFA, logging, and web applications).",
+    "optionReasons": [
+      "Correct: Under IaaS shared responsibility, the provider secures physical facilities and host hardware/hypervisors while the customer secures guest OS, data, keys, access, and applications.",
+      "Outsourcing infrastructure never transfers ultimate compliance accountability or customer-layer configuration controls.",
+      "This reverses the IaaS model: physical racks belong to the cloud provider, while guest OS patching and WAF rules belong to the customer.",
+      "Merchants rely on the cloud provider's validated PCI DSS AOC and responsibility matrix for physical data-centre controls rather than physically auditing hyperscale facilities themselves."
+    ],
+    "memoryTip": "IaaS = Provider owns physical racks & hypervisor; Customer owns guest OS, cloud firewall rules, keys, MFA, logs, and apps (always verify the Req 12.8.5 Responsibility Matrix!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 549,
+    "question": "Under which of the six PCI DSS high-level Control Goals are Requirement 7 (restrict access by business need), Requirement 8 (identify users and authenticate access), and Requirement 9 (restrict physical access) grouped?",
+    "options": [
+      "Build and Maintain a Secure Network and Systems",
+      "Implement Strong Access Control Measures",
+      "Maintain a Vulnerability Management Programme",
+      "Regularly Monitor and Test Networks"
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "PCI DSS organises its 12 principal requirements under 6 Control Goals: Goal 1 (Reqs 1–2: Build and Maintain a Secure Network and Systems), Goal 2 (Reqs 3–4: Protect Account Data), Goal 3 (Reqs 5–6: Maintain a Vulnerability Management Program), Goal 4 (Reqs 7–9: Implement Strong Access Control Measures), Goal 5 (Reqs 10–11: Regularly Monitor and Test Networks), and Goal 6 (Req 12: Maintain an Information Security Policy).",
+    "tip": "Memorise the 6 Goals -> 12 Reqs pairs: G1(1-2), G2(3-4), G3(5-6), G4(7-8-9 Access!), G5(10-11), G6(12).",
+    "v4_ref": "PCI DSS v4.0.1 Table 1 (The 12 PCI DSS Requirements and 6 Control Goals)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "6 Control Goals",
+      "12 Requirements Mapping"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 Table 1 (The 12 PCI DSS Requirements and 6 Control Goals)",
+    "whyCorrect": "PCI DSS organises its 12 principal requirements under 6 Control Goals: Goal 1 (Reqs 1–2: Build and Maintain a Secure Network and Systems), Goal 2 (Reqs 3–4: Protect Account Data), Goal 3 (Reqs 5–6: Maintain a Vulnerability Management Program), Goal 4 (Reqs 7–9: Implement Strong Access Control Measures), Goal 5 (Reqs 10–11: Regularly Monitor and Test Networks), and Goal 6 (Req 12: Maintain an Information Security Policy).",
+    "optionReasons": [
+      "Build and Maintain a Secure Network and Systems is Goal 1, which covers Requirements 1 and 2.",
+      "Correct: Goal 4—Implement Strong Access Control Measures—encompasses Requirements 7, 8, and 9 (logical authorisation, authentication, and physical access).",
+      "Maintain a Vulnerability Management Programme is Goal 3, which covers Requirements 5 and 6.",
+      "Regularly Monitor and Test Networks is Goal 5, which covers Requirements 10 and 11."
+    ],
+    "memoryTip": "Memorise the 6 Goals -> 12 Reqs pairs: G1(1-2), G2(3-4), G3(5-6), G4(7-8-9 Access!), G5(10-11), G6(12).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 550,
+    "question": "Who is ultimately responsible for performing and documenting the formal annual PCI DSS scope confirmation exercise required under Requirement 12.5.2—and can the entity rely solely on its QSA to define the scope during the annual audit?",
+    "options": [
+      "The QSA holds sole responsibility for defining PCI DSS scope during on-site fieldwork so the merchant avoids bias.",
+      "The acquiring bank defines the technical CDE boundary annually using external Approved Scanning Vendor IP discovery sweeps.",
+      "The assessed entity itself must perform and document its own PCI DSS scope confirmation at least annually (or every 6 months for service providers), separate from the assessor's validation.",
+      "Scope confirmation is optional for merchants unless a corporate merger or acquisition occurs during the calendar year."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "PCI DSS Scoping & Network Segmentation",
+    "explanation": "PCI DSS v4.0.1 Requirement 12.5.2 explicitly states that the assessed entity itself is responsible for identifying, confirming, and documenting its PCI DSS scope at least every 12 months (every 6 months for service providers under 12.5.2.1) and after significant changes. While an assessor validates the accuracy of scope during an assessment, the entity cannot outsource its own annual scope-confirmation duty solely to the QSA engagement.",
+    "tip": "Huge exam favourite: The ENTITY owns defining and confirming PCI DSS scope (Req 12.5.2)—the QSA validates it, never replaces the entity's duty!",
+    "v4_ref": "PCI DSS v4.0.1 Requirement 12.5.2",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Scoping & Network Segmentation",
+      "Annual Scope Confirmation",
+      "Req 12.5.2"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Requirement 12.5.2",
+    "whyCorrect": "PCI DSS v4.0.1 Requirement 12.5.2 explicitly states that the assessed entity itself is responsible for identifying, confirming, and documenting its PCI DSS scope at least every 12 months (every 6 months for service providers under 12.5.2.1) and after significant changes. While an assessor validates the accuracy of scope during an assessment, the entity cannot outsource its own annual scope-confirmation duty solely to the QSA engagement.",
+    "optionReasons": [
+      "Assessors independently verify that scope is accurate during an audit, but PCI DSS explicitly prohibits entities from relying on the assessor to perform the entity's own Req 12.5.2 scope confirmation.",
+      "Acquirers oversee merchant compliance reporting and ASV scans check external IPs, neither of which maps internal CDE data flows.",
+      "Correct: Requirement 12.5.2 places formal scope confirmation squarely on the assessed entity (annually for merchants, every 6 months for service providers), including data-flow reviews and segmentation checks.",
+      "Annual scope confirmation is mandatory for all entities under Requirement 12.5.2, not only during mergers or acquisitions."
+    ],
+    "memoryTip": "Huge exam favourite: The ENTITY owns defining and confirming PCI DSS scope (Req 12.5.2)—the QSA validates it, never replaces the entity's duty!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 551,
+    "question": "Under PCI DSS v4.0.1 Requirement 3.4.1, what is the rule for masking a Primary Account Number (PAN) when displayed on screens or receipts to personnel without a specific business need to see the full PAN?",
+    "options": [
+      "Masking is optional on internal workstation screens provided hard-drive encryption is active on the database server.",
+      "Always display the first four digits and last six digits across every point-of-sale customer paper receipt.",
+      "Replace every digit of the PAN with asterisks so zero digits are ever visible to call-centre or billing staff.",
+      "Show no more than the BIN and the last four digits (only the minimum digits necessary for the business function)."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+    "explanation": "In PCI DSS v4.0.1 Requirement 3.4.1, the display masking rule was updated from the legacy 'first six and last four' phrasing to 'no more than the BIN and the last four digits' (reflecting the industry expansion from 6-digit to 8-digit Issuer Identification Numbers/BINs), while emphasising that entities must display only the minimum number of digits actually needed—for example, customer receipts typically only need the last four digits.",
+    "tip": "Notice the v4.0.1 wording shift on Req 3.4.1: 'BIN and last four digits' (not just 'first six') because ISO BINs expanded to 8 digits—and always show the minimum digits needed!",
+    "v4_ref": "PCI DSS v4.0.1 Requirement 3.4.1 & Glossary (BIN)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+      "PAN Masking vs Truncation",
+      "BIN Length 8 Digits"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Requirement 3.4.1 & Glossary (BIN)",
+    "whyCorrect": "In PCI DSS v4.0.1 Requirement 3.4.1, the display masking rule was updated from the legacy 'first six and last four' phrasing to 'no more than the BIN and the last four digits' (reflecting the industry expansion from 6-digit to 8-digit Issuer Identification Numbers/BINs), while emphasising that entities must display only the minimum number of digits actually needed—for example, customer receipts typically only need the last four digits.",
+    "optionReasons": [
+      "Disk encryption protects data at rest on physical media removal, whereas Requirement 3.4.1 independently mandates display masking on screens, paper receipts, and reports.",
+      "First four and last six digits violates Requirement 3.4.1; customer receipts typically show only the last four digits.",
+      "Showing zero digits is permitted if no digits are needed, but PCI DSS allows up to the BIN and last four digits where justified by business need.",
+      "Correct: Requirement 3.4.1 limits displayed PANs to only the minimum digits necessary and never more than the BIN and the last four digits unless a documented business need requires full PAN visibility."
+    ],
+    "memoryTip": "Notice the v4.0.1 wording shift on Req 3.4.1: 'BIN and last four digits' (not just 'first six') because ISO BINs expanded to 8 digits—and always show the minimum digits needed!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 552,
+    "question": "Company A encrypts PANs using AES-256 and transmits the ciphertext files to Company B (a cloud backup storage provider). Company B stores the encrypted files but has ZERO access to the decryption keys or cryptographic processes. How does PCI DSS scoping apply to the encrypted data?",
+    "options": [
+      "Encrypted cardholder data remains in PCI DSS scope for Company A (which holds the keys), while Company B only scopes in physical/access controls agreed for storing ciphertext if it truly cannot decrypt.",
+      "Encrypted cardholder data is completely exempt from PCI DSS for both Company A and Company B because AES-256 renders it unreadable.",
+      "Company B must complete full Requirement 3 cryptographic key-custodian ceremonies even though it never possesses Company A's keys.",
+      "Encryption alone removes all servers inside Company A's database cluster from PCI DSS scope without requiring network segmentation."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+    "explanation": "Under PCI DSS v4.0.1 scoping rules ('Encrypted Cardholder Data and Impact on PCI DSS Scope'), encrypted CHD is STILL cardholder data and remains fully in scope for any entity that possesses the decryption keys or performs encryption/decryption (Company A). Only a third party storing solely ciphertext with zero access to decryption keys or cleartext processes (Company B) may have reduced applicability, apart from agreed storage/access responsibilities.",
+    "tip": "Golden Scoping Rule: Encrypted PAN is STILL in PCI DSS scope if your organisation holds or can access the decryption keys!",
+    "v4_ref": "PCI DSS v4.0.1 Section 4 (Encrypted Cardholder Data and Impact on PCI DSS Scope)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+      "Encrypted PAN Scope",
+      "Decryption Keys"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Section 4 (Encrypted Cardholder Data and Impact on PCI DSS Scope)",
+    "whyCorrect": "Under PCI DSS v4.0.1 scoping rules ('Encrypted Cardholder Data and Impact on PCI DSS Scope'), encrypted CHD is STILL cardholder data and remains fully in scope for any entity that possesses the decryption keys or performs encryption/decryption (Company A). Only a third party storing solely ciphertext with zero access to decryption keys or cleartext processes (Company B) may have reduced applicability, apart from agreed storage/access responsibilities.",
+    "optionReasons": [
+      "Correct: Any entity with access to decryption keys (Company A) keeps those encrypted data stores in full PCI DSS scope, whereas an external party holding only ciphertext without keys cannot decrypt the PAN.",
+      "Encryption NEVER removes cardholder data from PCI DSS scope inside the organisation that controls the encryption or decryption keys.",
+      "An entity that neither generates, stores, nor accesses cryptographic keys cannot perform key-custodian ceremonies for keys it does not hold.",
+      "Inside Company A's own environment, encrypting a database satisfies Requirement 3.5.1, NOT scope removal!"
+    ],
+    "memoryTip": "Golden Scoping Rule: Encrypted PAN is STILL in PCI DSS scope if your organisation holds or can access the decryption keys!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 553,
+    "question": "PCI DSS v4.0.1 defines two distinct Targeted Risk Analysis (TRA) requirements: Requirement 12.3.1 and Requirement 12.3.2. What is the exact difference between them?",
+    "options": [
+      "Req 12.3.1 applies exclusively to Level 1 merchants, whereas Req 12.3.2 applies exclusively to multi-tenant service providers.",
+      "Req 12.3.1 justifies entity-defined execution frequencies for flexible Defined Approach controls, whereas Req 12.3.2 supports controls implemented under the Customised Approach.",
+      "Req 12.3.1 replaces quarterly external ASV vulnerability scans, whereas Req 12.3.2 replaces annual internal penetration tests.",
+      "Req 12.3.1 documents Appendix C Compensating Controls constraints, whereas Req 12.3.2 documents SAQ A website redirects."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "Compensating Controls & v4.0 Customized Approach",
+    "explanation": "PCI DSS v4.0.1 split Targeted Risk Analyses into two clauses: Requirement 12.3.1 governs TRAs for any Defined Approach requirement that gives the entity flexibility over *how frequently* an activity is performed (such as POI inspections under 9.5.1.2.1 or periodic log reviews under 10.4.2.1), whereas Requirement 12.3.2 governs TRAs required for every requirement met via the Customised Approach (Appendix E).",
+    "tip": "TRA pair to know cold: 12.3.1 = Flexible Frequency (Defined Approach); 12.3.2 = Customised Approach (Appendix E, reviewed annually).",
+    "v4_ref": "PCI DSS v4.0.1 Requirements 12.3.1 & 12.3.2",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "Compensating Controls & v4.0 Customized Approach",
+      "Targeted Risk Analysis",
+      "Req 12.3.1 vs 12.3.2"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Requirements 12.3.1 & 12.3.2",
+    "whyCorrect": "PCI DSS v4.0.1 split Targeted Risk Analyses into two clauses: Requirement 12.3.1 governs TRAs for any Defined Approach requirement that gives the entity flexibility over *how frequently* an activity is performed (such as POI inspections under 9.5.1.2.1 or periodic log reviews under 10.4.2.1), whereas Requirement 12.3.2 governs TRAs required for every requirement met via the Customised Approach (Appendix E).",
+    "optionReasons": [
+      "Both 12.3.1 and 12.3.2 apply based on which validation approach or flexible-frequency control an entity uses, not merchant tier vs service-provider status.",
+      "Correct: Requirement 12.3.1 justifies entity-defined frequencies in flexible Defined Approach clauses, while Requirement 12.3.2 underpins every Customised Approach control.",
+      "Neither TRA replaces mandatory quarterly ASV scans (Req 11.3.2) or annual penetration testing (Req 11.4).",
+      "Compensating controls use Appendix B/C worksheets, and SAQ A cannot use the Customised Approach (12.3.2) at all."
+    ],
+    "memoryTip": "TRA pair to know cold: 12.3.1 = Flexible Frequency (Defined Approach); 12.3.2 = Customised Approach (Appendix E, reviewed annually).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 554,
+    "question": "A medium-sized retailer places its POS back-office server on VLAN 10 and its corporate office laptops on VLAN 20, connected to a Layer-3 core switch that routes all traffic freely between VLAN 10 and VLAN 20 with no access control lists or firewall rules. Are the office laptops on VLAN 20 out of PCI DSS scope?",
+    "options": [
+      "Yes, assigning different IEEE 802.1Q VLAN IDs automatically achieves valid PCI DSS network segmentation.",
+      "Yes, provided office staff sign an acceptable-use policy promising never to connect to the POS back-office server.",
+      "No, because unrestricted Layer-3 routing between VLANs allows direct connectivity to the CDE, keeping VLAN 20 in PCI DSS scope.",
+      "No, because VLAN technology is prohibited by PCI DSS and only air-gapped physical cabling can ever segment a CDE."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "PCI DSS Scoping & Network Segmentation",
+    "explanation": "Simply placing systems on separate VLANs or subnets does NOT achieve PCI DSS segmentation if a Layer-3 router or switch routes traffic freely between them. Valid segmentation requires enforcing Network Security Controls (such as firewall rules or strict router ACLs) that block unauthorised traffic between out-of-scope networks and the CDE, validated by segmentation penetration testing.",
+    "tip": "VLANs alone ≠ Segmentation! If a router routes freely between VLANs without strict deny-by-default firewall/ACL filtering, both VLANs remain in scope.",
+    "v4_ref": "PCI DSS v4.0.1 Section 4 (Segmentation)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Scoping & Network Segmentation",
+      "Flat Network",
+      "VLANs vs NSCs"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Section 4 (Segmentation)",
+    "whyCorrect": "Simply placing systems on separate VLANs or subnets does NOT achieve PCI DSS segmentation if a Layer-3 router or switch routes traffic freely between them. Valid segmentation requires enforcing Network Security Controls (such as firewall rules or strict router ACLs) that block unauthorised traffic between out-of-scope networks and the CDE, validated by segmentation penetration testing.",
+    "optionReasons": [
+      "VLAN tags without inter-VLAN traffic filtering provide broadcast separation only—not security isolation—when a switch routes freely between them.",
+      "Administrative policies alone cannot segment a network; technical isolation controls must actually prevent network communication.",
+      "Correct: Without NSC rules blocking unauthorised traffic between VLAN 20 and VLAN 10, VLAN 20 has direct network connectivity to the CDE and remains in scope.",
+      "Logical segmentation using firewalls, cloud security groups, or strictly ACL-enforced virtual routers IS valid under PCI DSS; physical air-gapping is not required."
+    ],
+    "memoryTip": "VLANs alone ≠ Segmentation! If a router routes freely between VLANs without strict deny-by-default firewall/ACL filtering, both VLANs remain in scope.",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 555,
+    "question": "What is the primary purpose of embedding PCI DSS controls into 'Business-as-Usual' (BAU) operational activities?",
+    "options": [
+      "To allow an enterprise to skip alternate annual assessments once it passes two consecutive QSA audits.",
+      "To transfer ongoing vulnerability management monitoring liability from the merchant to its Approved Scanning Vendor.",
+      "To qualify a Level 1 merchant to downgrade its reporting obligation from a Report on Compliance to SAQ A.",
+      "To maintain continuous year-round security and prevent compliance from lapsing between point-in-time annual assessments."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "PCI DSS emphasises Business-as-Usual (BAU) practices—such as ongoing monitoring of security controls, prompt detection of control failures, change-management impact reviews, and periodic review of hardware/software technologies—so security remains effective 365 days a year rather than treating compliance as a frantic once-a-year audit event.",
+    "tip": "BAU = keeping PCI DSS controls alive 365 days a year (monitoring, change management, prompt failure response), not a once-a-year scramble.",
+    "v4_ref": "PCI DSS v4.0.1 Section 5 (Best Practices for Implementing PCI DSS into Business-as-Usual Processes)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Business-as-Usual",
+      "BAU"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 Section 5 (Best Practices for Implementing PCI DSS into Business-as-Usual Processes)",
+    "whyCorrect": "PCI DSS emphasises Business-as-Usual (BAU) practices—such as ongoing monitoring of security controls, prompt detection of control failures, change-management impact reviews, and periodic review of hardware/software technologies—so security remains effective 365 days a year rather than treating compliance as a frantic once-a-year audit event.",
+    "optionReasons": [
+      "BAU never waives annual compliance validation cycles set by payment brands or acquirers.",
+      "ASVs perform external quarterly scans; the assessed entity always retains responsibility for its own continuous vulnerability management.",
+      "Merchant levels and ROC vs SAQ obligations are set by payment brands/acquirers based on transaction volume and risk, not BAU maturity.",
+      "Correct: BAU integrates monitoring, change control, and failure response into daily operations so security does not decay between annual assessments."
+    ],
+    "memoryTip": "BAU = keeping PCI DSS controls alive 365 days a year (monitoring, change management, prompt failure response), not a once-a-year scramble.",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 556,
+    "question": "In the PCI DSS v4.0.1 Account Data classification table, how is the three-digit 'Service Code' (encoded on a card's magnetic stripe or EMV chip to specify acceptance rules such as chip/PIN usage or international validity) classified?",
+    "options": [
+      "As Cardholder Data (CHD), which may be stored post-authorisation if justified by business need and protected per Requirement 3—provided the full track data is not retained.",
+      "As Sensitive Authentication Data (SAD) that must never be stored after authorisation under any circumstances.",
+      "As public payment brand metadata that is completely exempt from PCI DSS even when stored alongside unencrypted PANs.",
+      "As a cryptographic PIN block derivative regulated exclusively under the PCI PIN Security Standard."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+    "explanation": "A classic PCIP exam distinction: the 3-digit Service Code is classified as Cardholder Data (CHD)—alongside PAN, Cardholder Name, and Expiration Date—NOT Sensitive Authentication Data (SAD). While Full Track Data is SAD and must never be stored post-authorisation, the extracted 3-digit Service Code element on its own is CHD and may be stored if required for business need and protected in accordance with PCI DSS.",
+    "tip": "Classic exam trap: 3-digit CVV2/CVC2 = SAD (never store!); 3-digit Service Code = CHD (may store with business need, just never store Full Track Data!).",
+    "v4_ref": "PCI DSS v4.0.1 Section 2 (Table 2: Account Data)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+      "Service Code",
+      "CHD Elements"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 Section 2 (Table 2: Account Data)",
+    "whyCorrect": "A classic PCIP exam distinction: the 3-digit Service Code is classified as Cardholder Data (CHD)—alongside PAN, Cardholder Name, and Expiration Date—NOT Sensitive Authentication Data (SAD). While Full Track Data is SAD and must never be stored post-authorisation, the extracted 3-digit Service Code element on its own is CHD and may be stored if required for business need and protected in accordance with PCI DSS.",
+    "optionReasons": [
+      "Correct: Service Code is one of the four Cardholder Data (CHD) elements (PAN, Cardholder Name, Expiration Date, Service Code) and may be retained if justified and protected, so long as Full Track Data is not kept.",
+      "Many candidates confuse the 3-digit Service Code with the 3-digit Card Verification Code (CVV/CVC): CVV/CVC is SAD, whereas the Service Code is CHD!",
+      "When stored alongside PAN, Service Code is part of Cardholder Data within the CDE rather than unregulated metadata.",
+      "Service Code defines card acceptance attributes (such as IC chip presence and geographic restrictions), not a PIN block."
+    ],
+    "memoryTip": "Classic exam trap: 3-digit CVV2/CVC2 = SAD (never store!); 3-digit Service Code = CHD (may store with business need, just never store Full Track Data!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 557,
+    "question": "A retail analytics database stores a truncated version of each customer's PAN (`411111******1234`) in the Orders table and an unsalted SHA-256 hash of the same full 16-digit PAN in the Loyalty table, joined by Customer ID. Why does PCI DSS v4.0.1 flag this architecture as high risk?",
+    "options": [
+      "Because SHA-256 produces a 256-bit digest that exceeds relational database column indexing standards.",
+      "Because PCI DSS v4.0.1 mandates keyed cryptographic hashes (Req 3.5.1.1), and combining truncated digits with an unkeyed hash lets an attacker brute-force the missing six digits in milliseconds.",
+      "Because storing truncated PANs in any analytics database violates Requirement 3.3.1 on Sensitive Authentication Data.",
+      "Because Customer ID foreign keys are classified as Primary Account Numbers whenever linked to loyalty points."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+    "explanation": "There are only 1,000,000 possibilities (10^6) for the missing 6 middle digits of a 16-digit PAN when the first 6 and last 4 digits are visible. If an attacker obtains both a truncated PAN and an unkeyed hash of the same PAN, they can hash all 1,000,000 combinations in milliseconds to reconstruct the cleartext PAN! For this reason, PCI DSS v4.0.1 Requirement 3.5.1.1 mandates keyed cryptographic hashes (such as HMAC with secret keys protected like encryption keys) and warns against correlating hashed and truncated instances.",
+    "tip": "v4.0.1 Upgrade: Simple salted/unsalted hashes are NO LONGER enough for Req 3.5.1.1—one-way PAN hashes MUST be KEYED cryptographic hashes (e.g. HMAC) with protected secret keys!",
+    "v4_ref": "PCI DSS v4.0.1 Requirement 3.5.1 Guidance (Correlating Truncated and Hashed PAN)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+      "Truncation + Hashing Trap",
+      "Req 3.5.1"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Requirement 3.5.1 Guidance (Correlating Truncated and Hashed PAN)",
+    "whyCorrect": "There are only 1,000,000 possibilities (10^6) for the missing 6 middle digits of a 16-digit PAN when the first 6 and last 4 digits are visible. If an attacker obtains both a truncated PAN and an unkeyed hash of the same PAN, they can hash all 1,000,000 combinations in milliseconds to reconstruct the cleartext PAN! For this reason, PCI DSS v4.0.1 Requirement 3.5.1.1 mandates keyed cryptographic hashes (such as HMAC with secret keys protected like encryption keys) and warns against correlating hashed and truncated instances.",
+    "optionReasons": [
+      "Database indexing limits have nothing to do with the cryptographic recoverability risk of unkeyed PAN hashes.",
+      "Correct: Unkeyed hashes of a narrow 16-digit numeric space—especially alongside truncated digits—are trivially reversible, which is why v4.0.1 Req 3.5.1.1 mandates keyed cryptographic hashes.",
+      "PAN is Cardholder Data (Req 3.5.1), not Sensitive Authentication Data (Req 3.3.1).",
+      "Surrogate Customer IDs are not PANs; the vulnerability stems from combining truncated PAN digits with an unkeyed hash."
+    ],
+    "memoryTip": "v4.0.1 Upgrade: Simple salted/unsalted hashes are NO LONGER enough for Req 3.5.1.1—one-way PAN hashes MUST be KEYED cryptographic hashes (e.g. HMAC) with protected secret keys!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 558,
+    "question": "An enterprise enables Microsoft BitLocker full-disk encryption on its production Windows database server hard drives and leaves the PAN column in plaintext inside SQL tables, arguing that BitLocker satisfies Requirement 3.5.1 in PCI DSS v4.0.1. Is this compliant?",
+    "options": [
+      "Yes, native operating-system full-disk encryption alone satisfies Requirement 3.5.1 on all servers and cloud virtual machines.",
+      "Yes, provided the Windows Administrator password is at least twelve characters long and rotated every ninety days.",
+      "No, under PCI DSS v4.0.1 Requirement 3.5.1.2, disk- or partition-level encryption may only be used to render PAN unreadable on removable electronic media (or else PAN must also be rendered unreadable at the file/column/application level).",
+      "No, because PCI DSS prohibits full-disk encryption on database servers due to input/output latency overhead."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+    "explanation": "Huge PCI DSS v4.0.1 change! Because full-disk encryption automatically mounts and decrypts data whenever the server boots (leaving PAN readable to compromised OS/database accounts or SQL injection), Requirement 3.5.1.2 restricts relying solely on disk- or partition-level encryption to REMOVABLE electronic media—meaning non-removable server disks/databases must render PAN unreadable via file-, column-, or application-level encryption, keyed hashing, truncation, or tokenisation!",
+    "tip": "Massive v4.0.1 exam point (Req 3.5.1.2): Full-disk encryption (BitLocker/LUKS) ALONE only counts for REMOVABLE media—server databases need column/file/app-level encryption, keyed hashing, truncation, or tokens!",
+    "v4_ref": "PCI DSS v4.0.1 Requirements 3.5.1.2 & 3.5.1.3",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+      "Disk-Level Encryption Trap",
+      "Req 3.5.1.2"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Requirements 3.5.1.2 & 3.5.1.3",
+    "whyCorrect": "Huge PCI DSS v4.0.1 change! Because full-disk encryption automatically mounts and decrypts data whenever the server boots (leaving PAN readable to compromised OS/database accounts or SQL injection), Requirement 3.5.1.2 restricts relying solely on disk- or partition-level encryption to REMOVABLE electronic media—meaning non-removable server disks/databases must render PAN unreadable via file-, column-, or application-level encryption, keyed hashing, truncation, or tokenisation!",
+    "optionReasons": [
+      "In PCI DSS v4.0.1 (effective March 2025), disk-level encryption on non-removable server drives no longer satisfies Requirement 3.5.1 on its own.",
+      "Even with strong OS passwords and MFA, mounted full-disk encryption exposes cleartext files to running processes unless decoupled and complemented per 3.5.1.2/3.5.1.3.",
+      "Correct: Requirement 3.5.1.2 limits standalone disk/partition encryption to removable media (or if used on non-removable media, PAN must ALSO be rendered unreadable by another Req 3.5.1 method such as column/field encryption).",
+      "PCI DSS does not forbid enabling full-disk encryption for physical theft defence; it simply states disk encryption alone does not satisfy Req 3.5.1 on non-removable server drives."
+    ],
+    "memoryTip": "Massive v4.0.1 exam point (Req 3.5.1.2): Full-disk encryption (BitLocker/LUKS) ALONE only counts for REMOVABLE media—server databases need column/file/app-level encryption, keyed hashing, truncation, or tokens!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 559,
+    "question": "A finance clerk uses her standard corporate Windows laptop—which also runs Microsoft Outlook email, general web browsing, and shared drive access on the corporate LAN—to log into a payment processor's browser Virtual Terminal twice a week to key in customer card numbers. What is in PCI DSS scope?",
+    "options": [
+      "Only the web browser tab while logged into the payment processor portal; the laptop and corporate LAN remain out of scope.",
+      "Only the finance department's laser printer used to print monthly bank reconciliation summaries.",
+      "Nothing on the merchant's premises, because the Virtual Terminal web application is hosted by a PCI DSS–validated processor.",
+      "The finance clerk's laptop AND the entire unsegmented corporate LAN to which that laptop connects are brought into PCI DSS scope."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "PCI DSS Scoping & Network Segmentation",
+    "explanation": "Because cardholder data is typed directly into the clerk's laptop keyboard and transmitted through its browser, that laptop processes and transmits CHD (making it part of the CDE). Because that laptop sits directly on the unsegmented corporate LAN alongside email and office systems, every system on that unsegmented LAN is pulled into PCI DSS scope!",
+    "tip": "Never run a browser Virtual Terminal on a general-purpose office PC on a flat LAN—doing so drags the PC AND the whole corporate LAN into PCI DSS scope (and ruins SAQ C-VT eligibility!).",
+    "v4_ref": "PCI DSS v4.0.1 Section 4 (Scope of PCI DSS Requirements)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Scoping & Network Segmentation",
+      "Corporate Workstation",
+      "Virtual Terminal"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Section 4 (Scope of PCI DSS Requirements)",
+    "whyCorrect": "Because cardholder data is typed directly into the clerk's laptop keyboard and transmitted through its browser, that laptop processes and transmits CHD (making it part of the CDE). Because that laptop sits directly on the unsegmented corporate LAN alongside email and office systems, every system on that unsegmented LAN is pulled into PCI DSS scope!",
+    "optionReasons": [
+      "PCI DSS scopes entire system components and connected network segments, never an individual browser tab.",
+      "Reconciliation summaries without full PANs do not define scope; the unsegmented Virtual Terminal workstation does.",
+      "Hosting the Virtual Terminal externally secures the processor's server, not the merchant's endpoint where card digits are typed (and where keyloggers or malware could steal them).",
+      "Correct: Keying PANs on a workstation brings that workstation into the CDE, and without network segmentation isolating that workstation, the entire connected corporate LAN enters PCI DSS scope."
+    ],
+    "memoryTip": "Never run a browser Virtual Terminal on a general-purpose office PC on a flat LAN—doing so drags the PC AND the whole corporate LAN into PCI DSS scope (and ruins SAQ C-VT eligibility!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 560,
+    "question": "An enterprise received QSA approval for an Appendix C Compensating Control during last year's Report on Compliance because a legacy payment application could not support 12-character passwords. During this year's assessment, the vendor released an update supporting 16-character passwords, though upgrading requires a scheduled maintenance window. Remains the compensating control valid?",
+    "options": [
+      "No, every Compensating Control must be re-evaluated at each annual assessment, and once the underlying technical constraint no longer exists, the original PCI DSS requirement must be met.",
+      "Yes, approved Compensating Controls remain valid for three years matching the PCIP credential lifecycle.",
+      "Yes, provided executive management signs a memo confirming the existing compensating control suffered zero security breaches.",
+      "No, unless the organisation converts the expired Compensating Control into an SAQ D self-declared permanent exemption."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Compensating Controls & v4.0 Customized Approach",
+    "explanation": "Compensating controls are temporary, assessment-specific measures documented in Appendix C that remain valid ONLY for the current assessment cycle while a legitimate technical or documented business constraint persists. At every annual assessment, the QSA must verify whether the constraint still exists; once a vendor patch removes the technical constraint, the entity must implement the actual PCI DSS requirement.",
+    "tip": "Compensating Controls expire every assessment cycle: each year the assessor re-checks if the constraint still exists—if a vendor patch fixed it, you must comply directly!",
+    "v4_ref": "PCI DSS v4.0.1 Appendix B & Appendix C (Compensating Controls)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "Compensating Controls & v4.0 Customized Approach",
+      "Compensating Controls",
+      "Validity Period"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Appendix B & Appendix C (Compensating Controls)",
+    "whyCorrect": "Compensating controls are temporary, assessment-specific measures documented in Appendix C that remain valid ONLY for the current assessment cycle while a legitimate technical or documented business constraint persists. At every annual assessment, the QSA must verify whether the constraint still exists; once a vendor patch removes the technical constraint, the entity must implement the actual PCI DSS requirement.",
+    "optionReasons": [
+      "Correct: Compensating controls apply only while the documented constraint remains genuine and must be re-validated at every annual assessment.",
+      "Compensating controls never carry a three-year blanket approval; they are re-assessed every year.",
+      "Zero past breaches does not allow keeping a compensating control once the system natively supports the PCI DSS control.",
+      "There is no permanent exemption mechanism in SAQ D or PCI DSS."
+    ],
+    "memoryTip": "Compensating Controls expire every assessment cycle: each year the assessor re-checks if the constraint still exists—if a vendor patch fixed it, you must comply directly!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 561,
+    "question": "A university accepts credit cards for student tuition and campus bookshop purchases, AND also operates a shared data-centre firewall and payment gateway service on behalf of three independent local charities. How is the university classified under PCI DSS?",
+    "options": [
+      "Solely as a Merchant, because higher-education institutions are non-profit entities rather than commercial IT vendors.",
+      "As BOTH a Merchant (for its own tuition/bookshop acceptance) and a Service Provider (for the payment/firewall services it provides to the independent charities).",
+      "Solely as an Acquirer, because routing transactions for three external charities classifies it as a financial institution.",
+      "Exempt from service-provider requirements unless it charges the three charities a commercial profit margin."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "Under PCI DSS v4.0.1, an organisation that accepts payment cards for its own goods/services AND stores, processes, transmits, or impacts the security of account data on behalf of other distinct legal entities is classified as BOTH a Merchant and a Service Provider—meaning its service-provider environment must also satisfy all 'Additional Requirements for Service Providers Only'.",
+    "tip": "Fee or no fee: if you accept cards for your own sales AND manage CHD/CDE security for separate legal entities, you are BOTH a Merchant and a Service Provider!",
+    "v4_ref": "PCI DSS v4.0.1 Section 2 (When an Entity is Both a Merchant and a Service Provider)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Merchant AND Service Provider",
+      "Dual Role"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Section 2 (When an Entity is Both a Merchant and a Service Provider)",
+    "whyCorrect": "Under PCI DSS v4.0.1, an organisation that accepts payment cards for its own goods/services AND stores, processes, transmits, or impacts the security of account data on behalf of other distinct legal entities is classified as BOTH a Merchant and a Service Provider—meaning its service-provider environment must also satisfy all 'Additional Requirements for Service Providers Only'.",
+    "optionReasons": [
+      "Non-profit status does not exempt an organisation from Merchant or Service Provider classification under PCI DSS.",
+      "Correct: Accepting cards for its own sales makes it a Merchant, while providing payment or CDE-security services to separate legal entities makes it a Service Provider as well.",
+      "Only licensed financial institutions holding principal payment-brand acquiring memberships are Acquirers.",
+      "Whether a fee or profit is charged is irrelevant; handling or impacting account data security for another legal entity triggers Service Provider status."
+    ],
+    "memoryTip": "Fee or no fee: if you accept cards for your own sales AND manage CHD/CDE security for separate legal entities, you are BOTH a Merchant and a Service Provider!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 562,
+    "question": "Which of the following items are explicitly included within the PCI DSS v4.0.1 definition of 'system components' when determining assessment scope?",
+    "options": [
+      "Only physical bare-metal rack servers and hardware payment terminals bearing manufacturer serial numbers.",
+      "Exclusively relational database engines storing more than one thousand Primary Account Numbers at rest.",
+      "Network devices, servers, computing devices, virtual components, cloud components, containers, serverless functions, and applications.",
+      "Only employee workstations located inside the same physical building as the merchant's retail point-of-sale lanes."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "PCI DSS Scoping & Network Segmentation",
+    "explanation": "PCI DSS v4.0.1 defines 'system components' broadly to encompass physical and virtual infrastructure alike: network devices, servers, computing devices, virtual machines/hypervisors, cloud infrastructure/workloads, containers/orchestration, serverless functions, and off-the-shelf or bespoke software/applications in or connected to/impacting the CDE.",
+    "tip": "In PCI DSS v4.0.1, 'system components' covers modern cloud workloads too: VMs, hypervisors, containers, serverless functions, APIs, apps, servers, and NSCs.",
+    "v4_ref": "PCI DSS v4.0.1 Section 4 & Glossary (System Components)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Scoping & Network Segmentation",
+      "System Component Definition",
+      "Cloud & Containers"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 Section 4 & Glossary (System Components)",
+    "whyCorrect": "PCI DSS v4.0.1 defines 'system components' broadly to encompass physical and virtual infrastructure alike: network devices, servers, computing devices, virtual machines/hypervisors, cloud infrastructure/workloads, containers/orchestration, serverless functions, and off-the-shelf or bespoke software/applications in or connected to/impacting the CDE.",
+    "optionReasons": [
+      "Limiting scope to physical bare-metal hardware would ignore virtual machines, containers, cloud services, and applications.",
+      "Even a single stored, processed, or transmitted PAN—or security-impacting connectivity—places a component in scope; there is no 1,000-record threshold.",
+      "Correct: PCI DSS v4.0.1 explicitly defines system components to include physical, virtual, cloud, containerised, serverless, network, endpoint, and application components.",
+      "Remote or cloud components outside retail buildings are equally in scope whenever they connect to or impact the CDE."
+    ],
+    "memoryTip": "In PCI DSS v4.0.1, 'system components' covers modern cloud workloads too: VMs, hypervisors, containers, serverless functions, APIs, apps, servers, and NSCs.",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 563,
+    "question": "In a country where national employment privacy legislation strictly forbids retaining workplace CCTV camera footage for longer than 30 days, how does a merchant address PCI DSS Requirement 9.2.1.1 (which requires retaining CDE video camera footage for at least three months, unless otherwise restricted by law)?",
+    "options": [
+      "PCI DSS overrides national privacy legislation whenever an entity signs a commercial merchant agreement with an acquirer.",
+      "Mark the entire Report on Compliance as Non-Compliant until parliament amends the national privacy statute.",
+      "Disconnect all CCTV cameras monitoring the data-centre entrance so no video recordings exist to trigger a legal conflict.",
+      "Comply with the national 30-day statutory limit (as Req 9.2.1.1 explicitly allows 'unless otherwise restricted by law') and document the legal restriction for the assessor."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "PCI DSS is a contractual industry standard and never supersedes national or local law. Moreover, clauses such as Requirement 9.2.1.1 (3-month CCTV retention) and Requirement 12.7.1 (pre-employment screening) explicitly include 'unless otherwise restricted by law' / 'within the constraints of local laws'—and where a genuine statutory conflict prevents meeting a requirement, the AOC even provides 'Compliant with Legal Exception' subject to documented legal justification.",
+    "tip": "Sovereign law ALWAYS wins over PCI DSS—and notice Reqs 9.2.1.1 (CCTV 3m) and 12.7.1 (background checks) explicitly include 'unless restricted by local law'!",
+    "v4_ref": "PCI DSS v4.0.1 Section 2 (Relationship between PCI DSS and Local Laws)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Local Laws vs PCI DSS",
+      "Sovereign Law Conflict"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Section 2 (Relationship between PCI DSS and Local Laws)",
+    "whyCorrect": "PCI DSS is a contractual industry standard and never supersedes national or local law. Moreover, clauses such as Requirement 9.2.1.1 (3-month CCTV retention) and Requirement 12.7.1 (pre-employment screening) explicitly include 'unless otherwise restricted by law' / 'within the constraints of local laws'—and where a genuine statutory conflict prevents meeting a requirement, the AOC even provides 'Compliant with Legal Exception' subject to documented legal justification.",
+    "optionReasons": [
+      "Private industry standards and banking contracts never override sovereign national legislation.",
+      "A documented statutory restriction does not force a Non-Compliant outcome when handled per the clause's legal-restriction provision or Legal Exception rules.",
+      "Removing physical entry monitoring altogether would violate Requirement 9.2.1.1 rather than complying up to the statutory 30-day ceiling.",
+      "Correct: National law always takes precedence, Requirement 9.2.1.1 specifically accounts for legal restrictions on video retention, and the entity documents the statutory constraint."
+    ],
+    "memoryTip": "Sovereign law ALWAYS wins over PCI DSS—and notice Reqs 9.2.1.1 (CCTV 3m) and 12.7.1 (background checks) explicitly include 'unless restricted by local law'!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 564,
+    "question": "A mail-order catalogue shop receives paper order forms posted by customers on which customers write their 16-digit PAN, expiry date, and 3-digit CVV2 code. After staff key the payment and receive authorisation, they lock the original paper forms in a fireproof safe for 6 months. Does this comply with PCI DSS?",
+    "options": [
+      "No, because the prohibition on retaining Sensitive Authentication Data (CVV2) post-authorisation applies to ALL storage formats, including physical paper, audio recordings, and images.",
+      "Yes, because Requirement 3.3.1 prohibits only electronic database storage of CVV2 and exempts physical paper forms.",
+      "Yes, provided the fireproof safe sits inside a badge-controlled office with a ninety-day physical visitor log.",
+      "No, because merchants are never permitted to keep PANs or customer names on paper order forms after authorisation."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+    "explanation": "Requirement 3.3.1 prohibits retaining Sensitive Authentication Data (SAD)—including CVV2/CVC2—after authorisation in ANY medium (electronic databases, log files, call recordings, scanned PDFs, OR physical paper forms!). If a paper order form includes a handwritten CVV2, that CVV2 must be permanently blacked out/excised/destroyed immediately once authorisation completes before archiving the paper record.",
+    "tip": "Nuance alert! Paper CHD is allowed (protected under Req 9.4), whereas Paper/Audio SAD (CVV2 written on an order form or spoken on a call recording) is FORBIDDEN post-authorisation!",
+    "v4_ref": "PCI DSS v4.0.1 Requirement 3.3.1 & Section 2 (Account Data)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+      "Paper Receipts",
+      "SAD on Paper"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Requirement 3.3.1 & Section 2 (Account Data)",
+    "whyCorrect": "Requirement 3.3.1 prohibits retaining Sensitive Authentication Data (SAD)—including CVV2/CVC2—after authorisation in ANY medium (electronic databases, log files, call recordings, scanned PDFs, OR physical paper forms!). If a paper order form includes a handwritten CVV2, that CVV2 must be permanently blacked out/excised/destroyed immediately once authorisation completes before archiving the paper record.",
+    "optionReasons": [
+      "Correct: SAD must never be retained post-authorisation in any physical or electronic format; handwritten CVV2 codes on paper forms must be destroyed or permanently excised immediately after authorisation.",
+      "While paper-only CHD does not disqualify certain SAQs, the ban on post-authorisation SAD retention (Req 3.3.1) applies to paper and audio just as strictly as electronic disks!",
+      "Requirement 9 physical safe controls protect authorised media containing CHD, but cannot legalise keeping prohibited SAD post-authorisation.",
+      "Merchants MAY store paper CHD (PAN, name, expiry) when justified by business need and secured under Requirement 9.4—only the SAD (CVV2) must be removed post-authorisation."
+    ],
+    "memoryTip": "Nuance alert! Paper CHD is allowed (protected under Req 9.4), whereas Paper/Audio SAD (CVV2 written on an order form or spoken on a call recording) is FORBIDDEN post-authorisation!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 565,
+    "question": "A retailer segments its wired POS network completely from its corporate guest Wi-Fi using a dedicated stateful firewall that blocks all traffic between the guest Wi-Fi and the POS VLAN. Is the guest Wi-Fi out of scope for ALL PCI DSS controls, including wireless rogue-AP checks?",
+    "options": [
+      "Every smartphone belonging to a retail shopper connecting to the guest Wi-Fi becomes an in-scope CDE system component requiring anti-malware.",
+      "The guest Wi-Fi systems are segmented out of the CDE, but quarterly rogue wireless testing (Req 11.2.1) must still cover physical retail locations to ensure no unauthorised AP bridges into the wired POS network.",
+      "Because a firewall separates the guest Wi-Fi from the POS VLAN, the retailer never needs to scan its retail stores for unauthorised wireless access points.",
+      "PCI DSS prohibits operating any guest Wi-Fi network inside the same physical building as a card-present retail checkout lane."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "PCI DSS Scoping & Network Segmentation",
+    "explanation": "Proper firewall segmentation removes the guest Wi-Fi subnet and shopper smartphones from the CDE; however, Requirement 11.2.1 still mandates quarterly testing across physical CDE locations to verify that nobody has plugged a rogue wireless access point directly into an in-scope wired POS switch port!",
+    "tip": "Segmenting Guest Wi-Fi keeps guest phones out of scope, yet quarterly rogue-AP scans (Req 11.2.1) ALWAYS remain mandatory on the physical CDE!",
+    "v4_ref": "PCI DSS v4.0.1 Requirement 11.2.1 & Scoping Guidance",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Scoping & Network Segmentation",
+      "Corporate Wi-Fi Proximity",
+      "Rogue Wireless"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Requirement 11.2.1 & Scoping Guidance",
+    "whyCorrect": "Proper firewall segmentation removes the guest Wi-Fi subnet and shopper smartphones from the CDE; however, Requirement 11.2.1 still mandates quarterly testing across physical CDE locations to verify that nobody has plugged a rogue wireless access point directly into an in-scope wired POS switch port!",
+    "optionReasons": [
+      "Shopper smartphones on an isolated guest Wi-Fi network have no path to the CDE and are completely out of PCI DSS scope.",
+      "Correct: Firewall isolation keeps guest Wi-Fi clients out of scope, while quarterly rogue-AP testing (Req 11.2.1) remains mandatory around the physical POS environment to detect unauthorized wireless bridges.",
+      "Requirement 11.2.1 applies even when wireless is segmented or completely prohibited by policy, specifically to catch someone plugging a rogue AP into the wired CDE.",
+      "Guest Wi-Fi in retail stores is common and fully compliant provided Network Security Controls isolate it from the CDE."
+    ],
+    "memoryTip": "Segmenting Guest Wi-Fi keeps guest phones out of scope, yet quarterly rogue-AP scans (Req 11.2.1) ALWAYS remain mandatory on the physical CDE!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 566,
+    "question": "Under the PCI DSS v4.0.1 Customised Approach (Appendix D), how are responsibilities divided between the assessed entity and the assessor (QSA/ISA)?",
+    "options": [
+      "The QSA designs and implements the technical control for the entity, then attests its own design inside the Report on Compliance.",
+      "The PCI Security Standards Council pre-writes the custom testing steps after reviewing the entity's network architecture diagrams.",
+      "The entity designs the control, completes the Controls Matrix and Req 12.3.2 Targeted Risk Analysis, and monitors effectiveness; the assessor independently derives custom testing procedures and validates the control.",
+      "The entity writes its own testing procedures and executes them internally, while the QSA merely countersigns Part 3 of the AOC."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "Compensating Controls & v4.0 Customized Approach",
+    "explanation": "Strict independence applies under the Customised Approach: the assessed entity designs, implements, maintains, and documents the bespoke control (producing the Appendix E Controls Matrix and Requirement 12.3.2 Targeted Risk Analysis), while the qualified assessor independently reviews that documentation, derives custom testing procedures, and tests whether the control meets the Customised Approach Objective (without ever designing the control they assess, which would violate QSA independence!).",
+    "tip": "Customised Approach split: Entity = Design + Controls Matrix + 12.3.2 TRA; Assessor = Derive custom testing procedures + independently test!",
+    "v4_ref": "PCI DSS v4.0.1 Appendix D & Appendix E (Customized Approach)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "Compensating Controls & v4.0 Customized Approach",
+      "Customised Approach Roles",
+      "QSA vs Entity Duties"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview"
+    ],
+    "isScenario": false,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Appendix D & Appendix E (Customized Approach)",
+    "whyCorrect": "Strict independence applies under the Customised Approach: the assessed entity designs, implements, maintains, and documents the bespoke control (producing the Appendix E Controls Matrix and Requirement 12.3.2 Targeted Risk Analysis), while the qualified assessor independently reviews that documentation, derives custom testing procedures, and tests whether the control meets the Customised Approach Objective (without ever designing the control they assess, which would violate QSA independence!).",
+    "optionReasons": [
+      "A QSA designing or implementing controls they subsequently audit violates the PCI SSC Code of Professional Responsibility and QSA independence rules.",
+      "The PCI SSC does not pre-approve individual entities' Customised Approach designs or write entity-specific test plans.",
+      "Correct: The entity owns control design, the Controls Matrix, and the 12.3.2 TRA; the assessor independently derives custom testing procedures and validates effectiveness.",
+      "Under a ROC Customised Approach, the independent assessor—not the assessed entity—must derive and perform the custom testing procedures."
+    ],
+    "memoryTip": "Customised Approach split: Entity = Design + Controls Matrix + 12.3.2 TRA; Assessor = Derive custom testing procedures + independently test!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 567,
+    "question": "An outsourced IT company remotely administers a merchant's CDE perimeter firewall rules and active directory patching, even though the IT company never stores, processes, or transmits a single payment card number on its own servers. Is the outsourced IT company a Third-Party Service Provider (TPSP) under PCI DSS?",
+    "options": [
+      "No, an entity can only be a Service Provider if Primary Account Numbers physically traverse its own data-centre routers.",
+      "Yes, but only if the outsourced IT company is formally listed as a Qualified Integrator and Reseller by the PCI SSC.",
+      "No, outsourced firewall administrators are classified as Internal Security Assessors rather than Third-Party Service Providers.",
+      "Yes, any business entity directly involved in managing or controlling components that can impact the security of another entity's CDE is a Service Provider under PCI DSS."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "The PCI DSS definition of a Service Provider explicitly covers not only business entities that store, process, or transmit account data on behalf of another entity, MUST ALSO entities that 'could impact the security of the cardholder data environment'—such as managed firewall providers, managed SIEM/SOC providers, web hosting companies, and remote IT administrators with CDE access.",
+    "tip": "TPSP definition = stores/processes/transmits CHD for others OR can impact the security of another entity's CDE (e.g. managed firewall, hosting, remote IT admin).",
+    "v4_ref": "PCI DSS v4.0.1 Glossary (Service Provider) & Section 2",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Service Provider Impacting Security",
+      "Managed Firewall"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Glossary (Service Provider) & Section 2",
+    "whyCorrect": "The PCI DSS definition of a Service Provider explicitly covers not only business entities that store, process, or transmit account data on behalf of another entity, MUST ALSO entities that 'could impact the security of the cardholder data environment'—such as managed firewall providers, managed SIEM/SOC providers, web hosting companies, and remote IT administrators with CDE access.",
+    "optionReasons": [
+      "Touching PAN directly is not required; ability to impact the security of a customer's CDE is sufficient to classify a vendor as a TPSP.",
+      "TPSP classification depends on the functional services performed, regardless of whether the vendor holds a QIR listing.",
+      "ISAs are internal employees certified by PCI SSC to assess their own sponsoring employer, not third-party managed IT vendors.",
+      "Correct: Managing a merchant's CDE perimeter firewall or patching directly impacts CDE security, making the outsourced IT firm a TPSP subject to Requirement 12.8/12.9."
+    ],
+    "memoryTip": "TPSP definition = stores/processes/transmits CHD for others OR can impact the security of another entity's CDE (e.g. managed firewall, hosting, remote IT admin).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 568,
+    "question": "Requirement 3.5.1 lists 'index tokens and securely stored pads' as one of the four approved methods for rendering stored PANs unreadable. What is a 'pad' in this cryptographic context?",
+    "options": [
+      "Single-use cryptographic random key material (one-time pad) at least as long as the PAN data being protected and stored securely apart from the ciphertext.",
+      "A hardware rubberised PIN-entry keypad attached to a retail countertop payment terminal.",
+      "Zero-padding characters appended to a 13-digit Visa PAN to stretch it to a standard 19-digit database field.",
+      "A touch-screen tablet commercial-off-the-shelf device validated under the PCI MPoC standard."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+    "explanation": "In Requirement 3.5.1 ('index tokens and pads, with the pads being securely stored'), a 'pad' refers to a cryptographic one-time pad—random key material combined with plaintext PAN digits to render the stored PAN mathematically unreadable, requiring the pad itself to be protected separately as secret key material.",
+    "tip": "The 4 approved ways to render stored PAN unreadable (Req 3.5.1): (1) Keyed one-way hashes, (2) Truncation, (3) Index tokens & securely stored one-time pads, (4) Strong cryptography + key management.",
+    "v4_ref": "PCI DSS v4.0.1 Requirement 3.5.1 & Glossary (Index Token / Pad)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+      "Index Tokens",
+      "Pads",
+      "Req 3.5.1"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Requirement 3.5.1 & Glossary (Index Token / Pad)",
+    "whyCorrect": "In Requirement 3.5.1 ('index tokens and pads, with the pads being securely stored'), a 'pad' refers to a cryptographic one-time pad—random key material combined with plaintext PAN digits to render the stored PAN mathematically unreadable, requiring the pad itself to be protected separately as secret key material.",
+    "optionReasons": [
+      "Correct: In Requirement 3.5.1, a pad is cryptographic one-time-pad key material used alongside index tokens to render stored PANs unreadable, and the pads must be securely stored.",
+      "A hardware PIN keypad is an Encrypting PIN Pad (EPP) under PCI PTS, not the cryptographic 'pad' referenced in Requirement 3.5.1.",
+      "Zero-padding a database string leaves the PAN in cleartext and provides zero confidentiality.",
+      "Tap-to-pay tablets are COTS devices under MPoC, unrelated to Requirement 3.5.1 one-time pads."
+    ],
+    "memoryTip": "The 4 approved ways to render stored PAN unreadable (Req 3.5.1): (1) Keyed one-way hashes, (2) Truncation, (3) Index tokens & securely stored one-time pads, (4) Strong cryptography + key management.",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 569,
+    "question": "An enterprise backs up its encrypted CDE database nightly onto LTO magnetic tapes stored inside a third-party physical vault facility. Are those physical backup tapes and the third-party vault relationship within the scope of the enterprise's PCI DSS assessment?",
+    "options": [
+      "No, offline magnetic tapes cannot be queried over TCP/IP and are therefore outside PCI DSS assessment scope.",
+      "Yes, physical backup media containing account data and the third-party storage facility fall within PCI DSS scope (covering encryption under Req 3.5.1, media transport/inventory under Req 9.4, and TPSP management under Req 12.8).",
+      "No, provided the backup software compresses the database dump before writing blocks to the tape cartridge.",
+      "Yes, requiring the physical vault courier van to undergo quarterly external Approved Scanning Vendor IP vulnerability scans."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "PCI DSS Scoping & Network Segmentation",
+    "explanation": "Backup media storing cardholder data (even when encrypted, because the enterprise holds the decryption keys!) remain in scope for applicable PCI DSS controls—specifically rendering PAN unreadable on backups (Req 3.5.1), physical media security, courier tracking, and annual media inventories (Req 9.4), and third-party service provider physical security agreements/monitoring for the offsite storage vault (Req 12.8).",
+    "tip": "Don't forget offline backups during scoping: backup tapes/snapshots holding CHD bring in Req 3.5.1 (unreadable), Req 9.4 (physical media & annual inventory), and Req 12.8 (offsite vault TPSP)!",
+    "v4_ref": "PCI DSS v4.0.1 Requirements 3.5.1 & 9.4",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Scoping & Network Segmentation",
+      "Backup Media Scope",
+      "Offsite Tape/Cloud"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Requirements 3.5.1 & 9.4",
+    "whyCorrect": "Backup media storing cardholder data (even when encrypted, because the enterprise holds the decryption keys!) remain in scope for applicable PCI DSS controls—specifically rendering PAN unreadable on backups (Req 3.5.1), physical media security, courier tracking, and annual media inventories (Req 9.4), and third-party service provider physical security agreements/monitoring for the offsite storage vault (Req 12.8).",
+    "optionReasons": [
+      "PCI DSS covers both electronic networks and offline physical/electronic media storing cardholder data (Requirement 9.4).",
+      "Correct: Offsite backup tapes storing encrypted CHD remain in scope for cryptographic protection (Req 3.5.1), media tracking/inventories (Req 9.4), and offsite vault TPSP oversight (Req 12.8).",
+      "File compression is not encryption and never removes media from PCI DSS scope.",
+      "ASV scans target internet-facing public IP addresses (Req 11.3.2), not physical courier vehicles."
+    ],
+    "memoryTip": "Don't forget offline backups during scoping: backup tapes/snapshots holding CHD bring in Req 3.5.1 (unreadable), Req 9.4 (physical media & annual inventory), and Req 12.8 (offsite vault TPSP)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 570,
+    "question": "Under PCI DSS v4.0.1 Appendix A2, which narrow environment is the ONLY scenario where legacy SSL or early TLS protocols even have an appendix of supplemental risk-mitigation rules (and never for e-commerce)?",
+    "options": [
+      "Public-facing e-commerce websites serving customers running outdated mobile smartphone browsers.",
+      "Internal database replication links operating inside an unencrypted Amazon Web Services virtual private cloud.",
+      "Card-present POS POI hardware terminals verified as not being susceptible to known SSL/early TLS exploits (while service providers supporting them must also offer a secure TLS 1.2+ option).",
+      "Administrative Telnet and SSL v3 management consoles used by network engineers on legacy mainframe routers."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "SSL and early TLS (TLS 1.0 / early 1.1) are prohibited across e-commerce and general open/public networks under Requirement 4.2.1. Appendix A2 applies strictly to legacy card-present POS POI terminals that can be verified as not susceptible to known SSL/early TLS exploits—while service providers terminating those connections must maintain a formal Risk Mitigation and Migration Plan and also offer secure TLS 1.2+ connectivity.",
+    "tip": "Appendix A1 = Multi-Tenant Service Providers; Appendix A2 = Card-Present POS POI SSL/early TLS only (NEVER e-commerce!); Appendix A3 = DESV.",
+    "v4_ref": "PCI DSS v4.0.1 Appendix A2 (Additional PCI DSS Requirements for Entities using SSL/Early TLS for Card-Present POS POI Terminal Connections)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Appendix A2",
+      "SSL/Early TLS POS POI"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Appendix A2 (Additional PCI DSS Requirements for Entities using SSL/Early TLS for Card-Present POS POI Terminal Connections)",
+    "whyCorrect": "SSL and early TLS (TLS 1.0 / early 1.1) are prohibited across e-commerce and general open/public networks under Requirement 4.2.1. Appendix A2 applies strictly to legacy card-present POS POI terminals that can be verified as not susceptible to known SSL/early TLS exploits—while service providers terminating those connections must maintain a formal Risk Mitigation and Migration Plan and also offer secure TLS 1.2+ connectivity.",
+    "optionReasons": [
+      "Public e-commerce websites are strictly forbidden from using SSL or early TLS under any circumstances.",
+      "Cloud and internal public-network database links cannot use Appendix A2.",
+      "Correct: Appendix A2 applies exclusively to legacy card-present POS POI terminal connections verified as not susceptible to known SSL/early TLS exploits.",
+      "Non-console administrative access must always use strong cryptography (Req 2.2.7); Appendix A2 never permits SSL for admin consoles."
+    ],
+    "memoryTip": "Appendix A1 = Multi-Tenant Service Providers; Appendix A2 = Card-Present POS POI SSL/early TLS only (NEVER e-commerce!); Appendix A3 = DESV.",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 571,
+    "question": "A systems engineer works from home and uses an encrypted VPN with MFA from her home laptop to establish RDP administrative sessions directly into CDE payment servers. How is the engineer's remote laptop treated for PCI DSS scoping?",
+    "options": [
+      "Out of scope, because the VPN tunnel encrypts traffic across her home broadband router.",
+      "In scope only during the ninety-minute window of the annual QSA on-site interview.",
+      "Out of scope, provided the engineer uses a personal laptop rather than a company-owned asset tag.",
+      "In scope as a connected-to / security-impacting computing device (requiring controls such as personal firewall protection under Req 1.5.1, anti-malware, patching, and MFA), which is why organisations typically place a hardened VDI/jump host in front of the CDE instead."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "PCI DSS Scoping & Network Segmentation",
+    "explanation": "Connecting a remote laptop directly into the CDE via VPN gives that laptop direct network connectivity and administrative control over CDE hosts—pulling the laptop itself into PCI DSS scope (including Req 1.5.1 host firewall rules, patching, hardening, and anti-malware). Ownership (BYOD vs corporate) never exempts an endpoint that connects directly to the CDE!",
+    "tip": "VPN alone does NOT descope a remote admin laptop! Direct VPN -> CDE puts the laptop in scope (Req 1.5.1, AV, patching, MFA).",
+    "v4_ref": "PCI DSS v4.0.1 Section 4 & Requirements 1.5.1, 8.4.2, 8.4.3",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Scoping & Network Segmentation",
+      "Bring Your Own Device",
+      "Remote Admin"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Section 4 & Requirements 1.5.1, 8.4.2, 8.4.3",
+    "whyCorrect": "Connecting a remote laptop directly into the CDE via VPN gives that laptop direct network connectivity and administrative control over CDE hosts—pulling the laptop itself into PCI DSS scope (including Req 1.5.1 host firewall rules, patching, hardening, and anti-malware). Ownership (BYOD vs corporate) never exempts an endpoint that connects directly to the CDE!",
+    "optionReasons": [
+      "A VPN encrypts transit packets over the Internet, but terminates the remote laptop directly onto the internal network—giving malware on that laptop a direct encrypted pipe into the CDE.",
+      "PCI DSS scope applies continuously whenever connectivity exists, not only during audit interviews.",
+      "BYOD ownership actually makes compliance harder, never exempt—PCI DSS scopes by connectivity and security impact, not who bought the laptop.",
+      "Correct: Any remote endpoint connecting directly into the CDE is an in-scope connected/security-impacting system (regardless of corporate vs BYOD ownership)."
+    ],
+    "memoryTip": "VPN alone does NOT descope a remote admin laptop! Direct VPN -> CDE puts the laptop in scope (Req 1.5.1, AV, patching, MFA).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 572,
+    "question": "Under PCI DSS v4.0.1 Requirement 12.5.3 (an additional requirement for service providers), what specific event triggers a mandatory documented review of the impact on PCI DSS scope and applicability of controls?",
+    "options": [
+      "Any significant change to organisational structure, such as a company merger, acquisition, or divestiture that could reassign security personnel or system ownership.",
+      "Every routine weekly anti-malware signature update deployed across CDE endpoints.",
+      "Any single declined cardholder authorisation code returned by an issuing bank.",
+      "Renewal of the organisation's cyber-liability commercial insurance policy."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "Requirement 12.5.3 (new in v4.0 for service providers) requires that significant changes to organisational structure—such as mergers, acquisitions, or restructurings—result in a documented (internal) review of the impact on PCI DSS scope and applicability of controls, with results communicated to executive management.",
+    "tip": "Don't mix up 12.5.2.1 vs 12.5.3 (both Service Provider clauses): 12.5.2.1 = 6-monthly scope confirmation; 12.5.3 = documented scope-impact review after significant organisational structure changes (M&A/re-org), reported to executive management!",
+    "v4_ref": "PCI DSS v4.0.1 Requirement 12.5.3",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Organisational Restructure",
+      "Req 12.5.3"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Requirement 12.5.3",
+    "whyCorrect": "Requirement 12.5.3 (new in v4.0 for service providers) requires that significant changes to organisational structure—such as mergers, acquisitions, or restructurings—result in a documented (internal) review of the impact on PCI DSS scope and applicability of controls, with results communicated to executive management.",
+    "optionReasons": [
+      "Correct: Requirement 12.5.3 specifically addresses mergers, acquisitions, and significant organisational restructurings at service providers, requiring a documented scope/control-impact review reported to executive management.",
+      "Routine automated AV signature updates are normal BAU operations, not organisational structure changes.",
+      "Declined consumer transactions are normal payment authorization outcomes.",
+      "Insurance renewals have no bearing on PCI DSS scope or Requirement 12.5.3."
+    ],
+    "memoryTip": "Don't mix up 12.5.2.1 vs 12.5.3 (both Service Provider clauses): 12.5.2.1 = 6-monthly scope confirmation; 12.5.3 = documented scope-impact review after significant organisational structure changes (M&A/re-org), reported to executive management!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 573,
+    "question": "Why is 'Full Track Data' (magnetic-stripe Track 1, Track 2, or the EMV chip Track 2 equivalent) classified as Sensitive Authentication Data that must NEVER be stored after authorisation, even though individual elements like PAN and expiry date may be stored separately?",
+    "options": [
+      "Because full track strings are encoded in ASCII EBCDIC formats that corrupt modern UTF-8 relational databases.",
+      "Because full track data contains dynamic discretionary cryptographic fields (such as CVV/iCVV and PVV) that allow criminals to clone counterfeit cards or replay fraudulent transactions.",
+      "Because storing the cardholder's surname inside Track 1 violates international trademark law owned by card schemes.",
+      "Because full track data exceeds 4,096 bytes per transaction and overwhelms central audit logging servers."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+    "explanation": "Full Track Data contains not only the PAN, expiry date, and service code, but also discretionary security/authentication values (such as magnetic-stripe CVV1/CVC1 or chip iCVV and PIN Verification Values) needed to authenticate the physical card. Extracting and storing ONLY needed CHD fields (PAN, name, expiry, service code) is permitted under Requirement 3, whereas keeping the intact Full Track string post-authorisation is strictly prohibited as SAD!",
+    "tip": "Full Track Data intact = SAD (NEVER store post-auth!). Extracted PAN + Name + Expiry + Service Code stored separately without discretionary CVV/track data = CHD (allowed if justified & protected per Req 3).",
+    "v4_ref": "PCI DSS v4.0.1 Section 2 (Table 2: Account Data — Full Track Data)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+      "Track 1 vs Track 2 Equivalent",
+      "SAD Definition"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Section 2 (Table 2: Account Data — Full Track Data)",
+    "whyCorrect": "Full Track Data contains not only the PAN, expiry date, and service code, but also discretionary security/authentication values (such as magnetic-stripe CVV1/CVC1 or chip iCVV and PIN Verification Values) needed to authenticate the physical card. Extracting and storing ONLY needed CHD fields (PAN, name, expiry, service code) is permitted under Requirement 3, whereas keeping the intact Full Track string post-authorisation is strictly prohibited as SAD!",
+    "optionReasons": [
+      "Character encoding has nothing to do with PCI DSS classifying full track data as Sensitive Authentication Data.",
+      "Correct: Full track data includes embedded card-authentication values (CVV1/iCVV/discretionary data) used to verify physical card authenticity, making intact track strings SAD that must never be stored post-authorisation.",
+      "Cardholder Name extracted on its own is Cardholder Data (CHD) and may be stored when needed and protected.",
+      "Magnetic-stripe tracks are fewer than 120 characters long, not 4,096 bytes."
+    ],
+    "memoryTip": "Full Track Data intact = SAD (NEVER store post-auth!). Extracted PAN + Name + Expiry + Service Code stored separately without discretionary CVV/track data = CHD (allowed if justified & protected per Req 3).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 574,
+    "question": "Customers occasionally email photos of the front and back of their credit cards to a travel agency's general `bookings@` Microsoft 365 mailbox, even though the agency's website warns against emailing card details. If the agency has no incident procedure to detect and securely delete those emails, what is the PCI DSS consequence?",
+    "options": [
+      "Unsolicited customer emails are completely exempt from PCI DSS because the customer chose to send the card image voluntarily.",
+      "The travel agency only needs to add a legal disclaimer footer to outbound emails transferring liability back to the cardholder.",
+      "Retaining unredacted card images (including CVV2 on the back!) violates Req 3.3.1/3.5.1 and risks dragging the email platform and agents' workstations into PCI DSS scope—which is why Req 12.10.7 mandates procedures to detect, securely delete, and remediate unexpected PAN outside the CDE.",
+      "Microsoft 365 automatically converts emailed credit card photographs into PCI-validated P2PE hardware tokens."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "PCI DSS Scoping & Network Segmentation",
+    "explanation": "Customer actions do not exempt an entity from PCI DSS once account data resides on its systems! Retaining emailed photos showing full PAN and CVV2 stores unprotected PAN and prohibited post-authorisation SAD outside the CDE. PCI DSS v4.0.1 Requirement 12.10.7 requires incident response procedures whenever stored PAN is detected anywhere unexpected—including secure deletion/retrieval, checking whether SAD was stored with it, tracing how it arrived, and closing process gaps.",
+    "tip": "Unsolicited emailed PAN/CVV must NOT be left sitting in inboxes—execute Req 12.10.7 procedures immediately: check if SAD is present, securely purge it, never process it casually, and prevent recurrence!",
+    "v4_ref": "PCI DSS v4.0.1 Requirement 12.10.7 & Scoping Guidance",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "PCI DSS Scoping & Network Segmentation",
+      "Corporate Email Unexpected PAN",
+      "Scope Containment"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Requirement 12.10.7 & Scoping Guidance",
+    "whyCorrect": "Customer actions do not exempt an entity from PCI DSS once account data resides on its systems! Retaining emailed photos showing full PAN and CVV2 stores unprotected PAN and prohibited post-authorisation SAD outside the CDE. PCI DSS v4.0.1 Requirement 12.10.7 requires incident response procedures whenever stored PAN is detected anywhere unexpected—including secure deletion/retrieval, checking whether SAD was stored with it, tracing how it arrived, and closing process gaps.",
+    "optionReasons": [
+      "How account data entered your systems (even unsolicited) never allows retaining unprotected PAN or prohibited SAD.",
+      "Email footer disclaimers have zero effect on PCI DSS compliance obligations.",
+      "Correct: Unsolicited PAN/SAD left sitting in email inboxes violates data-storage rules and threatens to expand CDE scope, requiring immediate execution of Req 12.10.7 unexpected-PAN incident response and secure deletion.",
+      "Cloud email suites do not convert image attachments into PCI-validated P2PE tokens."
+    ],
+    "memoryTip": "Unsolicited emailed PAN/CVV must NOT be left sitting in inboxes—execute Req 12.10.7 procedures immediately: check if SAD is present, securely purge it, never process it casually, and prevent recurrence!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 575,
+    "question": "Under PCI DSS Appendix B, why can an existing PCI DSS requirement—such as having daily audit log reviews under Requirement 10.4.1—NOT be used by itself as a Compensating Control for missing anti-malware or missing password length on a legacy server?",
+    "options": [
+      "Because Requirement 10 audit logs are reviewed by security analysts rather than database administrators.",
+      "Because Compensating Controls may only use hardware appliances manufactured by PCI SSC Participating Organisations.",
+      "Because Appendix B prohibits referencing any control from Requirements 10, 11, or 12 inside a Compensating Controls Worksheet.",
+      "Because a valid Compensating Control must go 'above and beyond' other PCI DSS requirements—controls already required elsewhere by PCI DSS cannot simply be double-counted without additional risk-mitigating rigour."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "Compensating Controls & v4.0 Customized Approach",
+    "explanation": "One of the core Appendix B rules for Compensating Controls is that existing PCI DSS requirements CANNOT be considered as compensating controls if they are already required for the item under review—a compensating control must be 'above and beyond' other PCI DSS requirements (though existing controls may be combined with new, additional controls that specifically offset the added risk).",
+    "tip": "Appendix B Golden Rule: A Compensating Control must go ABOVE AND BEYOND existing PCI DSS requirements—you cannot double-count another baseline PCI DSS requirement you already had to do anyway!",
+    "v4_ref": "PCI DSS v4.0.1 Appendix B (Compensating Controls)",
+    "examCategory": "PCI DSS Overview",
+    "secondaryTags": [
+      "Compensating Controls & v4.0 Customized Approach",
+      "Above and Beyond",
+      "Compensating Control Rule"
+    ],
+    "studyGroups": [
+      "PCI DSS Overview"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 Appendix B (Compensating Controls)",
+    "whyCorrect": "One of the core Appendix B rules for Compensating Controls is that existing PCI DSS requirements CANNOT be considered as compensating controls if they are already required for the item under review—a compensating control must be 'above and beyond' other PCI DSS requirements (though existing controls may be combined with new, additional controls that specifically offset the added risk).",
+    "optionReasons": [
+      "Job titles of log reviewers are irrelevant to Appendix B eligibility rules.",
+      "PCI SSC does not certify or manufacture general security appliances under Participating Organisation memberships.",
+      "Monitoring and procedural controls can contribute when combined with additional safeguards; there is no ban on Requirements 10–12.",
+      "Correct: Under Appendix B, you cannot double-count a control you are already required to perform under another PCI DSS clause; a compensating control must go above and beyond baseline requirements to address the specific risk."
+    ],
+    "memoryTip": "Appendix B Golden Rule: A Compensating Control must go ABOVE AND BEYOND existing PCI DSS requirements—you cannot double-count another baseline PCI DSS requirement you already had to do anyway!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 576,
+    "question": "A small village florist takes card payments exclusively on a standalone dial-out terminal connected to an analogue telephone landline. The terminal prints truncated customer receipts and paper merchant copies that the florist locks in a metal filing cabinet; the florist has NO computer database or electronic storage of cardholder data. Does keeping those paper merchant receipts disqualify the florist from SAQ B?",
+    "options": [
+      "No, SAQ B (like SAQ A, B-IP, C, C-VT, and P2PE) prohibits ELECTRONIC storage of cardholder data, while permitting paper reports or paper copies of receipts provided applicable Requirement 9 physical media rules are met.",
+      "Yes, keeping any paper receipt containing account data automatically forces the merchant into SAQ D for Merchants.",
+      "Yes, unless the florist scans the paper receipts onto a desktop hard drive and deletes the paper originals.",
+      "No, because paper receipts never fall under any PCI DSS requirement and may be discarded in ordinary street recycling bins."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Classic PCIP SAQ trap! Shorter merchant SAQs (SAQ A, SAQ B, SAQ B-IP, SAQ C, SAQ C-VT, SAQ P2PE) explicitly require that the merchant does not store cardholder data in ELECTRONIC format—and explicitly note that if the merchant retains paper reports or paper copies of receipts containing account data, those shorter SAQs STILL apply (which is precisely why shorter SAQs include Requirement 9.4 paper-media locking and cross-cut shredding questions!). Scanning them onto a PC would create electronic CHD storage and immediately force SAQ D!",
+    "tip": "Huge SAQ Exam Trap: ELECTRONIC CHD storage forces SAQ D—PAPER-only receipts/order forms do NOT disqualify SAQ A, B, B-IP, C, C-VT, or P2PE (that's why those SAQs include Req 9.4 paper security questions!).",
+    "v4_ref": "PCI DSS v4.0.1 SAQ B Instructions and Guidelines",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ B",
+      "Paper Receipts Trap"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 SAQ B Instructions and Guidelines",
+    "whyCorrect": "Classic PCIP SAQ trap! Shorter merchant SAQs (SAQ A, SAQ B, SAQ B-IP, SAQ C, SAQ C-VT, SAQ P2PE) explicitly require that the merchant does not store cardholder data in ELECTRONIC format—and explicitly note that if the merchant retains paper reports or paper copies of receipts containing account data, those shorter SAQs STILL apply (which is precisely why shorter SAQs include Requirement 9.4 paper-media locking and cross-cut shredding questions!). Scanning them onto a PC would create electronic CHD storage and immediately force SAQ D!",
+    "optionReasons": [
+      "Correct: SAQ B allows retaining paper receipts/reports (protected under Requirement 9.4 physical storage and cross-cut shredding controls) so long as zero cardholder data is stored electronically.",
+      "Only ELECTRONIC storage of cardholder data disqualifies a merchant from shorter SAQs; paper-only receipt retention is explicitly permitted under SAQ B (and A, B-IP, C, C-VT, P2PE).",
+      "Scanning paper receipts onto a computer creates electronic cardholder data storage, which WOULD immediately disqualify SAQ B and trigger SAQ D!",
+      "Paper receipts showing CHD are strictly governed by Requirement 9.4 (locked storage and cross-cut shredding/incineration/pulping)."
+    ],
+    "memoryTip": "Huge SAQ Exam Trap: ELECTRONIC CHD storage forces SAQ D—PAPER-only receipts/order forms do NOT disqualify SAQ A, B, B-IP, C, C-VT, or P2PE (that's why those SAQs include Req 9.4 paper security questions!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 577,
+    "question": "A retail chain deploys PTS-approved IP card terminals configured with strong end-to-end TLS and terminal-level AES encryption provided by its payment gateway. However, the gateway's encryption solution is NOT listed on the official PCI SSC Validated P2PE Solutions list. The terminals sit on an isolated network with no electronic CHD storage. Which SAQ applies?",
+    "options": [
+      "SAQ P2PE, because any hardware terminal using AES-256 encryption qualifies automatically for SAQ P2PE scope reduction.",
+      "SAQ B-IP (if standalone IP terminals not connected to other systems) or SAQ C/D depending on POS integration—NEVER SAQ P2PE, because SAQ P2PE requires a PCI SSC–listed, validated P2PE solution.",
+      "SAQ A, because strong AES encryption inside the keypad makes card-present retail transactions equivalent to hosted e-commerce.",
+      "SAQ B, because non-listed encrypted IP terminals are classified identically to analogue telephone landline dial-up modems."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "One of the top 5 PCIP SAQ traps! A merchant is eligible for SAQ P2PE ONLY if it uses a hardware-to-hardware Point-to-Point Encryption solution that is formally validated and currently LISTED on the PCI SSC website (and implements all controls in the provider's P2PE Instruction Manual, or PIM). Proprietary 'end-to-end encryption (E2EE)' that is NOT PCI SSC–listed as a validated P2PE solution NEVER qualifies for SAQ P2PE!",
+    "tip": "Memorise this trap: 'End-to-End Encryption (E2EE)' ≠ 'PCI-Listed Validated P2PE'! If it isn't on the official PCI SSC Validated P2PE list, you CANNOT use SAQ P2PE!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ P2PE Instructions and Guidelines",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ P2PE vs Non-Listed Encryption",
+      "Exam Trap"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 SAQ P2PE Instructions and Guidelines",
+    "whyCorrect": "One of the top 5 PCIP SAQ traps! A merchant is eligible for SAQ P2PE ONLY if it uses a hardware-to-hardware Point-to-Point Encryption solution that is formally validated and currently LISTED on the PCI SSC website (and implements all controls in the provider's P2PE Instruction Manual, or PIM). Proprietary 'end-to-end encryption (E2EE)' that is NOT PCI SSC–listed as a validated P2PE solution NEVER qualifies for SAQ P2PE!",
+    "optionReasons": [
+      "Non-listed 'end-to-end encryption' (E2EE)—no matter how strong the AES cipher—never qualifies a merchant for SAQ P2PE.",
+      "Correct: Without a PCI SSC–listed validated P2PE solution, SAQ P2PE is off-limits; standalone isolated PTS IP terminals with no electronic storage fall under SAQ B-IP (or SAQ C if connected to a POS application, or SAQ D if unsegmented).",
+      "SAQ A is strictly restricted to card-not-present (e-commerce and mail/telephone-order) channels, never card-present retail terminals.",
+      "SAQ B applies only to imprint machines or analogue dial-out phone-line terminals with zero IP network connectivity."
+    ],
+    "memoryTip": "Memorise this trap: 'End-to-End Encryption (E2EE)' ≠ 'PCI-Listed Validated P2PE'! If it isn't on the official PCI SSC Validated P2PE list, you CANNOT use SAQ P2PE!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 578,
+    "question": "A mail-order/telephone-order (MOTO) charity outsources 100% of its telephone payment intake to a PCI DSS–validated third-party call-centre processor, with zero e-commerce website and zero electronic CHD storage. Between SAQ A and SAQ A-EP, which questionnaire can cover purely outsourced MOTO channels?",
+    "options": [
+      "SAQ A-EP, because SAQ A-EP covers both e-commerce websites and outsourced telephone-order call centres.",
+      "Neither; any mail-order or telephone-order merchant must always complete SAQ C-VT even when a third party answers the phones.",
+      "SAQ A, because SAQ A covers card-not-present merchants (both e-commerce AND mail/telephone-order) that fully outsource all account data functions, whereas SAQ A-EP applies strictly to e-commerce-only channels.",
+      "SAQ B-IP, because telephone calls travel across voice networks operated by public telecommunications carriers."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Check the exact PCI SSC SAQ eligibility tables: SAQ A applies to 'Card-not-present Merchants (E-commerce or Mail/Telephone-Order)' that fully outsource all cardholder data functions to PCI DSS–compliant TPSPs with no electronic storage. By contrast, SAQ A-EP is explicitly restricted to 'E-commerce ONLY' merchants!",
+    "tip": "Sharp SAQ distinction: SAQ A = E-commerce OR Mail/Telephone-Order (100% outsourced to validated TPSP). SAQ A-EP = E-commerce ONLY!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ A & SAQ A-EP Eligibility Criteria",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ A vs SAQ A-EP",
+      "MOTO Eligibility"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 SAQ A & SAQ A-EP Eligibility Criteria",
+    "whyCorrect": "Check the exact PCI SSC SAQ eligibility tables: SAQ A applies to 'Card-not-present Merchants (E-commerce or Mail/Telephone-Order)' that fully outsource all cardholder data functions to PCI DSS–compliant TPSPs with no electronic storage. By contrast, SAQ A-EP is explicitly restricted to 'E-commerce ONLY' merchants!",
+    "optionReasons": [
+      "SAQ A-EP is strictly limited to e-commerce channels only—it never applies to mail-order or telephone-order (MOTO) channels.",
+      "SAQ C-VT is for merchants whose *own* staff manually key individual transactions into a web browser Virtual Terminal, not merchants who 100% outsource call intake to a validated TPSP.",
+      "Correct: SAQ A covers both e-commerce and MOTO card-not-present merchants that 100% outsource all account data handling to validated TPSPs with no electronic CHD storage.",
+      "SAQ B-IP is exclusively for card-present standalone PTS-approved POI terminals connected via IP."
+    ],
+    "memoryTip": "Sharp SAQ distinction: SAQ A = E-commerce OR Mail/Telephone-Order (100% outsourced to validated TPSP). SAQ A-EP = E-commerce ONLY!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 579,
+    "question": "A veterinary clinic uses an isolated Windows PC dedicated solely to accessing its payment processor's web-based Virtual Terminal. To save typing time when walk-in pet owners pay at the desk, the clinic plugs a USB magnetic-stripe card-swipe reader into the PC's USB port so card numbers populate the browser box automatically. Remains the clinic eligible for SAQ C-VT?",
+    "options": [
+      "Yes, plugging a USB swipe dongle into a browser Virtual Terminal PC preserves SAQ C-VT eligibility provided no files are saved.",
+      "No, attaching a USB card reader converts the veterinary clinic into a Level 1 Third-Party Service Provider.",
+      "Yes, USB swipe readers upgrade the workstation from SAQ C-VT to the even shorter SAQ A questionnaire.",
+      "No, SAQ C-VT strictly requires manual entry of one transaction at a time via a keyboard and explicitly disqualifies systems with any attached card reader hardware."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Read the SAQ C-VT eligibility rules carefully: SAQ C-VT requires that transactions are entered manually one at a time via a keyboard into an internet-based virtual terminal solution provided by a validated TPSP, and explicitly states that the computer system does NOT have hardware attached to read card data (such as magnetic-stripe readers or PIN pads)—attaching hardware card readers disqualifies SAQ C-VT (moving the merchant to SAQ C if a validated POS/POI architecture on an isolated segment, or SAQ D)!",
+    "tip": "SAQ C-VT = Keyboard ONLY! The moment you plug a USB swipe/chip card reader into that Virtual Terminal PC, you are DISQUALIFIED from SAQ C-VT!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ C-VT Eligibility Criteria",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ C-VT",
+      "Attached Card Reader Trap"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 SAQ C-VT Eligibility Criteria",
+    "whyCorrect": "Read the SAQ C-VT eligibility rules carefully: SAQ C-VT requires that transactions are entered manually one at a time via a keyboard into an internet-based virtual terminal solution provided by a validated TPSP, and explicitly states that the computer system does NOT have hardware attached to read card data (such as magnetic-stripe readers or PIN pads)—attaching hardware card readers disqualifies SAQ C-VT (moving the merchant to SAQ C if a validated POS/POI architecture on an isolated segment, or SAQ D)!",
+    "optionReasons": [
+      "Attaching any card-reading hardware (such as a USB magstripe wedge) immediately violates SAQ C-VT's explicit 'keyboard-only, no attached card reader' eligibility rule.",
+      "Accepting cards for clinic fees keeps the clinic a Merchant rather than a Service Provider, though it loses SAQ C-VT eligibility.",
+      "SAQ A applies only to card-not-present fully outsourced channels, never face-to-face USB card swipes.",
+      "Correct: SAQ C-VT is strictly for manual single-transaction keyboard entry into a browser Virtual Terminal with NO attached hardware card readers."
+    ],
+    "memoryTip": "SAQ C-VT = Keyboard ONLY! The moment you plug a USB swipe/chip card reader into that Virtual Terminal PC, you are DISQUALIFIED from SAQ C-VT!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 580,
+    "question": "A bakery replaces its standalone IP card terminal with a PC-based electronic point-of-sale (EPOS) till running commercial checkout software linked to a tethered USB PIN pad on a segmented store payment VLAN (with zero electronic CHD storage). How does its SAQ eligibility change?",
+    "options": [
+      "It moves from SAQ B-IP to SAQ C, because SAQ B-IP only allows standalone PTS-approved POI terminals not connected to other merchant computer systems, whereas SAQ C covers payment application systems connected to the Internet on an isolated segment.",
+      "It remains on SAQ B-IP because the store payment VLAN is still segmented from back-office computers.",
+      "It moves from SAQ B-IP to SAQ A-EP because commercial EPOS software communicates over TCP/IP sockets.",
+      "It moves automatically to SAQ P2PE regardless of whether the EPOS vendor appears on the PCI SSC website."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "SAQ B-IP requires standalone PTS-approved POI devices that are NOT connected to any other systems within the merchant environment (relying purely on the PTS device communicating straight over IP to the processor). Once a card reader is connected to a computer/till running payment application software (EPOS) on an isolated network with no electronic CHD storage, the merchant falls under SAQ C.",
+    "tip": "SAQ B-IP vs SAQ C in 6 words: Standalone IP terminal = B-IP; Computer/POS software + reader = C!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ B-IP & SAQ C Instructions and Guidelines",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ B-IP vs SAQ C",
+      "POS Integration"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 SAQ B-IP & SAQ C Instructions and Guidelines",
+    "whyCorrect": "SAQ B-IP requires standalone PTS-approved POI devices that are NOT connected to any other systems within the merchant environment (relying purely on the PTS device communicating straight over IP to the processor). Once a card reader is connected to a computer/till running payment application software (EPOS) on an isolated network with no electronic CHD storage, the merchant falls under SAQ C.",
+    "optionReasons": [
+      "Correct: Standalone IP POI terminal alone = SAQ B-IP; payment application software on a computer/EPOS till on an isolated network with no electronic CHD storage = SAQ C.",
+      "Connecting the card reader to a PC/EPOS till violates SAQ B-IP's 'standalone POI device not connected to any other systems' rule.",
+      "SAQ A-EP is strictly for e-commerce websites, never brick-and-mortar EPOS tills.",
+      "SAQ P2PE applies only when using an officially PCI SSC–listed validated hardware P2PE solution."
+    ],
+    "memoryTip": "SAQ B-IP vs SAQ C in 6 words: Standalone IP terminal = B-IP; Computer/POS software + reader = C!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 581,
+    "question": "Under PCI DSS v4.0.1 SAQ A (Revision 1), an e-commerce merchant embeds a validated payment service provider's hosted iframe on its own webpage rather than using a full HTTP URL redirect. What specific e-commerce eligibility criterion must the merchant confirm to use SAQ A?",
+    "options": [
+      "That the merchant conducts semi-annual internal network penetration testing across its corporate employee laptops.",
+      "That the merchant has confirmed its site is not susceptible to attacks from scripts that could affect the merchant's e-commerce system(s) (via technical protections or TPSP confirmation).",
+      "That the merchant retains encrypted CVV2 codes inside an external cloud key-management service for chargeback defence.",
+      "That the merchant operates its own on-premises Hardware Security Module validated under PCI PTS HSM."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "In PCI DSS v4.0.1 SAQ A (Revision 1), for e-commerce merchants embedding third-party payment forms/iframes on their webpage, PCI SSC replaced standalone 6.4.3/11.6.1 line-item questions inside SAQ A with a mandatory SAQ A eligibility criterion: 'The merchant has confirmed that their site is not susceptible to attacks from scripts that could affect the merchant's e-commerce system(s)'—satisfied either by deploying script/tamper protections on the parent page or obtaining confirmation from the PCI-compliant TPSP that its embedded solution protects against script attacks when implemented per TPSP instructions.",
+    "tip": "Know the v4.0.1 SAQ A (r1) update: Embedded iframe merchants must confirm in SAQ A Eligibility Criteria that their site is not susceptible to script attacks affecting their e-commerce system!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ A (Revision 1) Eligibility Criteria",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ A v4.0.1",
+      "Script Eligibility Criterion"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 SAQ A (Revision 1) Eligibility Criteria",
+    "whyCorrect": "In PCI DSS v4.0.1 SAQ A (Revision 1), for e-commerce merchants embedding third-party payment forms/iframes on their webpage, PCI SSC replaced standalone 6.4.3/11.6.1 line-item questions inside SAQ A with a mandatory SAQ A eligibility criterion: 'The merchant has confirmed that their site is not susceptible to attacks from scripts that could affect the merchant's e-commerce system(s)'—satisfied either by deploying script/tamper protections on the parent page or obtaining confirmation from the PCI-compliant TPSP that its embedded solution protects against script attacks when implemented per TPSP instructions.",
+    "optionReasons": [
+      "SAQ A merchants do not perform internal network penetration testing (Req 11.4).",
+      "Correct: Under PCI DSS v4.0.1 SAQ A (r1), e-commerce merchants using embedded payment forms/iframes must confirm as an eligibility condition that their site is not susceptible to script attacks affecting the e-commerce system.",
+      "Storing CVV2 post-authorisation is strictly prohibited everywhere in PCI DSS, and electronic CHD storage disqualifies SAQ A.",
+      "SAQ A merchants completely outsource account data functions and do not operate payment HSMs."
+    ],
+    "memoryTip": "Know the v4.0.1 SAQ A (r1) update: Embedded iframe merchants must confirm in SAQ A Eligibility Criteria that their site is not susceptible to script attacks affecting their e-commerce system!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 582,
+    "question": "An online electronics shop serves its own HTML checkout webpage where shoppers type their card number into `<input>` fields rendered directly by the merchant's HTML page; when the shopper clicks 'Pay', client-side JavaScript posts those fields straight from the browser to the payment processor's API (Direct Post). Why is this merchant INELIGIBLE for SAQ A and required to use SAQ A-EP (or SAQ D)?",
+    "options": [
+      "Because JavaScript is classified by PCI DSS as an insecure legacy protocol equivalent to unencrypted Telnet.",
+      "Because Direct Post APIs automatically write unencrypted Magnetic Stripe Track 1 strings into browser cookies.",
+      "Because the card-entry form elements originate from the merchant's own web server rather than being 100% hosted/delivered inside a validated TPSP's page or iframe—meaning a compromise of the merchant's web server could directly intercept typed card data.",
+      "Because e-commerce shops selling consumer electronics are barred by payment brands from using any SAQ."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "To qualify for SAQ A, the entire payment form/elements collecting cardholder data must originate directly from a PCI DSS–validated TPSP (via full redirect to a TPSP-hosted page or an entirely TPSP-served embedded iframe). When the merchant's own web server serves the checkout HTML `<input>` fields or Direct Post JavaScript that captures/posts card digits, the merchant's web server directly impacts the security of the payment transaction—requiring SAQ A-EP (if all other A-EP rules are met) or SAQ D.",
+    "tip": "SAQ A vs A-EP litmus test: Who serves the HTML `<input>` box where card numbers are typed? Validated TPSP (redirect or TPSP iframe) = SAQ A; Merchant's own web server (Direct Post / JS form) = SAQ A-EP!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ A & SAQ A-EP Instructions",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ A vs SAQ A-EP",
+      "Direct Post / JS API"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 SAQ A & SAQ A-EP Instructions",
+    "whyCorrect": "To qualify for SAQ A, the entire payment form/elements collecting cardholder data must originate directly from a PCI DSS–validated TPSP (via full redirect to a TPSP-hosted page or an entirely TPSP-served embedded iframe). When the merchant's own web server serves the checkout HTML `<input>` fields or Direct Post JavaScript that captures/posts card digits, the merchant's web server directly impacts the security of the payment transaction—requiring SAQ A-EP (if all other A-EP rules are met) or SAQ D.",
+    "optionReasons": [
+      "JavaScript is standard web technology governed by Req 6.4.3, not prohibited like Telnet.",
+      "Direct Post sends HTTPS POST fields rather than magnetic-stripe track cookies.",
+      "Correct: Serving the card-entry HTML/Direct Post form from the merchant's own web server disqualifies SAQ A and requires SAQ A-EP (provided zero CHD hits the merchant server and no electronic CHD is stored).",
+      "Merchant retail sector does not dictate SAQ type; payment architecture and data flow dictate SAQ eligibility."
+    ],
+    "memoryTip": "SAQ A vs A-EP litmus test: Who serves the HTML `<input>` box where card numbers are typed? Validated TPSP (redirect or TPSP iframe) = SAQ A; Merchant's own web server (Direct Post / JS form) = SAQ A-EP!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 583,
+    "question": "A boutique hotel accepts payments through two channels: (1) an e-commerce booking website using a full URL redirect to a validated PSP (which alone matches SAQ A), and (2) front-desk reception PCs running integrated property-management POS software connected to card readers on an unsegmented hotel LAN shared with guest-services computers (though storing no electronic PANs). Which SAQ must the hotel complete if reporting as a single merchant entity?",
+    "options": [
+      "SAQ A, because online bookings represent seventy percent of the hotel's annual room revenue.",
+      "SAQ P2PE, because the website redirect uses HTTPS TLS 1.3 transport encryption.",
+      "SAQ B-IP, because hotel reception card readers communicate over Ethernet cables.",
+      "SAQ D for Merchants, because the hotel combines multiple payment channels and its front-desk POS systems sit on an unsegmented network that fails SAQ C's strict isolation criteria."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "According to the PCI SSC SAQ Instructions and Guidelines, whenever a merchant environment combines multiple payment channels or fails to meet every single eligibility criterion of a shorter targeted SAQ (here, front-desk POS software sits on an unsegmented LAN AND mixes channels not covered by a single short SAQ), the merchant defaults to SAQ D for Merchants (unless the acquirer explicitly authorises separate per-channel assessments for completely isolated environments).",
+    "tip": "SAQ Golden Fallback: Miss EVEN ONE eligibility bullet on a short SAQ (or mix channels under one assessment) -> straight to SAQ D for Merchants!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ Instructions and Guidelines (Merchants with Multiple Payment Channels)",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "Multi-Channel Merchant",
+      "Composite SAQ Rule"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 SAQ Instructions and Guidelines (Merchants with Multiple Payment Channels)",
+    "whyCorrect": "According to the PCI SSC SAQ Instructions and Guidelines, whenever a merchant environment combines multiple payment channels or fails to meet every single eligibility criterion of a shorter targeted SAQ (here, front-desk POS software sits on an unsegmented LAN AND mixes channels not covered by a single short SAQ), the merchant defaults to SAQ D for Merchants (unless the acquirer explicitly authorises separate per-channel assessments for completely isolated environments).",
+    "optionReasons": [
+      "Revenue share never lets a merchant ignore a higher-exposure payment channel.",
+      "Website TLS encryption has nothing to do with PCI-listed hardware P2PE terminal validation.",
+      "SAQ B-IP requires standalone POI devices not connected to PCs/POS software AND isolated from other networks.",
+      "Correct: Failing SAQ C's strict network-isolation requirement—and mixing channels outside a single short SAQ's scope—requires completing SAQ D for Merchants (unless the acquirer agrees to separate isolated channel reporting after segmentation)."
+    ],
+    "memoryTip": "SAQ Golden Fallback: Miss EVEN ONE eligibility bullet on a short SAQ (or mix channels under one assessment) -> straight to SAQ D for Merchants!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 584,
+    "question": "A small cloud-based payment gateway start-up processes 40,000 transactions per year (Level 2 Service Provider) and stores zero cardholder data on disk—merely forwarding encrypted API calls in memory to acquiring processors. Its acquirer permits self-assessment rather than a QSA ROC. Which SAQ must this service provider complete?",
+    "options": [
+      "SAQ D for Service Providers, because service providers are NEVER eligible for SAQs A, A-EP, B, B-IP, C, C-VT, or P2PE.",
+      "SAQ A-EP, because the start-up never stores cardholder data on persistent disk drives.",
+      "SAQ A, because transaction volume is below three hundred thousand transactions per year.",
+      "SAQ D for Merchants, leaving all 'Additional Requirements for Service Providers Only' marked Not Applicable."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Notice the absolute PCI SSC rule: SAQs A, A-EP, B, B-IP, C, C-VT, and P2PE are strictly 'for Merchants ONLY'. Even if a service provider stores zero CHD on disk and processes low volumes, EVERY SAQ-eligible service provider must complete SAQ D for Service Providers (which includes the service-provider-specific requirements such as 3.6.1.1, 10.7.1, 11.4.6, 11.5.1.1, 12.4.1, 12.4.2, 12.5.2.1, 12.5.3, 12.9, and Appendix A1 if multi-tenant).",
+    "tip": "Zero exceptions: Service Provider + SAQ = ALWAYS 'SAQ D for Service Providers' (never A, A-EP, B, B-IP, C, C-VT, P2PE, or SAQ D-Merchant)!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ Instructions and Guidelines (Service Providers)",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "Service Provider SAQ Rule",
+      "SAQ D-SP"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 SAQ Instructions and Guidelines (Service Providers)",
+    "whyCorrect": "Notice the absolute PCI SSC rule: SAQs A, A-EP, B, B-IP, C, C-VT, and P2PE are strictly 'for Merchants ONLY'. Even if a service provider stores zero CHD on disk and processes low volumes, EVERY SAQ-eligible service provider must complete SAQ D for Service Providers (which includes the service-provider-specific requirements such as 3.6.1.1, 10.7.1, 11.4.6, 11.5.1.1, 12.4.1, 12.4.2, 12.5.2.1, 12.5.3, 12.9, and Appendix A1 if multi-tenant).",
+    "optionReasons": [
+      "Correct: SAQ D for Service Providers is the ONLY Self-Assessment Questionnaire valid for service providers.",
+      "SAQ A-EP is strictly reserved for e-commerce merchants—no service provider may ever use it.",
+      "Low transaction volume may allow a Level 2 service provider to complete an SAQ instead of a ROC (per brand/acquirer rules), but that SAQ is ALWAYS SAQ D for Service Providers.",
+      "Service providers must complete SAQ D for Service Providers (not SAQ D for Merchants) so all mandatory service-provider clauses are assessed."
+    ],
+    "memoryTip": "Zero exceptions: Service Provider + SAQ = ALWAYS 'SAQ D for Service Providers' (never A, A-EP, B, B-IP, C, C-VT, P2PE, or SAQ D-Merchant)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 585,
+    "question": "Which set of Merchant Self-Assessment Questionnaires explicitly includes quarterly external Approved Scanning Vendor (ASV) vulnerability scans (Requirement 11.3.2) for internet-facing in-scope IP addresses?",
+    "options": [
+      "Only SAQ D for Merchants; all shorter merchant SAQs are completely exempt from ASV scanning.",
+      "SAQ A-EP, SAQ B-IP, SAQ C, and SAQ D (plus SAQ A if applicable per acquirer, whereas SAQ B, SAQ C-VT, and SAQ P2PE generally do not include Req 11.3.2 ASV scans).",
+      "Exclusively SAQ B and SAQ P2PE, because analogue landlines and P2PE hardware vaults expose public web ports.",
+      "SAQ C-VT and SAQ B only, while SAQ A-EP and SAQ C rely solely on annual self-signed firewall checklists."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "High-yield SAQ comparison fact for the PCIP exam: Quarterly ASV external scans (Req 11.3.2) ARE required in SAQ A-EP, SAQ B-IP (if public-facing/applicable IP perimeter), SAQ C, and SAQ D (for both Merchants and Service Providers)—whereas SAQ B (analogue phone line, no IP), SAQ C-VT (outbound browser virtual terminal only), SAQ P2PE, and standard SAQ A do not include Req 11.3.2 ASV scan line items.",
+    "tip": "Which SAQs include quarterly ASV scans (Req 11.3.2)? Remember 'A-EP, B-IP, C, and D' (the IP-exposed merchant environments—NOT A, B, C-VT, or P2PE)!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ Instructions and Guidelines & Requirement 11.3.2",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "ASV Scans in SAQs",
+      "Which SAQs Require ASV"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 SAQ Instructions and Guidelines & Requirement 11.3.2",
+    "whyCorrect": "High-yield SAQ comparison fact for the PCIP exam: Quarterly ASV external scans (Req 11.3.2) ARE required in SAQ A-EP, SAQ B-IP (if public-facing/applicable IP perimeter), SAQ C, and SAQ D (for both Merchants and Service Providers)—whereas SAQ B (analogue phone line, no IP), SAQ C-VT (outbound browser virtual terminal only), SAQ P2PE, and standard SAQ A do not include Req 11.3.2 ASV scan line items.",
+    "optionReasons": [
+      "Several shorter IP-connected SAQs—specifically SAQ A-EP, SAQ B-IP, and SAQ C—explicitly include Requirement 11.3.2 ASV scans!",
+      "Correct: SAQ A-EP, SAQ B-IP, SAQ C, and SAQ D include Requirement 11.3.2 external ASV vulnerability scanning, whereas SAQ B, SAQ C-VT, and SAQ P2PE do not.",
+      "SAQ B has zero IP connectivity and SAQ P2PE encrypts inside hardware terminals; neither includes ASV scanning.",
+      "This reverses the actual rule: SAQ A-EP and SAQ C DO require quarterly ASV scans, while SAQ B and SAQ C-VT do not."
+    ],
+    "memoryTip": "Which SAQs include quarterly ASV scans (Req 11.3.2)? Remember 'A-EP, B-IP, C, and D' (the IP-exposed merchant environments—NOT A, B, C-VT, or P2PE)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 586,
+    "question": "A retail merchant purchases a PCI SSC–listed validated P2PE terminal solution, but skips following the vendor's P2PE Instruction Manual (PIM)—failing to track terminal serial numbers or verify courier tamper seals upon delivery. Can the merchant still attest compliance using SAQ P2PE?",
+    "options": [
+      "Yes, purchasing hardware listed on the PCI SSC website automatically guarantees SAQ P2PE eligibility regardless of merchant operational steps.",
+      "Yes, provided the merchant's store managers reboot the terminals weekly to refresh the vendor's DUKPT keys.",
+      "No, SAQ P2PE eligibility strictly requires the merchant to implement all controls in the solution's P2PE Instruction Manual (PIM); failing to follow the PIM disqualifies SAQ P2PE scope reduction.",
+      "No, the merchant must instead complete SAQ A because P2PE terminals encrypt transactions before hitting the LAN."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Buying a listed P2PE terminal is only half of SAQ P2PE eligibility! Every validated P2PE solution comes with a mandatory P2PE Instruction Manual (PIM) governing chain-of-custody, device inventory, tamper-seal checks, and physical terminal inspection. SAQ P2PE explicitly requires the merchant to implement ALL controls in the PIM—otherwise P2PE scope reduction is invalid!",
+    "tip": "SAQ P2PE requires TWO things: (1) PCI SSC–listed validated P2PE solution AND (2) strictly following the vendor's P2PE Instruction Manual (PIM)!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ P2PE Eligibility Criteria",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ P2PE",
+      "PIM Compliance"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 SAQ P2PE Eligibility Criteria",
+    "whyCorrect": "Buying a listed P2PE terminal is only half of SAQ P2PE eligibility! Every validated P2PE solution comes with a mandatory P2PE Instruction Manual (PIM) governing chain-of-custody, device inventory, tamper-seal checks, and physical terminal inspection. SAQ P2PE explicitly requires the merchant to implement ALL controls in the PIM—otherwise P2PE scope reduction is invalid!",
+    "optionReasons": [
+      "Hardware listing alone does not protect against pre-delivery tampering or rogue device substitution if the merchant ignores the PIM.",
+      "Rebooting terminals cannot substitute for mandatory PIM chain-of-custody and physical device security controls.",
+      "Correct: Adhering to the validated P2PE Instruction Manual (PIM) is a mandatory eligibility requirement (and core control section) of SAQ P2PE.",
+      "SAQ A is strictly for card-not-present merchants; failing SAQ P2PE pushes a card-present retailer to SAQ B-IP, SAQ C, or SAQ D depending on architecture."
+    ],
+    "memoryTip": "SAQ P2PE requires TWO things: (1) PCI SSC–listed validated P2PE solution AND (2) strictly following the vendor's P2PE Instruction Manual (PIM)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 587,
+    "question": "What are the four standard response checkboxes available for individual requirement testing rows inside a PCI DSS v4.0.1 Self-Assessment Questionnaire (SAQ)?",
+    "options": [
+      "Yes, Yes with Customised Approach, Waived by Acquirer, and Deferred to Next Year.",
+      "Pass, Pass with Customised Approach Matrix, Fail with Grace Period, and Exempt.",
+      "Compliant, Partially Compliant, Risk Accepted by CFO, and Outsourced to Cloud.",
+      "In Place, In Place with CCW (Compensating Control Worksheet), Not Applicable, and Not in Place (plus Not Tested only where specifically permitted in SAQ D)."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "In PCI DSS v4.0/v4.0.1, SAQ response columns were updated from the legacy v3.2.1 ('Yes', 'Yes with CCW', 'No', 'N/A') to align cleanly with ROC terminology: 'In Place', 'In Place with CCW' (Compensating Control Worksheet completed in Appendix C), 'Not Applicable' (requires documented justification), and 'Not in Place' (with 'Not Tested' appearing only in SAQ D for rare acquirer-directed partial assessments—and never 'Customised Approach', which is barred on SAQs!).",
+    "tip": "Know the v4.0.1 SAQ column rename: 'Yes / No' became 'In Place / In Place with CCW / Not Applicable / Not in Place'—and NEVER 'Customised Approach' on an SAQ!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ Instructions and Guidelines (Completing the Self-Assessment Questionnaire)",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ Responses",
+      "v4.0.1 Response Options"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 SAQ Instructions and Guidelines (Completing the Self-Assessment Questionnaire)",
+    "whyCorrect": "In PCI DSS v4.0/v4.0.1, SAQ response columns were updated from the legacy v3.2.1 ('Yes', 'Yes with CCW', 'No', 'N/A') to align cleanly with ROC terminology: 'In Place', 'In Place with CCW' (Compensating Control Worksheet completed in Appendix C), 'Not Applicable' (requires documented justification), and 'Not in Place' (with 'Not Tested' appearing only in SAQ D for rare acquirer-directed partial assessments—and never 'Customised Approach', which is barred on SAQs!).",
+    "optionReasons": [
+      "The Customised Approach is strictly prohibited on all SAQs, and there are no 'Waived' or 'Deferred' SAQ columns.",
+      "Customised Approach Matrices apply only to ROCs, never SAQs.",
+      "'Risk Accepted by CFO' is never a valid PCI DSS assessment response.",
+      "Correct: PCI DSS v4.0.1 SAQs use 'In Place', 'In Place with CCW', 'Not Applicable', and 'Not in Place' (plus 'Not Tested' only in SAQ D when specifically directed)."
+    ],
+    "memoryTip": "Know the v4.0.1 SAQ column rename: 'Yes / No' became 'In Place / In Place with CCW / Not Applicable / Not in Place'—and NEVER 'Customised Approach' on an SAQ!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 588,
+    "question": "A travelling plumber uses a personal smartphone that also runs personal social-media apps, text messaging, and open public Wi-Fi connections to log into a payment gateway's web browser Virtual Terminal and type customer card numbers at job sites. Can the plumber validate using SAQ C-VT?",
+    "options": [
+      "No, SAQ C-VT requires a single-use, isolated computer terminal dedicated to Virtual Terminal entry on a controlled network—not a general-purpose mobile phone running untrusted consumer apps.",
+      "Yes, SAQ C-VT covers any browser-based Virtual Terminal login from any consumer smartphone or tablet.",
+      "Yes, provided the plumber clears the mobile Safari browser history at the end of every working Friday.",
+      "No, the plumber must instead complete SAQ B because mobile cellular signals emulate analogue telephone lines."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "SAQ C-VT eligibility strictly requires that the Virtual Terminal runs on an isolated computing system situated in a single controlled environment (not shared with general-purpose untrusted mobile apps or unsegmented networks) and dedicated to processing single keyboard-entered transactions. Using a multi-purpose personal smartphone disqualifies SAQ C-VT (unless using a PCI-validated MPoC/P2PE mobile solution under its respective rules, or else SAQ D).",
+    "tip": "SAQ C-VT requires an ISOLATED, dedicated workstation + keyboard only + no card reader + no electronic CHD storage.",
+    "v4_ref": "PCI DSS v4.0.1 SAQ C-VT Instructions and Guidelines",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ C-VT",
+      "Mobile Tablet Trap"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 SAQ C-VT Instructions and Guidelines",
+    "whyCorrect": "SAQ C-VT eligibility strictly requires that the Virtual Terminal runs on an isolated computing system situated in a single controlled environment (not shared with general-purpose untrusted mobile apps or unsegmented networks) and dedicated to processing single keyboard-entered transactions. Using a multi-purpose personal smartphone disqualifies SAQ C-VT (unless using a PCI-validated MPoC/P2PE mobile solution under its respective rules, or else SAQ D).",
+    "optionReasons": [
+      "Correct: Multi-purpose personal smartphones running arbitrary consumer apps fail SAQ C-VT's strict dedicated/isolated workstation eligibility criteria.",
+      "SAQ C-VT explicitly requires an isolated computer system rather than an unsegmented, multi-purpose personal mobile phone.",
+      "Clearing browser history does not isolate the device from mobile malware or keylogging apps.",
+      "Cellular IP data connections are open public IP networks, never analogue PSTN dial-up landlines under SAQ B."
+    ],
+    "memoryTip": "SAQ C-VT requires an ISOLATED, dedicated workstation + keyboard only + no card reader + no electronic CHD storage.",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 589,
+    "question": "When an eligible Level 3 merchant completes a Self-Assessment Questionnaire (such as SAQ A or SAQ C) without hiring an external QSA, must an Attestation of Compliance (AOC) still be completed and signed?",
+    "options": [
+      "No, an Attestation of Compliance is produced exclusively when a Qualified Security Assessor conducts an on-site ROC.",
+      "Yes, every SAQ includes its own matching SAQ Attestation of Compliance that must be completed and signed by a duly authorised executive officer of the merchant.",
+      "No, merchants completing short SAQs simply email raw yes/no spreadsheet rows to the PCI Security Standards Council.",
+      "Yes, but the SAQ AOC must be countersigned by a PCI Forensic Investigator before an acquirer can accept it."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Every official PCI SSC Self-Assessment Questionnaire package includes two parts that go together: the SAQ itself AND the corresponding SAQ Attestation of Compliance (AOC). Even when self-assessing without a QSA or ISA, an authorised executive officer of the merchant must sign the AOC formally attesting the truthfulness and accuracy of the self-assessment, and submit it to the requesting acquirer (never to the PCI SSC!).",
+    "tip": "Remember: BOTH a ROC and an SAQ require a signed AOC—and reports go to your ACQUIRER (or requesting payment brand), NEVER to the PCI SSC!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ Instructions and Guidelines",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ AOC Accompaniment",
+      "Who Signs SAQ AOC"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 SAQ Instructions and Guidelines",
+    "whyCorrect": "Every official PCI SSC Self-Assessment Questionnaire package includes two parts that go together: the SAQ itself AND the corresponding SAQ Attestation of Compliance (AOC). Even when self-assessing without a QSA or ISA, an authorised executive officer of the merchant must sign the AOC formally attesting the truthfulness and accuracy of the self-assessment, and submit it to the requesting acquirer (never to the PCI SSC!).",
+    "optionReasons": [
+      "An AOC accompanies BOTH a ROC (ROC AOC) and every SAQ (SAQ-specific AOC).",
+      "Correct: Every SAQ must be accompanied by its completed, executive-signed SAQ Attestation of Compliance when submitted to the acquirer.",
+      "Completed SAQs and AOCs are submitted to the merchant's acquiring bank (or payment brand if requested), never to the PCI SSC.",
+      "PFIs investigate confirmed or suspected card data breaches; they do not sign routine SAQ AOCs."
+    ],
+    "memoryTip": "Remember: BOTH a ROC and an SAQ require a signed AOC—and reports go to your ACQUIRER (or requesting payment brand), NEVER to the PCI SSC!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 590,
+    "question": "A dry-cleaning shop disconnects its traditional copper PSTN landline to save telecom costs and plugs its old dial-out card terminal's RJ11 phone cord into a VoIP Analogue Telephone Adapter (ATA) connected to the shop's broadband Internet router. Remains the shop eligible for SAQ B?",
+    "options": [
+      "Yes, because the terminal itself still uses an RJ11 telephone plug rather than an RJ45 Ethernet cable.",
+      "Yes, VoIP Analogue Telephone Adapters are certified by the PCI SSC as passive copper wire extensions.",
+      "No, SAQ B strictly requires analogue telephone dial-out connections with NO network or Internet connectivity; routing dial-out tones over an IP broadband router/VoIP adapter disqualifies SAQ B.",
+      "No, the shop becomes automatically eligible for SAQ A because broadband routers outsource packet switching to the ISP."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Classic Pearson VUE scenario! SAQ B explicitly requires that standalone dial-out terminals communicate exclusively over an analogue telephone network and are NOT connected to any IP network or the Internet. Plugging a dial-up terminal into a VoIP converter over the shop's IP broadband router transmits packetised card data across an IP network/Internet—disqualifying SAQ B!",
+    "tip": "Watch out for the VoIP ATA trap on SAQ B: Dial-up terminal plugged into a VoIP box on broadband = IP network traffic -> NOT eligible for SAQ B!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ B Eligibility Criteria",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ B",
+      "VoIP Adapter Disqualification"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 SAQ B Eligibility Criteria",
+    "whyCorrect": "Classic Pearson VUE scenario! SAQ B explicitly requires that standalone dial-out terminals communicate exclusively over an analogue telephone network and are NOT connected to any IP network or the Internet. Plugging a dial-up terminal into a VoIP converter over the shop's IP broadband router transmits packetised card data across an IP network/Internet—disqualifying SAQ B!",
+    "optionReasons": [
+      "The physical RJ11 plug on the terminal does not matter once an ATA converts the signal into IP packets traversing the shop's broadband network.",
+      "PCI SSC does not treat VoIP adapters as analogue PSTN lines; VoIP traffic is IP network transmission.",
+      "Correct: Routing a dial-out terminal through a VoIP adapter over IP/Internet violates SAQ B's strict 'no IP/Internet connection' eligibility rule.",
+      "SAQ A is strictly for card-not-present merchants, never card-present countertop terminals."
+    ],
+    "memoryTip": "Watch out for the VoIP ATA trap on SAQ B: Dial-up terminal plugged into a VoIP box on broadband = IP network traffic -> NOT eligible for SAQ B!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 591,
+    "question": "An e-commerce merchant redirects all shoppers to a third-party hosted checkout provider. During its annual SAQ A review, the merchant discovers that the checkout provider's PCI DSS AOC expired eight months ago and the provider failed its most recent assessment. Can the merchant sign a Compliant SAQ A?",
+    "options": [
+      "Yes, because the merchant's own web server still never touches Primary Account Numbers directly.",
+      "No, unless the merchant switches from SAQ A to SAQ B while keeping the same non-compliant e-commerce gateway.",
+      "Yes, provided the merchant adds a browser pop-up warning shoppers that the checkout gateway's AOC lapsed.",
+      "No, SAQ A explicitly requires that all outsourced account data functions are performed exclusively by PCI DSS–compliant TPSPs (verified annually under Req 12.8.4)."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "A core eligibility condition of SAQ A (and Requirement 12.8.4 included inside SAQ A!) is that every third-party service provider handling the merchant's outsourced account data functions is validated as PCI DSS compliant. If the TPSP handling card capture/processing is non-compliant, the merchant fails both SAQ A eligibility and Requirement 12.8.4, and cannot sign a Compliant AOC.",
+    "tip": "SAQ A isn't 'set and forget': Requirement 12.8 (written agreements + annual check of TPSP PCI DSS compliance) IS inside SAQ A!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ A Eligibility Criteria & Requirement 12.8.4",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ A",
+      "TPSP PCI Compliance Expiry"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 SAQ A Eligibility Criteria & Requirement 12.8.4",
+    "whyCorrect": "A core eligibility condition of SAQ A (and Requirement 12.8.4 included inside SAQ A!) is that every third-party service provider handling the merchant's outsourced account data functions is validated as PCI DSS compliant. If the TPSP handling card capture/processing is non-compliant, the merchant fails both SAQ A eligibility and Requirement 12.8.4, and cannot sign a Compliant AOC.",
+    "optionReasons": [
+      "Outsourcing card handling only satisfies SAQ A when the third-party provider is actually PCI DSS compliant!",
+      "SAQ B is for card-present dial-up terminals and has nothing to do with e-commerce.",
+      "Customer warnings never cure using a non-compliant payment service provider.",
+      "Correct: SAQ A mandates that all account data functions be outsourced exclusively to PCI DSS–validated TPSPs and includes Requirement 12.8.4 annual TPSP compliance monitoring."
+    ],
+    "memoryTip": "SAQ A isn't 'set and forget': Requirement 12.8 (written agreements + annual check of TPSP PCI DSS compliance) IS inside SAQ A!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 592,
+    "question": "Even though an SAQ A merchant completely outsources electronic card handling to a validated third party, which PCI DSS requirement areas still appear inside SAQ A (Revision 1)?",
+    "options": [
+      "Selected controls from Requirement 2 (secure configurations/vendor defaults), Requirement 8 (authentication for applicable web/redirect control panels), Requirement 9 (if paper CHD exists), and Requirement 12 (TPSP oversight & incident response readiness).",
+      "Zero requirements; SAQ A consists solely of a one-page executive signature sheet with no technical or policy questions.",
+      "Only Requirement 3 HSM cryptographic key-ceremony controls and Requirement 11.4 internal network penetration testing.",
+      "All 300+ PCI DSS v4.0.1 testing procedures identical word-for-word to SAQ D for Service Providers."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Even in SAQ A—the shortest merchant questionnaire—merchants still have crucial responsibilities! SAQ A (r1) includes selected controls covering changing vendor defaults on systems managing redirects/iframes (Req 2), strong authentication/passwords on accounts controlling web redirects/TPSP portals (Req 8), physical media protection/destruction if paper receipts/forms exist (Req 9), and TPSP agreements/annual compliance monitoring plus an incident response plan (Req 12.8 & 12.10.1).",
+    "tip": "Even in SAQ A, you STILL must secure web servers/accounts controlling the redirect/iframe (Reqs 2 & 8), lock/shred any paper CHD (Req 9), monitor TPSPs (Req 12.8), and keep an Incident Response Plan (Req 12.10)!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ A (Revision 1)",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ A Contents",
+      "Which Requirements Are in SAQ A"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 SAQ A (Revision 1)",
+    "whyCorrect": "Even in SAQ A—the shortest merchant questionnaire—merchants still have crucial responsibilities! SAQ A (r1) includes selected controls covering changing vendor defaults on systems managing redirects/iframes (Req 2), strong authentication/passwords on accounts controlling web redirects/TPSP portals (Req 8), physical media protection/destruction if paper receipts/forms exist (Req 9), and TPSP agreements/annual compliance monitoring plus an incident response plan (Req 12.8 & 12.10.1).",
+    "optionReasons": [
+      "Correct: SAQ A tests targeted controls across Req 2 (defaults), Req 8 (authentication on redirect/web systems), Req 9 (paper media, if applicable), and Req 12 (TPSP management & incident response).",
+      "SAQ A is short (~20–30 questions), not zero questions—merchants must still secure redirect control systems, paper media (if any), TPSP management, and incident response.",
+      "SAQ A merchants store no electronic PANs (no HSM key ceremonies) and do not perform internal penetration tests.",
+      "Containing all requirements is the definition of SAQ D, whereas SAQ A contains only the small subset relevant to fully outsourced card-not-present merchants."
+    ],
+    "memoryTip": "Even in SAQ A, you STILL must secure web servers/accounts controlling the redirect/iframe (Reqs 2 & 8), lock/shred any paper CHD (Req 9), monitor TPSPs (Req 12.8), and keep an Incident Response Plan (Req 12.10)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 593,
+    "question": "A boutique café runs validated POS payment software on a dedicated iPad connected via WPA3-Enterprise Wi-Fi to an isolated payment wireless LAN (strictly firewalled from guest Wi-Fi and back-office devices), with no electronic CHD storage on premises. Can an isolated wireless POS segment qualify for SAQ C?",
+    "options": [
+      "No, any use of Wi-Fi inside a retail store automatically forces every merchant into SAQ D regardless of WPA3 or segmentation.",
+      "Yes, SAQ C permits wireless payment application networks provided the wireless environment is isolated to a single payment segment, strongly secured (WPA2/WPA3, changed defaults, quarterly rogue-AP scans), and stores zero electronic CHD.",
+      "No, wireless POS tablets must always be reported on SAQ B because radio waves travel through open air like telephone tones.",
+      "Yes, and using Wi-Fi exempts the café from quarterly external ASV scans and wireless security controls in SAQ C."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Unlike legacy misconceptions, SAQ C does NOT forbid wireless networking—in fact, SAQ C explicitly includes wireless security questions (such as Requirement 1.3.3 firewalling wireless, Requirement 2.3 changing wireless vendor defaults, Requirement 4.2.1.2 strong wireless encryption, and Requirement 11.2.1 rogue wireless checks) specifically for merchants whose isolated POS payment segment uses secure Wi-Fi without storing electronic CHD!",
+    "tip": "SAQ C DOES allow Wi-Fi on an isolated POS segment (with zero electronic CHD storage)—which is why SAQ C includes wireless defaults (2.3), strong WPA2/3 crypto (4.2.1.2), and rogue-AP scan (11.2.1) questions!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ C Eligibility Criteria",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ C",
+      "Wireless Store LAN"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 SAQ C Eligibility Criteria",
+    "whyCorrect": "Unlike legacy misconceptions, SAQ C does NOT forbid wireless networking—in fact, SAQ C explicitly includes wireless security questions (such as Requirement 1.3.3 firewalling wireless, Requirement 2.3 changing wireless vendor defaults, Requirement 4.2.1.2 strong wireless encryption, and Requirement 11.2.1 rogue wireless checks) specifically for merchants whose isolated POS payment segment uses secure Wi-Fi without storing electronic CHD!",
+    "optionReasons": [
+      "Properly segmented and encrypted wireless POS segments are explicitly accommodated inside SAQ C (which contains dedicated wireless security rows).",
+      "Correct: SAQ C allows wireless connectivity for an isolated POS payment application environment with zero electronic CHD storage, and tests wireless hardening, WPA2/WPA3 encryption, and rogue-AP scanning.",
+      "SAQ B applies exclusively to imprint machines and analogue telephone dial-out terminals with zero IP/Wi-Fi networking.",
+      "Using Wi-Fi never exempts an SAQ C merchant from ASV scans (Req 11.3.2) or SAQ C's mandatory wireless controls!"
+    ],
+    "memoryTip": "SAQ C DOES allow Wi-Fi on an isolated POS segment (with zero electronic CHD storage)—which is why SAQ C includes wireless defaults (2.3), strong WPA2/3 crypto (4.2.1.2), and rogue-AP scan (11.2.1) questions!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 594,
+    "question": "A restaurant uses standalone PTS-approved IP card terminals. To automate tip reconciliation, the manager configures an office Windows PC on the same LAN to query transaction logs directly from the card terminals over TCP port 8443 every evening. How does this affect SAQ B-IP eligibility?",
+    "options": [
+      "It preserves SAQ B-IP eligibility because the office PC only downloads tip totals rather than raw PIN blocks.",
+      "It upgrades the restaurant to SAQ A because reconciliation queries run automatically after closing hours.",
+      "It disqualifies the restaurant from SAQ B-IP, because SAQ B-IP strictly requires that standalone POI terminals are NOT connected to any other systems within the merchant environment.",
+      "It preserves SAQ B-IP eligibility provided the restaurant disables Windows File Explorer on the office PC."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "SAQ B-IP's most tested eligibility condition is that the PTS-approved POI devices are standalone and 'are not connected to any other systems within your environment' (communicating solely via IP out to the payment processor). Allowing a back-office PC on the merchant LAN to connect directly to the terminals breaks standalone isolation and disqualifies SAQ B-IP!",
+    "tip": "SAQ B-IP = Truly STANDALONE! The IP terminal talks ONLY to the payment processor via the router/firewall—never to an office PC or till!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ B-IP Eligibility Criteria",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ B-IP",
+      "Cloud Back-Office Poll Trap"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 SAQ B-IP Eligibility Criteria",
+    "whyCorrect": "SAQ B-IP's most tested eligibility condition is that the PTS-approved POI devices are standalone and 'are not connected to any other systems within your environment' (communicating solely via IP out to the payment processor). Allowing a back-office PC on the merchant LAN to connect directly to the terminals breaks standalone isolation and disqualifies SAQ B-IP!",
+    "optionReasons": [
+      "Any direct network connection between a merchant PC and the POI terminals breaks SAQ B-IP's strict 'not connected to any other merchant systems' rule.",
+      "SAQ A is strictly for card-not-present merchants.",
+      "Correct: Connecting an office PC directly to the IP card terminals violates SAQ B-IP standalone isolation, moving the merchant to SAQ C (if a segmented payment system) or SAQ D.",
+      "Disabling Windows File Explorer does not sever network connectivity to the POI terminals."
+    ],
+    "memoryTip": "SAQ B-IP = Truly STANDALONE! The IP terminal talks ONLY to the payment processor via the router/firewall—never to an office PC or till!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 595,
+    "question": "Who holds final authority to confirm whether a merchant is permitted to validate PCI DSS compliance via a specific Self-Assessment Questionnaire (SAQ) rather than an on-site Report on Compliance (ROC)?",
+    "options": [
+      "The PCI Security Standards Council helpdesk, which issues formal SAQ eligibility certificates to merchants.",
+      "The merchant's external Approved Scanning Vendor upon issuing four consecutive passing quarterly scan reports.",
+      "Any employee holding a Payment Card Industry Professional (PCIP) credential inside the merchant's finance team.",
+      "The merchant's acquiring bank (or the individual payment brands), which define validation tiers and must agree that the merchant qualifies for self-assessment and the chosen SAQ type."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Throughout the PCI SSC SAQ Instructions and Guidelines, PCI SSC stresses that acquirers and payment brands determine whether an entity is eligible to self-assess (versus requiring a ROC) and which specific SAQ is acceptable—merchants should always consult their acquirer when in doubt.",
+    "tip": "When an exam question asks 'Who confirms if a merchant can use an SAQ (or which SAQ is acceptable)?' -> ALWAYS the Acquirer / Payment Brand (never PCI SSC)!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ Instructions and Guidelines",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "Who Determines SAQ Eligibility",
+      "Acquirer Final Say"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 SAQ Instructions and Guidelines",
+    "whyCorrect": "Throughout the PCI SSC SAQ Instructions and Guidelines, PCI SSC stresses that acquirers and payment brands determine whether an entity is eligible to self-assess (versus requiring a ROC) and which specific SAQ is acceptable—merchants should always consult their acquirer when in doubt.",
+    "optionReasons": [
+      "The PCI SSC publishes the SAQ templates and eligibility guidelines, but never approves or certifies individual merchants' SAQ choices.",
+      "ASVs validate quarterly external IP vulnerability scans (Req 11.3.2), not overall merchant SAQ eligibility.",
+      "A PCIP can advise their employer on SAQ criteria, but has zero regulatory authority to grant SAQ eligibility.",
+      "Correct: Acquirers and payment card brands hold final authority over whether a merchant may self-assess and which SAQ applies."
+    ],
+    "memoryTip": "When an exam question asks 'Who confirms if a merchant can use an SAQ (or which SAQ is acceptable)?' -> ALWAYS the Acquirer / Payment Brand (never PCI SSC)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 596,
+    "question": "Compare Compensating Controls (Appendix B/C) and the Customised Approach (Appendix D/E) for an eligible merchant completing SAQ D for Merchants: which is permitted on an SAQ?",
+    "options": [
+      "Compensating Controls (documented via an Appendix C Worksheet using 'In Place with CCW') ARE permitted on SAQs where a legitimate technical/business constraint exists, whereas the Customised Approach is strictly PROHIBITED on all SAQs.",
+      "Neither Compensating Controls nor the Customised Approach may ever be used on any Self-Assessment Questionnaire.",
+      "The Customised Approach IS permitted on SAQ D for Merchants, whereas Compensating Controls are restricted to QSA ROCs.",
+      "Both Compensating Controls and the Customised Approach are freely permitted on all eight merchant SAQs."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Compensating Controls & v4.0 Customized Approach",
+    "explanation": "Crucial PCIP distinction! Every SAQ includes an 'In Place with CCW' response column and Appendix C (Compensating Controls Worksheet) so self-assessing entities with a genuine technical or documented business constraint can document a valid compensating control (subject to acquirer acceptance). By contrast, the PCI DSS v4.0.1 Customised Approach is strictly prohibited across ALL SAQs (including SAQ D) and requires a formal ROC!",
+    "tip": "Super high-yield distinction: On an SAQ -> Compensating Controls (CCW) = ALLOWED (with constraint + Appendix C); Customised Approach = STRICTLY FORBIDDEN!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ Instructions and Guidelines & Appendix C",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "Compensating Controls & v4.0 Customized Approach",
+      "Compensating Controls on SAQ",
+      "CCW vs Customised"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 SAQ Instructions and Guidelines & Appendix C",
+    "whyCorrect": "Crucial PCIP distinction! Every SAQ includes an 'In Place with CCW' response column and Appendix C (Compensating Controls Worksheet) so self-assessing entities with a genuine technical or documented business constraint can document a valid compensating control (subject to acquirer acceptance). By contrast, the PCI DSS v4.0.1 Customised Approach is strictly prohibited across ALL SAQs (including SAQ D) and requires a formal ROC!",
+    "optionReasons": [
+      "Correct: Compensating Controls ('In Place with CCW' + Appendix C worksheet) are permitted on SAQs, whereas the Customised Approach is strictly prohibited on all SAQs.",
+      "Compensating controls ('In Place with CCW') have always been—and remain in v4.0.1—available on SAQs when Appendix B/C criteria are met.",
+      "This reverses the rule: Customised Approach is ROC-only, whereas Compensating Controls are permitted on both ROCs and SAQs.",
+      "The Customised Approach is never allowed on any SAQ."
+    ],
+    "memoryTip": "Super high-yield distinction: On an SAQ -> Compensating Controls (CCW) = ALLOWED (with constraint + Appendix C); Customised Approach = STRICTLY FORBIDDEN!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 597,
+    "question": "A mail-order/telephone-order retailer routes incoming customer calls straight to a validated TPSP payment IVR, EXCEPT when VIP customers call the executive desk—where an assistant records the phone call as an `.mp3` audio file containing the customer's spoken 16-digit PAN on a shared network drive (redacting only the CVV2). Can this retailer use SAQ A?",
+    "options": [
+      "Yes, because `.mp3` audio files are multimedia sound waves rather than structured SQL database rows.",
+      "No, storing spoken PANs inside `.mp3` digital audio files on a network drive constitutes electronic storage of cardholder data (and unoutsourced CHD handling), disqualifying SAQ A and requiring SAQ D for Merchants.",
+      "Yes, provided the VIP customers account for less than five percent of annual card turnover.",
+      "No, the retailer qualifies instead for SAQ B-IP because `.mp3` files sit on an internal Ethernet NAS box."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Digital `.mp3` or `.wav` call recordings stored on a computer drive or cloud bucket ARE electronic files! Saving spoken PANs in digital audio files means the merchant is both handling CHD internally and storing cardholder data electronically—immediately disqualifying SAQ A (and all shorter SAQs) and requiring SAQ D for Merchants!",
+    "tip": "Digital `.mp3`/`.wav` call recordings of spoken PANs = ELECTRONIC storage of CHD -> instantly disqualifies SAQ A, A-EP, B, B-IP, C, C-VT, and P2PE (-> SAQ D)!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ A Eligibility Criteria",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ A",
+      "Call Recording / Electronic Storage"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 SAQ A Eligibility Criteria",
+    "whyCorrect": "Digital `.mp3` or `.wav` call recordings stored on a computer drive or cloud bucket ARE electronic files! Saving spoken PANs in digital audio files means the merchant is both handling CHD internally and storing cardholder data electronically—immediately disqualifying SAQ A (and all shorter SAQs) and requiring SAQ D for Merchants!",
+    "optionReasons": [
+      "Digital `.mp3` files stored on computer disks are electronic storage of cardholder data under PCI DSS.",
+      "Correct: Recording spoken PANs into digital `.mp3` files on a network share is electronic CHD storage and internal CHD handling, disqualifying SAQ A and requiring SAQ D for Merchants.",
+      "There is no '5% VIP exception' in PCI DSS; even a single channel storing electronic CHD brings that storage into full scope and disqualifies shorter SAQs.",
+      "SAQ B-IP prohibits electronic CHD storage and applies only to standalone card-present PTS terminals."
+    ],
+    "memoryTip": "Digital `.mp3`/`.wav` call recordings of spoken PANs = ELECTRONIC storage of CHD -> instantly disqualifies SAQ A, A-EP, B, B-IP, C, C-VT, and P2PE (-> SAQ D)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 598,
+    "question": "An e-commerce developer builds a React checkout page hosted on the merchant's Node.js server. Instead of posting card numbers from the customer's browser directly to Stripe, the browser posts the JSON payload `{pan, exp, cvv}` to the merchant's own Node.js `/api/pay` endpoint, which forwards it in RAM to Stripe and immediately discards it without writing to disk. Does this merchant qualify for SAQ A-EP?",
+    "options": [
+      "Yes, because the Node.js server processes the PAN purely in volatile RAM and never stores it on disk.",
+      "Yes, provided TLS 1.3 encrypts both legs of the HTTPS connection from browser to Node.js to Stripe.",
+      "No, SAQ A-EP strictly requires that the merchant's e-commerce systems NEVER receive cardholder data—the moment `{pan, exp, cvv}` hits the merchant's own `/api/pay` backend server (even in RAM), the merchant is disqualified from SAQ A-EP and must complete SAQ D for Merchants!",
+      "No, the merchant qualifies for SAQ C-VT because Node.js acts as an automated virtual terminal."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "One of the sharpest exam questions on SAQ A-EP! Look at SAQ A-EP's core rule: 'Your e-commerce website does NOT receive account data, while controlling how consumers, or their account data, are redirected to a PCI DSS validated third-party payment processor.' If card numbers touch the merchant's own backend server—even for 5 milliseconds in volatile RAM without disk storage—the merchant server RECEIVES/TRANSMITS account data, disqualifying SAQ A-EP and requiring SAQ D for Merchants!",
+    "tip": "Memorise the 3 e-commerce tiers: (1) TPSP hosts form (redirect/iframe) = SAQ A; (2) Merchant hosts page, browser posts DIRECTLY to TPSP (zero CHD touches merchant server) = SAQ A-EP; (3) CHD touches merchant server (even only in RAM!) = SAQ D!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ A-EP Eligibility Criteria",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ A-EP",
+      "API Proxy Trap"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 SAQ A-EP Eligibility Criteria",
+    "whyCorrect": "One of the sharpest exam questions on SAQ A-EP! Look at SAQ A-EP's core rule: 'Your e-commerce website does NOT receive account data, while controlling how consumers, or their account data, are redirected to a PCI DSS validated third-party payment processor.' If card numbers touch the merchant's own backend server—even for 5 milliseconds in volatile RAM without disk storage—the merchant server RECEIVES/TRANSMITS account data, disqualifying SAQ A-EP and requiring SAQ D for Merchants!",
+    "optionReasons": [
+      "Volatile RAM transmission/processing on the merchant's server still means the merchant's website *received* account data, breaking SAQ A-EP eligibility.",
+      "TLS 1.3 satisfies Requirement 4.2.1 in transit, but does not prevent the merchant's Node.js server from decrypting and receiving the payload in RAM.",
+      "Correct: SAQ A-EP applies only when card data goes straight from the consumer's browser to the validated TPSP without ever touching the merchant's server; proxying `{pan}` through a merchant `/api/pay` endpoint forces SAQ D for Merchants.",
+      "SAQ C-VT is exclusively for human staff manually keying single transactions via a keyboard, never customer-facing e-commerce APIs."
+    ],
+    "memoryTip": "Memorise the 3 e-commerce tiers: (1) TPSP hosts form (redirect/iframe) = SAQ A; (2) Merchant hosts page, browser posts DIRECTLY to TPSP (zero CHD touches merchant server) = SAQ A-EP; (3) CHD touches merchant server (even only in RAM!) = SAQ D!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 599,
+    "question": "A remote mountain lodge with no mobile signal, no broadband, and no electricity at its trail hut uses a mechanical manual knuckle-buster card imprinter with carbon-paper slips (storing no electronic data and locking paper slips in a safe). Which SAQ covers manual imprint-only merchants?",
+    "options": [
+      "SAQ A, because no electronic terminal hardware is plugged into a wall socket.",
+      "Zero SAQ is needed because PCI DSS exempts mechanical carbon-paper card imprinters.",
+      "SAQ C-VT, because the lodge clerk later reads the paper slip onto a processor's phone line.",
+      "SAQ B, which explicitly covers brick-and-mortar merchants using only imprint machines and/or standalone dial-out terminals with no electronic CHD storage."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "SAQ B is titled 'Imprint Machines or Standalone, Dial-Out Terminals only, no electronic Cardholder Data Storage'—making SAQ B the exact questionnaire for merchants using only manual imprint machines (and/or standalone analogue dial-out terminals) with physical Requirement 9.4 protection over paper imprint slips.",
+    "tip": "Manual mechanical card imprinter ('knuckle-buster') OR analogue phone-line dial-out terminal (no IP, no electronic CHD storage) = SAQ B!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ B Eligibility Criteria",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ B",
+      "Imprint Machines"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 SAQ B Eligibility Criteria",
+    "whyCorrect": "SAQ B is titled 'Imprint Machines or Standalone, Dial-Out Terminals only, no electronic Cardholder Data Storage'—making SAQ B the exact questionnaire for merchants using only manual imprint machines (and/or standalone analogue dial-out terminals) with physical Requirement 9.4 protection over paper imprint slips.",
+    "optionReasons": [
+      "SAQ A applies strictly to card-not-present (e-commerce/MOTO) merchants, never face-to-face card imprinters.",
+      "Paper imprint slips contain full embossed PANs (CHD) and are regulated under PCI DSS (specifically Requirement 9.4 & 12.10 inside SAQ B).",
+      "SAQ C-VT applies only to manual keyboard entry into an internet browser Virtual Terminal on an isolated PC.",
+      "Correct: SAQ B explicitly covers merchants using only manual imprint machines and/or standalone analogue dial-out terminals with no electronic CHD storage."
+    ],
+    "memoryTip": "Manual mechanical card imprinter ('knuckle-buster') OR analogue phone-line dial-out terminal (no IP, no electronic CHD storage) = SAQ B!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 600,
+    "question": "For merchants required by their acquirer to validate compliance via a Self-Assessment Questionnaire, what is the standard validation validity cycle for an SAQ and its accompanying AOC?",
+    "options": [
+      "Completed and submitted annually (every 12 months), with continuous BAU compliance maintained throughout the year (plus quarterly ASV scans where Req 11.3.2 applies).",
+      "Valid indefinitely until the merchant changes its acquiring bank or switches point-of-sale vendors.",
+      "Completed once every three years to match the PCI SSC standard revision and PCIP credential cycle.",
+      "Completed monthly and uploaded directly to the PCI Security Standards Council public portal."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Where an acquirer or payment brand requires SAQ validation, the SAQ and signed AOC represent an annual validation (re-attested every 12 months), supported by ongoing Business-as-Usual compliance—including quarterly passing ASV scans every 90 days for any SAQ that includes Requirement 11.3.2.",
+    "tip": "SAQ + AOC validation cycle = Annual (every 12 months), submitted to your Acquirer (plus 4 quarterly ASV scans per year if Req 11.3.2 applies).",
+    "v4_ref": "PCI DSS v4.0.1 SAQ Instructions and Guidelines",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ Retention & Frequency",
+      "Annual Re-Validation"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 SAQ Instructions and Guidelines",
+    "whyCorrect": "Where an acquirer or payment brand requires SAQ validation, the SAQ and signed AOC represent an annual validation (re-attested every 12 months), supported by ongoing Business-as-Usual compliance—including quarterly passing ASV scans every 90 days for any SAQ that includes Requirement 11.3.2.",
+    "optionReasons": [
+      "Correct: SAQ and AOC submissions follow an annual (12-month) validation cycle alongside ongoing BAU maintenance and quarterly scans where applicable.",
+      "PCI DSS compliance attestations are never indefinite; controls, threats, and scope must be re-validated annually.",
+      "Three years is the PCIP credential term, not the annual SAQ/ROC compliance validation cycle.",
+      "SAQs are validated annually (not monthly) and submitted to the acquirer/payment brand, never to a public PCI SSC portal."
+    ],
+    "memoryTip": "SAQ + AOC validation cycle = Annual (every 12 months), submitted to your Acquirer (plus 4 quarterly ASV scans per year if Req 11.3.2 applies).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 601,
+    "question": "A Level 2 merchant completes SAQ D for Merchants and engages a QSA (or uses its own PCI SSC–certified Internal Security Assessor) to assist with and review the self-assessment. How is assessor involvement recorded on the SAQ Attestation of Compliance?",
+    "options": [
+      "QSAs and ISAs are barred by the PCI SSC from assisting with or reviewing any Self-Assessment Questionnaire.",
+      "The merchant executive still signs the Merchant Acknowledgment, and if a QSA/ISA assisted or reviewed the SAQ, their involvement and details are documented in the Assessor/QSA section of the SAQ AOC.",
+      "The QSA signs instead of the merchant executive, relieving the merchant's leadership of legal responsibility for the SAQ.",
+      "Involving an ISA or QSA automatically converts the SAQ D into a public listing on the PCI SSC Validated Service Providers registry."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Merchants completing an SAQ may optionally engage a QSA or use an internal ISA to assist with or validate the self-assessment (and some acquirers explicitly request QSA/ISA sign-off on SAQ D or SAQ A-EP). Even when a QSA or ISA completes the assessor acknowledgment section of the SAQ AOC, an executive officer of the merchant must ALWAYS sign the Merchant Executive Officer attestation!",
+    "tip": "On ANY AOC (ROC or SAQ), the assessed entity's Executive Officer MUST ALWAYS sign—even when a QSA or ISA also signs!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ Instructions and Guidelines (Part 3 of SAQ AOC)",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "ISA Supporting SAQ",
+      "Assessor Sign-Off on SAQ"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 SAQ Instructions and Guidelines (Part 3 of SAQ AOC)",
+    "whyCorrect": "Merchants completing an SAQ may optionally engage a QSA or use an internal ISA to assist with or validate the self-assessment (and some acquirers explicitly request QSA/ISA sign-off on SAQ D or SAQ A-EP). Even when a QSA or ISA completes the assessor acknowledgment section of the SAQ AOC, an executive officer of the merchant must ALWAYS sign the Merchant Executive Officer attestation!",
+    "optionReasons": [
+      "PCI SSC explicitly encourages engaging a QSA or ISA when merchants need expertise completing complex SAQs such as SAQ A-EP or SAQ D.",
+      "Correct: The SAQ AOC includes an optional section to record QSA/ISA assistance, alongside the mandatory signature of the merchant's authorised executive officer.",
+      "An assessor never replaces the assessed entity's executive officer signature on an AOC.",
+      "Merchant SAQs are never published on the PCI SSC Validated Service Providers registry."
+    ],
+    "memoryTip": "On ANY AOC (ROC or SAQ), the assessed entity's Executive Officer MUST ALWAYS sign—even when a QSA or ISA also signs!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 602,
+    "question": "A catalogue furniture store has ZERO e-commerce website and accepts ALL payments—both in-store customer taps AND telephone orders typed directly by staff into the physical keypad of its PCI SSC–listed validated P2PE hardware terminal—storing no electronic CHD anywhere and locking paper telephone order slips (with no CVV2 retained) in a safe. Can this merchant still use SAQ P2PE?",
+    "options": [
+      "No, typing a telephone card number onto a listed P2PE terminal keypad automatically forces SAQ C-VT.",
+      "No, because SAQ P2PE prohibits keeping any paper order forms inside the retail store.",
+      "Yes, SAQ P2PE covers both card-present and card-not-present (MOTO) transactions PROVIDED all card data is entered directly into the PCI-listed validated P2PE hardware POI device (never onto a computer) with zero electronic CHD storage and Req 9.4 protection for any paper slips.",
+      "Yes, and the merchant may also type half of its telephone orders into an unencrypted Microsoft Excel spreadsheet on the store PC."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Subtle real-world SAQ P2PE rule: SAQ P2PE applies to merchants that process cardholder data *only* via hardware payment terminals included in a PCI SSC–listed, validated P2PE solution! Keying a MOTO card number directly onto the validated P2PE terminal's physical keypad (without ever typing or storing it on a PC, and excising any written CVV2 post-authorisation while securing paper CHD per Req 9.4) keeps all electronic processing strictly inside the validated P2PE hardware!",
+    "tip": "In SAQ P2PE, keying MOTO directly onto the P2PE hardware keypad is fine—typing a single PAN onto a PC/Excel instantly destroys P2PE eligibility (-> SAQ D)!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ P2PE Instructions and Guidelines",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ P2PE",
+      "Paper Moto + P2PE Mix"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 SAQ P2PE Instructions and Guidelines",
+    "whyCorrect": "Subtle real-world SAQ P2PE rule: SAQ P2PE applies to merchants that process cardholder data *only* via hardware payment terminals included in a PCI SSC–listed, validated P2PE solution! Keying a MOTO card number directly onto the validated P2PE terminal's physical keypad (without ever typing or storing it on a PC, and excising any written CVV2 post-authorisation while securing paper CHD per Req 9.4) keeps all electronic processing strictly inside the validated P2PE hardware!",
+    "optionReasons": [
+      "SAQ C-VT applies to browser Virtual Terminals on a PC, not physical hardware keypads of a PCI-listed P2PE terminal.",
+      "Like other short SAQs, SAQ P2PE allows paper receipts/forms protected under Requirement 9.4 so long as zero electronic CHD is stored.",
+      "Correct: Entering MOTO PANs directly onto the physical keypad of a PCI-listed validated P2PE terminal (with zero PC entry/electronic storage and paper secured under Req 9.4) remains eligible for SAQ P2PE.",
+      "Typing even one PAN into Excel on a store PC creates electronic CHD processing/storage outside P2PE and immediately forces SAQ D!"
+    ],
+    "memoryTip": "In SAQ P2PE, keying MOTO directly onto the P2PE hardware keypad is fine—typing a single PAN onto a PC/Excel instantly destroys P2PE eligibility (-> SAQ D)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 603,
+    "question": "An e-commerce merchant completing SAQ A-EP has zero physical card terminals and zero paper receipts containing cardholder data, so several physical media questions in Requirement 9 do not apply to its environment. How should those rows be completed in the SAQ?",
+    "options": [
+      "Leave the checkboxes completely blank so the acquiring bank knows those controls were skipped.",
+      "Mark 'Not in Place' and attach an executive cover letter explaining that digital shops have no paper.",
+      "Mark 'In Place with CCW' and attach a blank Compensating Controls Worksheet.",
+      "Mark 'Not Applicable' and complete the Appendix/Summary justification explaining clearly why the control does not apply (e.g. 'No physical media or paper CHD exists in this purely digital e-commerce environment')."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "In every PCI DSS SAQ, any control that genuinely does not apply to the merchant's environment (such as paper-shredding rules when zero paper CHD ever exists, or wireless controls verified as absent where permitted) must be marked 'Not Applicable' AND supported by a documented written justification in the SAQ's 'Explanation of Non-Applicability' appendix—never left blank or marked 'Not in Place'!",
+    "tip": "Every 'Not Applicable (N/A)' tick in an SAQ MUST have a written explanation in the SAQ's Non-Applicability appendix—never leave rows blank!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ Instructions and Guidelines",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "Not Applicable on SAQ",
+      "Documentation Duty"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 SAQ Instructions and Guidelines",
+    "whyCorrect": "In every PCI DSS SAQ, any control that genuinely does not apply to the merchant's environment (such as paper-shredding rules when zero paper CHD ever exists, or wireless controls verified as absent where permitted) must be marked 'Not Applicable' AND supported by a documented written justification in the SAQ's 'Explanation of Non-Applicability' appendix—never left blank or marked 'Not in Place'!",
+    "optionReasons": [
+      "Leaving SAQ rows blank renders the questionnaire incomplete and unacceptable to the acquirer.",
+      "Marking 'Not in Place' indicates a compliance failure and prevents signing a Compliant AOC.",
+      "'In Place with CCW' is only for applicable requirements met via an alternative Compensating Control due to a constraint.",
+      "Correct: Genuinely inapplicable requirements are marked 'Not Applicable' and backed by a clear written explanation in the SAQ Non-Applicability worksheet."
+    ],
+    "memoryTip": "Every 'Not Applicable (N/A)' tick in an SAQ MUST have a written explanation in the SAQ's Non-Applicability appendix—never leave rows blank!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 604,
+    "question": "A consulting firm has no checkout form on its marketing brochure website. Instead, when invoicing clients, it uses its PCI DSS–validated payment service provider's portal to generate a hosted 'Pay by Link' URL (`https://pay.validated-psp.com/inv/9821`) that clients click to pay directly on the PSP's hosted page (storing zero electronic CHD at the firm). Which SAQ matches this model?",
+    "options": [
+      "SAQ A, because it is a card-not-present environment where 100% of cardholder data capture and processing occurs on the validated third-party PSP's hosted payment page with zero electronic CHD storage.",
+      "SAQ C-VT, because staff generate an invoice reference number inside a web browser.",
+      "SAQ A-EP, because clients click a hyperlink mentioning the consulting firm's invoice number.",
+      "SAQ D for Service Providers, because emailing a URL constitutes payment-gateway routing."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "In a 'Pay by Link' model where the customer clicks a URL taking them straight to a PCI DSS–validated PSP's hosted payment page—and the merchant's own staff never hear, see, key, or store the customer's card details electronically—100% of account data functions are outsourced to the validated TPSP in a card-not-present channel, matching SAQ A!",
+    "tip": "Pay-by-Link distinction: Customer types their own card on the TPSP's hosted URL = SAQ A; Merchant staff takes card over phone and types it into a browser Virtual Terminal = SAQ C-VT!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ A Eligibility Criteria",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ A vs A-EP",
+      "Payment Link by Email"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 SAQ A Eligibility Criteria",
+    "whyCorrect": "In a 'Pay by Link' model where the customer clicks a URL taking them straight to a PCI DSS–validated PSP's hosted payment page—and the merchant's own staff never hear, see, key, or store the customer's card details electronically—100% of account data functions are outsourced to the validated TPSP in a card-not-present channel, matching SAQ A!",
+    "optionReasons": [
+      "Correct: The customer enters their own card details directly onto the validated PSP's hosted webpage with zero merchant CHD capture or electronic storage, fitting SAQ A.",
+      "SAQ C-VT applies when merchant staff receive a customer's PAN and manually type that PAN into a Virtual Terminal—in Pay-by-Link, merchant staff never touch the PAN!",
+      "Sending a link straight to a TPSP-hosted page does not serve merchant-hosted payment form scripts, so SAQ A (not A-EP) applies.",
+      "Invoicing your own consulting clients makes you a Merchant, not a Service Provider."
+    ],
+    "memoryTip": "Pay-by-Link distinction: Customer types their own card on the TPSP's hosted URL = SAQ A; Merchant staff takes card over phone and types it into a browser Virtual Terminal = SAQ C-VT!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 605,
+    "question": "Compare two online subscription gyms: Gym 1 uses a validated PSP's hosted iframe so Gym 1 stores ONLY the PSP's surrogate payment token (`tok_9x8a...`) in its local SQL database for monthly rebilling. Gym 2 stores AES-256 encrypted 16-digit PANs in its local SQL database (with decryption keys in Gym 2's cloud KMS). Which SAQs apply?",
+    "options": [
+      "Both Gym 1 and Gym 2 qualify for SAQ A because neither stores plaintext PANs on disk.",
+      "Gym 1 can qualify for SAQ A (tokens are not CHD, so Gym 1 stores zero electronic CHD), whereas Gym 2 MUST complete SAQ D for Merchants (encrypted PANs are still electronic CHD when Gym 2 holds or accesses keys!).",
+      "Both Gym 1 and Gym 2 must complete SAQ D for Merchants because recurring billing always disqualifies SAQ A.",
+      "Gym 1 must complete SAQ A-EP and Gym 2 qualifies for SAQ P2PE."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "This comparison tests two favourite PCIP concepts at once! First, surrogate payment tokens issued by a validated TPSP vault are NOT cardholder data—so storing tokens for recurring billing does NOT count as electronic CHD storage, keeping Gym 1 eligible for SAQ A (provided all other SAQ A criteria are met). Second, AES-encrypted PANs ARE still cardholder data—so storing encrypted PANs electronically disqualifies Gym 2 from every short SAQ and requires SAQ D for Merchants!",
+    "tip": "Tokens stored in your DB ≠ Electronic CHD (keeps SAQ A alive!). Encrypted PANs stored in your DB = Electronic CHD (forces SAQ D!).",
+    "v4_ref": "PCI DSS v4.0.1 SAQ A & SAQ D Eligibility Criteria",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ D-Merchant",
+      "Tokenisation vs Encrypted PAN Storage"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 SAQ A & SAQ D Eligibility Criteria",
+    "whyCorrect": "This comparison tests two favourite PCIP concepts at once! First, surrogate payment tokens issued by a validated TPSP vault are NOT cardholder data—so storing tokens for recurring billing does NOT count as electronic CHD storage, keeping Gym 1 eligible for SAQ A (provided all other SAQ A criteria are met). Second, AES-encrypted PANs ARE still cardholder data—so storing encrypted PANs electronically disqualifies Gym 2 from every short SAQ and requires SAQ D for Merchants!",
+    "optionReasons": [
+      "Encrypted PANs are still electronic cardholder data! Storing encrypted PANs always disqualifies SAQ A.",
+      "Correct: Storing only TPSP surrogate tokens is not electronic CHD storage (preserving SAQ A eligibility for Gym 1), whereas storing encrypted PANs is electronic CHD storage (forcing SAQ D for Merchants for Gym 2).",
+      "Recurring billing via TPSP tokens is one of the primary real-world use cases of SAQ A.",
+      "Hosted iframes match SAQ A (not A-EP), and database AES encryption has nothing to do with SAQ P2PE."
+    ],
+    "memoryTip": "Tokens stored in your DB ≠ Electronic CHD (keeps SAQ A alive!). Encrypted PANs stored in your DB = Electronic CHD (forces SAQ D!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 606,
+    "question": "Does SAQ A-EP include external and internal penetration testing requirements (Requirement 11.4) in addition to quarterly ASV vulnerability scans (Requirement 11.3.2)?",
+    "options": [
+      "No, penetration testing appears exclusively in SAQ D for Service Providers and never in any merchant SAQ.",
+      "No, SAQ A-EP includes only physical visitor badge checks and requires zero technical testing under Requirement 11.",
+      "Yes, unlike SAQ A, SAQ A-EP includes external and internal penetration testing (and segmentation testing if segmentation is used) because a breach of the merchant's e-commerce web server can compromise checkout scripts and redirect shoppers.",
+      "Yes, SAQ A-EP requires penetration testing every thirty days conducted by the PCI Security Standards Council."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Candidates often underestimate how rigorous SAQ A-EP is compared to SAQ A! Because an SAQ A-EP merchant's web server delivers the payment page/scripts directly to shoppers' browsers, SAQ A-EP includes nearly 150+ controls—including WAF (6.4.2), script integrity (6.4.3), tamper detection (11.6.1), MFA into the CDE (8.4.2), quarterly ASV & internal vulnerability scans (11.3), AND annual penetration testing / segmentation testing (11.4)!",
+    "tip": "Don't underestimate SAQ A-EP: moving from SAQ A -> SAQ A-EP adds WAF (6.4.2), script/tamper controls (6.4.3/11.6.1), quarterly ASV/internal scans (11.3), AND annual penetration testing (11.4)!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ A-EP & Requirement 11.4",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ Penetration Testing",
+      "SAQ A-EP Req 11.4"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 SAQ A-EP & Requirement 11.4",
+    "whyCorrect": "Candidates often underestimate how rigorous SAQ A-EP is compared to SAQ A! Because an SAQ A-EP merchant's web server delivers the payment page/scripts directly to shoppers' browsers, SAQ A-EP includes nearly 150+ controls—including WAF (6.4.2), script integrity (6.4.3), tamper detection (11.6.1), MFA into the CDE (8.4.2), quarterly ASV & internal vulnerability scans (11.3), AND annual penetration testing / segmentation testing (11.4)!",
+    "optionReasons": [
+      "Penetration testing (Req 11.4) is included in both SAQ A-EP and SAQ D (for Merchants and Service Providers), plus segmentation pen testing where segmentation is used.",
+      "SAQ A-EP is heavily focused on technical web-server hardening, access control, logging, WAF, and Requirement 11 security testing.",
+      "Correct: SAQ A-EP is substantially larger than SAQ A and includes Requirement 11.4 penetration testing, Requirement 11.3 vulnerability scans, WAF (6.4.2), and payment-page script/tamper controls (6.4.3 / 11.6.1).",
+      "Penetration testing for merchants is annual and after significant changes (Req 11.4), never monthly or run by PCI SSC."
+    ],
+    "memoryTip": "Don't underestimate SAQ A-EP: moving from SAQ A -> SAQ A-EP adds WAF (6.4.2), script/tamper controls (6.4.3/11.6.1), quarterly ASV/internal scans (11.3), AND annual penetration testing (11.4)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 607,
+    "question": "A hardware store runs POS software on two checkout PCs with attached PIN pads. To share daily sales spreadsheets, the checkout PCs sit on the exact same subnet (`192.168.1.0/24`) as the manager's accounting PC, inventory PC, and staff breakroom PC, with no internal firewall between them—though zero cardholder data is stored electronically. Is the store eligible for SAQ C?",
+    "options": [
+      "Yes, because zero cardholder data is stored electronically on any of the five computers.",
+      "No, the store qualifies instead for SAQ B because all five PCs sit inside one physical brick-and-mortar shop.",
+      "Yes, SAQ C only requires network isolation if the store operates more than ten retail branches.",
+      "No, SAQ C explicitly requires that the payment application system resides on an isolated network segment (not connected to other non-payment store/corporate systems)—on a flat shared LAN, the merchant fails SAQ C eligibility and must either segment the POS systems or complete SAQ D for Merchants."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Look closely at SAQ C eligibility: zero electronic CHD storage is NOT the only rule—SAQ C ALSO requires that the payment application systems are isolated/segmented from all other unnecessary non-payment systems! Sitting on a flat `192.168.1.0/24` LAN alongside office and breakroom PCs violates SAQ C's isolation requirement, meaning the merchant must either implement proper firewall segmentation or complete SAQ D for Merchants.",
+    "tip": "SAQ C needs BOTH: (1) Zero electronic CHD storage AND (2) Payment application isolated on its own network segment away from general office/breakroom PCs!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ C Eligibility Criteria",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ C",
+      "Back-Office File Share Trap"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 SAQ C Eligibility Criteria",
+    "whyCorrect": "Look closely at SAQ C eligibility: zero electronic CHD storage is NOT the only rule—SAQ C ALSO requires that the payment application systems are isolated/segmented from all other unnecessary non-payment systems! Sitting on a flat `192.168.1.0/24` LAN alongside office and breakroom PCs violates SAQ C's isolation requirement, meaning the merchant must either implement proper firewall segmentation or complete SAQ D for Merchants.",
+    "optionReasons": [
+      "No electronic storage is necessary but not sufficient for SAQ C; network isolation of the payment application environment is also mandatory.",
+      "SAQ B is strictly for imprint machines or analogue dial-up phone-line terminals, never PC-based POS software.",
+      "SAQ C's isolation requirement applies regardless of whether a merchant has one shop or a hundred shops.",
+      "Correct: Sharing an unsegmented flat LAN with non-payment office/breakroom PCs disqualifies SAQ C until proper network segmentation isolates the POS environment (or else forces SAQ D)."
+    ],
+    "memoryTip": "SAQ C needs BOTH: (1) Zero electronic CHD storage AND (2) Payment application isolated on its own network segment away from general office/breakroom PCs!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 608,
+    "question": "If an entity completing an SAQ (or undergoing a ROC) has two requirements marked 'Not in Place', what section of the Attestation of Compliance (AOC) is used to document remediation targets and expected completion dates for the acquirer?",
+    "options": [
+      "Part 4 (Action Plan for Non-Compliant Requirements), listing each 'Not in Place' requirement, the remediation actions needed, and the target completion date.",
+      "Part 1 (Contact Information), by crossing out the company's trading name until remediation finishes.",
+      "Appendix A2, by self-declaring an indefinite legacy protocol migration grace period.",
+      "No AOC can be filled out at all; the entity is forbidden from communicating with its acquirer until 100% compliant."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Part 4 of the official PCI DSS v4.0.1 Attestation of Compliance ('Action Plan for Non-Compliant Requirements') exists specifically for entities that cannot attest full compliance (when requested by the acquirer/payment brand): the entity checks 'Non-Compliant' in Part 3 and lists every 'Not in Place' requirement alongside its remediation plan and target remediation date in Part 4.",
+    "tip": "Know the 4 parts of an AOC: Part 1 = Contact Info; Part 2 = Executive Summary / Scope / Channels / SAQ or ROC details; Part 3 = PCI DSS Validation & Signatures; Part 4 = Action Plan for Non-Compliant Requirements!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ & ROC Attestation of Compliance (Part 4: Action Plan for Non-Compliant Requirements)",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "Action Plan for Non-Compliant AOC",
+      "AOC Part 4"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 SAQ & ROC Attestation of Compliance (Part 4: Action Plan for Non-Compliant Requirements)",
+    "whyCorrect": "Part 4 of the official PCI DSS v4.0.1 Attestation of Compliance ('Action Plan for Non-Compliant Requirements') exists specifically for entities that cannot attest full compliance (when requested by the acquirer/payment brand): the entity checks 'Non-Compliant' in Part 3 and lists every 'Not in Place' requirement alongside its remediation plan and target remediation date in Part 4.",
+    "optionReasons": [
+      "Correct: AOC Part 4 ('Action Plan for Non-Compliant Requirements') documents each requirement found 'Not in Place', what will be done to remediate it, and the target date.",
+      "Part 1 simply records the assessed entity's and assessor's organisation and contact details.",
+      "Appendix A2 applies solely to card-present POS POI SSL/early TLS controls, not general AOC remediation plans.",
+      "Acquirers frequently require a Non-Compliant AOC with a completed Part 4 Action Plan to track an entity's remediation milestones."
+    ],
+    "memoryTip": "Know the 4 parts of an AOC: Part 1 = Contact Info; Part 2 = Executive Summary / Scope / Channels / SAQ or ROC details; Part 3 = PCI DSS Validation & Signatures; Part 4 = Action Plan for Non-Compliant Requirements!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 609,
+    "question": "A food-truck merchant processes all chip-and-contactless card payments on a standalone, battery-powered, PTS-approved payment terminal equipped with a built-in 4G/LTE cellular SIM card that transmits directly to the acquirer's processor (with zero Wi-Fi/Bluetooth link to any laptop or phone, no non-listed P2PE, and zero electronic CHD storage). Which SAQ applies?",
+    "options": [
+      "SAQ B, because cellular mobile SIM cards use wireless radio towers rather than physical Ethernet cables.",
+      "SAQ B-IP, because cellular data (3G/4G/5G/GPRS) is an IP-based network connection used by a standalone PTS-approved POI terminal with zero connection to other merchant systems and no electronic CHD storage.",
+      "SAQ A, because the food truck operates outdoors without a permanent brick-and-mortar street address.",
+      "SAQ C-VT, because the food-truck owner enters the meal price onto the terminal's numeric keypad."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Watch out for the cellular SIM card terminal question! Cellular mobile data (GPRS/3G/4G/5G) transports packetised IP data—it is NOT an analogue PSTN landline phone call (so NOT SAQ B). Because the terminal is a standalone PTS-approved POI device communicating over an IP cellular carrier directly to the processor without connecting to any other merchant systems and storing zero electronic CHD, it falls under SAQ B-IP (unless part of a PCI-listed validated P2PE solution, which could qualify for SAQ P2PE).",
+    "tip": "Classic terminal trap: Analogue landline dial-up = SAQ B; Standalone cellular 4G/5G SIM card OR Ethernet/Wi-Fi PTS terminal = SAQ B-IP (unless PCI-listed P2PE -> SAQ P2PE)!",
+    "v4_ref": "PCI DSS v4.0.1 SAQ B-IP Instructions and Guidelines",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ B-IP",
+      "Cellular 4G/5G Terminal"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 SAQ B-IP Instructions and Guidelines",
+    "whyCorrect": "Watch out for the cellular SIM card terminal question! Cellular mobile data (GPRS/3G/4G/5G) transports packetised IP data—it is NOT an analogue PSTN landline phone call (so NOT SAQ B). Because the terminal is a standalone PTS-approved POI device communicating over an IP cellular carrier directly to the processor without connecting to any other merchant systems and storing zero electronic CHD, it falls under SAQ B-IP (unless part of a PCI-listed validated P2PE solution, which could qualify for SAQ P2PE).",
+    "optionReasons": [
+      "SAQ B covers only traditional dial-out analogue telephone landlines—cellular 4G/5G mobile data is IP networking, not analogue dial-up!",
+      "Correct: A standalone PTS-approved wireless cellular (4G/5G IP) terminal not connected to any other merchant devices and storing no electronic CHD falls under SAQ B-IP (if not a listed P2PE solution).",
+      "SAQ A is strictly for card-not-present merchants; food-truck taps/dips are card-present transactions.",
+      "Typing a sale price onto a hardware POI terminal is normal card-present acceptance, not a web-browser Virtual Terminal (SAQ C-VT)."
+    ],
+    "memoryTip": "Classic terminal trap: Analogue landline dial-up = SAQ B; Standalone cellular 4G/5G SIM card OR Ethernet/Wi-Fi PTS terminal = SAQ B-IP (unless PCI-listed P2PE -> SAQ P2PE)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 610,
+    "question": "When PCI DSS v4.0 was retired following the transition to PCI DSS v4.0.1, which version of the Self-Assessment Questionnaires must merchants and SAQ-eligible service providers use for current validations?",
+    "options": [
+      "Merchants may continue submitting legacy PCI DSS v3.2.1 SAQs indefinitely if their POS hardware predates 2022.",
+      "Merchants self-draft custom questionnaire wordings so long as twelve numbered headings appear in the table of contents.",
+      "Entities must use the current active PCI DSS v4.0.1 SAQ templates (and matching v4.0.1 AOCs) designated by the PCI SSC and required by their acquirer/payment brand.",
+      "Only Level 1 merchants use v4.0.1 templates, whereas Level 4 merchants remain permanently on v3.2.1 forms."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Once prior versions of PCI DSS (v3.2.1 and v4.0) are retired according to the PCI SSC publication lifecycle, all new assessments and self-assessments must be conducted and attested using the active official PCI DSS v4.0.1 SAQ and AOC templates without altering the official questionnaire text.",
+    "tip": "Always use unaltered, currently active official PCI DSS v4.0.1 SAQ and AOC templates from the PCI SSC Document Library.",
+    "v4_ref": "PCI DSS v4.0.1 SAQ Instructions and Guidelines",
+    "examCategory": "SAQ Reporting",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "SAQ Version Alignment",
+      "v4.0.1 SAQ Lifecycle"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 SAQ Instructions and Guidelines",
+    "whyCorrect": "Once prior versions of PCI DSS (v3.2.1 and v4.0) are retired according to the PCI SSC publication lifecycle, all new assessments and self-assessments must be conducted and attested using the active official PCI DSS v4.0.1 SAQ and AOC templates without altering the official questionnaire text.",
+    "optionReasons": [
+      "PCI DSS v3.2.1 was formally retired on 31 March 2024 (and v4.0 retired at the end of 2024 upon replacement by v4.0.1); legacy SAQs are no longer valid for new assessments.",
+      "Entities are strictly prohibited from altering or rewriting official PCI SSC SAQ requirement questions.",
+      "Correct: Current validations must use the active official PCI DSS v4.0.1 SAQ and AOC templates without modifying official requirement text.",
+      "PCI DSS version retirement applies across all merchant and service-provider tiers."
+    ],
+    "memoryTip": "Always use unaltered, currently active official PCI DSS v4.0.1 SAQ and AOC templates from the PCI SSC Document Library.",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 611,
+    "question": "Which five global payment card brands founded the Payment Card Industry Security Standards Council (PCI SSC) in September 2006 as its Founding Members?",
+    "options": [
+      "American Express, Diners Club, Western Union, Klarna, and Alipay.",
+      "Visa, Mastercard, PayPal, Stripe, and Apple Pay.",
+      "Visa, Mastercard, SWIFT, Worldpay, and the European Central Bank.",
+      "Visa, Mastercard, American Express, Discover, and JCB International."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "The PCI Security Standards Council was founded in 2006 by five global payment brands—American Express, Discover Financial Services, JCB International, Mastercard, and Visa Inc. (with UnionPay International later joining the Council's governance structure as a Strategic Member).",
+    "tip": "5 PCI SSC Founding Brands (2006): Visa, Mastercard, American Express, Discover, and JCB (with UnionPay later joining as a Strategic Member)!",
+    "v4_ref": "PCI SSC Overview & Governance Charter",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "PCI SSC Founding Members",
+      "Governance"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC Overview & Governance Charter",
+    "whyCorrect": "The PCI Security Standards Council was founded in 2006 by five global payment brands—American Express, Discover Financial Services, JCB International, Mastercard, and Visa Inc. (with UnionPay International later joining the Council's governance structure as a Strategic Member).",
+    "optionReasons": [
+      "Western Union, Klarna, and Alipay are remittance/BNPL/wallet platforms rather than Founding PCI SSC payment card brands.",
+      "PayPal, Stripe, and Apple are payment processors/wallets or Participating Organisations, not Founding payment-brand schemes of the PCI SSC.",
+      "SWIFT is an interbank messaging cooperative, Worldpay is an acquirer/processor, and the ECB is a central bank regulator.",
+      "Correct: Visa, Mastercard, American Express, Discover, and JCB International are the five Founding Members of the PCI SSC."
+    ],
+    "memoryTip": "5 PCI SSC Founding Brands (2006): Visa, Mastercard, American Express, Discover, and JCB (with UnionPay later joining as a Strategic Member)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 612,
+    "question": "How can merchants, banks, processors, hardware/software vendors, and hospitality or retail associations formally contribute feedback to draft PCI standards and propose Special Interest Groups (SIGs)?",
+    "options": [
+      "By joining the PCI SSC as Participating Organisations (POs), allowing them to review draft standards via Request for Comments (RFC) periods, attend Community Meetings, and participate in Special Interest Groups.",
+      "By purchasing voting equity shares in the PCI Security Standards Council on the New York Stock Exchange.",
+      "By certifying at least fifty percent of their internal software developers as Payment Card Industry Professionals.",
+      "By petitioning national central banks to issue mandatory legislative amendments to the PCI DSS."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "The PCI SSC Participating Organization (PO) programme allows merchants, banks, service providers, vendors, and industry associations worldwide to participate in standard development feedback (Request for Comments / RFC periods), nominate and join Special Interest Groups (SIGs) that produce guidance supplements, and engage on the Global Executive Assessor Roundtable / Board of Advisors.",
+    "tip": "Participating Organisations (POs) + Special Interest Groups (SIGs) + Request for Comments (RFC) = how the industry community shapes PCI SSC standards and guidance!",
+    "v4_ref": "PCI SSC Participating Organization Program Guide",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Participating Organisations",
+      "SIGs"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC Participating Organization Program Guide",
+    "whyCorrect": "The PCI SSC Participating Organization (PO) programme allows merchants, banks, service providers, vendors, and industry associations worldwide to participate in standard development feedback (Request for Comments / RFC periods), nominate and join Special Interest Groups (SIGs) that produce guidance supplements, and engage on the Global Executive Assessor Roundtable / Board of Advisors.",
+    "optionReasons": [
+      "Correct: Participating Organisations (POs) provide community input via RFC periods, Board of Advisors elections, Community Meetings, and Special Interest Groups (SIGs).",
+      "The PCI SSC is an independent industry standards body, not a publicly traded stock corporation.",
+      "PCIP is an individual professional knowledge credential and does not confer organisational RFC or SIG governance rights.",
+      "PCI SSC standards are private industry standards developed collaboratively with the payment community, not central-bank statutes."
+    ],
+    "memoryTip": "Participating Organisations (POs) + Special Interest Groups (SIGs) + Request for Comments (RFC) = how the industry community shapes PCI SSC standards and guidance!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 613,
+    "question": "When a PCI SSC Special Interest Group (SIG)—such as a cloud, tokenisation, or scoping SIG—publishes an official Information Supplement or Guidance Document in the PCI SSC Document Library, what is its compliance authority?",
+    "options": [
+      "It legally supersedes and replaces numbered requirements inside PCI DSS v4.0.1 effective thirty days after publication.",
+      "It provides helpful supplemental guidance, clarifications, and examples, but NEVER supersedes, replaces, or extends mandatory requirements in any PCI SSC standard.",
+      "It creates new mandatory audit failure criteria enforceable exclusively against Participating Organisations.",
+      "It automatically exempts small Level 4 merchants from completing Self-Assessment Questionnaires."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "Every PCI SSC Information Supplement and SIG guidance paper explicitly states on its cover page that the guidance is supplemental only and does NOT supersede, replace, or extend the requirements within any PCI SSC standard (such as PCI DSS).",
+    "tip": "Golden PCI SSC Document Rule: Information Supplements, SIG papers, and FAQs clarify—they NEVER supersede, replace, or add requirements to PCI DSS!",
+    "v4_ref": "PCI SSC Special Interest Groups (SIG) Charter",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Special Interest Groups",
+      "Guidance vs Standards"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI SSC Special Interest Groups (SIG) Charter",
+    "whyCorrect": "Every PCI SSC Information Supplement and SIG guidance paper explicitly states on its cover page that the guidance is supplemental only and does NOT supersede, replace, or extend the requirements within any PCI SSC standard (such as PCI DSS).",
+    "optionReasons": [
+      "Information supplements never supersede or modify official PCI DSS requirements.",
+      "Correct: SIG papers, FAQs, and Information Supplements clarify how to apply PCI standards in specific contexts, without ever superseding or adding new mandatory requirements to PCI DSS.",
+      "Participating Organisations face the exact same PCI DSS standard as non-POs; SIG guidance creates no special enforcement tier.",
+      "Guidance papers never grant SAQ exemptions."
+    ],
+    "memoryTip": "Golden PCI SSC Document Rule: Information Supplements, SIG papers, and FAQs clarify—they NEVER supersede, replace, or add requirements to PCI DSS!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 614,
+    "question": "After passing the PCIP exam, Jordan updates her LinkedIn profile and company sales pitch to state: 'Because I am a PCI SSC–certified PCIP, I can officially audit our external clients and issue PCI SSC–endorsed compliance certificates.' Which rule does this statement violate?",
+    "options": [
+      "Only the LinkedIn rule, because PCIPs are prohibited from mentioning their credential on public resumes.",
+      "No rule is violated, provided Jordan's employer pays the annual PCIP maintenance fee on her behalf.",
+      "The PCI SSC PCIP Qualification Requirements and Code of Professional Responsibility: PCIP is an individual knowledge credential—not an assessor licence to conduct external QSA audits, sign third-party ROCs, or claim PCI SSC endorsement of client compliance.",
+      "Only trademark colour formatting, because any PCIP may issue third-party compliance certificates using plain text."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "Under the PCI SSC PCIP Qualification Requirements and Code of Professional Responsibility, PCIPs may truthfully state their individual PCIP qualification, but must NEVER misrepresent the credential as authorising third-party QSA assessments, signing ROCs as a QSA, or issuing 'PCI SSC–endorsed compliance certificates' (noting too that not even QSAs issue 'PCI SSC certificates'—compliance is attested via AOCs submitted to acquirers/brands!).",
+    "tip": "PCIPs may display their individual credential on CVs/LinkedIn, NEVER claim to be a QSA, sign external ROCs, or claim 'PCI SSC endorsement/certification' of an entity!",
+    "v4_ref": "PCI SSC PCIP Qualification Requirements & Trademark Guidelines",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "PCIP Marketing Rules",
+      "Logo & Title Usage"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI SSC PCIP Qualification Requirements & Trademark Guidelines",
+    "whyCorrect": "Under the PCI SSC PCIP Qualification Requirements and Code of Professional Responsibility, PCIPs may truthfully state their individual PCIP qualification, but must NEVER misrepresent the credential as authorising third-party QSA assessments, signing ROCs as a QSA, or issuing 'PCI SSC–endorsed compliance certificates' (noting too that not even QSAs issue 'PCI SSC certificates'—compliance is attested via AOCs submitted to acquirers/brands!).",
+    "optionReasons": [
+      "PCIPs ARE permitted to list their active PCIP credential truthfully on CVs, business cards, and LinkedIn in accordance with PCI SSC branding rules.",
+      "Employer fee payment never transforms an individual PCIP knowledge credential into a QSA Company licence.",
+      "Correct: Claiming authority to audit external clients or issue 'PCI SSC–endorsed compliance certificates' misrepresents the PCIP credential and breaches the Code of Professional Responsibility.",
+      "No individual PCIP—and not even the PCI SSC itself—issues 'PCI SSC compliance certificates' to merchants."
+    ],
+    "memoryTip": "PCIPs may display their individual credential on CVs/LinkedIn, NEVER claim to be a QSA, sign external ROCs, or claim 'PCI SSC endorsement/certification' of an entity!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 615,
+    "question": "How does the Associate Qualified Security Assessor (AQSA) role relate to the PCIP qualification and the full Qualified Security Assessor (QSA) credential?",
+    "options": [
+      "AQSA is an independent lifetime credential that allows freelance consultants to sign Level 1 ROCs without working for a QSA Company.",
+      "AQSA is the legacy title for Internal Security Assessor that was retired when PCI DSS v4.0 launched.",
+      "AQSA is an acquiring-bank compliance officer badge used solely to levy monthly fines against Level 4 merchants.",
+      "Holding an active PCIP (or passing fundamental PCI knowledge prerequisites) supports entry into the QSA Company–sponsored AQSA pathway, where an AQSA performs assessment work under the supervision/mentorship of a full QSA before qualifying as a QSA."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "The PCI SSC Associate QSA (AQSA) programme provides a structured mentorship pathway inside a QSA Company for professionals who hold foundational PCI knowledge (such as PCIP) but do not yet meet the full multi-year audit experience required of a lead QSA—allowing AQSAs to participate in assessments under the oversight of a qualified QSA while building experience toward full QSA status.",
+    "tip": "PCI SSC Assessor Ladder: PCIP (portable individual foundation) -> AQSA (QSA Company–sponsored associate working under a QSA) -> QSA (independent ROC lead assessor at a QSA Company).",
+    "v4_ref": "PCI SSC QSA & AQSA Program Guides",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "AQSA vs QSA vs PCIP",
+      "Credential Pathway"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC QSA & AQSA Program Guides",
+    "whyCorrect": "The PCI SSC Associate QSA (AQSA) programme provides a structured mentorship pathway inside a QSA Company for professionals who hold foundational PCI knowledge (such as PCIP) but do not yet meet the full multi-year audit experience required of a lead QSA—allowing AQSAs to participate in assessments under the oversight of a qualified QSA while building experience toward full QSA status.",
+    "optionReasons": [
+      "Both AQSAs and QSAs must be employed and sponsored by a PCI SSC–qualified QSA Company, and AQSAs cannot independently sign off ROCs alone.",
+      "Both AQSA and ISA remain active, distinct PCI SSC programmes today.",
+      "Acquiring banks manage brand compliance; AQSA is a PCI SSC assessor-pathway credential.",
+      "Correct: AQSA is a QSA Company–sponsored associate assessor role working under full QSA supervision on the pathway toward full QSA qualification (with PCIP serving as a key foundational stepping stone)."
+    ],
+    "memoryTip": "PCI SSC Assessor Ladder: PCIP (portable individual foundation) -> AQSA (QSA Company–sponsored associate working under a QSA) -> QSA (independent ROC lead assessor at a QSA Company).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 616,
+    "question": "A chain of independent restaurants hires an external POS technician to install, configure, and secure remote access on its commercial point-of-sale software across twelve sites. Which PCI SSC–qualified professional role is specifically trained for secure POS installation and integration?",
+    "options": [
+      "A Qualified Integrator and Reseller (QIR), trained by the PCI SSC in secure installation, configuration, and remote-access management of payment applications/terminals.",
+      "A Payment Card Industry Forensic Investigator (PFI), contracted solely for routine POS software upgrades.",
+      "An Approved Scanning Vendor (ASV) automated port-scanning appliance.",
+      "A Qualified PIN Assessor (QPA), who exclusively installs retail restaurant cash drawers."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "Historically, many small-merchant breaches stemmed from third-party POS resellers leaving default remote-support passwords (like VNC/TeamViewer with shared credentials) wide open across hundreds of shops. To address this threat, the PCI SSC created the Qualified Integrator and Reseller (QIR) programme to train and list integrators who securely install, harden, and maintain POS software/terminals (producing a QIR Implementation Statement).",
+    "tip": "Small-merchant POS remote-access breaches -> why PCI SSC created QIR (Qualified Integrator and Reseller) for secure POS installation & remote-access setup!",
+    "v4_ref": "PCI SSC Qualified Integrator and Reseller (QIR) Program Guide",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "QIR Programme",
+      "Qualified Integrator and Reseller"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC Qualified Integrator and Reseller (QIR) Program Guide",
+    "whyCorrect": "Historically, many small-merchant breaches stemmed from third-party POS resellers leaving default remote-support passwords (like VNC/TeamViewer with shared credentials) wide open across hundreds of shops. To address this threat, the PCI SSC created the Qualified Integrator and Reseller (QIR) programme to train and list integrators who securely install, harden, and maintain POS software/terminals (producing a QIR Implementation Statement).",
+    "optionReasons": [
+      "Correct: QIRs are trained and listed by the PCI SSC specifically to perform secure installation, hardening, and remote-support configuration of POS payment systems.",
+      "PFIs conduct forensic breach investigations after suspected account data compromises, not routine POS installations.",
+      "ASVs perform quarterly external IP vulnerability scans under Requirement 11.3.2.",
+      "QPAs assess organisations against the PCI PIN Security Standard rather than installing restaurant POS tills."
+    ],
+    "memoryTip": "Small-merchant POS remote-access breaches -> why PCI SSC created QIR (Qualified Integrator and Reseller) for secure POS installation & remote-access setup!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 617,
+    "question": "When a merchant suffers a confirmed e-commerce card skimming breach affecting thousands of cardholders, why do payment card brands typically mandate engaging a PCI Forensic Investigator (PFI) rather than letting the merchant's regular IT contractor investigate alone?",
+    "options": [
+      "Because PFIs hold statutory police arrest powers across all Visa and Mastercard member countries.",
+      "Because PFIs are independent, conflict-free digital forensics companies accredited by the PCI SSC to investigate payment compromises, determine root cause and window of exposure, and report findings objectively to payment brands and acquirers.",
+      "Because PFIs automatically reimburse the merchant for any non-compliance fines imposed by acquiring banks.",
+      "Because PFIs take permanent operational ownership of the merchant's e-commerce web servers after a breach."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "PFI (PCI Forensic Investigator) companies are specialist forensic firms qualified by the PCI SSC—strictly independent of the breached entity (for example, a QSA company that just signed the breached entity's compliant ROC faces strict conflict-of-interest rules against acting as the PFI on that breach!)—tasked with objectively establishing whether, when, and how account data was compromised.",
+    "tip": "PFI = PCI SSC–accredited independent forensic firm brought in after a suspected/confirmed card breach (and strict conflict-of-interest rules prevent auditing your own work!).",
+    "v4_ref": "PCI SSC PFI Program Guide",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "PFI Programme",
+      "Forensic Investigator"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC PFI Program Guide",
+    "whyCorrect": "PFI (PCI Forensic Investigator) companies are specialist forensic firms qualified by the PCI SSC—strictly independent of the breached entity (for example, a QSA company that just signed the breached entity's compliant ROC faces strict conflict-of-interest rules against acting as the PFI on that breach!)—tasked with objectively establishing whether, when, and how account data was compromised.",
+    "optionReasons": [
+      "PFIs are private accredited digital forensics firms, not government police agencies.",
+      "Correct: PFIs provide independent, PCI SSC–accredited forensic investigation into card data breaches to determine exposure scope, timeline, and root cause for brands and acquirers.",
+      "PFIs are paid forensic investigators and never indemnify or reimburse brand fines.",
+      "PFIs investigate and issue official PFI reports; the merchant remains responsible for operating and remediating its own infrastructure."
+    ],
+    "memoryTip": "PFI = PCI SSC–accredited independent forensic firm brought in after a suspected/confirmed card breach (and strict conflict-of-interest rules prevent auditing your own work!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 618,
+    "question": "Where does the PCI Security Standards Council publish the official, authoritative lists of Validated P2PE Solutions, Approved Scanning Vendors, Qualified Security Assessors, Validated Payment Software (SSF), and PTS-Approved Devices?",
+    "options": [
+      "Exclusively inside private encrypted portals accessible only to Level 1 acquiring banks.",
+      "Inside annual paper directories mailed solely to Founding Member payment brand headquarters.",
+      "Publicly on the official PCI Security Standards Council website (`pcisecuritystandards.org`) under its Assessors & Solutions listings and Document Library.",
+      "Within national government cyber-security gazettes maintained by local data-protection regulators."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "The PCI SSC maintains free, publicly searchable global listings on `pcisecuritystandards.org` so any merchant, service provider, or acquirer can verify whether a QSA, ASV, QIR, PFI, PTS device, P2PE solution, or SSF software product is genuinely qualified/listed and currently in good standing.",
+    "tip": "Always verify vendor claims directly on `pcisecuritystandards.org` public listings (Assessors & Solutions + Document Library + FAQ database)!",
+    "v4_ref": "PCI SSC Website & Document Library Overview",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "PCI SSC Portal & Document Library",
+      "Authoritative Source"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC Website & Document Library Overview",
+    "whyCorrect": "The PCI SSC maintains free, publicly searchable global listings on `pcisecuritystandards.org` so any merchant, service provider, or acquirer can verify whether a QSA, ASV, QIR, PFI, PTS device, P2PE solution, or SSF software product is genuinely qualified/listed and currently in good standing.",
+    "optionReasons": [
+      "PCI SSC listings and standards in the Document Library are publicly accessible so merchants and service providers can verify vendors directly.",
+      "Listings are updated continuously online on the PCI SSC website, not via private paper directories.",
+      "Correct: Official lists of qualified assessors (QSA, ASV, PFI, QIR) and validated solutions/devices (PTS, P2PE, SSF, 3DS, MPoC) are published publicly on `pcisecuritystandards.org`.",
+      "Government data-protection regulators do not maintain PCI SSC product or assessor registries."
+    ],
+    "memoryTip": "Always verify vendor claims directly on `pcisecuritystandards.org` public listings (Assessors & Solutions + Document Library + FAQ database)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 619,
+    "question": "A PCIP leaves Company X to join a direct competitor, Company Y. To impress her new director on day one, she shares copies of Company X's confidential network segmentation diagrams and internal Targeted Risk Analysis templates containing proprietary architecture details. How does the PCI SSC Code of Professional Responsibility view this?",
+    "options": [
+      "Permitted, because the PCIP credential belongs to the individual rather than Company X.",
+      "Outside PCI SSC jurisdiction, because ethical confidentiality rules apply only to external QSA company directors.",
+      "Permitted after ninety days, matching the PCI DSS inactive-account and CCTV retention period.",
+      "A serious breach of the PCI SSC Code of Professional Responsibility, which requires protecting confidential information obtained during professional duties unless authorised or legally compelled—potentially leading to credential suspension or revocation."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "While the PCIP credential itself is portable when changing employers, the PCI SSC Code of Professional Responsibility strictly binds ALL PCI SSC–qualified professionals (including PCIPs!) to safeguard confidential and proprietary information obtained in the course of professional duties and never disclose or misuse it without proper authorisation or legal obligation. Violations subject the individual to Written Warning, Suspension, or Revocation.",
+    "tip": "Your PCIP credential travels with you to a new employer—your previous employer's confidential CDE diagrams and workpapers NEVER do!",
+    "v4_ref": "PCI SSC Code of Professional Responsibility",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Code of Professional Responsibility",
+      "Confidentiality"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI SSC Code of Professional Responsibility",
+    "whyCorrect": "While the PCIP credential itself is portable when changing employers, the PCI SSC Code of Professional Responsibility strictly binds ALL PCI SSC–qualified professionals (including PCIPs!) to safeguard confidential and proprietary information obtained in the course of professional duties and never disclose or misuse it without proper authorisation or legal obligation. Violations subject the individual to Written Warning, Suspension, or Revocation.",
+    "optionReasons": [
+      "Credential portability means you keep your PCIP qualification at your new job—NOT that you can take your former employer's confidential security diagrams!",
+      "Every PCIP signs and must uphold the PCI SSC Code of Professional Responsibility every year.",
+      "Confidentiality duties do not expire after 90 days.",
+      "Correct: Disclosing a former employer's confidential CDE architecture breaches the PCI SSC Code of Professional Responsibility and exposes the PCIP to disciplinary revocation."
+    ],
+    "memoryTip": "Your PCIP credential travels with you to a new employer—your previous employer's confidential CDE diagrams and workpapers NEVER do!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 620,
+    "question": "When a PCIP logs Continuing Professional Education (CPE) hours (such as cybersecurity webinars, PCI Community Meetings, or relevant training) in the PCI Portal, what supporting evidence rule applies?",
+    "options": [
+      "The PCIP must retain verifiable supporting documentation (such as certificates of completion or attendance records) for at least 12 months following the CPE cycle in case selected for a PCI SSC CPE audit.",
+      "No evidence is ever needed because CPE reporting operates purely on an unverified honour system.",
+      "Original notarised paper certificates must be couriered to PCI SSC headquarters within seven days of each webinar.",
+      "Only courses sold directly by the five Founding Member card brands count toward the 30-hour PCIP CPE total."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "Under the PCI SSC CPE Maintenance Guide, PCIPs report at least 10 CPE hours annually (30 CPE hours over the 3-year rolling term) through the online portal and must retain verifiable proof of attendance/completion for at least 12 months after the cycle to respond promptly if audited by the PCI SSC.",
+    "tip": "PCIP CPE Checklist: 3-year term · 30 total CPEs · min 10 CPEs/year · annual fee · keep CPE proof for at least 12 months!",
+    "v4_ref": "PCI SSC CPE Maintenance Guide",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "PCIP CPE Audit Retention",
+      "12 Months Post-Cycle"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC CPE Maintenance Guide",
+    "whyCorrect": "Under the PCI SSC CPE Maintenance Guide, PCIPs report at least 10 CPE hours annually (30 CPE hours over the 3-year rolling term) through the online portal and must retain verifiable proof of attendance/completion for at least 12 months after the cycle to respond promptly if audited by the PCI SSC.",
+    "optionReasons": [
+      "Correct: PCIPs must retain CPE evidence for at least 12 months following the CPE cycle to substantiate claimed hours during any PCI SSC audit.",
+      "PCI SSC conducts CPE audits; failing to produce supporting evidence when audited can result in suspension or revocation.",
+      "Evidence is retained by the credential holder and uploaded only as required/audited via the portal, not couriered on notarised paper after every webinar.",
+      "Relevant information-security training from accredited bodies, conferences, higher education, and industry seminars—not just card-brand courses—qualifies under the CPE Maintenance Guide."
+    ],
+    "memoryTip": "PCIP CPE Checklist: 3-year term · 30 total CPEs · min 10 CPEs/year · annual fee · keep CPE proof for at least 12 months!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 621,
+    "question": "What happens to an employee's Internal Security Assessor (ISA) qualification if that employee resigns from their sponsoring merchant or service-provider employer?",
+    "options": [
+      "The ISA qualification remains personally active for three years just like the PCIP credential.",
+      "The ISA qualification is tied strictly to the sponsoring company and terminates immediately when employment with that sponsor ends.",
+      "The former ISA automatically becomes an independent freelance QSA permitted to sign external ROCs.",
+      "The former employer may transfer the departed employee's ISA certificate number to an untrained intern."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "Unlike PCIP (which is an individual, portable 3-year credential), the ISA credential is employer-sponsored and valid only while employed by that specific sponsoring company (and requires annual re-qualification training!). Leaving the sponsoring company immediately deactivates the ISA status.",
+    "tip": "Portability contrast: PCIP = Portable individual 3-year credential; ISA = Employer-sponsored annual credential (stops if you leave that company!).",
+    "v4_ref": "PCI SSC Internal Security Assessor (ISA) Program Guide",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "ISA Qualification",
+      "Sponsoring Employer"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC Internal Security Assessor (ISA) Program Guide",
+    "whyCorrect": "Unlike PCIP (which is an individual, portable 3-year credential), the ISA credential is employer-sponsored and valid only while employed by that specific sponsoring company (and requires annual re-qualification training!). Leaving the sponsoring company immediately deactivates the ISA status.",
+    "optionReasons": [
+      "Portability across employers is a defining feature of PCIP, NOT ISA.",
+      "Correct: ISA is company-sponsored; leaving the sponsoring organisation immediately terminates active ISA status.",
+      "Becoming a QSA requires employment and sponsorship by a qualified QSA Company plus QSA training/exams.",
+      "PCI SSC individual assessor qualifications are non-transferable to untrained staff."
+    ],
+    "memoryTip": "Portability contrast: PCIP = Portable individual 3-year credential; ISA = Employer-sponsored annual credential (stops if you leave that company!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 622,
+    "question": "During a pre-assessment gap review, a QSA personally configures and writes the firewall rulesets and Web Application Firewall policies for a Level 1 merchant. Can that same individual QSA subsequently assess and sign off Requirement 1 and Requirement 6.4.2 in the merchant's official Report on Compliance?",
+    "options": [
+      "Yes, because the QSA already understands the firewall architecture intimately and saves audit hours.",
+      "Yes, provided the merchant's Chief Information Security Officer initials the firewall change ticket.",
+      "No, QSA independence rules strictly prohibit an assessor from auditing security controls that they personally designed, implemented, or managed.",
+      "No, unless the QSA downgrades the Level 1 merchant's Report on Compliance to an unsigned SAQ A."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "Under the PCI SSC QSA Qualification Requirements and Code of Professional Responsibility, strict assessor independence and objectivity are mandatory: an individual assessor must NEVER assess controls they designed, configured, implemented, or manage (if the same QSA Company provided Separate consulting, strict organisational separation and a different independent QSA must conduct the assessment with full disclosure).",
+    "tip": "Golden Independence Rule: You can NEVER audit/assess a PCI control that you personally designed, configured, or operate!",
+    "v4_ref": "PCI SSC QSA Qualification Requirements & Code of Professional Responsibility",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "QSA Independence",
+      "Remediation Separation"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI SSC QSA Qualification Requirements & Code of Professional Responsibility",
+    "whyCorrect": "Under the PCI SSC QSA Qualification Requirements and Code of Professional Responsibility, strict assessor independence and objectivity are mandatory: an individual assessor must NEVER assess controls they designed, configured, implemented, or manage (if the same QSA Company provided Separate consulting, strict organisational separation and a different independent QSA must conduct the assessment with full disclosure).",
+    "optionReasons": [
+      "Auditing one's own technical implementation is a classic self-review conflict of interest forbidden by PCI SSC.",
+      "Customer executive sign-off does not cure an assessor conflict of interest.",
+      "Correct: Assessors are barred from assessing controls they designed, built, or operate; independent validation requires separation from implementation.",
+      "Level 1 merchants mandated to submit a ROC cannot substitute SAQ A to bypass QSA independence rules."
+    ],
+    "memoryTip": "Golden Independence Rule: You can NEVER audit/assess a PCI control that you personally designed, configured, or operate!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 623,
+    "question": "Beyond the five Founding Members (Visa, Mastercard, American Express, Discover, JCB), how has the PCI SSC expanded its payment-brand executive leadership to reflect global payment markets?",
+    "options": [
+      "By transferring ownership of PCI DSS to the International Organization for Standardization (ISO).",
+      "By allowing any Level 1 merchant to veto technical changes inside Requirement 3.",
+      "By appointing government tax ministries from G20 nations as voting enforcement directors.",
+      "By adding Strategic and Affiliate Payment Brand Members (such as UnionPay International and regional domestic card schemes) to participate in Council leadership and standards adoption."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "The PCI SSC expanded its payment-brand governance beyond the original five Founding Members through Strategic Member (e.g. UnionPay International) and Affiliate Member categories for regional/domestic payment card schemes worldwide.",
+    "tip": "PCI SSC Brand Tiers: 5 Founding Brands (Visa, MC, Amex, Discover, JCB) + Strategic/Affiliate Brand Members (e.g. UnionPay & domestic schemes).",
+    "v4_ref": "PCI SSC Governance Overview",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "PCI SSC Strategic Members",
+      "Global Governance"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC Governance Overview",
+    "whyCorrect": "The PCI SSC expanded its payment-brand governance beyond the original five Founding Members through Strategic Member (e.g. UnionPay International) and Affiliate Member categories for regional/domestic payment card schemes worldwide.",
+    "optionReasons": [
+      "PCI DSS remains managed independently by the PCI SSC, not ISO.",
+      "Merchants contribute input as Participating Organisations/Board of Advisors, without veto power over security requirements.",
+      "Government tax authorities do not sit on the PCI SSC executive board.",
+      "Correct: Strategic and Affiliate Member tiers bring major global and domestic card schemes (such as UnionPay) into PCI SSC governance."
+    ],
+    "memoryTip": "PCI SSC Brand Tiers: 5 Founding Brands (Visa, MC, Amex, Discover, JCB) + Strategic/Affiliate Brand Members (e.g. UnionPay & domestic schemes).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 624,
+    "question": "What is the role of the PCI SSC 'Board of Advisors' within the Council's governance structure?",
+    "options": [
+      "To represent Participating Organisations across global sectors (merchants, banks, processors, vendors, associations), advising PCI SSC leadership on market challenges and standard practicality.",
+      "To adjudicate criminal prosecutions and impose multi-million-pound breach fines on retailers.",
+      "To approve or decline high-value consumer credit card transactions above ten thousand pounds.",
+      "To perform quarterly Approved Scanning Vendor port sweeps across Participating Organisation networks."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "Elected and appointed from Participating Organisations across industries and regions, the PCI SSC Board of Advisors ensures real-world merchant, banking, vendor, and processor perspectives guide the Council's strategic priorities and standards evolution.",
+    "tip": "Board of Advisors = Industry representatives from Participating Organisations advising PCI SSC leadership on real-world payment security needs.",
+    "v4_ref": "PCI SSC Board of Advisors Charter",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Board of Advisors",
+      "Community Input"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC Board of Advisors Charter",
+    "whyCorrect": "Elected and appointed from Participating Organisations across industries and regions, the PCI SSC Board of Advisors ensures real-world merchant, banking, vendor, and processor perspectives guide the Council's strategic priorities and standards evolution.",
+    "optionReasons": [
+      "Correct: The Board of Advisors represents Participating Organisations globally to provide cross-industry counsel to PCI SSC leadership.",
+      "Neither the PCI SSC nor its Board of Advisors prosecutes breaches or levies fines.",
+      "Transaction authorisations are approved solely by card issuers.",
+      "ASV companies—not the Board of Advisors—perform quarterly external vulnerability scans."
+    ],
+    "memoryTip": "Board of Advisors = Industry representatives from Participating Organisations advising PCI SSC leadership on real-world payment security needs.",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 625,
+    "question": "Under the PCI SSC Approved Scanning Vendor (ASV) Programme Guide, what conflict-of-interest rule applies when an ASV company also sells managed firewall or remediation services to a scan customer?",
+    "options": [
+      "ASV companies are prohibited from selling any other cybersecurity product anywhere in the world.",
+      "The ASV scan solution must remain objective and independent—scanning cannot be manipulated to hide flaws in the vendor's own managed firewall, nor can passing scan reports be contingent on buying remediation services.",
+      "Managed firewall customers automatically receive passing quarterly ASV reports without active scanning.",
+      "The ASV may suppress any CVSS 7.5 vulnerability located on an appliance managed by its sister division."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "Under the ASV Program Guide, an ASV must never allow managed security services to compromise scan objectivity, must never suppress vulnerabilities on devices it manages, and must never tie scan pass/fail determinations to purchasing its remediation products.",
+    "tip": "ASV objectivity rule: An ASV can never hide flaws on systems it manages or force a merchant to buy remediation tools to pass a scan!",
+    "v4_ref": "PCI SSC ASV Program Guide",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "ASV Independence",
+      "Remediation Bundling"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI SSC ASV Program Guide",
+    "whyCorrect": "Under the ASV Program Guide, an ASV must never allow managed security services to compromise scan objectivity, must never suppress vulnerabilities on devices it manages, and must never tie scan pass/fail determinations to purchasing its remediation products.",
+    "optionReasons": [
+      "Many cybersecurity firms offer both ASV scanning and other services, provided strict ASV independence rules are honoured.",
+      "Correct: ASV scanning must remain impartial, test every in-scope external component objectively, and never condition scan outcomes on buying vendor services.",
+      "Every ASV customer must undergo genuine active quarterly scans regardless of who manages the firewall.",
+      "Suppressing valid CVSS >= 4.0 vulnerabilities violates ASV qualification rules and leads to ASV revocation."
+    ],
+    "memoryTip": "ASV objectivity rule: An ASV can never hide flaws on systems it manages or force a merchant to buy remediation tools to pass a scan!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 626,
+    "question": "While a professional's PCIP qualification is in suspended or expired status due to unpaid annual maintenance fees or missing annual CPE hours, how may they reference the PCIP credential?",
+    "options": [
+      "They may continue using the PCIP title and logo on proposals as long as they passed the exam originally.",
+      "They may use the designation 'PCIP (Inactive Auditor)' when countersigning merchant SAQs.",
+      "They must immediately cease representing themselves as an active PCIP (or using the PCIP logo/designation) unless and until the PCI SSC formally reinstates active status.",
+      "Acquiring banks can grant a temporary six-month extension allowing continued use of the PCIP badge."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "Only individuals currently listed in active 'Good Standing' by the PCI SSC may use the PCIP designation or logo. If a credential lapses or is suspended, all representation as a current PCIP must stop immediately.",
+    "tip": "Only active 'Good Standing' holders on the PCI Portal may use the PCIP title or mark.",
+    "v4_ref": "PCI SSC PCIP Qualification Requirements",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "PCIP Grace Period / Expiry",
+      "Lapsed Status"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC PCIP Qualification Requirements",
+    "whyCorrect": "Only individuals currently listed in active 'Good Standing' by the PCI SSC may use the PCIP designation or logo. If a credential lapses or is suspended, all representation as a current PCIP must stop immediately.",
+    "optionReasons": [
+      "Passing the exam once does not allow claiming PCIP status after the credential expires or is suspended.",
+      "There is no 'PCIP (Inactive Auditor)' title, and PCIPs are not third-party auditors.",
+      "Correct: A suspended or expired credential holder may not claim active PCIP status or display the PCIP mark unless reinstated to Good Standing by PCI SSC.",
+      "Only the PCI SSC manages PCIP credential standing; acquiring banks cannot extend PCI SSC credentials."
+    ],
+    "memoryTip": "Only active 'Good Standing' holders on the PCI Portal may use the PCIP title or mark.",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 627,
+    "question": "How did the PCI Security Standards Council classify the June 2024 release of PCI DSS v4.0.1 relative to PCI DSS v4.0?",
+    "options": [
+      "As a major architectural overhaul introducing fourteen numbered requirements and abolishing SAQs.",
+      "As an emergency mandate replacing twelve-character passwords with mandatory biometric retina scans.",
+      "As an optional regional supplement applicable solely to European Union e-commerce merchants.",
+      "As a minor revision correcting typographical errors and adding clarifying applicability notes and guidance—without adding or deleting any PCI DSS requirements."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "In PCI SSC versioning (`Major.Minor.Revision`), changing the third digit (`4.0` -> `4.0.1`) denotes a minor errata/clarification revision: PCI DSS v4.0.1 added zero new requirements and removed zero requirements from PCI DSS v4.0, focusing solely on formatting fixes and clarifying applicability notes/guidance (such as on 3.3.3, 6.4.3, 8.4.2, and 12.8).",
+    "tip": "PCI SSC Versioning: `X.0` = Major release; `X.Y` = Minor update (may adjust requirements); `X.Y.Z` (like `4.0.1`) = Revision/Errata (clarifications & typo fixes only—zero new requirements added!).",
+    "v4_ref": "PCI SSC Standards Lifecycle & PCI DSS v4.0.1 Summary of Changes",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "PCI SSC Errata vs Minor vs Major",
+      "v4.0.1 Classification"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC Standards Lifecycle & PCI DSS v4.0.1 Summary of Changes",
+    "whyCorrect": "In PCI SSC versioning (`Major.Minor.Revision`), changing the third digit (`4.0` -> `4.0.1`) denotes a minor errata/clarification revision: PCI DSS v4.0.1 added zero new requirements and removed zero requirements from PCI DSS v4.0, focusing solely on formatting fixes and clarifying applicability notes/guidance (such as on 3.3.3, 6.4.3, 8.4.2, and 12.8).",
+    "optionReasons": [
+      "PCI DSS v4.0.1 kept the exact 12 principal requirements and added no new requirements.",
+      "Biometric retina scans are not mandated; Requirement 8.3.6 remains 12-character passwords/passphrases.",
+      "PCI DSS v4.0.1 is the single global standard worldwide, not a regional supplement.",
+      "Correct: A third-digit `.1` revision (v4.0.1) is a clarification/errata release with no added or deleted core PCI DSS requirements."
+    ],
+    "memoryTip": "PCI SSC Versioning: `X.0` = Major release; `X.Y` = Minor update (may adjust requirements); `X.Y.Z` (like `4.0.1`) = Revision/Errata (clarifications & typo fixes only—zero new requirements added!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 628,
+    "question": "What is the function of the PCI SSC Assessor Quality Assurance (QA) team?",
+    "options": [
+      "To audit and review QSA/ASV/PFI assessment reports and workpapers, ensuring assessors follow PCI SSC methodologies consistently and placing substandard assessors into remediation, suspension, or revocation.",
+      "To fine merchants directly whenever an Approved Scanning Vendor detects an open TCP port.",
+      "To act as the primary 24/7 incident-response SOC for small Level 4 retail shops worldwide.",
+      "To set Visa and Mastercard interchange fees for compliant versus non-compliant merchants."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "While the PCI SSC never fines merchants, the PCI SSC DOES actively police its own qualified assessors! The PCI SSC Assessor Quality Assurance (QA) programme audits QSA ROCs and workpapers (which QSA companies must retain for at least 3 years) and enforces assessor quality through coaching, remediation points, suspension, or revocation.",
+    "tip": "Subtle governance distinction: PCI SSC does NOT police/fine merchants, BUT PCI SSC DOES police/audit its own qualified assessors (QSA/ASV/PFI) via its Quality Assurance (QA) programme!",
+    "v4_ref": "PCI SSC QSA Qualification Requirements (Quality Assurance)",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "PCI SSC Quality Assurance",
+      "QSA QA Reviews"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI SSC QSA Qualification Requirements (Quality Assurance)",
+    "whyCorrect": "While the PCI SSC never fines merchants, the PCI SSC DOES actively police its own qualified assessors! The PCI SSC Assessor Quality Assurance (QA) programme audits QSA ROCs and workpapers (which QSA companies must retain for at least 3 years) and enforces assessor quality through coaching, remediation points, suspension, or revocation.",
+    "optionReasons": [
+      "Correct: PCI SSC's Assessor Quality Assurance programme reviews assessor workpapers and reports to enforce high, consistent audit standards across QSAs, ASVs, and PFIs.",
+      "PCI SSC never fines merchants; brands and acquirers handle merchant compliance enforcement.",
+      "Each assessed entity is responsible for its own incident response plan under Requirement 12.10.",
+      "Interchange fees are commercial card-network rates completely outside PCI SSC's remit."
+    ],
+    "memoryTip": "Subtle governance distinction: PCI SSC does NOT police/fine merchants, BUT PCI SSC DOES police/audit its own qualified assessors (QSA/ASV/PFI) via its Quality Assurance (QA) programme!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 629,
+    "question": "What is the purpose of the PCI SSC 'Prioritised Approach' tool for an organisation working towards initial PCI DSS compliance?",
+    "options": [
+      "It permanently waives Milestones 4, 5, and 6 once an organisation completes Milestones 1 through 3.",
+      "It organises PCI DSS controls into six risk-based milestones—starting with removing SAD/unneeded CHD and securing perimeters first—to help non-compliant entities reduce breach risk quickly on the journey to full compliance.",
+      "It allows self-assessing entities to sign a Compliant AOC after achieving fifty percent of controls.",
+      "It replaces the Report on Compliance template for Level 1 Multi-Tenant Service Providers."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "The Prioritised Approach is a six-milestone roadmap helping entities reduce the highest breach risks earliest (Milestone 1: remove SAD and unneeded CHD; Milestone 2: protect perimeters/wireless/systems; Milestone 3: secure payment apps; Milestone 4: monitor/control access; Milestone 5: protect stored CHD; Milestone 6: finalise policies/remaining controls). Completing early milestones reduces risk and helps satisfy brand milestone tracking, though full PCI DSS compliance still requires 100% of applicable requirements!",
+    "tip": "Prioritised Approach = 6 risk-reduction milestones on the road to compliance (Milestone 1 = purge prohibited SAD & excess stored CHD first!), NOT partial-compliance forgiveness!",
+    "v4_ref": "PCI SSC Prioritized Approach for PCI DSS",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Prioritised Approach Purpose",
+      "Risk Reduction Milestones"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC Prioritized Approach for PCI DSS",
+    "whyCorrect": "The Prioritised Approach is a six-milestone roadmap helping entities reduce the highest breach risks earliest (Milestone 1: remove SAD and unneeded CHD; Milestone 2: protect perimeters/wireless/systems; Milestone 3: secure payment apps; Milestone 4: monitor/control access; Milestone 5: protect stored CHD; Milestone 6: finalise policies/remaining controls). Completing early milestones reduces risk and helps satisfy brand milestone tracking, though full PCI DSS compliance still requires 100% of applicable requirements!",
+    "optionReasons": [
+      "No milestone waives later milestones; full compliance requires meeting all applicable PCI DSS requirements.",
+      "Correct: The Prioritised Approach provides a pragmatic 6-milestone risk-reduction roadmap starting with eliminating prohibited SAD/excess data.",
+      "Partial milestone completion is still Non-Compliant until all applicable requirements are in place.",
+      "ROCs must always use the official PCI DSS ROC Template."
+    ],
+    "memoryTip": "Prioritised Approach = 6 risk-reduction milestones on the road to compliance (Milestone 1 = purge prohibited SAD & excess stored CHD first!), NOT partial-compliance forgiveness!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 630,
+    "question": "Match the five Founding Payment Brands to their data-security compliance programmes: Visa operates CISP, Mastercard operates SDP, American Express operates DSOP, and Discover operates DISC. What is vital to remember about ALL of these brand programmes?",
+    "options": [
+      "Each brand replaces PCI DSS with its own incompatible twelve technical encryption standards.",
+      "Merchants only need to follow the programme of whichever card brand has the lowest transaction volume.",
+      "All five Founding Brands adopt the exact same PCI SSC technical standard (PCI DSS), while each brand independently manages its own compliance programme, validation tiers, reporting deadlines, and enforcement penalties.",
+      "The PCI Security Standards Council administers CISP, SDP, DSOP, and DISC fine collection centrally."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "Before 2006, brands maintained separate technical security standards. Founding the PCI SSC unified the technical standard (PCI DSS) across Visa (CISP), Mastercard (SDP), American Express (DSOP), Discover (DISC), and JCB (JCB Data Security Program), while leaving compliance validation rules, tiers, and enforcement with each individual payment brand and acquirer.",
+    "tip": "One shared technical standard (PCI DSS via PCI SSC) -> Individual brand compliance enforcement programmes (Visa CISP, Mastercard SDP, Amex DSOP, Discover DISC, JCB DSP)!",
+    "v4_ref": "Payment Brand Data Security Compliance Programmes",
+    "examCategory": "PCI Welcome",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "JCB Compliance Programme",
+      "Brand Compliance Names"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "Payment Brand Data Security Compliance Programmes",
+    "whyCorrect": "Before 2006, brands maintained separate technical security standards. Founding the PCI SSC unified the technical standard (PCI DSS) across Visa (CISP), Mastercard (SDP), American Express (DSOP), Discover (DISC), and JCB (JCB Data Security Program), while leaving compliance validation rules, tiers, and enforcement with each individual payment brand and acquirer.",
+    "optionReasons": [
+      "PCI DSS unified the technical requirements specifically to eliminate conflicting brand technical checklists.",
+      "A merchant accepting multiple card brands must satisfy the validation requirements applicable across every brand/acquirer it accepts.",
+      "Correct: The technical security standard (PCI DSS) is unified via PCI SSC, while compliance enforcement programmes (CISP, SDP, DSOP, DISC, JCB DSP) belong to each payment brand.",
+      "PCI SSC never administers brand programmes or collects non-compliance fines."
+    ],
+    "memoryTip": "One shared technical standard (PCI DSS via PCI SSC) -> Individual brand compliance enforcement programmes (Visa CISP, Mastercard SDP, Amex DSOP, Discover DISC, JCB DSP)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 631,
+    "question": "During the three core phases of a payment card transaction (Authorisation, Clearing, and Settlement), what specifically happens during the 'Clearing' phase?",
+    "options": [
+      "The cardholder taps their card at the checkout terminal and the issuer places a real-time hold on credit.",
+      "The acquiring bank physically wires net cash proceeds into the cardholder's personal savings account.",
+      "The merchant's physical POS terminal generates a dynamic EMV Application Cryptogram using card chip keys.",
+      "Final transaction batch details and interchange data are exchanged between the acquirer and the issuer via the payment brand network to reconcile amounts owed prior to moving funds."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "Know the three payment phases distinctly: (1) Authorisation happens in real time at purchase (merchant -> acquirer -> brand network -> issuer approves/declines and places a hold); (2) Clearing exchanges final finalised transaction records/batches, currency conversions, and fees between acquirer and issuer through the card network; and (3) Settlement is the actual transfer of funds (issuer pays acquirer net of interchange, acquirer credits merchant's bank account).",
+    "tip": "3 Transaction Phases: Authorisation = Real-time yes/no approval by Issuer; Clearing = Batch transaction/fee record exchange; Settlement = Actual money movement to Acquirer/Merchant!",
+    "v4_ref": "PCI Essentials: Payment Card Transaction Lifecycle",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Authorisation vs Clearing vs Settlement",
+      "Payment Lifecycle"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI Essentials: Payment Card Transaction Lifecycle",
+    "whyCorrect": "Know the three payment phases distinctly: (1) Authorisation happens in real time at purchase (merchant -> acquirer -> brand network -> issuer approves/declines and places a hold); (2) Clearing exchanges final finalised transaction records/batches, currency conversions, and fees between acquirer and issuer through the card network; and (3) Settlement is the actual transfer of funds (issuer pays acquirer net of interchange, acquirer credits merchant's bank account).",
+    "optionReasons": [
+      "Real-time tap/approval and credit hold occur during the Authorisation phase, not Clearing.",
+      "During Settlement, funds flow from Issuer -> Acquirer -> Merchant's account (not into the cardholder's savings account).",
+      "EMV cryptogram generation occurs at the terminal/chip during real-time Authorisation.",
+      "Correct: Clearing exchanges finalised batch transaction details and fee/interchange calculations between acquirer and issuer via the card scheme ahead of Settlement."
+    ],
+    "memoryTip": "3 Transaction Phases: Authorisation = Real-time yes/no approval by Issuer; Clearing = Batch transaction/fee record exchange; Settlement = Actual money movement to Acquirer/Merchant!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 632,
+    "question": "Why are traditional American Express and Discover direct models historically described as 'Three-Party (Closed-Loop)' card schemes, whereas Visa and Mastercard are 'Four-Party (Open-Loop)' card schemes?",
+    "options": [
+      "Because in a Three-Party scheme, the card brand network itself traditionally acts as BOTH the Issuer (to the cardholder) and the Acquirer (to the merchant), whereas Four-Party schemes separate independent issuing banks and acquiring banks connected by the brand network.",
+      "Because Three-Party schemes omit the cardholder and settle business-to-business invoices directly between banks.",
+      "Because Three-Party schemes require only three digits in their Card Verification Code instead of four.",
+      "Because Four-Party schemes exempt merchants from PCI DSS whenever an independent ISO processes transactions."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "In a Four-Party (Open-Loop) model (Visa/Mastercard), the four parties are (1) Cardholder, (2) Issuing Bank, (3) Acquiring Bank, and (4) Merchant—interconnected by the Payment Brand network. In a traditional Three-Party (Closed-Loop) model (Amex/Discover direct), the Payment Brand itself acts directly as both Issuer and Acquirer between (1) Cardholder, (2) Brand/Issuer-Acquirer, and (3) Merchant.",
+    "tip": "4-Party (Open-Loop: Visa/MC) = Cardholder + Separate Issuer + Separate Acquirer + Merchant. 3-Party (Closed-Loop: traditional Amex/Discover) = Cardholder + Brand (acting as Issuer & Acquirer) + Merchant!",
+    "v4_ref": "PCI Essentials: Payment Network Models",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Four-Party vs Three-Party Scheme",
+      "Open vs Closed Loop"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI Essentials: Payment Network Models",
+    "whyCorrect": "In a Four-Party (Open-Loop) model (Visa/Mastercard), the four parties are (1) Cardholder, (2) Issuing Bank, (3) Acquiring Bank, and (4) Merchant—interconnected by the Payment Brand network. In a traditional Three-Party (Closed-Loop) model (Amex/Discover direct), the Payment Brand itself acts directly as both Issuer and Acquirer between (1) Cardholder, (2) Brand/Issuer-Acquirer, and (3) Merchant.",
+    "optionReasons": [
+      "Correct: In a 3-party closed-loop scheme, the payment brand directly performs the issuing and acquiring roles, whereas 4-party open-loop schemes connect separate licensed issuing and acquiring banks.",
+      "Every retail card transaction involves a cardholder and a merchant.",
+      "Amex CID printed on the front of the card is actually 4 digits, while Visa/Mastercard CVV2/CVC2 is 3 digits—unrelated to 3-party vs 4-party model names!",
+      "Both 3-party and 4-party PCI SSC member brands enforce PCI DSS compliance."
+    ],
+    "memoryTip": "4-Party (Open-Loop: Visa/MC) = Cardholder + Separate Issuer + Separate Acquirer + Merchant. 3-Party (Closed-Loop: traditional Amex/Discover) = Cardholder + Brand (acting as Issuer & Acquirer) + Merchant!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 633,
+    "question": "How does an EMV chip card prevent criminals from skimming a face-to-face transaction and manufacturing a working counterfeit clone card—and why must EMV merchants STILL comply with PCI DSS?",
+    "options": [
+      "EMV chips never transmit the Primary Account Number to the POS terminal, eliminating all cardholder data.",
+      "EMV chips generate a unique, one-time dynamic cryptographic code (cryptogram) per transaction that stops physical card cloning, BUT the cleartext PAN still traverses the payment system (and could be stolen for online card-not-present fraud), so PCI DSS still applies!",
+      "EMV chips store the cardholder's CVV2 printed on the back of the card inside Track 2 so web shops can verify taps.",
+      "EMV chips encrypt the PAN end-to-end all the way to the issuing bank so merchants automatically qualify for SAQ P2PE."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+    "explanation": "Crucial PCIP concept! Standard EMV chip authentication prevents counterfeit card-present cloning using a per-transaction dynamic cryptogram (and chip Track 2 uses an iCVV distinct from the magnetic-stripe CVV1 and printed CVV2). HOWEVER, standard EMV does NOT encrypt the PAN itself! If malware scrapes the PAN and expiry date from unencrypted POS RAM/networks, criminals can still abuse that PAN on e-commerce sites—so EMV alone NEVER removes PCI DSS obligations!",
+    "tip": "Two classic EMV truths: (1) EMV stops card cloning via dynamic per-transaction cryptograms, NOT encryption of the PAN—so PCI DSS still fully applies! (2) Printed CVV2 is NEVER on the magstripe or chip!",
+    "v4_ref": "PCI Essentials: EMV Chip Technology & PCI DSS Applicability",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+      "EMV Chip vs Magstripe",
+      "Dynamic Cryptogram"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals",
+      "PCI DSS Overview"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI Essentials: EMV Chip Technology & PCI DSS Applicability",
+    "whyCorrect": "Crucial PCIP concept! Standard EMV chip authentication prevents counterfeit card-present cloning using a per-transaction dynamic cryptogram (and chip Track 2 uses an iCVV distinct from the magnetic-stripe CVV1 and printed CVV2). HOWEVER, standard EMV does NOT encrypt the PAN itself! If malware scrapes the PAN and expiry date from unencrypted POS RAM/networks, criminals can still abuse that PAN on e-commerce sites—so EMV alone NEVER removes PCI DSS obligations!",
+    "optionReasons": [
+      "Standard EMV transactions DO transmit the Primary Account Number and expiry date; EMV authenticates the chip, it is not P2PE encryption!",
+      "Correct: EMV's dynamic per-transaction cryptogram blocks physical card cloning, yet the PAN itself remains exposed unless encrypted (e.g. via P2PE), so PCI DSS remains fully mandatory.",
+      "Neither magnetic-stripe Track 1/2 nor the EMV chip ever contains the printed card-not-present CVV2/CVC2 code!",
+      "EMV is an authentication protocol, NOT Point-to-Point Encryption (P2PE); EMV alone never qualifies a merchant for SAQ P2PE."
+    ],
+    "memoryTip": "Two classic EMV truths: (1) EMV stops card cloning via dynamic per-transaction cryptograms, NOT encryption of the PAN—so PCI DSS still fully applies! (2) Printed CVV2 is NEVER on the magstripe or chip!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 634,
+    "question": "Why does stealing magnetic-stripe Track 2 data from a retail POS breach generally NOT reveal the 3-digit CVV2/CVC2 printed on the back of the customer's physical card?",
+    "options": [
+      "Because CVV2 is derived solely from the cardholder's home postcode during 3-D Secure checkout.",
+      "Because issuing banks rotate the printed CVV2 ink value on physical plastic cards every ninety days.",
+      "Because magnetic-stripe Track 2 contains CVV1/CVC1 (for card-present magstripe verification), EMV chips contain iCVV, and the printed back-of-card CVV2/CVC2 is deliberately excluded from both magnetic tracks and chip data to protect card-not-present channels.",
+      "Because Track 2 stores only the four-digit cardholder PIN in plaintext rather than verification values."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+    "explanation": "Payment cards use distinct cryptographic verification codes per channel so compromising one channel does not automatically defeat another: CVV1/CVC1 is encoded on the magnetic stripe for card-present swipes; iCVV (Integrated Circuit Card Verification Value) is stored on the EMV chip; and CVV2/CVC2/CID is printed physically on the card (never encoded on the magstripe or chip) for card-not-present transactions. All of them are SAD!",
+    "tip": "Know the 3 CVVs (all are SAD!): CVV1 = Magnetic Stripe; iCVV = EMV Chip; CVV2/CVC2/CID (4 digits front on Amex, 3 digits back on Visa/MC) = Printed on card ONLY (never on chip or stripe)!",
+    "v4_ref": "PCI Essentials: Card Verification Values",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+      "CVV1 vs CVV2 vs iCVV",
+      "Card Verification Codes"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals",
+      "PCI DSS Overview"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI Essentials: Card Verification Values",
+    "whyCorrect": "Payment cards use distinct cryptographic verification codes per channel so compromising one channel does not automatically defeat another: CVV1/CVC1 is encoded on the magnetic stripe for card-present swipes; iCVV (Integrated Circuit Card Verification Value) is stored on the EMV chip; and CVV2/CVC2/CID is printed physically on the card (never encoded on the magstripe or chip) for card-not-present transactions. All of them are SAD!",
+    "optionReasons": [
+      "Postcode/street checks are Address Verification Service (AVS), completely separate from cryptographic CVV calculations.",
+      "Static printed plastic cards cannot rotate printed ink numbers every 90 days.",
+      "Correct: CVV1 (magstripe), iCVV (EMV chip), and CVV2 (printed on card) are intentionally distinct values—so skimming Track 2 does not disclose the printed CVV2!",
+      "Cards never store the cardholder's plaintext PIN on magnetic-stripe Track 2."
+    ],
+    "memoryTip": "Know the 3 CVVs (all are SAD!): CVV1 = Magnetic Stripe; iCVV = EMV Chip; CVV2/CVC2/CID (4 digits front on Amex, 3 digits back on Visa/MC) = Printed on card ONLY (never on chip or stripe)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 635,
+    "question": "In the modern payment ecosystem, what is the role of a 'Payment Facilitator' (PayFac / Payment Service Provider aggregator such as Square, Stripe, or Adyen sub-merchant models) compared to a traditional Acquiring Bank?",
+    "options": [
+      "A PayFac is a central-bank regulator that issues Visa and Mastercard principal banking charters.",
+      "A PayFac is an internal software library that exempts sub-merchants from all SAQ obligations.",
+      "A PayFac manufactures plastic smartcards and injects issuer master keys inside a card bureau.",
+      "A PayFac contracts with an Acquiring Bank under a master merchant account to onboard and underwrite sub-merchants rapidly, aggregating and processing payments on their behalf (making the PayFac a PCI DSS Service Provider)."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "A Payment Facilitator (PayFac) holds a master relationship with a licensed Acquiring Bank, allowing smaller 'sub-merchants' to sign up rapidly under the PayFac rather than negotiating individual direct merchant bank accounts. Because the PayFac processes, transmits, or stores account data for sub-merchants, the PayFac is a Service Provider under PCI DSS (and sub-merchants remain merchants responsible for their own applicable SAQ/compliance!).",
+    "tip": "PayFac = Master entity sponsored by an Acquirer that boards 'sub-merchants' (PayFac = Service Provider; Sub-merchant = still a Merchant subject to PCI DSS!).",
+    "v4_ref": "PCI Essentials: Acquiring Ecosystem Roles (ISO, Payment Gateway, Payment Facilitator)",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Payment Facilitator (PayFac)",
+      "ISO / Marketplace"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI Essentials: Acquiring Ecosystem Roles (ISO, Payment Gateway, Payment Facilitator)",
+    "whyCorrect": "A Payment Facilitator (PayFac) holds a master relationship with a licensed Acquiring Bank, allowing smaller 'sub-merchants' to sign up rapidly under the PayFac rather than negotiating individual direct merchant bank accounts. Because the PayFac processes, transmits, or stores account data for sub-merchants, the PayFac is a Service Provider under PCI DSS (and sub-merchants remain merchants responsible for their own applicable SAQ/compliance!).",
+    "optionReasons": [
+      "PayFacs are commercial payment service providers sponsored by an Acquiring Bank, not banking regulators.",
+      "Using a PayFac simplifies payment onboarding (often matching SAQ A or SAQ P2PE/B-IP depending on setup), but never exempts sub-merchants from PCI DSS.",
+      "Plastic card manufacturing and chip personalisation are governed by PCI Card Production & Provisioning.",
+      "Correct: A PayFac boards sub-merchants under a master acquirer relationship and operates as a PCI DSS Service Provider handling transaction processing/aggregation."
+    ],
+    "memoryTip": "PayFac = Master entity sponsored by an Acquirer that boards 'sub-merchants' (PayFac = Service Provider; Sub-merchant = still a Merchant subject to PCI DSS!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 636,
+    "question": "In a standard payment card Primary Account Number (PAN), what are the three structural segments from left to right?",
+    "options": [
+      "The Bank Identification Number / Issuer Identification Number (first 6–8 digits identifying the issuing institution), the individual account identifier, and the final single Luhn check digit.",
+      "The 3-digit Service Code, the Individual Account Identifier, and the 3-digit CVV2.",
+      "The Acquirer Routing Number (first 4 digits), the Merchant ID, and a two-digit expiry year.",
+      "The Country Currency Prefix, the Cardholder National Insurance digits, and an AES parity byte."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+    "explanation": "Under ISO/IEC 7812 (reflected in PCI DSS v4.0.1), every PAN consists of: (1) the Issuer Identification Number (IIN) / Bank Identification Number (BIN)—historically 6 digits and expanded to 8 digits—identifying the card brand and issuing institution; (2) the variable-length individual account number assigned by the issuer; and (3) the final single check digit calculated via the Luhn (Mod 10) algorithm to catch data-entry typos.",
+    "tip": "PAN structure (13–19 digits): [6-to-8 digit BIN/IIN] + [Individual Account Digits] + [1 Luhn Mod-10 Check Digit]. (Note: Luhn catches typos—it is NOT encryption!)",
+    "v4_ref": "ISO/IEC 7812 & PCI DSS v4.0.1 Glossary (BIN / PAN)",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+      "PAN Anatomy",
+      "8-Digit BIN & Luhn Check"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "ISO/IEC 7812 & PCI DSS v4.0.1 Glossary (BIN / PAN)",
+    "whyCorrect": "Under ISO/IEC 7812 (reflected in PCI DSS v4.0.1), every PAN consists of: (1) the Issuer Identification Number (IIN) / Bank Identification Number (BIN)—historically 6 digits and expanded to 8 digits—identifying the card brand and issuing institution; (2) the variable-length individual account number assigned by the issuer; and (3) the final single check digit calculated via the Luhn (Mod 10) algorithm to catch data-entry typos.",
+    "optionReasons": [
+      "Correct: PAN = BIN/IIN (first 6–8 digits) + Individual Account Identifier + final single Luhn (Mod 10) check digit.",
+      "Service Code and CVV2 are separate fields, never part of the 13–19 digit PAN.",
+      "PANs identify the card issuer and cardholder account, never the merchant or acquirer.",
+      "PANs contain no government ID numbers or AES bytes."
+    ],
+    "memoryTip": "PAN structure (13–19 digits): [6-to-8 digit BIN/IIN] + [Individual Account Digits] + [1 Luhn Mod-10 Check Digit]. (Note: Luhn catches typos—it is NOT encryption!)",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 637,
+    "question": "In payment processing, what is a 'chargeback'?",
+    "options": [
+      "An automated nightly rebate paid by the PCI Security Standards Council to compliant Level 1 merchants.",
+      "A transaction reversal initiated by the cardholder's Issuing Bank (due to fraud, non-delivery, or processing error) that pulls disputed funds back from the Acquirer/Merchant through the payment brand network.",
+      "A real-time cryptographic handshake between a POS terminal and a local DNS resolver.",
+      "A quarterly membership fee invoiced to Participating Organisations attending Community Meetings."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "A chargeback occurs when an Issuer reverses a cleared/settled card transaction on behalf of a disputing cardholder (or under brand fraud/dispute rules), debiting the Acquirer (which typically passes the debit and chargeback fee onto the Merchant unless successfully represented under brand liability rules such as 3DS/EMV liability shift).",
+    "tip": "Chargeback = Issuer reverses a transaction through the card network to protect/refund the cardholder (and note: merchants must NEVER store CVV2/full track SAD 'just in case of chargebacks'!).",
+    "v4_ref": "PCI Essentials: Chargebacks and Dispute Resolution",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Chargebacks",
+      "Dispute Lifecycle"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI Essentials: Chargebacks and Dispute Resolution",
+    "whyCorrect": "A chargeback occurs when an Issuer reverses a cleared/settled card transaction on behalf of a disputing cardholder (or under brand fraud/dispute rules), debiting the Acquirer (which typically passes the debit and chargeback fee onto the Merchant unless successfully represented under brand liability rules such as 3DS/EMV liability shift).",
+    "optionReasons": [
+      "PCI SSC processes zero financial rebates or payment transactions.",
+      "Correct: A chargeback is an issuer-initiated reversal of a card transaction returning disputed/fraudulent funds from the acquirer/merchant side.",
+      "Chargebacks are financial dispute reversals, not DNS handshakes.",
+      "PO membership fees are unrelated to payment transaction chargebacks."
+    ],
+    "memoryTip": "Chargeback = Issuer reverses a transaction through the card network to protect/refund the cardholder (and note: merchants must NEVER store CVV2/full track SAD 'just in case of chargebacks'!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 638,
+    "question": "What business and security problem was the 3-D Secure (3DS / EMV 3DS, such as Visa Secure and Mastercard Identity Check) protocol created to solve?",
+    "options": [
+      "Encrypting magnetic-stripe PIN blocks between countertop retail terminals and wired receipt printers.",
+      "Replacing TLS 1.2 transport encryption across internal database replication links.",
+      "Authenticating the cardholder directly with their Issuing Bank during e-commerce (card-not-present) checkouts to reduce online CNP fraud (often shifting fraud chargeback liability away from the merchant).",
+      "Allowing merchants to store unencrypted CVV2 codes permanently for one-click shopping."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "3-D Secure ('Three-Domain Secure': Acquirer/Merchant domain, Interoperability/Brand Directory Server domain, and Issuer Access Control Server domain) enables real-time risk-based and step-up cardholder authentication with the Issuer during online card-not-present purchases.",
+    "tip": "3-D Secure = '3 Domains' for online CNP cardholder authentication: (1) Acquirer/Merchant (3DSS), (2) Payment Brand (Directory Server), (3) Issuer (Access Control Server / ACS)!",
+    "v4_ref": "PCI Essentials: Card-Not-Present Authentication & 3-D Secure",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "3-D Secure Liability Shift",
+      "CNP Authentication"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI Essentials: Card-Not-Present Authentication & 3-D Secure",
+    "whyCorrect": "3-D Secure ('Three-Domain Secure': Acquirer/Merchant domain, Interoperability/Brand Directory Server domain, and Issuer Access Control Server domain) enables real-time risk-based and step-up cardholder authentication with the Issuer during online card-not-present purchases.",
+    "optionReasons": [
+      "Countertop PIN pads are card-present POI devices governed by PCI PTS/PIN, not e-commerce 3-D Secure.",
+      "3DS messages run *over* HTTPS/TLS; 3DS never replaces TLS transport encryption.",
+      "Correct: 3DS authenticates e-commerce cardholders with their Issuer across the three domains (Acquirer, Brand Directory Server, Issuer ACS) to combat online CNP fraud.",
+      "No protocol ever permits merchants to store CVV2 post-authorisation."
+    ],
+    "memoryTip": "3-D Secure = '3 Domains' for online CNP cardholder authentication: (1) Acquirer/Merchant (3DSS), (2) Payment Brand (Directory Server), (3) Issuer (Access Control Server / ACS)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 639,
+    "question": "What is an Independent Sales Organisation (ISO) / Member Service Provider (MSP) in the acquiring payment chain?",
+    "options": [
+      "An international standards body in Geneva that publishes ISO/IEC 27001 information security rules.",
+      "A PCI SSC committee that grades QSA examination essays.",
+      "A card-issuing credit union authorised to approve cardholder overdraft limits.",
+      "A third-party company sponsored and registered by an Acquiring Bank to market merchant accounts, recruit merchants, and often coordinate POS equipment or customer support."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "In payment industry terminology (distinct from ISO the Geneva standards body!), an Independent Sales Organisation (ISO) or Member Service Provider (MSP) partners with a sponsoring Acquiring Bank to sign up merchants for card acceptance and support merchant account servicing.",
+    "tip": "In payments lingo: ISO = Independent Sales Organisation (acquirer-sponsored partner recruiting/supporting merchants).",
+    "v4_ref": "PCI Essentials: Acquiring Partners (ISOs / MSPs)",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Independent Sales Organisation",
+      "ISO Role"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI Essentials: Acquiring Partners (ISOs / MSPs)",
+    "whyCorrect": "In payment industry terminology (distinct from ISO the Geneva standards body!), an Independent Sales Organisation (ISO) or Member Service Provider (MSP) partners with a sponsoring Acquiring Bank to sign up merchants for card acceptance and support merchant account servicing.",
+    "optionReasons": [
+      "In payment ecosystems, ISO stands for Independent Sales Organisation (sponsored by an Acquirer), not the Geneva ISO standards body.",
+      "PCI SSC exam administration has nothing to do with acquiring ISOs.",
+      "ISOs operate on the merchant-acquiring marketing/servicing side, not consumer card issuing.",
+      "Correct: An ISO/MSP is registered by an Acquiring Bank to solicit and service merchant card-acceptance relationships."
+    ],
+    "memoryTip": "In payments lingo: ISO = Independent Sales Organisation (acquirer-sponsored partner recruiting/supporting merchants).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 640,
+    "question": "How does a 'Payment Gateway' function for an e-commerce or retail merchant during transaction authorisation?",
+    "options": [
+      "It acts as the digital front-door bridge that securely captures and routes encrypted transaction authorisation requests from the merchant's website/POS to the acquiring processor and returns the response.",
+      "It extends consumer credit lines and mails embossed plastic cards to retail shoppers.",
+      "It sets global PCI DSS password length and audit-log retention rules every three years.",
+      "It provides statutory deposit insurance on consumer current accounts."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "A Payment Gateway is the technical Service Provider interface (analogous to a virtual/cloud POS connector) that securely accepts transaction messages from merchant checkouts and routes them to the acquiring processor/payment networks—making every Payment Gateway a PCI DSS Service Provider!",
+    "tip": "Payment Gateway = Technical front-end router connecting merchant websites/POS to acquiring processors (classified as a Service Provider under PCI DSS).",
+    "v4_ref": "PCI Essentials: Payment Gateways and Processors",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Payment Gateway vs Processor",
+      "Transaction Routing"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI Essentials: Payment Gateways and Processors",
+    "whyCorrect": "A Payment Gateway is the technical Service Provider interface (analogous to a virtual/cloud POS connector) that securely accepts transaction messages from merchant checkouts and routes them to the acquiring processor/payment networks—making every Payment Gateway a PCI DSS Service Provider!",
+    "optionReasons": [
+      "Correct: A Payment Gateway securely transmits authorisation/capture messages between merchant checkouts and acquiring processors (and is a PCI DSS Service Provider).",
+      "Extending consumer credit and issuing cards is the role of an Issuing Bank.",
+      "Publishing PCI DSS standards every lifecycle is the role of the PCI SSC.",
+      "Government deposit-insurance agencies insure bank deposits, not payment gateways."
+    ],
+    "memoryTip": "Payment Gateway = Technical front-end router connecting merchant websites/POS to acquiring processors (classified as a Service Provider under PCI DSS).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 641,
+    "question": "When a shopper pays via Apple Pay or Google Pay contactless tap at a store terminal, the mobile wallet transmits a 'Device Primary Account Number' (DPAN / EMVCo Payment Token) and dynamic cryptogram rather than the plastic card's printed FPAN. From the merchant's PCI DSS perspective, how must that transmitted DPAN be treated inside the merchant's POS network?",
+    "options": [
+      "As public non-financial text that can be logged in plaintext across public web servers because it differs from the plastic card number.",
+      "Because a DPAN functions as an active 16-digit payment account number routed across authorization/clearing rails (and the merchant's POS also accepts normal plastic FPAN cards on the same terminals), the merchant's POS environment remains in PCI DSS scope!",
+      "Accepting Apple Pay automatically converts every unsegmented store computer into an SAQ A environment.",
+      "Mobile wallet taps bypass the Acquirer and Issuer completely by settling peer-to-peer over Bluetooth."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+    "explanation": "Great real-world exam nuance! While Issuer/Token Service Provider (TSP) EMVCo payment tokens (DPANs) limit fraud usefulness via dynamic cryptograms and domain restrictions, a DPAN traverses standard ISO 8583 payment rails like a PAN AND every contactless terminal accepting Apple/Google Pay simultaneously accepts physical contactless plastic cards transmitting real FPANs—so accepting mobile wallets NEVER removes a merchant's POS environment from PCI DSS scope!",
+    "tip": "Accepting Apple Pay / Google Pay NFC taps does NOT descope your POS—your contactless readers still process routable payment numbers and physical plastic cards!",
+    "v4_ref": "PCI Essentials: Contactless & Mobile Wallet Tokenisation (EMVCo Payment Tokens)",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+      "Contactless NFC / Tap",
+      "Mobile Wallets (DPAN)"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals",
+      "PCI DSS Overview"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI Essentials: Contactless & Mobile Wallet Tokenisation (EMVCo Payment Tokens)",
+    "whyCorrect": "Great real-world exam nuance! While Issuer/Token Service Provider (TSP) EMVCo payment tokens (DPANs) limit fraud usefulness via dynamic cryptograms and domain restrictions, a DPAN traverses standard ISO 8583 payment rails like a PAN AND every contactless terminal accepting Apple/Google Pay simultaneously accepts physical contactless plastic cards transmitting real FPANs—so accepting mobile wallets NEVER removes a merchant's POS environment from PCI DSS scope!",
+    "optionReasons": [
+      "DPANs are active routable payment credentials processed alongside live plastic FPANs and must never be dumped to public logs.",
+      "Correct: Contactless POS terminals handle both mobile-wallet DPANs and physical plastic FPANs over standard payment rails, keeping the POS environment fully subject to PCI DSS.",
+      "SAQ A applies strictly to card-not-present fully outsourced channels, never in-store NFC terminals.",
+      "Apple Pay and Google Pay taps route through the merchant's Acquirer, Brand Network, TSP, and Issuer just like standard card authorisations."
+    ],
+    "memoryTip": "Accepting Apple Pay / Google Pay NFC taps does NOT descope your POS—your contactless readers still process routable payment numbers and physical plastic cards!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 642,
+    "question": "Why is the Acquiring Bank (rather than the Issuing Bank or the PCI SSC) the primary entity pressing a merchant to submit its annual Attestation of Compliance (AOC) or SAQ?",
+    "options": [
+      "Because the Acquiring Bank keeps 100% of all PCI SSC PCIP exam registration fees.",
+      "Because Issuing Banks are legally forbidden from knowing that PCI DSS exists.",
+      "Because the Acquiring Bank holds the direct commercial contract with the merchant AND bears direct financial/compliance liability to the Payment Brands if its boarded merchants suffer breaches or remain non-compliant.",
+      "Because Acquirers own the copyright to the PCI DSS v4.0.1 document."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "In the payment chain, the Acquirer holds the direct contractual relationship (merchant agreement) with the merchant—and under Payment Brand operating rules, Payment Brands fine and hold the Acquirer accountable for the compliance of the Acquirer's merchant portfolio! Consequently, Acquirers contractually require merchants to validate PCI DSS compliance and pass along brand fines/restrictions when merchants fail to comply.",
+    "tip": "Follow the contract chain: Payment Brands hold Acquirers liable -> Acquirers hold the Merchant Agreement -> Merchant reports PCI compliance (AOC/SAQ/ROC) to its Acquirer!",
+    "v4_ref": "PCI Essentials: Acquirer Compliance Enforcement",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Acquirer Risk & Liability",
+      "Why Acquirers Enforce PCI"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI Essentials: Acquirer Compliance Enforcement",
+    "whyCorrect": "In the payment chain, the Acquirer holds the direct contractual relationship (merchant agreement) with the merchant—and under Payment Brand operating rules, Payment Brands fine and hold the Acquirer accountable for the compliance of the Acquirer's merchant portfolio! Consequently, Acquirers contractually require merchants to validate PCI DSS compliance and pass along brand fines/restrictions when merchants fail to comply.",
+    "optionReasons": [
+      "PCI SSC collects exam/training fees independently to fund standards development.",
+      "Issuing banks themselves must comply with PCI DSS where applicable and care deeply about fraud losses on compromised cards, even though they lack a direct contract with the merchant.",
+      "Correct: Payment brands enforce compliance upon Acquirers, and Acquirers hold the direct merchant contract—making Acquirers the primary enforcers of merchant PCI validation.",
+      "PCI SSC owns the copyright to PCI DSS."
+    ],
+    "memoryTip": "Follow the contract chain: Payment Brands hold Acquirers liable -> Acquirers hold the Merchant Agreement -> Merchant reports PCI compliance (AOC/SAQ/ROC) to its Acquirer!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 643,
+    "question": "During an e-commerce checkout, the merchant collects the customer's billing street numbers and postcode for an Address Verification Service (AVS) check alongside the PAN and CVV2. How is the customer's billing postcode classified under PCI DSS?",
+    "options": [
+      "As Sensitive Authentication Data (SAD) that must be purged immediately upon authorisation.",
+      "As Full Track Data prohibited from appearing on customer shipping labels.",
+      "As an equivalent substitute for the Primary Account Number requiring Requirement 3.5.1 HMAC hashing.",
+      "Neither CHD nor SAD under the PCI DSS Account Data table (it is general personal/contact data governed by privacy laws like UK GDPR, not Requirement 3 PAN/SAD rules)."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+    "explanation": "Be precise with the four CHD elements (PAN, Cardholder Name, Expiration Date, Service Code) and three SAD elements (Full Track Data, Card Verification Code, PIN/PIN Block). A customer's billing address, postcode (used for AVS), email address, or phone number is NOT CHD and NOT SAD under PCI DSS (though still personal data under privacy laws such as GDPR).",
+    "tip": "Don't get tricked on AVS! Billing address / postcode used for AVS is NEITHER CHD nor SAD (only PAN, Name, Expiry, Service Code = CHD; only Full Track, CVV, PIN/PIN Block = SAD!).",
+    "v4_ref": "PCI Essentials: Address Verification Service (AVS) & Account Data Table",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+      "Address Verification Service",
+      "AVS Classification"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI Essentials: Address Verification Service (AVS) & Account Data Table",
+    "whyCorrect": "Be precise with the four CHD elements (PAN, Cardholder Name, Expiration Date, Service Code) and three SAD elements (Full Track Data, Card Verification Code, PIN/PIN Block). A customer's billing address, postcode (used for AVS), email address, or phone number is NOT CHD and NOT SAD under PCI DSS (though still personal data under privacy laws such as GDPR).",
+    "optionReasons": [
+      "AVS billing postcodes are used to reduce CNP fraud, but they are NOT one of the three SAD elements—merchants routinely keep billing/shipping addresses on invoices!",
+      "Shipping addresses are obviously permitted on shipping labels and are unrelated to magnetic track data.",
+      "Only PAN requires Requirement 3.5.1 unreadable transformation.",
+      "Correct: Billing addresses and postcodes are neither CHD nor SAD in PCI DSS Table 2 (otherwise merchants could never print shipping labels or retain tax invoices!)."
+    ],
+    "memoryTip": "Don't get tricked on AVS! Billing address / postcode used for AVS is NEITHER CHD nor SAD (only PAN, Name, Expiry, Service Code = CHD; only Full Track, CVV, PIN/PIN Block = SAD!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 644,
+    "question": "An online retailer obtains a £120 'authorisation' when a customer places an order on Monday, then performs 'capture / clearing' on Wednesday when the parcel actually ships. When must the customer's 3-digit CVV2 be deleted?",
+    "options": [
+      "Immediately upon completion of Monday's authorisation response—CVV2 must NEVER be retained while waiting two days to ship and capture/settle the order!",
+      "On Friday, forty-eight hours after the parcel arrives at the customer's doorstep.",
+      "After ninety days once the cardholder's statutory chargeback window closes.",
+      "Never, provided the retailer encrypts the CVV2 using a hardware security module until Wednesday's shipment."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "Classic real-world e-commerce trap! Merchants who authorise at order placement and capture/settle days later at shipment receive an authorisation code/reference token from the gateway on Monday—they do NOT need CVV2 to capture an already-authorised transaction on Wednesday! Under Requirement 3.3.1, CVV2 must be purged immediately once Monday's authorisation completes, NEVER held until shipment/settlement!",
+    "tip": "Delayed shipment trap: 'Authorisation' ≠ 'Settlement'! Even if you ship & settle 3 days later, CVV2 must be deleted the second AUTHORISATION completes on Day 1!",
+    "v4_ref": "PCI Essentials: Pre-Authorisation and Capture",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Authorisation Hold vs Capture",
+      "Hospitality/E-Commerce"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI Essentials: Pre-Authorisation and Capture",
+    "whyCorrect": "Classic real-world e-commerce trap! Merchants who authorise at order placement and capture/settle days later at shipment receive an authorisation code/reference token from the gateway on Monday—they do NOT need CVV2 to capture an already-authorised transaction on Wednesday! Under Requirement 3.3.1, CVV2 must be purged immediately once Monday's authorisation completes, NEVER held until shipment/settlement!",
+    "optionReasons": [
+      "Correct: Authorisation finishes on Monday when the issuer returns the auth response; CVV2 must be discarded immediately and is not needed to capture/settle the authorised hold on Wednesday.",
+      "Holding CVV2 until delivery violates Requirement 3.3.1 by retaining SAD days after authorisation completed.",
+      "Storing CVV2 for chargeback defence is strictly forbidden.",
+      "Not even HSM encryption allows keeping SAD after authorisation completes (except for card issuers under Req 3.3.3)."
+    ],
+    "memoryTip": "Delayed shipment trap: 'Authorisation' ≠ 'Settlement'! Even if you ship & settle 3 days later, CVV2 must be deleted the second AUTHORISATION completes on Day 1!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 645,
+    "question": "A retailer processes 4 million Visa transactions in its physical shops and 2.5 million Visa transactions on its e-commerce website each year (6.5 million Visa transactions total). How do payment brands typically calculate transaction volume when assigning Merchant Level 1?",
+    "options": [
+      "Each payment channel is counted separately, keeping the retailer at Level 2 in both channels.",
+      "Transaction volume for a given payment brand is aggregated across ALL acceptance channels of that merchant entity (4M + 2.5M = 6.5M Visa transactions -> exceeding 6 million/year -> Level 1 Merchant!).",
+      "Only declined or disputed transactions count toward the six-million-transaction threshold.",
+      "E-commerce transactions are divided by ten when hosted behind a content delivery network."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "Under Visa and Mastercard merchant level definitions, annual transaction volume for that brand is aggregated across ALL payment channels (in-store + e-commerce + MOTO) for the merchant entity—so 4M + 2.5M = 6.5M Visa transactions exceeds the >6,000,000 annual threshold, classifying the retailer as a Level 1 Merchant.",
+    "tip": "Level 1 Thresholds to remember: Merchant Level 1 = >6,000,000 transactions/year per brand across ALL channels combined (or any breached/brand-designated merchant). Service Provider Level 1 = >300,000 transactions/year per brand!",
+    "v4_ref": "Payment Brand Merchant Compliance Levels",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Merchant Level Tiers",
+      "Aggregate Brand Volume"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "Payment Brand Merchant Compliance Levels",
+    "whyCorrect": "Under Visa and Mastercard merchant level definitions, annual transaction volume for that brand is aggregated across ALL payment channels (in-store + e-commerce + MOTO) for the merchant entity—so 4M + 2.5M = 6.5M Visa transactions exceeds the >6,000,000 annual threshold, classifying the retailer as a Level 1 Merchant.",
+    "optionReasons": [
+      "Payment brands aggregate all acceptance channels for their brand rather than letting merchants split channels to stay below 6 million.",
+      "Correct: Aggregating 4M retail + 2.5M e-commerce = 6.5M annual Visa transactions (>6M threshold), placing the merchant in Level 1.",
+      "Total processed brand transactions (not just declines) determine merchant tier thresholds.",
+      "There is no CDN divisor in payment brand volume calculations."
+    ],
+    "memoryTip": "Level 1 Thresholds to remember: Merchant Level 1 = >6,000,000 transactions/year per brand across ALL channels combined (or any breached/brand-designated merchant). Service Provider Level 1 = >300,000 transactions/year per brand!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 646,
+    "question": "In payment processing, what is an 'encrypted PIN block'?",
+    "options": [
+      "A physical plastic privacy shield mounted around the numeric keypad of an ATM or retail PIN pad.",
+      "An account lockout timer triggered under Requirement 8.3.4 after ten wrong employee logins.",
+      "A formatted cryptographic data block (combining the cardholder's PIN with padding and often PAN digits per ISO 9564 formats) encrypted inside a PTS-approved EPP/POI keypad immediately upon entry—classified as SAD.",
+      "A firewall access-control rule blocking TCP port 443 traffic from untrusted wireless subnets."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+    "explanation": "When a cardholder enters their PIN on a PTS-approved keypad, the PIN is formatted into an ISO 9564 PIN block and encrypted inside the tamper-resistant hardware before leaving the keypad. Crucially, under PCI DSS Table 2, BOTH a plaintext PIN AND an encrypted PIN block are classified as Sensitive Authentication Data (SAD) and must NEVER be stored post-authorisation (except by issuers with legitimate issuing need under Req 3.3.3)!",
+    "tip": "Even an ENCRYPTED PIN Block is classified as SAD—merchants and acquirers/gateways must NEVER retain encrypted PIN blocks after authorisation completes!",
+    "v4_ref": "PCI Essentials & PCI PIN Security Standard",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+      "PIN vs PIN Block",
+      "ISO PIN Block"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI Essentials & PCI PIN Security Standard",
+    "whyCorrect": "When a cardholder enters their PIN on a PTS-approved keypad, the PIN is formatted into an ISO 9564 PIN block and encrypted inside the tamper-resistant hardware before leaving the keypad. Crucially, under PCI DSS Table 2, BOTH a plaintext PIN AND an encrypted PIN block are classified as Sensitive Authentication Data (SAD) and must NEVER be stored post-authorisation (except by issuers with legitimate issuing need under Req 3.3.3)!",
+    "optionReasons": [
+      "A physical keypad hood is a privacy shield against shoulder-surfing, not a cryptographic PIN block.",
+      "User account lockout after 10 failed attempts is Requirement 8.3.4 workforce/system authentication, not cardholder PIN blocks.",
+      "Correct: A PIN block is the formatted cryptographic structure encapsulating a cardholder's PIN during financial transit—and even in encrypted PIN-block form, it is SAD and cannot be stored post-authorisation!",
+      "Firewall port blocks are Network Security Controls under Requirement 1."
+    ],
+    "memoryTip": "Even an ENCRYPTED PIN Block is classified as SAD—merchants and acquirers/gateways must NEVER retain encrypted PIN blocks after authorisation completes!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 647,
+    "question": "Many acquiring banks outsource the technical switching, authorisation routing, and batch clearing computer systems to a large 'Acquiring Processor' (Third-Party Processor). Under PCI DSS, how is that Acquiring Processor classified?",
+    "options": [
+      "Exempt from PCI DSS because it operates back-end financial mainframe networks rather than retail tills.",
+      "As an Internal Security Assessor division of the PCI Security Standards Council.",
+      "As a cardholder consumer cooperative regulated solely under consumer credit acts.",
+      "As a Service Provider required to validate PCI DSS compliance (typically Level 1 via an annual QSA ROC) for the processing services it delivers."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "Third-party payment processors (acquiring processors and issuer processors) store, process, and transmit millions of card transactions on behalf of banks and merchants—making them classic Level 1 Service Providers under PCI DSS.",
+    "tip": "Acquiring Processors, Payment Gateways, Token Service Providers, Managed Hosting/Firewall firms = all Service Providers under PCI DSS!",
+    "v4_ref": "PCI Essentials: Acquiring Banks and Third-Party Processors",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Acquiring Processor vs Acquiring Bank",
+      "Third-Party Processor"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI Essentials: Acquiring Banks and Third-Party Processors",
+    "whyCorrect": "Third-party payment processors (acquiring processors and issuer processors) store, process, and transmit millions of card transactions on behalf of banks and merchants—making them classic Level 1 Service Providers under PCI DSS.",
+    "optionReasons": [
+      "Mainframe payment processors sit at the heart of card data routing and are strictly subject to PCI DSS.",
+      "Processors are commercial companies, unrelated to PCI SSC internal staff.",
+      "Processors are B2B financial technology service providers, not consumer cooperatives.",
+      "Correct: Acquiring processors handling transaction routing/clearing on behalf of banks and merchants are Service Providers under PCI DSS."
+    ],
+    "memoryTip": "Acquiring Processors, Payment Gateways, Token Service Providers, Managed Hosting/Firewall firms = all Service Providers under PCI DSS!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 648,
+    "question": "A streaming television company bills subscribers monthly using stored card details on file (without using an external PSP token). Which exact data elements is the company PERMITTED to retain post-authorisation for monthly recurring billing (if protected per Requirement 3), and which must NEVER be retained?",
+    "options": [
+      "Permitted: PAN, Cardholder Name, and Expiry Date (protected per Req 3); Prohibited: CVV2/CVC2, PIN, and Full Track Data.",
+      "Permitted: PAN, Expiry Date, and AES-256 encrypted CVV2; Prohibited: Full Track Data and PIN only.",
+      "Permitted: Surrogate tokens only, because PCI DSS forbids merchants from storing encrypted PANs for recurring subscriptions.",
+      "Permitted: Full Track 2 magnetic-stripe string if truncated to twenty characters; Prohibited: Cardholder Name."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "Payment brands design recurring-transaction ('credential-on-file') flags specifically so subsequent monthly renewals do NOT use CVV2! Merchants with a legitimate business need (like recurring billing) MAY store CHD (PAN rendered unreadable per Req 3.5.1, plus Name and Expiry Date) while completing SAQ D or a ROC, but may NEVER retain CVV2, PIN/PIN block, or Full Track Data!",
+    "tip": "Recurring subscriptions NEVER justify storing CVV2! Card networks have dedicated 'credential-on-file / recurring' indicators after the initial CVV2-checked signup.",
+    "v4_ref": "PCI DSS v4.0.1 Section 2 (Account Data) & Recurring Transactions",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Recurring Billing Rules",
+      "What May Be Stored"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Section 2 (Account Data) & Recurring Transactions",
+    "whyCorrect": "Payment brands design recurring-transaction ('credential-on-file') flags specifically so subsequent monthly renewals do NOT use CVV2! Merchants with a legitimate business need (like recurring billing) MAY store CHD (PAN rendered unreadable per Req 3.5.1, plus Name and Expiry Date) while completing SAQ D or a ROC, but may NEVER retain CVV2, PIN/PIN block, or Full Track Data!",
+    "optionReasons": [
+      "Correct: PAN (rendered unreadable per Req 3.5.1), Cardholder Name, and Expiry Date are CHD and may be stored for recurring billing; CVV2, PIN, and Full Track Data are SAD and must never be retained post-authorisation.",
+      "CVV2 is SAD and may NEVER be stored post-authorisation—not even encrypted with AES-256, and not even for recurring billing!",
+      "While PSP tokens are strongly recommended to reduce scope, PCI DSS does permit storing protected PANs when justified by business need (triggering full CDE/SAQ D or ROC scope).",
+      "Full Track 2 is SAD, whereas Cardholder Name is CHD."
+    ],
+    "memoryTip": "Recurring subscriptions NEVER justify storing CVV2! Card networks have dedicated 'credential-on-file / recurring' indicators after the initial CVV2-checked signup.",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 649,
+    "question": "When a shopper taps a Visa card at a supermarket in London, four organisations touch the message path: the Supermarket (Merchant), Worldpay (Acquirer), VisaNet (Payment Brand Network), and Barclays (Issuing Bank). Which entity extends credit/holds the shopper's funds and approves the purchase?",
+    "options": [
+      "The Supermarket's local POS offline cache server.",
+      "Barclays, the Issuing Bank that issued the card to the shopper and holds the cardholder account.",
+      "Worldpay, the Acquiring Bank serving the supermarket.",
+      "The PCI Security Standards Council clearing switch in Wakefield."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "PCI DSS Foundations & Roles",
+    "explanation": "The Issuing Bank (here, Barclays) holds the cardholder's account/credit line, bears cardholder credit risk, verifies available funds/fraud velocity, and approves or declines the authorisation request (except during rare issuer-outage 'stand-in processing' pre-configured on the issuer's behalf by the card network).",
+    "tip": "Issuer = Cardholder's bank (approves/declines transaction); Acquirer = Merchant's bank (settles funds & enforces merchant PCI compliance); Brand Network = routes between them; PCI SSC = writes security standards only!",
+    "v4_ref": "PCI Essentials: Authorisation Decisioning",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "PCI DSS Foundations & Roles",
+      "Issuer Authority",
+      "Stand-In Processing"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI Essentials: Authorisation Decisioning",
+    "whyCorrect": "The Issuing Bank (here, Barclays) holds the cardholder's account/credit line, bears cardholder credit risk, verifies available funds/fraud velocity, and approves or declines the authorisation request (except during rare issuer-outage 'stand-in processing' pre-configured on the issuer's behalf by the card network).",
+    "optionReasons": [
+      "Supermarket POS systems request authorisation; they do not hold the shopper's bank funds.",
+      "Correct: The Issuing Bank holds the cardholder relationship/funds and approves or declines transaction authorisations.",
+      "The Acquirer represents the merchant side, routing the request to the brand network and settling funds to the merchant.",
+      "The PCI SSC operates zero payment switches anywhere in the world."
+    ],
+    "memoryTip": "Issuer = Cardholder's bank (approves/declines transaction); Acquirer = Merchant's bank (settles funds & enforces merchant PCI compliance); Brand Network = routes between them; PCI SSC = writes security standards only!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 650,
+    "question": "A junior developer writes a script that validates the final digit of a 16-digit input using the Luhn (Mod 10) formula and claims: 'Passing Luhn proves the card is genuinely active and has funds.' What does passing the Luhn check ACTUALLY verify?",
+    "options": [
+      "That the issuing bank has placed a real-time £1 authorisation hold on the cardholder's account.",
+      "That the three-digit CVV2 matches the cryptographic DES/AES key stored on the issuer's HSM.",
+      "Only that the digit string satisfies a basic mathematical checksum catching accidental single-digit typos or transpositions—it proves neither card existence, validity, nor available funds.",
+      "That the card number has been rendered unreadable in compliance with Requirement 3.5.1."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+    "explanation": "The Luhn (Mod 10) algorithm is a public arithmetic checksum invented in 1954 solely to catch accidental human typing errors (like swapping two adjacent digits). Anyone can generate millions of Luhn-valid 16-digit numbers offline—only a real-time authorisation with the Issuer confirms an active account and funds (and remember: ANY Luhn-valid real PAN found on disk is in scope!).",
+    "tip": "Luhn (Mod 10) = public typo-check math on the final digit of a PAN (zero security, zero proof of funds!).",
+    "v4_ref": "PCI Essentials: ISO/IEC 7812 Luhn Mod-10 Check",
+    "examCategory": "PCI Essentials",
+    "secondaryTags": [
+      "Cardholder Data (CHD) vs Sensitive Authentication Data (SAD)",
+      "Luhn Check Digit Myth",
+      "Not Cryptographic"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI Essentials: ISO/IEC 7812 Luhn Mod-10 Check",
+    "whyCorrect": "The Luhn (Mod 10) algorithm is a public arithmetic checksum invented in 1954 solely to catch accidental human typing errors (like swapping two adjacent digits). Anyone can generate millions of Luhn-valid 16-digit numbers offline—only a real-time authorisation with the Issuer confirms an active account and funds (and remember: ANY Luhn-valid real PAN found on disk is in scope!).",
+    "optionReasons": [
+      "Luhn runs completely offline with basic arithmetic and contacts zero banks.",
+      "Luhn uses only the PAN digits themselves and knows nothing about CVV2 or HSM keys.",
+      "Correct: Luhn (Mod 10) only detects accidental data-entry typos/transpositions; it provides zero cryptographic security or issuer account verification.",
+      "Luhn does not hide or encrypt any PAN digits."
+    ],
+    "memoryTip": "Luhn (Mod 10) = public typo-check math on the final digit of a PAN (zero security, zero proof of funds!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 651,
+    "question": "Within the PCI PTS (PIN Transaction Security) POI standard, what does the 'SRED' (Secure Reading and Exchange of Data) evaluation module specifically certify on a payment terminal?",
+    "options": [
+      "That the terminal's thermal receipt printer uses recyclable paper rolls.",
+      "That the terminal can store unencrypted CVV2 codes for offline batch processing.",
+      "That the merchant's store broadband router runs an automated Web Application Firewall.",
+      "That the POI device encrypts account data at the physical point of capture inside tamper-responsive hardware before it leaves the reader—a mandatory hardware prerequisite for any PCI-validated P2PE solution."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "High-yield PCI PTS term! Within PCI PTS POI approvals, 'SRED' (Secure Reading and Exchange of Data) certifies that the terminal hardware securely reads magnetic-stripe/EMV/contactless/keyed account data and immediately encrypts it inside the tamper-resistant boundary—making PTS POI with SRED a mandatory building block of every PCI-validated P2PE solution!",
+    "tip": "Acronym to know for PCI Standard Overview: SRED = 'Secure Reading and Exchange of Data' (the PCI PTS POI module required for P2PE terminals to encrypt card data right inside the reader head/keypad!).",
+    "v4_ref": "PCI PTS POI Modular Security Requirements (SRED)",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "PCI PTS POI",
+      "SRED Module"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI PTS POI Modular Security Requirements (SRED)",
+    "whyCorrect": "High-yield PCI PTS term! Within PCI PTS POI approvals, 'SRED' (Secure Reading and Exchange of Data) certifies that the terminal hardware securely reads magnetic-stripe/EMV/contactless/keyed account data and immediately encrypts it inside the tamper-resistant boundary—making PTS POI with SRED a mandatory building block of every PCI-validated P2PE solution!",
+    "optionReasons": [
+      "Thermal paper specs have nothing to do with PCI PTS security modules.",
+      "No PCI standard permits post-authorisation CVV2 storage.",
+      "WAFs protect public web servers under PCI DSS Req 6.4.2, not hardware POI readers.",
+      "Correct: SRED certifies immediate point-of-interaction encryption of captured account data inside PTS tamper-protected hardware (required for all PCI-validated P2PE terminals)."
+    ],
+    "memoryTip": "Acronym to know for PCI Standard Overview: SRED = 'Secure Reading and Exchange of Data' (the PCI PTS POI module required for P2PE terminals to encrypt card data right inside the reader head/keypad!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 652,
+    "question": "How does the newer PCI Mobile Payments on COTS (MPoC) standard relate to the earlier PCI SPoC (Software-based PIN Entry on COTS) and PCI CPoC (Contactless Payments on COTS) standards?",
+    "options": [
+      "MPoC consolidates and evolves SPoC and CPoC into one flexible modular standard supporting contactless acceptance, software-based PIN entry, offline/attendant workflows, and modular SDK/back-end validation on commercial off-the-shelf mobile devices.",
+      "MPoC is an airline loyalty standard unrelated to mobile smartphones or tablets.",
+      "MPoC abolishes back-end attestation monitoring so consumer phones need zero anti-tamper checks.",
+      "MPoC applies exclusively to ruggedised dedicated hardware ATMs cemented inside bank branches."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "Previously, SPoC required an external hardware SCRP card reader paired with COTS glass PIN entry, while CPoC allowed tap-on-phone NFC *without* PIN entry on COTS. PCI MPoC unified and superseded those models—supporting BOTH contactless NFC tap AND software PIN entry directly on commercial smartphones/tablets (backed by active back-end attestation & monitoring services), plus modular certification of MPoC Software/SDKs and Services!",
+    "tip": "Mobile Standards Evolution: SPoC (external reader + phone PIN) + CPoC (phone NFC tap, no PIN) ==> unified into **MPoC** (NFC tap + PIN on COTS smartphones/tablets + modular SDKs)!",
+    "v4_ref": "PCI Mobile Payments on COTS (MPoC) Standard",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "PCI MPoC",
+      "Replacing CPoC & SPoC"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI Mobile Payments on COTS (MPoC) Standard",
+    "whyCorrect": "Previously, SPoC required an external hardware SCRP card reader paired with COTS glass PIN entry, while CPoC allowed tap-on-phone NFC *without* PIN entry on COTS. PCI MPoC unified and superseded those models—supporting BOTH contactless NFC tap AND software PIN entry directly on commercial smartphones/tablets (backed by active back-end attestation & monitoring services), plus modular certification of MPoC Software/SDKs and Services!",
+    "optionReasons": [
+      "Correct: MPoC unifies and advances SPoC and CPoC, supporting both NFC contactless tap AND PIN entry on COTS mobile phones/tablets via a modular security architecture.",
+      "MPoC stands for Mobile Payments on Commercial Off-The-Shelf (COTS) devices such as smartphones and tablets.",
+      "MPoC relies heavily on continuous back-end attestation, integrity monitoring, and cryptographic protection because COTS phones lack PTS hardware tamper meshes.",
+      "ATMs use PCI PTS physical Encrypting PIN Pads (EPPs), which are the exact opposite of COTS smartphones."
+    ],
+    "memoryTip": "Mobile Standards Evolution: SPoC (external reader + phone PIN) + CPoC (phone NFC tap, no PIN) ==> unified into **MPoC** (NFC tap + PIN on COTS smartphones/tablets + modular SDKs)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 653,
+    "question": "To whom does the PCI Software Security Framework (SSF)—comprising the Secure Software Standard and Secure SLC Standard—directly apply, and how does it interact with a merchant's PCI DSS compliance?",
+    "options": [
+      "Every retail merchant must certify its Microsoft Word macros under PCI SSF before signing SAQ B.",
+      "PCI SSF applies to payment software VENDORS selling/distributing commercial payment software eligible for PCI SSC listing; bespoke software developed internally by a merchant for its own sole use is assessed under PCI DSS Requirement 6 instead (and using SSF-listed software helps, but never exempts a merchant from PCI DSS!).",
+      "PCI SSF applies exclusively to bare-metal network Ethernet cables inside cloud data centres.",
+      "Using an SSF-listed payment application automatically grants any merchant a three-year waiver from PCI DSS."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "Exact same architectural split as legacy PA-DSS: PCI SSF evaluates commercial payment software VENDORS (Secure SLC certifies the vendor's secure engineering lifecycle; Secure Software certifies the commercial payment software product). Custom/bespoke software written in-house by a merchant for its own internal use is NOT eligible for SSF listing and is tested directly under PCI DSS Requirement 6.2—and buying SSF-listed software never exempts a merchant from configuring and operating its environment per PCI DSS!",
+    "tip": "Commercial off-the-shelf payment software sold to others -> **PCI SSF** (replaced PA-DSS). In-house custom/bespoke software used only by your own company -> **PCI DSS Req 6.2**!",
+    "v4_ref": "PCI Software Security Framework (SSF) — Secure Software & Secure SLC",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "PCI SSF",
+      "Who PCI SSF Applies To"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI Software Security Framework (SSF) — Secure Software & Secure SLC",
+    "whyCorrect": "Exact same architectural split as legacy PA-DSS: PCI SSF evaluates commercial payment software VENDORS (Secure SLC certifies the vendor's secure engineering lifecycle; Secure Software certifies the commercial payment software product). Custom/bespoke software written in-house by a merchant for its own internal use is NOT eligible for SSF listing and is tested directly under PCI DSS Requirement 6.2—and buying SSF-listed software never exempts a merchant from configuring and operating its environment per PCI DSS!",
+    "optionReasons": [
+      "Office productivity documents are not payment applications, and merchants are not commercial software vendors.",
+      "Correct: PCI SSF certifies commercial third-party payment software vendors/products, while merchant-built bespoke code falls under PCI DSS Req 6—and SSF software still must be deployed securely under PCI DSS.",
+      "SSF covers payment software and vendor lifecycles, not physical cabling.",
+      "SSF-listed software eases compliance, but improper merchant deployment (like default passwords or flat networks) still fails PCI DSS!"
+    ],
+    "memoryTip": "Commercial off-the-shelf payment software sold to others -> **PCI SSF** (replaced PA-DSS). In-house custom/bespoke software used only by your own company -> **PCI DSS Req 6.2**!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 654,
+    "question": "Which PCI SSC standards govern the physical factory security of blank plastic smartcards AND the logical cryptographic injection of chip profiles / mobile-wallet credentials during card issuance?",
+    "options": [
+      "PCI DSS Appendix A2 and SAQ C-VT.",
+      "The PCI Approved Scanning Vendor (ASV) Program Guide.",
+      "The PCI Card Production and Provisioning Physical Security Requirements and Logical Security Requirements.",
+      "The PCI Qualified Integrator and Reseller (QIR) POS Installation Manual."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "The PCI Card Production and Provisioning standards (split into Physical Security Requirements for manufacturing, storage, embossing, and mailing of cards, and Logical Security Requirements for data preparation, chip personalisation, and over-the-air mobile credential provisioning) secure payment cards before they ever reach the consumer's wallet.",
+    "tip": "Manufacturing, embossing, mailing plastic cards & provisioning mobile-wallet credentials = **PCI Card Production and Provisioning (Physical & Logical)**!",
+    "v4_ref": "PCI Card Production and Provisioning Security Requirements",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "PCI Card Production",
+      "Physical vs Logical"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI Card Production and Provisioning Security Requirements",
+    "whyCorrect": "The PCI Card Production and Provisioning standards (split into Physical Security Requirements for manufacturing, storage, embossing, and mailing of cards, and Logical Security Requirements for data preparation, chip personalisation, and over-the-air mobile credential provisioning) secure payment cards before they ever reach the consumer's wallet.",
+    "optionReasons": [
+      "Appendix A2 and SAQ C-VT govern merchant payment acceptance, not card manufacturing bureaus.",
+      "ASV governs external internet IP vulnerability scanning under PCI DSS Req 11.3.2.",
+      "Correct: PCI Card Production and Provisioning (Physical & Logical Security Requirements) secure card manufacturing, personalisation, mailing, and digital credential provisioning.",
+      "QIR governs retail POS application integrators."
+    ],
+    "memoryTip": "Manufacturing, embossing, mailing plastic cards & provisioning mobile-wallet credentials = **PCI Card Production and Provisioning (Physical & Logical)**!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 655,
+    "question": "Which PCI SSC standard specifically addresses 'Token Service Providers' (TSPs) that issue and manage EMVCo payment tokens (such as mobile-wallet DPANs and network tokens) and maintain the token vault mapping payment tokens to real PANs?",
+    "options": [
+      "ISO 9001 Warehouse Quality Management.",
+      "PCI SAQ B Analogue Dial-Out Guidelines.",
+      "PCI PTS Unattended Payment Terminal (UPT) Mechanical Shroud Standard.",
+      "PCI Token Service Provider (TSP) Security Requirements."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "Distinct from local merchant single-use/acquirer tokens, the PCI Token Service Provider (TSP) Security Requirements establish supplemental security controls for entities generating, provisioning, and operating EMVCo-aligned Payment Token vaults across payment ecosystems.",
+    "tip": "EMVCo Payment Token vaults & mobile-wallet DPAN issuers = **PCI Token Service Provider (TSP) Security Requirements**.",
+    "v4_ref": "PCI Token Service Provider (TSP) Security Requirements",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "PCI TSP",
+      "Token Service Providers"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI Token Service Provider (TSP) Security Requirements",
+    "whyCorrect": "Distinct from local merchant single-use/acquirer tokens, the PCI Token Service Provider (TSP) Security Requirements establish supplemental security controls for entities generating, provisioning, and operating EMVCo-aligned Payment Token vaults across payment ecosystems.",
+    "optionReasons": [
+      "ISO 9001 is general quality management outside PCI SSC.",
+      "SAQ B is for analogue dial-up merchants.",
+      "UPTs are unattended hardware terminals like petrol pumps or parking kiosks under PCI PTS.",
+      "Correct: The PCI Token Service Provider (TSP) Security Requirements govern entities operating payment token vaults and provisioning EMVCo payment tokens."
+    ],
+    "memoryTip": "EMVCo Payment Token vaults & mobile-wallet DPAN issuers = **PCI Token Service Provider (TSP) Security Requirements**.",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 656,
+    "question": "Within the PCI PTS family of hardware device standards, which three device categories are separately evaluated and listed by the PCI SSC?",
+    "options": [
+      "POI (Point of Interaction terminals/PIN pads/UPTs), HSMs (Hardware Security Modules), and non-PIN / component modules under PTS POI (including EPPs and SCRs).",
+      "Laptops, Wi-Fi Home Routers, and Laser Printers.",
+      "Web Application Firewalls, SIEM Collectors, and Cloud Containers.",
+      "Optical Backup Tapes, Cross-Cut Paper Shredders, and Biometric Door Locks."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "The PCI PTS (PIN Transaction Security) programme evaluates tamper-resistant cryptographic hardware across two core standard streams on the PCI SSC Approved Devices lists: **PTS POI** (attended POS terminals, Encrypting PIN Pads / EPPs, Unattended Payment Terminals / UPTs like fuel pumps/kiosks, Secure Card Readers) and **PTS HSM** (host Hardware Security Modules used in back-end processing, P2PE decryption environments, and key generation).",
+    "tip": "Remember who gets certified vs NOT certified by PCI SSC: PTS certifies **POI devices (POS/EPP/UPT) & HSMs**; PCI SSC does **NOT** certify general firewalls, antivirus, SIEMs, or shredders!",
+    "v4_ref": "PCI PTS HSM Modular Security Requirements",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "PCI PTS HSM",
+      "Hardware Security Module Standard"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI PTS HSM Modular Security Requirements",
+    "whyCorrect": "The PCI PTS (PIN Transaction Security) programme evaluates tamper-resistant cryptographic hardware across two core standard streams on the PCI SSC Approved Devices lists: **PTS POI** (attended POS terminals, Encrypting PIN Pads / EPPs, Unattended Payment Terminals / UPTs like fuel pumps/kiosks, Secure Card Readers) and **PTS HSM** (host Hardware Security Modules used in back-end processing, P2PE decryption environments, and key generation).",
+    "optionReasons": [
+      "Correct: PCI PTS evaluates physical/logical hardware tamper-resistance for POI devices (POS terminals, EPPs, UPTs) and Hardware Security Modules (PTS HSM).",
+      "General laptops, routers, and printers are never certified under PCI PTS.",
+      "WAFs, SIEMs, and containers are software/network controls used for PCI DSS, not PTS-certified hardware devices.",
+      "Tapes, shredders, and door locks are not PCI PTS cryptographic devices."
+    ],
+    "memoryTip": "Remember who gets certified vs NOT certified by PCI SSC: PTS certifies **POI devices (POS/EPP/UPT) & HSMs**; PCI SSC does **NOT** certify general firewalls, antivirus, SIEMs, or shredders!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 657,
+    "question": "Which three core server roles are specifically assessed under the PCI 3-D Secure (3DS) Core Security Standard (and NOT ordinary merchant brochure websites)?",
+    "options": [
+      "Domain Name System (DNS), Network Time Protocol (NTP), and Dynamic Host Configuration Protocol (DHCP).",
+      "3DS Server (3DSS), 3DS Directory Server (DS), and 3DS Access Control Server (ACS).",
+      "Standalone Dial-Out Terminals, Knuckle-Buster Imprinters, and Paper Safe Cabinets.",
+      "Static Application Security Scanners, File Integrity Monitors, and Anti-Phishing Gateways."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "The PCI 3DS Core Security Standard applies specifically to environments operating the three core EMV 3-D Secure infrastructure components: the **3DS Server (3DSS)** (merchant/gateway side), the **Directory Server (DS)** (payment brand domain), and the **Access Control Server (ACS)** (issuer domain)—not ordinary merchants simply embedding a 3DS provider's service!",
+    "tip": "PCI 3DS Standard scope = ONLY the 3 core 3DS engines: **3DSS** (Acquirer/PSP side), **DS** (Directory Server — Brand side), and **ACS** (Access Control Server — Issuer side)!",
+    "v4_ref": "PCI 3DS Core Security Standard",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "PCI 3DS Core Security Standard",
+      "In-Scope 3DS Components"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI 3DS Core Security Standard",
+    "whyCorrect": "The PCI 3DS Core Security Standard applies specifically to environments operating the three core EMV 3-D Secure infrastructure components: the **3DS Server (3DSS)** (merchant/gateway side), the **Directory Server (DS)** (payment brand domain), and the **Access Control Server (ACS)** (issuer domain)—not ordinary merchants simply embedding a 3DS provider's service!",
+    "optionReasons": [
+      "DNS, NTP, and DHCP are standard IP infrastructure protocols, not 3DS servers.",
+      "Correct: The PCI 3DS Core Security Standard covers entities operating a 3DS Server (3DSS), Directory Server (DS), and/or Access Control Server (ACS).",
+      "Imprinters and dial-out terminals are card-present SAQ B environments.",
+      "SAST, FIM, and anti-phishing tools are general security controls."
+    ],
+    "memoryTip": "PCI 3DS Standard scope = ONLY the 3 core 3DS engines: **3DSS** (Acquirer/PSP side), **DS** (Directory Server — Brand side), and **ACS** (Access Control Server — Issuer side)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 658,
+    "question": "A PCI-validated P2PE solution spans multiple strict security domains—from the PTS-approved POI device (with SRED) and device management/key injection (KIF) through to the secure Decryption Environment (HSM). Who gets assessed by a QSA (P2PE) to place the P2PE solution on the PCI SSC list?",
+    "options": [
+      "Every small café merchant buying five terminals must hire its own QSA (P2PE) to list the hardware.",
+      "The merchant's local internet service provider supplying fibre broadband to the café.",
+      "The P2PE Solution Provider (and any P2PE Component Providers such as key-injection or decryption providers), producing a P2PE Report on Validation (ROV) / P2PE AOC AND publishing the P2PE Instruction Manual (PIM) for merchants.",
+      "The cardholder's smartphone manufacturer via cellular carrier roaming agreements."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "Under the PCI P2PE Standard, the P2PE Solution Provider (alongside any modular P2PE Component Providers, e.g. Encryption Management, Application, or Decryption Component Providers) undergoes a rigorous assessment by a QSA (P2PE) to get listed on the PCI SSC website and publish its P2PE Instruction Manual (PIM)—allowing downstream merchants using that listed solution to self-assess using the short SAQ P2PE!",
+    "tip": "P2PE Ecosystem: **QSA (P2PE)** assesses the **P2PE Solution Provider** -> listed on PCI SSC website + **PIM** published -> **Merchant** follows PIM & enjoys **SAQ P2PE** scope reduction!",
+    "v4_ref": "PCI Point-to-Point Encryption (P2PE) Standard",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "PCI P2PE Domains",
+      "P2PE Architecture"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI Point-to-Point Encryption (P2PE) Standard",
+    "whyCorrect": "Under the PCI P2PE Standard, the P2PE Solution Provider (alongside any modular P2PE Component Providers, e.g. Encryption Management, Application, or Decryption Component Providers) undergoes a rigorous assessment by a QSA (P2PE) to get listed on the PCI SSC website and publish its P2PE Instruction Manual (PIM)—allowing downstream merchants using that listed solution to self-assess using the short SAQ P2PE!",
+    "optionReasons": [
+      "Merchants simply consume a PCI-listed P2PE solution and follow its PIM to qualify for SAQ P2PE; merchants do not certify the P2PE solution.",
+      "ISPs merely carry already-encrypted ciphertext packets and do not validate P2PE solutions.",
+      "Correct: P2PE Solution/Component Providers are assessed by a QSA (P2PE) for PCI SSC listing and publish the PIM that merchants follow.",
+      "Smartphone makers do not certify merchant hardware P2PE solutions."
+    ],
+    "memoryTip": "P2PE Ecosystem: **QSA (P2PE)** assesses the **P2PE Solution Provider** -> listed on PCI SSC website + **PIM** published -> **Merchant** follows PIM & enjoys **SAQ P2PE** scope reduction!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 659,
+    "question": "Which transactions and environments fall under the **PCI PIN Security Requirements**—and what is an important scope boundary regarding PIN entry?",
+    "options": [
+      "PCI PIN certifies anti-phishing DMARC records on corporate Microsoft Exchange mail servers.",
+      "PCI PIN governs employee twelve-character Windows Active Directory login passwords inside corporate offices.",
+      "PCI PIN applies only to card-not-present CVV2 codes typed onto e-commerce shopping websites.",
+      "PCI PIN covers secure management, processing, and transmission of personal identification number (PIN) data during online and offline payment card transactions at ATMs and POS terminals (and Key Injection Facilities), NOT merchant web-portal user login passwords!"
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "The PCI PIN Security Requirements govern acquiring institutions, processors, switches, and Key Injection Facilities (KIFs) managing cardholder PIN encryption, key blocks, translation, and transmission across ATM and attended/unattended POS transactions (assessed by a Qualified PIN Assessor, or QPA)—completely distinct from workforce passwords (PCI DSS Req 8) or printed CVV2!",
+    "tip": "PCI PIN Standard (assessed by a **QPA**) = Cardholder ATM & POS PIN processing, PIN key blocks, and Key Injection Facilities (KIFs).",
+    "v4_ref": "PCI PIN Security Requirements",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "PCI PIN Security",
+      "Scope of PCI PIN"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI PIN Security Requirements",
+    "whyCorrect": "The PCI PIN Security Requirements govern acquiring institutions, processors, switches, and Key Injection Facilities (KIFs) managing cardholder PIN encryption, key blocks, translation, and transmission across ATM and attended/unattended POS transactions (assessed by a Qualified PIN Assessor, or QPA)—completely distinct from workforce passwords (PCI DSS Req 8) or printed CVV2!",
+    "optionReasons": [
+      "Anti-phishing controls belong to PCI DSS Requirement 5.4.1.",
+      "Workforce and administrator passwords fall under PCI DSS Requirement 8, never PCI PIN.",
+      "CVV2 is a printed card-not-present verification code, not a cardholder PIN.",
+      "Correct: PCI PIN governs cryptographic management, key injection, and transmission of cardholder PINs across ATM and POS transactions."
+    ],
+    "memoryTip": "PCI PIN Standard (assessed by a **QPA**) = Cardholder ATM & POS PIN processing, PIN key blocks, and Key Injection Facilities (KIFs).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 660,
+    "question": "A retailer deployed standalone PTS-approved POI terminals three years ago while the model's PCI PTS approval was active. This month, that model's PCI PTS approval expiration date passed on the PCI SSC website (it was NOT revoked for a security flaw—its approval listing simply reached routine expiry). Does PCI DSS force the retailer to rip out all working terminals immediately overnight?",
+    "options": [
+      "No—PCI PTS approval expiry prohibits vendors/acquirers from selling/deploying NEW units for new deployments under brand rules, whereas already-deployed non-revoked terminals generally do not automatically fail a merchant's PCI DSS assessment solely due to PTS listing expiry (subject to acquirer/brand sunset policies and P2PE PIM rules).",
+      "Yes, every PTS terminal becomes non-compliant at midnight on its PTS listing expiry date and must be powered off immediately.",
+      "Yes, unless the retailer re-Flashes the terminal firmware using an unverified open-source operating system.",
+      "No, because PCI PTS approvals never have expiration dates on the PCI SSC website."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "Classic PCI SSC FAQ tested on PCIP exams! PCI PTS device approvals DO carry expiration dates guiding manufacturers and payment-brand new-purchase/sunset mandates. However, PCI DSS itself does not automatically declare an already-deployed merchant terminal non-compliant overnight merely because its PTS approval date expired—though merchants must follow their acquirer's/payment brands' terminal sunset deadlines (and any validated P2PE solution's device lifecycle rules)!",
+    "tip": "Classic PCI SSC FAQ: Expired PTS listing ≠ instant PCI DSS audit failure on already-installed terminals—check payment brand / acquirer sunset policies (and P2PE PIM status)!",
+    "v4_ref": "PCI PTS Device Expiry FAQ & PCI DSS Guidance",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "PTS Device Expiry Trap",
+      "Merchant Existing Expired PTS"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI PTS Device Expiry FAQ & PCI DSS Guidance",
+    "whyCorrect": "Classic PCI SSC FAQ tested on PCIP exams! PCI PTS device approvals DO carry expiration dates guiding manufacturers and payment-brand new-purchase/sunset mandates. However, PCI DSS itself does not automatically declare an already-deployed merchant terminal non-compliant overnight merely because its PTS approval date expired—though merchants must follow their acquirer's/payment brands' terminal sunset deadlines (and any validated P2PE solution's device lifecycle rules)!",
+    "optionReasons": [
+      "Correct: Per official PCI SSC FAQs, PTS approval expiry governs vendor sales/new deployments and brand sunset timelines rather than automatically failing an existing merchant's PCI DSS assessment overnight—always check acquirer/brand sunset dates!",
+      "Routine PTS listing expiry does not automatically trigger instant midnight PCI DSS non-compliance for already-deployed merchant devices (unless mandated by a payment brand sunset rule or P2PE revocation).",
+      "Flashing unauthorised firmware onto a PTS device destroys its cryptographic integrity and violates PCI rules.",
+      "Every PCI PTS device approval on the PCI SSC website has a published expiration date."
+    ],
+    "memoryTip": "Classic PCI SSC FAQ: Expired PTS listing ≠ instant PCI DSS audit failure on already-installed terminals—check payment brand / acquirer sunset policies (and P2PE PIM status)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 661,
+    "question": "Under the PCI Software Security Framework (SSF), what practical advantage does a commercial payment software vendor gain by becoming a 'PCI-Qualified Secure SLC Vendor' under the Secure Software Lifecycle (Secure SLC) Standard?",
+    "options": [
+      "Its software products are permanently exempt from encryption or authentication testing.",
+      "It demonstrates mature secure software engineering governance and gains streamlined eligibility to self-attest certain low-impact delta updates to its SSF-listed payment software between full assessor reviews.",
+      "It is authorised to conduct Approved Scanning Vendor external vulnerability scans for its retail customers.",
+      "Its merchant customers are exempted from signing Attestations of Compliance."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "Under PCI SSF, the Secure Software Standard validates the payment software product itself, while the Secure SLC Standard validates the vendor's secure software development lifecycle. Vendors qualified under Secure SLC can manage and self-attest qualifying minor ('delta') software changes far more rapidly without waiting for a full third-party assessor re-audit on every patch!",
+    "tip": "PCI SSF Twin Standards: **Secure Software** = tests the payment app itself; **Secure SLC** = certifies the vendor's dev lifecycle (enabling faster vendor-attested minor updates!).",
+    "v4_ref": "PCI Software Security Framework (SSF) — Secure SLC Standard",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "Secure SLC Vendor Benefit",
+      "Self-Attested Delta Updates"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI Software Security Framework (SSF) — Secure SLC Standard",
+    "whyCorrect": "Under PCI SSF, the Secure Software Standard validates the payment software product itself, while the Secure SLC Standard validates the vendor's secure software development lifecycle. Vendors qualified under Secure SLC can manage and self-attest qualifying minor ('delta') software changes far more rapidly without waiting for a full third-party assessor re-audit on every patch!",
+    "optionReasons": [
+      "Software products must still pass rigorous Secure Software Standard testing.",
+      "Correct: Secure SLC–qualified software vendors demonstrate mature lifecycle security and gain agility to self-attest eligible minor software updates.",
+      "Only PCI SSC–qualified ASVs can issue Requirement 11.3.2 external vulnerability scan reports.",
+      "Merchants using SSF-listed software must still validate their own PCI DSS compliance."
+    ],
+    "memoryTip": "PCI SSF Twin Standards: **Secure Software** = tests the payment app itself; **Secure SLC** = certifies the vendor's dev lifecycle (enabling faster vendor-attested minor updates!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 662,
+    "question": "A security vendor emails a merchant claiming: 'Our next-generation Cloud Firewall and Endpoint Antivirus Agent are officially PCI DSS Certified and Listed by the PCI Security Standards Council!' How should a PCIP evaluate that claim?",
+    "options": [
+      "Accept it immediately and mark Requirements 1 and 5 In Place without further configuration checks.",
+      "Verify whether the antivirus agent holds a Qualified PIN Assessor badge.",
+      "Recognise it as false/misleading marketing: the PCI SSC lists PTS hardware (POI/HSM), P2PE solutions, SSF payment software, MPoC, and 3DS SDK/components—the PCI SSC NEVER 'PCI DSS certifies' general firewalls, operating systems, SIEMs, or antivirus products!",
+      "Forward the vendor brochure to the acquiring bank as a substitute for an AOC."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "Favourite PCIP exam trap! General infrastructure tools (firewalls, cloud providers, OSs, databases, SIEMs, WAFs, antivirus software) are NEVER 'PCI DSS certified' as products by the PCI SSC (though a cloud/managed *service provider* may have a PCI DSS AOC for its *hosted service*, hardware/software appliances like firewalls and AV are never certified by PCI SSC—compliance depends on how the entity configures and operates them!).",
+    "tip": "Huge Exam Trap: There is NO such thing as a 'PCI SSC–certified firewall, OS, SIEM, or antivirus'! PCI SSC only lists payment-specific devices/solutions (PTS, P2PE, SSF, MPoC, 3DS).",
+    "v4_ref": "PCI SSC Programs Overview",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "What PCI SSC Does NOT Certify",
+      "Firewalls & Antivirus Trap"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC Programs Overview",
+    "whyCorrect": "Favourite PCIP exam trap! General infrastructure tools (firewalls, cloud providers, OSs, databases, SIEMs, WAFs, antivirus software) are NEVER 'PCI DSS certified' as products by the PCI SSC (though a cloud/managed *service provider* may have a PCI DSS AOC for its *hosted service*, hardware/software appliances like firewalls and AV are never certified by PCI SSC—compliance depends on how the entity configures and operates them!).",
+    "optionReasons": [
+      "No product purchase ever makes a requirement automatically In Place without proper configuration, patching, and review.",
+      "QPAs are human PIN assessors, not antivirus software badges.",
+      "Correct: PCI SSC never certifies general firewalls, antivirus tools, WAFs, or OSs; only specific payment categories (PTS POI/HSM, P2PE, SSF payment apps, MPoC, 3DS) have PCI SSC product listings.",
+      "Vendor marketing brochures never substitute for an AOC."
+    ],
+    "memoryTip": "Huge Exam Trap: There is NO such thing as a 'PCI SSC–certified firewall, OS, SIEM, or antivirus'! PCI SSC only lists payment-specific devices/solutions (PTS, P2PE, SSF, MPoC, 3DS).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 663,
+    "question": "In PCI PTS, PIN, and P2PE payment terminals, why is the 'DUKPT' (Derived Unique Key Per Transaction) key-management scheme so widely used?",
+    "options": [
+      "It reuses a single static master AES key across ten thousand retail stores so terminals never need key injection.",
+      "It allows merchants to decrypt P2PE card numbers locally on store Windows PCs.",
+      "It compresses 16-digit PANs into 4-digit store loyalty numbers without needing a token vault.",
+      "It derives a brand-new, non-reversible cryptographic key for every single card transaction—so even if a single transaction key were ever compromised, neither past nor future transactions (nor other terminals) can be decrypted."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "DUKPT (Derived Unique Key Per Transaction, defined in ANSI X9.24) injects an Initial PIN/Data Encryption Key (IPEK) inside a secure Key Injection Facility (KIF) derived from a Base Derivation Key (BDK) held only in the processor's HSM, allowing the terminal to generate a unique one-time key per swipe/tap with forward and backward secrecy!",
+    "tip": "DUKPT = **Derived Unique Key Per Transaction** (every swipe/tap gets its own unique key inside the PTS terminal; only the external HSM holds the Base Derivation Key).",
+    "v4_ref": "PCI PTS / P2PE / PIN Glossary (DUKPT)",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "DUKPT",
+      "Derived Unique Key Per Transaction"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI PTS / P2PE / PIN Glossary (DUKPT)",
+    "whyCorrect": "DUKPT (Derived Unique Key Per Transaction, defined in ANSI X9.24) injects an Initial PIN/Data Encryption Key (IPEK) inside a secure Key Injection Facility (KIF) derived from a Base Derivation Key (BDK) held only in the processor's HSM, allowing the terminal to generate a unique one-time key per swipe/tap with forward and backward secrecy!",
+    "optionReasons": [
+      "Sharing one static symmetric key across thousands of terminals would cause catastrophic fleet-wide compromise if one terminal were breached.",
+      "In P2PE, merchants NEVER hold the BDK or decrypt card data locally.",
+      "DUKPT is a symmetric transaction key-derivation scheme, not tokenisation.",
+      "Correct: DUKPT generates a unique cryptographic key for every single transaction so compromising one key cannot expose past, future, or other terminals' transactions."
+    ],
+    "memoryTip": "DUKPT = **Derived Unique Key Per Transaction** (every swipe/tap gets its own unique key inside the PTS terminal; only the external HSM holds the Base Derivation Key).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 664,
+    "question": "Which of the following is classified as an Unattended Payment Terminal (UPT) under PCI PTS POI requirements?",
+    "options": [
+      "A self-service petrol-pump Automated Fuel Dispenser (AFD), car-park pay kiosk, or train-ticket vending machine operating without staff supervision.",
+      "A portable restaurant chip-and-PIN terminal handed to diners at their table by a waiter.",
+      "A call-centre agent's browser-based Virtual Terminal running inside an office cubicle.",
+      "An e-commerce Hosted Payment Page iframe embedded on an online clothing store."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "Unattended Payment Terminals (UPTs)—such as Automated Fuel Dispensers (petrol pumps), parking meters, transit ticket machines, and self-service vending kiosks—face heightened physical skimming/overlay threats because no staff attendant watches them continuously, requiring PTS UPT tamper-detection protections and periodic Requirement 9.5.1.2 physical inspections.",
+    "tip": "UPT (Unattended Payment Terminal) = self-service petrol pumps, parking kiosks, transit ticket machines, vending machines -> high physical skimming risk -> PTS UPT + Req 9.5.1.2 inspections!",
+    "v4_ref": "PCI PTS POI Glossary (UPT)",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "Unattended Payment Terminal",
+      "UPT Examples"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI PTS POI Glossary (UPT)",
+    "whyCorrect": "Unattended Payment Terminals (UPTs)—such as Automated Fuel Dispensers (petrol pumps), parking meters, transit ticket machines, and self-service vending kiosks—face heightened physical skimming/overlay threats because no staff attendant watches them continuously, requiring PTS UPT tamper-detection protections and periodic Requirement 9.5.1.2 physical inspections.",
+    "optionReasons": [
+      "Correct: Petrol pumps (AFDs), parking kiosks, and ticket vending machines operate without continuous staff attendance and are classified as UPTs.",
+      "Waiter-operated restaurant terminals are attended portable POI devices, not UPTs.",
+      "Browser Virtual Terminals are software interfaces under SAQ C-VT, not hardware POI UPTs.",
+      "Hosted iframes are card-not-present web components, not physical terminals."
+    ],
+    "memoryTip": "UPT (Unattended Payment Terminal) = self-service petrol pumps, parking kiosks, transit ticket machines, vending machines -> high physical skimming risk -> PTS UPT + Req 9.5.1.2 inspections!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 665,
+    "question": "What is the current status of the legacy Payment Application Data Security Standard (PA-DSS)?",
+    "options": [
+      "PA-DSS remains open for new commercial software submissions alongside PCI DSS v4.0.1.",
+      "PA-DSS was formally retired in October 2022 and replaced by the PCI Software Security Framework (SSF: Secure Software Standard and Secure SLC Standard).",
+      "PA-DSS was renamed SAQ A-EP for e-commerce web servers.",
+      "PA-DSS now governs physical PIN pad tamper meshes instead of PCI PTS."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "The PCI SSC formally closed and retired PA-DSS in October 2022, transitioning all commercial payment software validation to the modern, outcome-based PCI Software Security Framework (SSF).",
+    "tip": "PA-DSS = Retired (Oct 2022) -> Replaced by **PCI SSF** (Secure Software Standard + Secure SLC Standard)!",
+    "v4_ref": "PCI SSC PA-DSS Retirement Notice & PCI SSF Transition",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "PA-DSS Retirement",
+      "Legacy PA-DSS Status"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC PA-DSS Retirement Notice & PCI SSF Transition",
+    "whyCorrect": "The PCI SSC formally closed and retired PA-DSS in October 2022, transitioning all commercial payment software validation to the modern, outcome-based PCI Software Security Framework (SSF).",
+    "optionReasons": [
+      "PA-DSS closed years ago and accepts zero submissions.",
+      "Correct: PA-DSS retired in October 2022 and was superseded by the PCI Software Security Framework (Secure Software + Secure SLC).",
+      "SAQ A-EP is a merchant self-assessment questionnaire for e-commerce, unrelated to PA-DSS.",
+      "Hardware PIN pad tamper resistance is governed by PCI PTS."
+    ],
+    "memoryTip": "PA-DSS = Retired (Oct 2022) -> Replaced by **PCI SSF** (Secure Software Standard + Secure SLC Standard)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 666,
+    "question": "In the modular PCI P2PE framework, why did the PCI SSC create 'P2PE Component Provider' listings (such as Key Injection/Encryption Management, P2PE Application, and Decryption Management Component Providers)?",
+    "options": [
+      "So small retail shops can build homemade P2PE solutions without any QSA (P2PE) assessment.",
+      "To allow non-PTS consumer USB keyboards to be listed as validated P2PE card readers.",
+      "So a P2PE Solution Provider can assemble a validated end-to-end P2PE solution using pre-validated third-party specialist components (e.g. a third-party validated Key Injection Facility or Decryption HSM host) without re-auditing every facility from scratch.",
+      "To replace quarterly external ASV vulnerability scans on e-commerce shopping carts."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "Modular P2PE Component Provider validations allow specialist third parties (such as dedicated Key Injection Facilities or HSM Decryption Environments) to validate their component once and partner with multiple P2PE Solution Providers—though a merchant still requires a complete, listed **P2PE Solution** (not just a loose component!) to qualify for SAQ P2PE!",
+    "tip": "Watch the trap: P2PE *Component* listing ≠ P2PE *Solution* listing! A merchant needs a full PCI-listed **P2PE Solution** (with a PIM) to use SAQ P2PE!",
+    "v4_ref": "PCI P2PE Standard (Modular Component Providers)",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "P2PE Component Providers",
+      "Modular P2PE"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI P2PE Standard (Modular Component Providers)",
+    "whyCorrect": "Modular P2PE Component Provider validations allow specialist third parties (such as dedicated Key Injection Facilities or HSM Decryption Environments) to validate their component once and partner with multiple P2PE Solution Providers—though a merchant still requires a complete, listed **P2PE Solution** (not just a loose component!) to qualify for SAQ P2PE!",
+    "optionReasons": [
+      "Merchants cannot self-assemble loose components into a P2PE solution without a QSA (P2PE)–validated listed P2PE Solution.",
+      "All P2PE solutions strictly require PCI PTS–approved POI devices with SRED.",
+      "Correct: Validated P2PE Component Providers (KIF/encryption management, P2PE apps, decryption) serve as pre-validated building blocks for P2PE Solution Providers.",
+      "P2PE applies to hardware POI card capture, not e-commerce browser ASV scans."
+    ],
+    "memoryTip": "Watch the trap: P2PE *Component* listing ≠ P2PE *Solution* listing! A merchant needs a full PCI-listed **P2PE Solution** (with a PIM) to use SAQ P2PE!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 667,
+    "question": "Alongside the PCI 3DS Core Security Standard (for 3DSS, DS, and ACS servers), what does the companion **PCI 3DS SDK Security Standard** evaluate?",
+    "options": [
+      "Network Time Protocol stratum-1 atomic clock satellite receivers.",
+      "Hardware metal enclosures surrounding bank automated teller machines.",
+      "Cross-cut paper shredder blade widths used under PCI DSS Requirement 9.4.6.",
+      "Software Development Kits integrated into mobile merchant apps to perform in-app 3-D Secure cardholder authentication securely on consumer devices."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "The PCI 3DS SDK Security Standard evaluates 3DS Software Development Kits (SDKs) that app developers embed inside native iOS/Android merchant mobile apps to handle EMV 3-D Secure authentication flows securely on mobile phones.",
+    "tip": "3DS family has two pieces: **PCI 3DS Core** (back-end 3DSS, DS, ACS servers) + **PCI 3DS SDK** (mobile in-app 3DS authentication SDKs).",
+    "v4_ref": "PCI 3DS SDK Security Standard",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "PCI 3DS SDK Standard",
+      "Mobile App 3DS"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI 3DS SDK Security Standard",
+    "whyCorrect": "The PCI 3DS SDK Security Standard evaluates 3DS Software Development Kits (SDKs) that app developers embed inside native iOS/Android merchant mobile apps to handle EMV 3-D Secure authentication flows securely on mobile phones.",
+    "optionReasons": [
+      "NTP atomic clocks are unrelated to 3DS SDKs.",
+      "ATM physical enclosures and EPPs fall under PCI PTS / physical ATM guidelines.",
+      "Paper shredders are not certified by PCI SSC.",
+      "Correct: The PCI 3DS SDK Security Standard tests mobile 3DS SDKs embedded inside consumer-facing mobile commerce applications."
+    ],
+    "memoryTip": "3DS family has two pieces: **PCI 3DS Core** (back-end 3DSS, DS, ACS servers) + **PCI 3DS SDK** (mobile in-app 3DS authentication SDKs).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 668,
+    "question": "Which statement accurately summarises how PCI DSS interacts with companion PCI standards (PTS, P2PE, SSF, MPoC)?",
+    "options": [
+      "Companion standards certify the security of specific payment hardware, software, or encryption solutions from vendors/providers, which can simplify or reduce a merchant's PCI DSS scope—but the merchant ALWAYS still has PCI DSS responsibilities (such as PIM adherence, physical device checks, TPSP oversight, and incident response).",
+      "Implementing PTS terminals, SSF software, or MPoC completely abolishes all PCI DSS requirements for the merchant.",
+      "Companion standards apply exclusively to merchants, whereas PCI DSS applies exclusively to banks.",
+      "Merchants must hire separate PTS, SSF, and PIN assessors every year before submitting SAQ A."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+    "explanation": "No companion PCI technology completely eliminates PCI DSS! Even the strongest scope-reducing solution—a PCI-listed validated P2PE solution—reduces the merchant to **SAQ P2PE** (still requiring PCI DSS controls for physical terminal security/PIM, any paper CHD, TPSP agreements, and incident response), never 'zero PCI DSS'.",
+    "tip": "Universal PCIP truth: Tokenisation, EMV, SSF, MPoC, Hosted Redirects, and Validated P2PE can REDUCE PCI DSS scope—NONE of them eliminate PCI DSS 100%!",
+    "v4_ref": "PCI SSC Standards Portfolio Overview",
+    "examCategory": "PCI Standard Overview",
+    "secondaryTags": [
+      "Other PCI Standards (P2PE, PTS, SSF, PIN)",
+      "CPE / Standards Relationship",
+      "PCI DSS vs Other Standards"
+    ],
+    "studyGroups": [
+      "PCI Fundamentals"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC Standards Portfolio Overview",
+    "whyCorrect": "No companion PCI technology completely eliminates PCI DSS! Even the strongest scope-reducing solution—a PCI-listed validated P2PE solution—reduces the merchant to **SAQ P2PE** (still requiring PCI DSS controls for physical terminal security/PIM, any paper CHD, TPSP agreements, and incident response), never 'zero PCI DSS'.",
+    "optionReasons": [
+      "Correct: Validated PTS/P2PE/SSF/MPoC products secure payment building blocks and can shrink CDE scope, while the merchant retains applicable PCI DSS responsibilities.",
+      "Nothing (not EMV, not Tokenisation, not SSF, not even listed P2PE!) reduces a card-accepting merchant's PCI DSS duties to absolute zero.",
+      "Companion standards primarily certify vendors/solution providers, whereas PCI DSS applies across merchants, service providers, acquirers, and issuers.",
+      "Merchants simply verify products on PCI SSC public lists; they do not hire PTS or SSF lab assessors to audit off-the-shelf vendor products."
+    ],
+    "memoryTip": "Universal PCIP truth: Tokenisation, EMV, SSF, MPoC, Hosted Redirects, and Validated P2PE can REDUCE PCI DSS scope—NONE of them eliminate PCI DSS 100%!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 669,
+    "question": "PCI DSS v4.0/v4.0.1 introduced a crucial fifth assessment finding in the Report on Compliance (ROC): **'In Place with Remediation'** (alongside *In Place*, *Not Applicable*, *Not Tested*, and *Not in Place*). When does a QSA select 'In Place with Remediation'?",
+    "options": [
+      "When a control is still broken at the end of the audit, but the CFO promises to fix it within six months after signing a Compliant AOC.",
+      "When a requirement was NOT in place at an earlier point during the assessment (e.g. an expired certificate, missed quarterly scan, or lapsed review), AND before the ROC is finalised the entity fully fixed the control, addressed why it failed, and implemented BAU improvements preventing recurrence.",
+      "Whenever an organisation uses an Appendix C Compensating Control for a legacy mainframe constraint.",
+      "Whenever an organisation uses the Customised Approach under Appendix D and E."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Major PCI DSS v4.0.1 Reporting Fundamentals addition! Previously in v3.2.1, if a control lapsed briefly and was fixed before ROC sign-off, assessors simply marked 'In Place', hiding BAU breakdowns. In v4.0.1, **'In Place with Remediation'** transparently records items that failed at some point during the assessment window, PROVIDED the entity fully remediated the control, fixed the root-cause process gap, and demonstrated ongoing effectiveness BEFORE the assessment concludes (allowing a Compliant AOC while giving brands/acquirers visibility into BAU maturity!). If it is STILL unfixed at assessment end, it MUST be marked **'Not in Place'**!",
+    "tip": "Know the 5 v4.0.1 ROC Findings: **In Place**, **In Place with Remediation** (was broken, 100% fixed + root-cause BAU fixed BEFORE ROC sign-off!), **Not Applicable**, **Not Tested**, **Not in Place**!",
+    "v4_ref": "PCI DSS v4.0.1 ROC Template Instructions (Assessment Findings)",
+    "examCategory": "Reporting Fundamentals",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "In Place with Remediation",
+      "New v4.0 ROC Finding"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 ROC Template Instructions (Assessment Findings)",
+    "whyCorrect": "Major PCI DSS v4.0.1 Reporting Fundamentals addition! Previously in v3.2.1, if a control lapsed briefly and was fixed before ROC sign-off, assessors simply marked 'In Place', hiding BAU breakdowns. In v4.0.1, **'In Place with Remediation'** transparently records items that failed at some point during the assessment window, PROVIDED the entity fully remediated the control, fixed the root-cause process gap, and demonstrated ongoing effectiveness BEFORE the assessment concludes (allowing a Compliant AOC while giving brands/acquirers visibility into BAU maturity!). If it is STILL unfixed at assessment end, it MUST be marked **'Not in Place'**!",
+    "optionReasons": [
+      "Future promises for unfixed controls must ALWAYS be marked 'Not in Place' (Non-Compliant AOC with Part 4 Action Plan), never 'In Place with Remediation'!",
+      "Correct: 'In Place with Remediation' is used when a gap found during the assessment was completely remediated—including root-cause BAU process fixes and assessor verification—prior to finalising the ROC.",
+      "Compensating controls are documented under 'In Place' with the Compensating Control checkbox/Appendix C worksheet.",
+      "Customised Approach controls are marked 'In Place' with the Customised Approach indicator/Appendix E documentation."
+    ],
+    "memoryTip": "Know the 5 v4.0.1 ROC Findings: **In Place**, **In Place with Remediation** (was broken, 100% fixed + root-cause BAU fixed BEFORE ROC sign-off!), **Not Applicable**, **Not Tested**, **Not in Place**!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 670,
+    "question": "In a PCI DSS v4.0.1 Report on Compliance (ROC), what is the critical difference between marking a requirement **'Not Applicable'** versus marking it **'Not Tested'**?",
+    "options": [
+      "They are interchangeable synonyms that both allow signing a 'Compliant' full-assessment AOC.",
+      "'Not Tested' is used whenever the QSA runs out of travel budget on Friday afternoon and still signs a full 'Compliant' AOC.",
+      "'Not Applicable' means the underlying technology/process genuinely does not exist in scope (and still allows a full 'Compliant' AOC), whereas 'Not Tested' means an applicable requirement was deliberately excluded (permitted ONLY in an acquirer/brand-accepted partial assessment, which CANNOT result in a full 'Compliant' AOC!).",
+      "'Not Applicable' is restricted solely to SAQs, while 'Not Tested' is used for paperless digital environments in ROCs."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Classic Reporting Fundamentals exam trap! **Not Applicable (N/A)** means the requirement cannot apply (e.g. no wireless exists and 11.2.1 confirmed it, or no custom code exists for 6.2) and is verified by the assessor—compatible with a full **Compliant** AOC. **Not Tested** means the requirement might apply, but was excluded from assessment scope (e.g. a modular/partial service-provider assessment of only physical hosting)—a ROC containing *any* 'Not Tested' finding can NEVER attest full entity-wide PCI DSS 'Compliant' status without marking Partial Assessment!",
+    "tip": "'Not Applicable' = technology/data truly doesn't exist (verified -> Full Compliant AOC possible). 'Not Tested' = excluded in a Partial Assessment ONLY (NEVER yields a full unrestricted Compliant AOC!).",
+    "v4_ref": "PCI DSS v4.0.1 ROC Template Instructions ('Not Tested' vs 'Not Applicable')",
+    "examCategory": "Reporting Fundamentals",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "Not Tested vs Not Applicable",
+      "Partial Assessment Trap"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 ROC Template Instructions ('Not Tested' vs 'Not Applicable')",
+    "whyCorrect": "Classic Reporting Fundamentals exam trap! **Not Applicable (N/A)** means the requirement cannot apply (e.g. no wireless exists and 11.2.1 confirmed it, or no custom code exists for 6.2) and is verified by the assessor—compatible with a full **Compliant** AOC. **Not Tested** means the requirement might apply, but was excluded from assessment scope (e.g. a modular/partial service-provider assessment of only physical hosting)—a ROC containing *any* 'Not Tested' finding can NEVER attest full entity-wide PCI DSS 'Compliant' status without marking Partial Assessment!",
+    "optionReasons": [
+      "They are fundamentally different: 'Not Applicable' permits a full Compliant AOC, whereas 'Not Tested' applies only to Partial Assessments.",
+      "Assessors may never skip applicable requirements in a full PCI DSS assessment due to time or budget.",
+      "Correct: 'Not Applicable' reflects verified absence of the subject technology/activity, whereas 'Not Tested' indicates excluded scope in a Partial Assessment and cannot yield an unrestricted full Compliant AOC.",
+      "Both 'Not Applicable' and 'Not Tested' exist in the ROC template with strict distinct meanings."
+    ],
+    "memoryTip": "'Not Applicable' = technology/data truly doesn't exist (verified -> Full Compliant AOC possible). 'Not Tested' = excluded in a Partial Assessment ONLY (NEVER yields a full unrestricted Compliant AOC!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 671,
+    "question": "In Part 3 of the official PCI DSS v4.0.1 Attestation of Compliance (AOC), what are the three formal overall validation outcome checkboxes?",
+    "options": [
+      "Gold Compliant, Silver Developing, and Bronze Remediating.",
+      "Pass (85%+), Marginal Pass (75%–84%), and Fail (<75%).",
+      "Approved by PCI SSC, Conditionally Approved, and Revoked.",
+      "Compliant, Non-Compliant, and Compliant with Legal Exception (where a specific statutory law prevents meeting a requirement, documented in Part 3)."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "PCI DSS compliance is NOT a percentage pass mark! Every applicable requirement must be satisfied (100%). On Part 3 of the v4.0.1 AOC, the exact three validation outcomes are: (1) **Compliant** (all requirements in place / N/A), (2) **Non-Compliant** (one or more requirements Not in Place, with Part 4 Action Plan), and (3) **Compliant with Legal Exception** (all requirements met except where an explicit statutory/legal prohibition prevents compliance, formally documented).",
+    "tip": "3 AOC Part 3 Checkboxes: (1) **Compliant**, (2) **Non-Compliant**, (3) **Compliant with Legal Exception**. (Zero percentage grades—99% of requirements met = Non-Compliant!)",
+    "v4_ref": "PCI DSS v4.0.1 Attestation of Compliance (Part 3: PCI DSS Validation)",
+    "examCategory": "Reporting Fundamentals",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "AOC Compliance Statuses",
+      "3 AOC Outcomes"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Attestation of Compliance (Part 3: PCI DSS Validation)",
+    "whyCorrect": "PCI DSS compliance is NOT a percentage pass mark! Every applicable requirement must be satisfied (100%). On Part 3 of the v4.0.1 AOC, the exact three validation outcomes are: (1) **Compliant** (all requirements in place / N/A), (2) **Non-Compliant** (one or more requirements Not in Place, with Part 4 Action Plan), and (3) **Compliant with Legal Exception** (all requirements met except where an explicit statutory/legal prohibition prevents compliance, formally documented).",
+    "optionReasons": [
+      "There are no medal tiers in PCI DSS compliance.",
+      "Unlike the PCIP exam, a PCI DSS assessment has no '75% or 85% pass mark'—missing even 1 applicable requirement = Non-Compliant!",
+      "PCI SSC never approves or signs entity AOCs.",
+      "Correct: The three Part 3 AOC validation outcomes are Compliant, Non-Compliant, and Compliant with Legal Exception."
+    ],
+    "memoryTip": "3 AOC Part 3 Checkboxes: (1) **Compliant**, (2) **Non-Compliant**, (3) **Compliant with Legal Exception**. (Zero percentage grades—99% of requirements met = Non-Compliant!)",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 672,
+    "question": "During an annual ROC assessment of 200 identically hardened Linux web servers managed by automated configuration management (Ansible), the QSA uses representative sampling. Which two strict rules govern PCI DSS assessment sampling?",
+    "options": [
+      "Sampling is permitted ONLY when standardized, centrally enforced Business-as-Usual processes keep the population homogeneous, AND the assessor must independently select a fresh representative sample every single year (greater than one!",
+      "The QSA may reuse the exact same sample list of ten server hostnames every year for five years, and may also sample custom firewall rulesets that differ per store.",
+      "The assessed merchant's IT director selects which servers the QSA is allowed to inspect so busy hosts are skipped.",
+      "Sampling is permitted only during SAQ A self-assessments and strictly forbidden in QSA Reports on Compliance."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Under PCI DSS Sampling guidance: (1) Sampling is optional and allowed ONLY where standardized BAU configuration/management processes apply uniformly across a population (if controls are ad-hoc/manual per server, the assessor must test ALL items or a much larger sample); (2) The sample must be independently selected by the ASSESSOR (never hand-picked by the client!), represent all system types/OS versions/locations, exceed 1 where populations >1, and be newly selected every assessment year; and (3) Every PCI DSS requirement is still tested—you sample *system components/records*, NEVER skip *requirements*!",
+    "tip": "3 Sampling Rules: (1) You can sample *components/events*, NEVER skip *requirements*; (2) Requires standardised BAU processes across the population; (3) Assessor picks a NEW sample every year!",
+    "v4_ref": "PCI DSS v4.0.1 ROC Template Instructions (Sampling)",
+    "examCategory": "Reporting Fundamentals",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "Sampling Rules",
+      "Annual Re-Selection & Sample Size"
+    ],
+    "studyGroups": [
+      "Compliance Reporting",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 ROC Template Instructions (Sampling)",
+    "whyCorrect": "Under PCI DSS Sampling guidance: (1) Sampling is optional and allowed ONLY where standardized BAU configuration/management processes apply uniformly across a population (if controls are ad-hoc/manual per server, the assessor must test ALL items or a much larger sample); (2) The sample must be independently selected by the ASSESSOR (never hand-picked by the client!), represent all system types/OS versions/locations, exceed 1 where populations >1, and be newly selected every assessment year; and (3) Every PCI DSS requirement is still tested—you sample *system components/records*, NEVER skip *requirements*!",
+    "optionReasons": [
+      "Correct: Representative sampling requires verified standardized BAU processes across the population and fresh, assessor-selected representative samples each year.",
+      "Assessors must select a new sample every assessment and cannot treat heterogeneous manual configs as a uniform population.",
+      "Letting the assessed entity cherry-pick the audit sample invalidates assessment objectivity.",
+      "Sampling is extensively documented in the ROC Reporting Template Instructions for QSA/ISA assessments."
+    ],
+    "memoryTip": "3 Sampling Rules: (1) You can sample *components/events*, NEVER skip *requirements*; (2) Requires standardised BAU processes across the population; (3) Assessor picks a NEW sample every year!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 673,
+    "question": "While testing a representative sample of 15 retail store servers out of 150 identically managed stores, a QSA discovers that 2 of the 15 sampled servers are missing critical 45-day-old OS security patches (Req 6.3.3). Can the QSA simply swap those 2 servers out for 2 different clean servers and mark Req 6.3.3 'In Place'?",
+    "options": [
+      "Yes, as long as more than eighty-five percent of the sampled servers had patches installed on time.",
+      "No—finding a failure inside a sample indicates the standardised BAU process broke down! The entity must investigate root cause across the full population of 150 servers, remediate all affected hosts and the BAU gap, and the assessor must verify remediation (marking 'In Place with Remediation' if fixed before ROC close, or 'Not in Place' if unfixed).",
+      "Yes, assessors are permitted up to three 'free sample re-draws' per requirement.",
+      "No, the QSA must immediately report the merchant to law enforcement before completing testing."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "You can NEVER cherry-pick around a failed sample item! Because sampling relies on the assumption that a uniform BAU process governs the whole population, a failure in the sample proves the BAU process has a gap—requiring root-cause investigation and remediation across the broader population (not just patching the 2 sampled boxes!).",
+    "tip": "Sample Failure Rule: Never swap out a failed sample box and never fix ONLY the 2 sampled boxes—you must fix the root-cause BAU gap across the whole population!",
+    "v4_ref": "PCI DSS v4.0.1 ROC Template Instructions (Sampling)",
+    "examCategory": "Reporting Fundamentals",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "Sampling Failure Rule",
+      "Finding in a Sample"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 ROC Template Instructions (Sampling)",
+    "whyCorrect": "You can NEVER cherry-pick around a failed sample item! Because sampling relies on the assumption that a uniform BAU process governs the whole population, a failure in the sample proves the BAU process has a gap—requiring root-cause investigation and remediation across the broader population (not just patching the 2 sampled boxes!).",
+    "optionReasons": [
+      "There is no '85% sample pass rate' in PCI DSS; a sample failure invalidates assuming the rest of the population is compliant.",
+      "Correct: A failure in a sample signals a BAU process breakdown requiring population-wide investigation/remediation and re-verification (leading to 'In Place with Remediation' if resolved before ROC completion, or 'Not in Place').",
+      "Re-drawing samples to hide non-compliant systems is a severe QSA QA violation.",
+      "Patching delays are compliance findings, not criminal police referrals."
+    ],
+    "memoryTip": "Sample Failure Rule: Never swap out a failed sample box and never fix ONLY the 2 sampled boxes—you must fix the root-cause BAU gap across the whole population!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 674,
+    "question": "Throughout PCI DSS v4.0.1 Testing Procedures in a Report on Compliance, every assessor verification step is structured around which three active evidence-gathering verbs?",
+    "options": [
+      "Estimate, Assume, and Attest.",
+      "Penetrate, Exploit, and Quarantine.",
+      "Examine (reviewing documents, configs, logs, evidence), Observe (watching processes, physical controls, or system behaviour live), and Interview (questioning personnel to verify knowledge and actual operational practice).",
+      "Encrypt, Tokenise, and Truncate."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "PCI DSS testing procedures consistently combine three evidence methodologies—**Examine** (policies, configurations, diagrams, logs, scan reports), **Observe** (live system settings, physical server-room locks, operational activities), and **Interview** (responsible staff)—and relying solely on verbal staff statements without corroborating technical/documentary evidence when 'Examine/Observe' is specified is strictly insufficient!",
+    "tip": "The 3 ROC Testing Verbs: **Examine** (configs/docs/logs) · **Observe** (live processes/systems/facilities) · **Interview** (staff)!",
+    "v4_ref": "PCI DSS v4.0.1 Testing Procedures (Examine, Observe, Interview)",
+    "examCategory": "Reporting Fundamentals",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "ROC Evidence Types",
+      "Examine, Observe, Interview"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 Testing Procedures (Examine, Observe, Interview)",
+    "whyCorrect": "PCI DSS testing procedures consistently combine three evidence methodologies—**Examine** (policies, configurations, diagrams, logs, scan reports), **Observe** (live system settings, physical server-room locks, operational activities), and **Interview** (responsible staff)—and relying solely on verbal staff statements without corroborating technical/documentary evidence when 'Examine/Observe' is specified is strictly insufficient!",
+    "optionReasons": [
+      "Assessors must never assume or estimate compliance without objective evidence.",
+      "Those are attack/containment terms, not the three ROC testing methodologies.",
+      "Correct: Examine, Observe, and Interview are the three official PCI DSS testing-procedure evidence methods.",
+      "Those are Requirement 3.5.1 PAN-protection methods."
+    ],
+    "memoryTip": "The 3 ROC Testing Verbs: **Examine** (configs/docs/logs) · **Observe** (live processes/systems/facilities) · **Interview** (staff)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 675,
+    "question": "How long must a Qualified Security Assessor (QSA) Company securely retain all assessment workpapers, evidence, notes, and final Reports on Compliance following completion of a PCI DSS assessment?",
+    "options": [
+      "At least 90 calendar days, matching the physical CCTV retention timeframe.",
+      "Zero days; workpapers must be shredded the afternoon the AOC is signed to reduce data liability.",
+      "At least 12 months total with 3 months immediately available, matching Requirement 10.5.1.",
+      "At least 3 years (36 months), to support PCI SSC Quality Assurance audits or payment-brand inquiries."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Don't confuse Requirement 10.5.1 (entity audit log retention = 12 months / 3 months online) or PCIP CPE proof retention (12 months) with **QSA Company assessment workpaper retention**, which is **at least 3 years** under the QSA Qualification Requirements!",
+    "tip": "Retention Numbers Comparison: CCTV/Visitor logs = **3 months (90d)** · Entity audit logs = **12 months (3m immediate)** · PCIP CPE proof = **12 months** · QSA Assessment Workpapers = **3 years**!",
+    "v4_ref": "PCI SSC QSA Qualification Requirements",
+    "examCategory": "Reporting Fundamentals",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "QSA Workpaper Retention",
+      "3-Year Rule"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC QSA Qualification Requirements",
+    "whyCorrect": "Don't confuse Requirement 10.5.1 (entity audit log retention = 12 months / 3 months online) or PCIP CPE proof retention (12 months) with **QSA Company assessment workpaper retention**, which is **at least 3 years** under the QSA Qualification Requirements!",
+    "optionReasons": [
+      "90 days is physical CCTV/visitor log retention (Req 9), not QSA workpaper retention.",
+      "Destroying workpapers immediately violates the QSA Company Agreement and triggers QA sanctions.",
+      "12 months / 3 months online is entity system audit-log retention (Req 10.5.1), whereas QSA workpapers are retained for 3 years.",
+      "Correct: QSA Companies must securely retain all ROC evidence and assessment workpapers for a minimum of 3 years."
+    ],
+    "memoryTip": "Retention Numbers Comparison: CCTV/Visitor logs = **3 months (90d)** · Entity audit logs = **12 months (3m immediate)** · PCIP CPE proof = **12 months** · QSA Assessment Workpapers = **3 years**!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 676,
+    "question": "When a merchant performs its annual Requirement 12.8.4 compliance check on a cloud hosting Third-Party Service Provider (TPSP), which official document does the TPSP normally provide to prove its validated PCI DSS status and in-scope services (without exposing confidential internal IP tables and vulnerabilities)?",
+    "options": [
+      "Its signed Service Provider Attestation of Compliance (AOC)—specifically checking Part 2 to verify that the exact services used by the merchant were covered, the PCI DSS version, and the assessment date—paired with a Req 12.8.5 Responsibility Matrix.",
+      "Its full 500-page unredacted Report on Compliance containing internal firewall rules and network diagrams.",
+      "A verbal phone assurance from the TPSP's regional account manager.",
+      "The individual PCIP exam score report of the TPSP's helpdesk engineer."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "A full ROC contains sensitive internal security architecture details and is normally shared only with the entity's acquirer/payment brands. For customer due diligence under Requirement 12.8.4, TPSPs provide their signed **Service Provider AOC**—and a diligent PCIP always checks **AOC Part 2** to ensure the specific service consumed by the merchant was actually included in the TPSP's assessed scope (not a different product line!) and that the assessment is current within the past 12 months!",
+    "tip": "When checking a TPSP's AOC (Req 12.8.4), don't just glance at the signature—check **AOC Part 2** to confirm the EXACT service you buy from them was actually in their assessed scope!",
+    "v4_ref": "PCI DSS v4.0.1 Requirement 12.8.4 & Reporting Guidance",
+    "examCategory": "Reporting Fundamentals",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "ROC vs AOC Sharing",
+      "What Customers Receive from a TPSP"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Requirement 12.8.4 & Reporting Guidance",
+    "whyCorrect": "A full ROC contains sensitive internal security architecture details and is normally shared only with the entity's acquirer/payment brands. For customer due diligence under Requirement 12.8.4, TPSPs provide their signed **Service Provider AOC**—and a diligent PCIP always checks **AOC Part 2** to ensure the specific service consumed by the merchant was actually included in the TPSP's assessed scope (not a different product line!) and that the assessment is current within the past 12 months!",
+    "optionReasons": [
+      "Correct: Customers verify a TPSP's signed Service Provider AOC (confirming Part 2 assessed services, date, and Part 3 compliance status) alongside the shared Responsibility Matrix.",
+      "TPSPs rarely distribute unredacted 500-page ROCs to customers because ROCs expose confidential internal network details.",
+      "Verbal sales assurances provide zero audit evidence under Requirement 12.8.4.",
+      "An employee's PCIP badge never attests organisational compliance."
+    ],
+    "memoryTip": "When checking a TPSP's AOC (Req 12.8.4), don't just glance at the signature—check **AOC Part 2** to confirm the EXACT service you buy from them was actually in their assessed scope!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 677,
+    "question": "May a QSA Company invent its own abbreviated Word summary format instead of using the official PCI SSC Report on Compliance (ROC) Template when conducting a PCI DSS v4.0.1 ROC assessment?",
+    "options": [
+      "Yes, QSA Companies may design any custom slide deck provided it states whether the client passed.",
+      "No, use of the official PCI SSC ROC Reporting Template is strictly mandatory for all PCI DSS ROC assessments to ensure complete, uniform reporting across all requirements and findings.",
+      "Yes, abbreviated ten-page ROC summaries are permitted whenever the entity has zero findings.",
+      "No, unless the assessed entity is a Level 2 merchant self-funding the assessment."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "The PCI SSC mandates using the current official **PCI DSS Report on Compliance (ROC) Template** for every ROC assessment without omitting required sections, ensuring every sub-requirement, sample table, evidence reference, and reporting summary is documented uniformly.",
+    "tip": "Every formal ROC MUST use the official PCI SSC **ROC Template** (and every AOC/SAQ must use the official unaltered AOC/SAQ template).",
+    "v4_ref": "PCI DSS v4.0.1 ROC Template Instructions",
+    "examCategory": "Reporting Fundamentals",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "Mandatory ROC Template",
+      "Verbatim Use"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 ROC Template Instructions",
+    "whyCorrect": "The PCI SSC mandates using the current official **PCI DSS Report on Compliance (ROC) Template** for every ROC assessment without omitting required sections, ensuring every sub-requirement, sample table, evidence reference, and reporting summary is documented uniformly.",
+    "optionReasons": [
+      "Custom slide decks cannot replace the mandatory official PCI SSC ROC Template.",
+      "Correct: Using the official PCI SSC ROC Template is mandatory for every PCI DSS ROC assessment.",
+      "Even 100% compliant entities require a complete official ROC Template.",
+      "Any formal PCI DSS ROC—regardless of client tier—must use the official ROC Template."
+    ],
+    "memoryTip": "Every formal ROC MUST use the official PCI SSC **ROC Template** (and every AOC/SAQ must use the official unaltered AOC/SAQ template).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 678,
+    "question": "Which key items are documented inside **Part 2 (Executive Summary)** of an Attestation of Compliance (AOC)?",
+    "options": [
+      "Cleartext sample Primary Account Numbers and database administrator passwords verified during testing.",
+      "A list of proposed marketing discounts offered by the QSA Company for next year's audit.",
+      "Description of the entity's payment business/services, facilities and system types in scope, payment channels covered, Third-Party Service Providers used, and summary of requirements tested (including whether Defined, Customised, or Compensating Controls were used).",
+      "Criminal background check transcripts of every software developer employed by the merchant."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "AOC Part 2 (Executive Summary) gives acquirers, brands, and customers (for service providers) a concise map of WHAT was assessed: business/service description, payment channels/applications, locations/facilities, TPSPs shared/relied upon, and the requirement-by-requirement summary table.",
+    "tip": "Rule of thumb on audit evidence too: QSAs/entities must NEVER paste live unmasked PANs, SAD, or plaintext passwords into ROCs, AOCs, or workpapers!",
+    "v4_ref": "PCI DSS v4.0.1 Attestation of Compliance (Part 2: Executive Summary)",
+    "examCategory": "Reporting Fundamentals",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "AOC Part 2 Contents",
+      "Executive Summary Details"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 Attestation of Compliance (Part 2: Executive Summary)",
+    "whyCorrect": "AOC Part 2 (Executive Summary) gives acquirers, brands, and customers (for service providers) a concise map of WHAT was assessed: business/service description, payment channels/applications, locations/facilities, TPSPs shared/relied upon, and the requirement-by-requirement summary table.",
+    "optionReasons": [
+      "Live PANs and passwords must NEVER be pasted into ROCs, workpapers, or AOCs!",
+      "Commercial fee proposals never appear in an AOC.",
+      "Correct: AOC Part 2 documents the business/services assessed, payment channels, facilities, TPSP relationships, and the summary grid of requirement findings.",
+      "Employee background check files are never attached to an AOC."
+    ],
+    "memoryTip": "Rule of thumb on audit evidence too: QSAs/entities must NEVER paste live unmasked PANs, SAD, or plaintext passwords into ROCs, AOCs, or workpapers!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 679,
+    "question": "Under what condition may an Internal Security Assessor (ISA) lead their employer's full Report on Compliance (ROC) and sign the ROC/AOC instead of an external QSA?",
+    "options": [
+      "Always—even for Level 1 Service Providers and breached merchants—without asking any acquirer or payment brand.",
+      "Never; ISAs are restricted strictly to internal training and may never sign any ROC or SAQ.",
+      "Whenever the ISA performs external ROC assessments for three neighbouring retail companies at zero fee.",
+      "Only for their own sponsoring employer, AND only when explicitly permitted by the employer's acquiring bank / applicable payment card brand rules (for example, certain Level 1/Level 2 merchants where brands/acquirers allow ISA-signed ROCs; Level 1 Service Providers generally require an external QSA)."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "An ISA may ONLY assess their own sponsoring employer (never external third parties!), and whether an ISA-authored ROC is accepted in place of an external QSA ROC is determined strictly by the payment brands and the merchant's acquiring bank (for instance, Mastercard SDP and Visa rules allow ISA-led ROCs for eligible non-breached merchants subject to acquirer approval, whereas Level 1 Service Providers require an independent QSA Company).",
+    "tip": "ISA ROC rule: (1) ONLY for your own sponsoring employer, AND (2) ONLY if your Acquirer / Payment Brand permits an ISA-led ROC (Level 1 Service Providers & recently breached entities typically require an external QSA!).",
+    "v4_ref": "PCI SSC ISA Program Guide & Payment Brand Rules",
+    "examCategory": "Reporting Fundamentals",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "ISA Signing a ROC",
+      "When Can an ISA Lead a ROC"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI SSC ISA Program Guide & Payment Brand Rules",
+    "whyCorrect": "An ISA may ONLY assess their own sponsoring employer (never external third parties!), and whether an ISA-authored ROC is accepted in place of an external QSA ROC is determined strictly by the payment brands and the merchant's acquiring bank (for instance, Mastercard SDP and Visa rules allow ISA-led ROCs for eligible non-breached merchants subject to acquirer approval, whereas Level 1 Service Providers require an independent QSA Company).",
+    "optionReasons": [
+      "Payment brands and acquirers set strict rules on when an external QSA is mandatory (such as post-breach or Level 1 TPSPs).",
+      "Where permitted by the acquirer/payment brand, qualified ISAs DO conduct internal ROCs and sign the ISA portion of the AOC for their sponsoring company.",
+      "An ISA is strictly forbidden from assessing external companies, even free of charge.",
+      "Correct: An ISA can author/sign a ROC solely for their sponsoring organisation and only where permitted by the applicable payment brands and acquiring bank."
+    ],
+    "memoryTip": "ISA ROC rule: (1) ONLY for your own sponsoring employer, AND (2) ONLY if your Acquirer / Payment Brand permits an ISA-led ROC (Level 1 Service Providers & recently breached entities typically require an external QSA!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 680,
+    "question": "Why does the Part 2 Requirement Summary table in a PCI DSS v4.0.1 ROC Attestation of Compliance explicitly tick separate columns showing which principal requirements used a **Compensating Control** or the **Customised Approach**?",
+    "options": [
+      "To give acquiring banks and payment brands immediate transparency into where non-prescriptive or constraint-based alternative controls were relied upon, allowing them to request and review the supporting Appendix C or Appendix D/E documentation.",
+      "Because using either option automatically lowers the entity's overall status to Non-Compliant.",
+      "So the PCI Security Standards Council can charge a per-control surcharge fee on every Customised Approach row.",
+      "To exempt those requirements from being re-tested during next year's annual assessment."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Compensating Controls & v4.0 Customized Approach",
+    "explanation": "Both valid Compensating Controls and valid Customised Approach implementations result in an 'In Place' / 'Compliant' finding when properly validated, AND AOC Part 2 flags their presence per requirement so acquirers and payment brands (who hold ultimate acceptance authority!) have clear visibility and can inspect Appendix C or E details if desired.",
+    "tip": "AOC Part 2 flags Compensating Controls & Customised Approach usage per requirement so Acquirers/Brands get full visibility—and remember, Acquirers/Brands hold final acceptance of every AOC!",
+    "v4_ref": "PCI DSS v4.0.1 ROC & AOC Part 2 Summary Table",
+    "examCategory": "Reporting Fundamentals",
+    "secondaryTags": [
+      "Compensating Controls & v4.0 Customized Approach",
+      "AOC Reporting of Customised vs CCW",
+      "Visibility to Acquirers"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 ROC & AOC Part 2 Summary Table",
+    "whyCorrect": "Both valid Compensating Controls and valid Customised Approach implementations result in an 'In Place' / 'Compliant' finding when properly validated, AND AOC Part 2 flags their presence per requirement so acquirers and payment brands (who hold ultimate acceptance authority!) have clear visibility and can inspect Appendix C or E details if desired.",
+    "optionReasons": [
+      "Correct: Flagging Compensating Controls and Customised Approach usage in AOC Part 2 provides transparency to acquirers and payment brands reviewing the attestation.",
+      "Properly validated Compensating Controls and Customised Approach controls achieve 'In Place' and support a 'Compliant' AOC.",
+      "PCI SSC charges zero per-control fees on assessments.",
+      "Both Compensating Controls and Customised Approach controls must be re-assessed every year."
+    ],
+    "memoryTip": "AOC Part 2 flags Compensating Controls & Customised Approach usage per requirement so Acquirers/Brands get full visibility—and remember, Acquirers/Brands hold final acceptance of every AOC!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 681,
+    "question": "What does signing a 'Compliant' Attestation of Compliance (AOC) formally represent, and what does it NOT guarantee?",
+    "options": [
+      "It provides a legally binding PCI SSC warranty guaranteeing the entity cannot be hacked for twelve months.",
+      "It attests that as of the assessment completion date, all in-scope components and applicable PCI DSS requirements were examined and determined to be in place—while ongoing security still depends on maintaining continuous Business-as-Usual controls every day thereafter.",
+      "It transfers financial liability for any future data breach onto the individual QSA personally.",
+      "It exempts the entity from running quarterly ASV scans for the remainder of the year."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "An AOC is an executive and assessor attestation of validated compliance status as of the assessment date based on evidence examined—it is never an immunity guarantee against cyberattacks or a holiday from continuous BAU tasks like daily log reviews, 30-day critical patching, and quarterly vulnerability scans!",
+    "tip": "An AOC attests validated compliance as of the assessment date—continuous year-round BAU controls keep you secure and compliant every day after!",
+    "v4_ref": "PCI DSS v4.0.1 AOC Instructions",
+    "examCategory": "Reporting Fundamentals",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "Point-in-Time vs Continuous",
+      "What an AOC Attests"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 AOC Instructions",
+    "whyCorrect": "An AOC is an executive and assessor attestation of validated compliance status as of the assessment date based on evidence examined—it is never an immunity guarantee against cyberattacks or a holiday from continuous BAU tasks like daily log reviews, 30-day critical patching, and quarterly vulnerability scans!",
+    "optionReasons": [
+      "No compliance audit guarantees breach immunity, and PCI SSC issues no warranties.",
+      "Correct: An AOC attests validated compliance at assessment completion; continuous BAU execution (patching, scans, log reviews) is essential year-round.",
+      "The assessed entity always retains ultimate responsibility for securing account data.",
+      "Quarterly ASV and internal scans must run every 3 months throughout the year."
+    ],
+    "memoryTip": "An AOC attests validated compliance as of the assessment date—continuous year-round BAU controls keep you secure and compliant every day after!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 682,
+    "question": "A newly trading e-commerce merchant (completing its very first initial PCI DSS assessment after launching three months ago) has completed one passing ASV scan for its first quarter of operation, rather than four historical quarters. How does PCI DSS handle first-time assessments regarding four quarterly scans?",
+    "options": [
+      "A new merchant can never achieve PCI DSS compliance during its first twelve months of trading.",
+      "The merchant must run four back-to-back ASV scans on the exact same Tuesday afternoon to manufacture four reports.",
+      "For an initial first-time PCI DSS assessment, having the most recent passing ASV scan plus documented policies/procedures ensuring quarterly scans continue going forward is acceptable (whereas ongoing annual assessments verify four passing quarterly scans across the year!).",
+      "First-time merchants are exempt from ASV scanning during their initial two years."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Practical PCI DSS reporting rule from Requirement 11.3.2 guidance: while ongoing annual assessments verify that passing quarterly scans occurred every 3 months across the prior 12 months, for an entity undergoing its *initial* PCI DSS assessment (or immediately after transitioning out of non-compliance), it is not required to wait a full year of four historical quarters—provided the current scan passes and documented BAU processes are in place to run scans quarterly hereafter!",
+    "tip": "Nice real-world ROC/SAQ nuance: Ongoing annual assessment = 4 quarterly passing scans across the year; Initial first-time assessment = current passing scan + documented BAU process for future quarters!",
+    "v4_ref": "PCI DSS v4.0.1 Requirement 11.3.2 & ASV Program Guide",
+    "examCategory": "Reporting Fundamentals",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "Quarterly ASV Scan Submission",
+      "4 Passing Scans Rule"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Requirement 11.3.2 & ASV Program Guide",
+    "whyCorrect": "Practical PCI DSS reporting rule from Requirement 11.3.2 guidance: while ongoing annual assessments verify that passing quarterly scans occurred every 3 months across the prior 12 months, for an entity undergoing its *initial* PCI DSS assessment (or immediately after transitioning out of non-compliance), it is not required to wait a full year of four historical quarters—provided the current scan passes and documented BAU processes are in place to run scans quarterly hereafter!",
+    "optionReasons": [
+      "PCI DSS explicitly accommodates first-time assessed entities so new businesses can validate compliance.",
+      "Running four scans on the same afternoon proves only one point in time, not four quarters.",
+      "Correct: On an initial PCI DSS assessment, a current passing ASV scan plus documented procedures ensuring ongoing quarterly scanning satisfies the requirement without waiting 12 months.",
+      "New internet-facing CDEs must pass ASV scanning immediately; there is no two-year grace exemption."
+    ],
+    "memoryTip": "Nice real-world ROC/SAQ nuance: Ongoing annual assessment = 4 quarterly passing scans across the year; Initial first-time assessment = current passing scan + documented BAU process for future quarters!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 683,
+    "question": "Who must sign/attest an Approved Scanning Vendor (ASV) quarterly external scan report for it to be valid evidence under Requirement 11.3.2?",
+    "options": [
+      "Only the ASV scanning tool's automated PDF generator; the scanned merchant has zero obligations.",
+      "The PCI Security Standards Council Regional Vice President.",
+      "The cardholder's Issuing Bank fraud director.",
+      "Both the ASV AND the scanned customer (attesting that the entity provided a complete, accurate list of all in-scope public-facing IP addresses/domains and did not use active load-balancers or IPS blocks to mask vulnerabilities during the scan!)."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "Under the ASV Program Guide, an official ASV Scan Report Executive Summary includes dual attestations: the ASV attests that the scan followed PCI SSC ASV rules with passing results (no CVSS >= 4.0 / auto-fail items), AND the scan customer must attest that ALL in-scope external IPs/domains were included and that firewall/WAF/IPS rules were not configured to block or blind the ASV scanner!",
+    "tip": "ASV Scan Trap: Blocking an ASV scanner's IP address at your firewall/IPS so it finds '0 vulnerabilities' INVALIDATES the scan! The customer must attest full IP scope & unobstructed scanning.",
+    "v4_ref": "PCI SSC ASV Program Guide",
+    "examCategory": "Reporting Fundamentals",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "ASV Scan Attestation",
+      "ASV Scan Report Components"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI SSC ASV Program Guide",
+    "whyCorrect": "Under the ASV Program Guide, an official ASV Scan Report Executive Summary includes dual attestations: the ASV attests that the scan followed PCI SSC ASV rules with passing results (no CVSS >= 4.0 / auto-fail items), AND the scan customer must attest that ALL in-scope external IPs/domains were included and that firewall/WAF/IPS rules were not configured to block or blind the ASV scanner!",
+    "optionReasons": [
+      "If the customer omits half its public IPs or blocks the ASV scanner's IP at the firewall, an automated '0 vulnerabilities found' PDF is invalid!",
+      "PCI SSC staff never sign entity ASV reports.",
+      "Issuing banks do not sign merchant ASV scan reports.",
+      "Correct: The customer must attest accurate public-IP scope and confirm active security controls did not interfere with or block the ASV scan."
+    ],
+    "memoryTip": "ASV Scan Trap: Blocking an ASV scanner's IP address at your firewall/IPS so it finds '0 vulnerabilities' INVALIDATES the scan! The customer must attest full IP scope & unobstructed scanning.",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 684,
+    "question": "According to PCI DSS v4.0.1 Section 6, if a Third-Party Service Provider (TPSP) used by a merchant does NOT undergo its own standalone annual PCI DSS assessment (has no TPSP AOC of its own), how are the TPSP's relevant services evaluated?",
+    "options": [
+      "Option 2 ('On-Demand Assessments'): the TPSP's relevant environment and controls must be reviewed and tested as part of EACH individual customer's own PCI DSS assessment!",
+      "They are automatically marked 'Not Applicable' because merchants cannot audit independent companies.",
+      "The merchant simply writes an Appendix C Compensating Control excusing the TPSP from security testing.",
+      "The TPSP is granted automatic compliance if it holds an ISO 9001 quality certificate."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "SAQs & Assessment Validation",
+    "explanation": "PCI DSS v4.0.1 Section 6 spells out the **Two Options for TPSPs to Validate Compliance**: (1) **Annual Assessment**—the TPSP undergoes its own annual ROC (or SAQ D-SP if eligible) and shares its AOC with customers; OR (2) **On-Demand Assessments**—if the TPSP has no standalone PCI DSS AOC, the TPSP must allow each customer's QSA/assessor to directly test all applicable controls inside the TPSP's environment during each customer's assessment! (ISO 27001 or SOC 2 reports NEVER substitute for PCI DSS!)",
+    "tip": "Huge Exam Point: A TPSP has ONLY 2 choices: (1) Have its own current PCI DSS AOC, OR (2) Open its systems to be audited inside EVERY customer's PCI DSS assessment! (SOC 2 / ISO 27001 NEVER count as a PCI AOC!)",
+    "v4_ref": "PCI DSS v4.0.1 Section 6 (Third-Party Service Providers — Two Options for Validating Compliance)",
+    "examCategory": "Reporting Fundamentals",
+    "secondaryTags": [
+      "SAQs & Assessment Validation",
+      "TPSP Two Assessment Options",
+      "Req 12.9 / TPSP Evidence"
+    ],
+    "studyGroups": [
+      "Compliance Reporting"
+    ],
+    "isScenario": false,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Section 6 (Third-Party Service Providers — Two Options for Validating Compliance)",
+    "whyCorrect": "PCI DSS v4.0.1 Section 6 spells out the **Two Options for TPSPs to Validate Compliance**: (1) **Annual Assessment**—the TPSP undergoes its own annual ROC (or SAQ D-SP if eligible) and shares its AOC with customers; OR (2) **On-Demand Assessments**—if the TPSP has no standalone PCI DSS AOC, the TPSP must allow each customer's QSA/assessor to directly test all applicable controls inside the TPSP's environment during each customer's assessment! (ISO 27001 or SOC 2 reports NEVER substitute for PCI DSS!)",
+    "optionReasons": [
+      "Correct: Without its own current PCI DSS AOC (Option 1), a TPSP's controls must be directly tested during each customer's PCI DSS assessment (Option 2: On-Demand Assessment).",
+      "Outsourcing never makes an applicable control 'Not Applicable'!",
+      "A TPSP lacking an AOC is not a technical constraint eligible for an Appendix C compensating control waiver.",
+      "Neither ISO 9001, ISO 27001, nor SOC 2 Type II can replace PCI DSS validation!"
+    ],
+    "memoryTip": "Huge Exam Point: A TPSP has ONLY 2 choices: (1) Have its own current PCI DSS AOC, OR (2) Open its systems to be audited inside EVERY customer's PCI DSS assessment! (SOC 2 / ISO 27001 NEVER count as a PCI AOC!)",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 685,
+    "question": "Under PCI DSS v4.0.1 Requirement 8.4.2, Multi-Factor Authentication (MFA) is required for all access into the CDE. Which TWO specific exclusions are explicitly stated in the Requirement 8.4.2 text and v4.0.1 Applicability Notes?",
+    "options": [
+      "Senior C-suite executives and software developers logging in from internal corporate Wi-Fi.",
+      "(1) Application or system accounts performing automated functions, AND (2) user accounts on POS POI terminals that have access to only one card number at a time to facilitate a single transaction (plus user accounts authenticated solely with FIDO2/phishing-resistant factors per v4.0.1 applicability notes).",
+      "Third-party HVAC maintenance vendors connecting via site-to-site IPsec VPNs.",
+      "Database administrators accessing production SQL servers from an internal jump box."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "Req 7 & 8: Access Control & Authentication",
+    "explanation": "Read Requirement 8.4.2 and its PCI DSS v4.0.1 Applicability Notes carefully! MFA is mandatory for all human workforce/admin access into the CDE (even from internal LANs/jump boxes!), EXCEPT: (1) automated application/system accounts (governed by Req 8.6), (2) cashier user logins on POS POI terminals that access only one card number at a time to facilitate a single transaction, and (3) per the June 2024 v4.0.1 update, user accounts authenticated *solely* with phishing-resistant authentication factors (such as FIDO2 hardware passkeys)!",
+    "tip": "Know the Req 8.4.2 MFA Exceptions cold: (1) Automated system/app accounts, (2) Store cashier logins on POI terminals accessing only 1 card at a time, (3) Solely phishing-resistant (FIDO2) authentication (v4.0.1 note)!",
+    "v4_ref": "PCI DSS v4.0.1 Requirement 8.4.2 & Applicability Notes",
+    "examCategory": "Requirements",
+    "secondaryTags": [
+      "Req 7 & 8: Access Control & Authentication",
+      "Req 8.4.2 Exceptions",
+      "POI Terminals & Phishing-Resistant Auth"
+    ],
+    "studyGroups": [
+      "PCI DSS Requirements",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Requirement 8.4.2 & Applicability Notes",
+    "whyCorrect": "Read Requirement 8.4.2 and its PCI DSS v4.0.1 Applicability Notes carefully! MFA is mandatory for all human workforce/admin access into the CDE (even from internal LANs/jump boxes!), EXCEPT: (1) automated application/system accounts (governed by Req 8.6), (2) cashier user logins on POS POI terminals that access only one card number at a time to facilitate a single transaction, and (3) per the June 2024 v4.0.1 update, user accounts authenticated *solely* with phishing-resistant authentication factors (such as FIDO2 hardware passkeys)!",
+    "optionReasons": [
+      "Executives and developers entering the CDE must always use MFA.",
+      "Correct: Requirement 8.4.2 excludes automated system/app accounts, single-transaction POS POI terminal cashier logins, and (added in v4.0.1) accounts authenticated solely via phishing-resistant factors.",
+      "Third-party vendors require MFA for both remote access (8.4.3) and CDE access (8.4.2).",
+      "DBAs entering the CDE require MFA—Note that MFA at the VPN PLUS MFA into the CDE are two separate rules unless single MFA step transitions directly into the CDE per 8.4 guidance!"
+    ],
+    "memoryTip": "Know the Req 8.4.2 MFA Exceptions cold: (1) Automated system/app accounts, (2) Store cashier logins on POI terminals accessing only 1 card at a time, (3) Solely phishing-resistant (FIDO2) authentication (v4.0.1 note)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 686,
+    "question": "In PCI DSS v4.0.1, an organisation enforces Multi-Factor Authentication (MFA) on all employee logins into its CDE jump servers and internal workstations. Must those employees STILL be forced to change their 12-character passwords every 90 days under Requirement 8.3.9?",
+    "options": [
+      "Yes, every human user password in PCI DSS v4.0.1 must still rotate every 90 days even when MFA is active.",
+      "Yes, unless passwords are at least twenty-four characters long.",
+      "No—in PCI DSS v4.0.1, Requirement 8.3.9 requires 90-day password changes (or dynamic posture analysis) ONLY for user access where passwords/passphrases are the SOLE authentication factor (i.e. non-CDE in-scope systems without MFA), NOT where MFA is used!",
+      "No, because PCI DSS v4.0.1 abolished password changes even when passwords are the only authentication factor."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "Req 7 & 8: Access Control & Authentication",
+    "explanation": "Huge PCI DSS v4.0.1 modernisation aligned with NIST/NCSC guidance! Forced 90-day password rotation is NO LONGER required when Multi-Factor Authentication (MFA) protects the account! Requirement 8.3.9 applies ONLY to in-scope user accounts (outside the CDE, since all CDE access requires MFA under 8.4.2!) that rely on a password/passphrase as their *only* authentication factor—offering either 90-day rotation OR continuous dynamic real-time access-posture evaluation.",
+    "tip": "Huge v4.0.1 shift (Req 8.3.9): MFA active -> NO mandatory 90-day password rotation (only change on suspected compromise)! Password is the ONLY factor -> rotate every 90 days OR use dynamic posture evaluation!",
+    "v4_ref": "PCI DSS v4.0.1 Requirement 8.3.9",
+    "examCategory": "Requirements",
+    "secondaryTags": [
+      "Req 7 & 8: Access Control & Authentication",
+      "Req 8.3.9 Password Rotation",
+      "MFA vs Single-Factor"
+    ],
+    "studyGroups": [
+      "PCI DSS Requirements",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Requirement 8.3.9",
+    "whyCorrect": "Huge PCI DSS v4.0.1 modernisation aligned with NIST/NCSC guidance! Forced 90-day password rotation is NO LONGER required when Multi-Factor Authentication (MFA) protects the account! Requirement 8.3.9 applies ONLY to in-scope user accounts (outside the CDE, since all CDE access requires MFA under 8.4.2!) that rely on a password/passphrase as their *only* authentication factor—offering either 90-day rotation OR continuous dynamic real-time access-posture evaluation.",
+    "optionReasons": [
+      "90-day rotation for all users was the old v3.2.1 rule; v4.0.1 removed forced 90-day rotation wherever MFA is in place!",
+      "12 characters (Req 8.3.6) + MFA (Req 8.4.2) removes forced 90-day rotation without needing 24 characters.",
+      "Correct: Requirement 8.3.9 applies strictly when passwords/passphrases are the *only* authentication factor for user access (and offers dynamic posture analysis as an alternative to 90-day rotation).",
+      "Single-factor password accounts (where MFA does not apply) must still rotate every 90 days or use dynamic posture analysis under Req 8.3.9."
+    ],
+    "memoryTip": "Huge v4.0.1 shift (Req 8.3.9): MFA active -> NO mandatory 90-day password rotation (only change on suspected compromise)! Password is the ONLY factor -> rotate every 90 days OR use dynamic posture evaluation!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 687,
+    "question": "During a routine file-share scan, a merchant's DLP tool discovers an exported `.csv` spreadsheet containing 400 unencrypted customer PANs sitting on an out-of-scope HR marketing file server. Under PCI DSS v4.0.1 Requirement 12.10.7, which specific set of incident response actions must be initiated?",
+    "options": [
+      "Simply rename the `.csv` file extension to `.bak` and review it during next year's annual scope confirmation.",
+      "Wait ninety days to see whether an external attacker downloads the spreadsheet before deleting it.",
+      "Automatically expand the permanent CDE boundary to include all HR employee laptops without deleting the leaked file.",
+      "Initiate documented Req 12.10.7 incident response procedures: determine retrieval/secure deletion (or migration into the CDE), check whether SAD was stored alongside the PANs, trace where the data came from and how it leaked there, and remediate the process gap."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "Req 11 & 12: Testing, Monitoring & Policy",
+    "explanation": "Requirement 12.10.7 (new in v4.0/v4.0.1) mandates dedicated incident-response procedures triggered whenever stored PAN is discovered anywhere it is NOT expected outside the CDE: (1) securely delete, retrieve, or migrate it into the defined CDE; (2) check whether Sensitive Authentication Data (SAD) was stored with the PAN; (3) determine how and from where it ended up there; and (4) remediate the data leak or process gap!",
+    "tip": "Memorise the 4 steps of **Req 12.10.7** (Unexpected PAN found outside CDE): (1) Securely delete/migrate to CDE, (2) Check if SAD is with it, (3) Trace origin/how it got there, (4) Fix the leak/process gap!",
+    "v4_ref": "PCI DSS v4.0.1 Requirement 12.10.7",
+    "examCategory": "Requirements",
+    "secondaryTags": [
+      "Req 11 & 12: Testing, Monitoring & Policy",
+      "Req 12.10.7",
+      "Unexpected Stored PAN Outside CDE"
+    ],
+    "studyGroups": [
+      "PCI DSS Requirements",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Requirement 12.10.7",
+    "whyCorrect": "Requirement 12.10.7 (new in v4.0/v4.0.1) mandates dedicated incident-response procedures triggered whenever stored PAN is discovered anywhere it is NOT expected outside the CDE: (1) securely delete, retrieve, or migrate it into the defined CDE; (2) check whether Sensitive Authentication Data (SAD) was stored with the PAN; (3) determine how and from where it ended up there; and (4) remediate the data leak or process gap!",
+    "optionReasons": [
+      "Renaming a file leaves cleartext PANs exposed outside the CDE in violation of Req 3.5.1 and 12.10.7.",
+      "Waiting 90 days leaves cleartext account data exposed to compromise.",
+      "Unless the business genuinely intends that HR server to store CHD permanently inside the hardened CDE, secure forensic deletion and gap remediation prevent unwanted scope sprawl.",
+      "Correct: Requirement 12.10.7 mandates immediate incident-response steps covering secure deletion/migration, checking for co-located SAD, root-cause tracing, and closing the leak path."
+    ],
+    "memoryTip": "Memorise the 4 steps of **Req 12.10.7** (Unexpected PAN found outside CDE): (1) Securely delete/migrate to CDE, (2) Check if SAD is with it, (3) Trace origin/how it got there, (4) Fix the leak/process gap!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 688,
+    "question": "What major enhancement did PCI DSS v4.0.1 Requirement 11.3.1.2 add to quarterly internal vulnerability scans?",
+    "options": [
+      "Internal vulnerability scans must be performed via AUTHENTICATED scanning (using sufficient host/application credentials, or justified alternative for systems unable to accept credentials) rather than superficial unauthenticated network port probes.",
+      "Internal vulnerability scans must now be executed exclusively by an external PCI SSC Approved Scanning Vendor.",
+      "Internal vulnerability scans only need to run once every three years if automated patching is active.",
+      "Internal vulnerability scans must fail automatically whenever any informational CVSS 1.0 banner is detected."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Req 11 & 12: Testing, Monitoring & Policy",
+    "explanation": "Unauthenticated network scans miss missing local OS patches, vulnerable libraries, and registry misconfigurations behind closed ports. PCI DSS v4.0.1 Requirement 11.3.1.2 mandates that internal vulnerability scans be performed via **authenticated scanning** with sufficient privileges (while documenting and managing any specialized appliances that cannot accept scan credentials)!",
+    "tip": "Internal vs External Vuln Scan comparison in v4.0.1: External (11.3.2) = Quarterly by PCI SSC **ASV** (pass = no CVSS >= 4.0). Internal (11.3.1 / 11.3.1.2) = Quarterly **Authenticated** scans by qualified independent staff!",
+    "v4_ref": "PCI DSS v4.0.1 Requirement 11.3.1.2",
+    "examCategory": "Requirements",
+    "secondaryTags": [
+      "Req 11 & 12: Testing, Monitoring & Policy",
+      "Req 11.3.1.2",
+      "Authenticated Internal Vulnerability Scans"
+    ],
+    "studyGroups": [
+      "PCI DSS Requirements"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Requirement 11.3.1.2",
+    "whyCorrect": "Unauthenticated network scans miss missing local OS patches, vulnerable libraries, and registry misconfigurations behind closed ports. PCI DSS v4.0.1 Requirement 11.3.1.2 mandates that internal vulnerability scans be performed via **authenticated scanning** with sufficient privileges (while documenting and managing any specialized appliances that cannot accept scan credentials)!",
+    "optionReasons": [
+      "Correct: Requirement 11.3.1.2 mandates authenticated internal vulnerability scanning so host-level vulnerabilities and missing patches are accurately detected.",
+      "External scans require an ASV (11.3.2); internal scans (11.3.1) may still be performed by qualified, organisationally independent internal staff or an external party.",
+      "Internal vulnerability scans remain mandatory at least every three months and after significant changes.",
+      "CVSS >= 4.0 is the external ASV threshold; internal scans remediate high-risk/critical vulnerabilities per Req 6.3.1 (and others per TRA under 11.3.1.1)."
+    ],
+    "memoryTip": "Internal vs External Vuln Scan comparison in v4.0.1: External (11.3.2) = Quarterly by PCI SSC **ASV** (pass = no CVSS >= 4.0). Internal (11.3.1 / 11.3.1.2) = Quarterly **Authenticated** scans by qualified independent staff!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 689,
+    "question": "PCI DSS v4.0.1 added Requirements 12.3.3 and 12.3.4 requiring annual proactive technology governance reviews. What two areas must be reviewed at least once every 12 months under these clauses?",
+    "options": [
+      "Employee holiday balances and office stationery supplier contracts.",
+      "(1) Cryptographic cipher suites and protocols in use (tracking industry deprecation/quantum/crypto trends — Req 12.3.3), AND (2) hardware and software technologies in use (confirming continued vendor security support and planning remediation for End-of-Life components — Req 12.3.4).",
+      "Social media marketing impressions and website search-engine rankings.",
+      "Physical car-park barrier paintwork and cafeteria point-of-sale menus."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "Req 11 & 12: Testing, Monitoring & Policy",
+    "explanation": "To stop organisations being caught off-guard by deprecated protocols (like SHA-1/TLS 1.0) or unsupported End-of-Life OSs (like Windows Server 2012 after EOS), Requirement 12.3.3 mandates an annual documented review of all cryptographic cipher suites/protocols in use, and Requirement 12.3.4 mandates an annual review of hardware and software technologies to verify vendor security support and plan migration before End-of-Life!",
+    "tip": "Two new v4.0.1 annual horizon-scanning duties: **Req 12.3.3** = Annual cryptographic cipher/protocol review; **Req 12.3.4** = Annual hardware/software End-of-Life (EOL) vendor-support review!",
+    "v4_ref": "PCI DSS v4.0.1 Requirements 12.3.3 & 12.3.4",
+    "examCategory": "Requirements",
+    "secondaryTags": [
+      "Req 11 & 12: Testing, Monitoring & Policy",
+      "Req 12.3.3 & 12.3.4",
+      "Annual Crypto & Hardware/Software Review"
+    ],
+    "studyGroups": [
+      "PCI DSS Requirements"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Requirements 12.3.3 & 12.3.4",
+    "whyCorrect": "To stop organisations being caught off-guard by deprecated protocols (like SHA-1/TLS 1.0) or unsupported End-of-Life OSs (like Windows Server 2012 after EOS), Requirement 12.3.3 mandates an annual documented review of all cryptographic cipher suites/protocols in use, and Requirement 12.3.4 mandates an annual review of hardware and software technologies to verify vendor security support and plan migration before End-of-Life!",
+    "optionReasons": [
+      "HR leave and stationery have no relation to PCI DSS Requirement 12.3.",
+      "Correct: Requirement 12.3.3 mandates annual review of cryptographic cipher suites/protocols, and Requirement 12.3.4 mandates annual review of hardware/software vendor support & End-of-Life plans.",
+      "Marketing metrics are outside PCI DSS.",
+      "Facilities cosmetics are outside PCI DSS."
+    ],
+    "memoryTip": "Two new v4.0.1 annual horizon-scanning duties: **Req 12.3.3** = Annual cryptographic cipher/protocol review; **Req 12.3.4** = Annual hardware/software End-of-Life (EOL) vendor-support review!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 690,
+    "question": "Under PCI DSS v4.0.1 Requirement 10.4, WHICH system components require **automated DAILY** audit log reviews, and how often are ALL OTHER in-scope system components' logs reviewed?",
+    "options": [
+      "Only domain controllers require weekly manual log checks; other servers never require log review.",
+      "Every single laptop in the company requires manual human eyeball reading of raw syslog lines every morning.",
+      "Daily automated log reviews (10.4.1 / 10.4.1.1) are mandatory for: (a) all CDE system components, and (b) all systems performing security functions (NSCs, IDS/IPS, FIM, auth servers); logs of ALL OTHER in-scope non-CDE components are reviewed periodically at a frequency defined in the entity's Req 12.3.1 Targeted Risk Analysis (10.4.2.1).",
+      "Daily log reviews apply only to Level 1 Service Providers, while merchants review logs once a year."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "Req 9 & 10: Physical & Logging",
+    "explanation": "Crystal-clear Requirement 10.4 split: (1) All CDE components + all security-function servers (firewalls/NSCs, IDS/IPS, AAA/AD, FIM) MUST undergo **automated daily** audit log reviews (`10.4.1` & `10.4.1.1`—manual eye-balling alone is no longer allowed!); (2) All other in-scope components (e.g. non-security connected-to systems outside the CDE) undergo **periodic** log reviews at an interval justified by a Requirement 12.3.1 Targeted Risk Analysis (`10.4.2` & `10.4.2.1`).",
+    "tip": "Req 10.4 split: CDE + Security Systems = **Automated DAILY** review (10.4.1.1). Other in-scope systems = **Periodic per TRA** (10.4.2.1)!",
+    "v4_ref": "PCI DSS v4.0.1 Requirements 10.4.1, 10.4.1.1 & 10.4.2.1",
+    "examCategory": "Requirements",
+    "secondaryTags": [
+      "Req 9 & 10: Physical & Logging",
+      "Req 10.4.1.1 vs 10.4.2.1",
+      "Automated Daily vs Periodic TRA Log Reviews"
+    ],
+    "studyGroups": [
+      "PCI DSS Requirements"
+    ],
+    "isScenario": false,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Requirements 10.4.1, 10.4.1.1 & 10.4.2.1",
+    "whyCorrect": "Crystal-clear Requirement 10.4 split: (1) All CDE components + all security-function servers (firewalls/NSCs, IDS/IPS, AAA/AD, FIM) MUST undergo **automated daily** audit log reviews (`10.4.1` & `10.4.1.1`—manual eye-balling alone is no longer allowed!); (2) All other in-scope components (e.g. non-security connected-to systems outside the CDE) undergo **periodic** log reviews at an interval justified by a Requirement 12.3.1 Targeted Risk Analysis (`10.4.2` & `10.4.2.1`).",
+    "optionReasons": [
+      "Daily automated log reviews cover all CDE and security-function systems, not weekly manual DC checks.",
+      "Requirement 10.4.1.1 explicitly mandates *automated mechanisms* (e.g. SIEM/log analytics) because manual human reading of millions of daily log lines is ineffective.",
+      "Correct: CDE systems + security-function systems = Automated DAILY log review (10.4.1 / 10.4.1.1); all other in-scope systems = Periodic review per Req 12.3.1 TRA (10.4.2.1).",
+      "Requirement 10.4.1.1 automated daily log review applies to ALL entities (merchants and service providers alike)."
+    ],
+    "memoryTip": "Req 10.4 split: CDE + Security Systems = **Automated DAILY** review (10.4.1.1). Other in-scope systems = **Periodic per TRA** (10.4.2.1)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 691,
+    "question": "Under PCI DSS v4.0.1 Requirement 11.6.1, how frequently must the change- and tamper-detection mechanism on e-commerce payment pages evaluate HTTP headers and script contents as received by the consumer's browser?",
+    "options": [
+      "Once every twelve months during the scheduled application penetration test.",
+      "Once every six months alongside the Requirement 1.2.7 firewall ruleset review.",
+      "Only after an acquiring bank reports fraudulent transactions tied to the merchant's store.",
+      "At least once every seven days (weekly), OR periodically at a custom frequency evaluated and justified in a documented Requirement 12.3.1 Targeted Risk Analysis."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "Req 5 & 6: Vulnerability & Secure Systems",
+    "explanation": "Read the exact frequency wording of Requirement 11.6.1: the tamper-detection mechanism must be configured to evaluate the received HTTP headers and payment pages **at least once every seven days OR periodically (at the frequency defined in the entity's targeted risk analysis, which is performed according to all elements specified in Requirement 12.3.1)**!",
+    "tip": "Notice the subtle difference between the two 'weekly' checks: **Req 11.5.2 (FIM)** = at least once weekly (fixed minimum!); **Req 11.6.1 (Payment-page tamper/HTTP headers)** = at least weekly OR at the frequency justified in your **Req 12.3.1 TRA**!",
+    "v4_ref": "PCI DSS v4.0.1 Requirements 6.4.3 & 11.6.1",
+    "examCategory": "Requirements",
+    "secondaryTags": [
+      "Req 5 & 6: Vulnerability & Secure Systems",
+      "Req 6.4.3 vs 11.6.1 Frequency",
+      "Weekly Payment Page Tamper Check"
+    ],
+    "studyGroups": [
+      "PCI DSS Requirements",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Requirements 6.4.3 & 11.6.1",
+    "whyCorrect": "Read the exact frequency wording of Requirement 11.6.1: the tamper-detection mechanism must be configured to evaluate the received HTTP headers and payment pages **at least once every seven days OR periodically (at the frequency defined in the entity's targeted risk analysis, which is performed according to all elements specified in Requirement 12.3.1)**!",
+    "optionReasons": [
+      "Annual checking would allow a Magecart skimmer to steal thousands of cards undetected for 364 days.",
+      "Six months is the NSC ruleset (1.2.7) and user-access review (7.2.4) cadence, not Req 11.6.1.",
+      "Waiting for bank fraud reports is reactive breach discovery, not proactive tamper detection.",
+      "Correct: Requirement 11.6.1 mandates running the payment-page tamper/header detection check at least weekly (every 7 days), OR at an alternative frequency justified via a documented Req 12.3.1 TRA."
+    ],
+    "memoryTip": "Notice the subtle difference between the two 'weekly' checks: **Req 11.5.2 (FIM)** = at least once weekly (fixed minimum!); **Req 11.6.1 (Payment-page tamper/HTTP headers)** = at least weekly OR at the frequency justified in your **Req 12.3.1 TRA**!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 692,
+    "question": "Under PCI DSS v4.0.1 Requirements 8.6.1–8.6.3, what three strict rules govern **application and system accounts** (service accounts) that can be used for interactive login?",
+    "options": [
+      "(1) Interactive use is strictly managed/prevented unless exceptional, explicitly approved, time-limited, and attributed to an individual user (8.6.1); (2) passwords are NEVER hard-coded in scripts/source code (8.6.2); and (3) passwords are changed periodically at a frequency defined in the entity's Req 12.3.1 TRA and upon suspicion of compromise (8.6.3).",
+      "They may be shared freely by developers, hard-coded inside GitHub scripts, and never rotated.",
+      "They must authenticate using fingerprint readers every fifteen minutes during nightly batch jobs.",
+      "They must use seven-character passwords rotated every thirty days."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Req 7 & 8: Access Control & Authentication",
+    "explanation": "Service/application accounts capable of interactive login are prime attacker targets! PCI DSS v4.0.1 Requirement 8.6 locks them down via three pillars: 8.6.1 restricts interactive login strictly to exceptional, time-bounded, individually attributed circumstances; 8.6.2 forbids hard-coding cleartext passwords in scripts/code; and 8.6.3 requires periodic credential rotation per the entity's Requirement 12.3.1 Targeted Risk Analysis!",
+    "tip": "Req 8.6 Service Account Triad: **8.6.1** (no routine interactive human login!) · **8.6.2** (NEVER hard-code passwords in scripts/code!) · **8.6.3** (rotate passwords per Req 12.3.1 TRA!).",
+    "v4_ref": "PCI DSS v4.0.1 Requirements 8.6.1, 8.6.2 & 8.6.3",
+    "examCategory": "Requirements",
+    "secondaryTags": [
+      "Req 7 & 8: Access Control & Authentication",
+      "Req 8.6.1–8.6.3",
+      "Application & System Accounts"
+    ],
+    "studyGroups": [
+      "PCI DSS Requirements"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Requirements 8.6.1, 8.6.2 & 8.6.3",
+    "whyCorrect": "Service/application accounts capable of interactive login are prime attacker targets! PCI DSS v4.0.1 Requirement 8.6 locks them down via three pillars: 8.6.1 restricts interactive login strictly to exceptional, time-bounded, individually attributed circumstances; 8.6.2 forbids hard-coding cleartext passwords in scripts/code; and 8.6.3 requires periodic credential rotation per the entity's Requirement 12.3.1 Targeted Risk Analysis!",
+    "optionReasons": [
+      "Correct: Requirements 8.6.1–8.6.3 restrict/attribute exceptional interactive use, ban hard-coded script passwords, and require TRA-driven periodic credential rotation.",
+      "Hard-coding credentials and unattributed shared logins directly violate 8.6.1 and 8.6.2.",
+      "Automated batch accounts cannot present human fingerprints (which is why 8.4.2 excludes automated system accounts from human MFA while 8.6 secures them).",
+      "Seven-character passwords are obsolete, and 8.6.3 uses TRA-based rotation rather than a fixed 30-day timer."
+    ],
+    "memoryTip": "Req 8.6 Service Account Triad: **8.6.1** (no routine interactive human login!) · **8.6.2** (NEVER hard-code passwords in scripts/code!) · **8.6.3** (rotate passwords per Req 12.3.1 TRA!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 693,
+    "question": "To prevent midnight checkout outages or rushed deployment of weak/self-signed certificates when a public TLS certificate unexpectedly expires, what new operational control did PCI DSS v4.0.1 add in Requirement 4.2.1.1?",
+    "options": [
+      "Replacing all public Certificate Authority certificates with permanent 20-year self-signed certificates.",
+      "Maintaining an up-to-date inventory of all entity trusted keys and certificates used to protect PAN during transmission (tracking issuer, expiration date, and renewal ownership).",
+      "Disabling HTTPS certificate revocation checks across all payment gateway connections.",
+      "Transmitting PANs over unencrypted HTTP port 80 whenever a TLS certificate expires."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "Req 3 & 4: Data Protection & Crypto",
+    "explanation": "Requirement 4.2.1.1 mandates maintaining an inventory of all of the entity's trusted keys and certificates used to protect PAN in transit over open, public networks so weak, compromised, or expiring certificates are proactively replaced.",
+    "tip": "Inventory Trio added in v4.0.1: **Req 12.5.1** (In-scope System Component inventory) · **Req 6.3.2** (Bespoke/custom & 3rd-party Software inventory) · **Req 4.2.1.1** (Trusted TLS Keys & Certificates inventory) · **Req 6.4.3** (Payment-page Scripts inventory)!",
+    "v4_ref": "PCI DSS v4.0.1 Requirement 4.2.1.1",
+    "examCategory": "Requirements",
+    "secondaryTags": [
+      "Req 3 & 4: Data Protection & Crypto",
+      "Req 4.2.1.1",
+      "Certificate Inventory"
+    ],
+    "studyGroups": [
+      "PCI DSS Requirements",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Requirement 4.2.1.1",
+    "whyCorrect": "Requirement 4.2.1.1 mandates maintaining an inventory of all of the entity's trusted keys and certificates used to protect PAN in transit over open, public networks so weak, compromised, or expiring certificates are proactively replaced.",
+    "optionReasons": [
+      "Self-signed certificates fail public trust validation, and public CA TLS certificates have short validity lifespans.",
+      "Correct: Requirement 4.2.1.1 requires maintaining an active inventory of all trusted keys and certificates used to protect PAN during transmission.",
+      "Certificate validity verification is essential to prevent man-in-the-middle spoofing.",
+      "Transmitting cleartext PAN over open, public networks is strictly forbidden under Requirement 4.2.1."
+    ],
+    "memoryTip": "Inventory Trio added in v4.0.1: **Req 12.5.1** (In-scope System Component inventory) · **Req 6.3.2** (Bespoke/custom & 3rd-party Software inventory) · **Req 4.2.1.1** (Trusted TLS Keys & Certificates inventory) · **Req 6.4.3** (Payment-page Scripts inventory)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 694,
+    "question": "A network engineer configures the CDE firewall to strictly filter INBOUND connections from the Internet, while setting OUTBOUND rules from CDE servers to `Permit Any -> Any` so servers can download OS updates freely. Does this comply with PCI DSS Requirement 1?",
+    "options": [
+      "Yes, PCI DSS Requirement 1 regulates only inbound traffic entering the CDE from untrusted networks.",
+      "Yes, provided outbound connections use TCP ports higher than 1024.",
+      "No—Requirements 1.3.2 and 1.4.2 mandate restricting BOTH inbound AND outbound traffic from the CDE strictly to authorised, business-necessary destinations/ports, denying all other outbound traffic by default!",
+      "No, because CDE servers are prohibited from ever initiating outbound connections even to payment processors."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "Req 1 & 2: Network & Hardening",
+    "explanation": "Classic firewall mistake! If malware compromises a CDE server and outbound traffic is `Any -> Any`, the malware can effortlessly exfiltrate stolen PANs or open a reverse command-and-control shell to an attacker's server! Requirements 1.3.2 and 1.4.2 require restricting outbound CDE traffic strictly to authorised, necessary communications and denying everything else by default.",
+    "tip": "Firewall trap: Requirement 1 restricts BOTH **Inbound (1.3.1)** AND **Outbound (1.3.2)** CDE traffic (stops malware reverse-shells & card exfiltration!).",
+    "v4_ref": "PCI DSS v4.0.1 Requirements 1.3.2 & 1.4.2",
+    "examCategory": "Requirements",
+    "secondaryTags": [
+      "Req 1 & 2: Network & Hardening",
+      "Req 1.4.2 & 1.3.2",
+      "Outbound CDE Traffic Filtering"
+    ],
+    "studyGroups": [
+      "PCI DSS Requirements"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 Requirements 1.3.2 & 1.4.2",
+    "whyCorrect": "Classic firewall mistake! If malware compromises a CDE server and outbound traffic is `Any -> Any`, the malware can effortlessly exfiltrate stolen PANs or open a reverse command-and-control shell to an attacker's server! Requirements 1.3.2 and 1.4.2 require restricting outbound CDE traffic strictly to authorised, necessary communications and denying everything else by default.",
+    "optionReasons": [
+      "Requirement 1 restricts BOTH inbound (1.3.1 / 1.4.1) AND outbound (1.3.2 / 1.4.2) CDE traffic!",
+      "High TCP ports offer zero protection against reverse shells or data exfiltration.",
+      "Correct: Outbound traffic from the CDE must be restricted strictly to necessary, authorised destinations/protocols, with all other outbound traffic denied by default.",
+      "Authorised, explicitly scoped outbound connections (such as to specific payment processor IPs on TLS 443) ARE permitted when documented and restricted."
+    ],
+    "memoryTip": "Firewall trap: Requirement 1 restricts BOTH **Inbound (1.3.1)** AND **Outbound (1.3.2)** CDE traffic (stops malware reverse-shells & card exfiltration!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 695,
+    "question": "Under PCI DSS v4.0.1 Requirement 9.4.5.1, how frequently must an organisation conduct a physical inventory of all media storing cardholder data (such as backup tapes, portable drives, or archived paper boxes) against its media inventory logs?",
+    "options": [
+      "At least once every seven days alongside File Integrity Monitoring.",
+      "At least once every 36 months prior to tape retirement.",
+      "Only after a courier reports a missing shipment crate.",
+      "At least once every 12 months (annually)."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "Req 9 & 10: Physical & Logging",
+    "explanation": "Under Requirements 9.4.5 and 9.4.5.1, inventory logs of all electronic and physical media containing cardholder data must be maintained, and formal media inventories must be conducted **at least once every 12 months** to detect missing or stolen backup media.",
+    "tip": "Req 9.4.5.1: Physical/electronic CHD media inventory = **at least once every 12 months**!",
+    "v4_ref": "PCI DSS v4.0.1 Requirements 9.4.5 & 9.4.5.1",
+    "examCategory": "Requirements",
+    "secondaryTags": [
+      "Req 9 & 10: Physical & Logging",
+      "Req 9.4.5 & 9.4.5.1",
+      "Annual Media Inventory"
+    ],
+    "studyGroups": [
+      "PCI DSS Requirements"
+    ],
+    "isScenario": false,
+    "difficulty": "Foundation",
+    "pciReference": "PCI DSS v4.0.1 Requirements 9.4.5 & 9.4.5.1",
+    "whyCorrect": "Under Requirements 9.4.5 and 9.4.5.1, inventory logs of all electronic and physical media containing cardholder data must be maintained, and formal media inventories must be conducted **at least once every 12 months** to detect missing or stolen backup media.",
+    "optionReasons": [
+      "Weekly is the FIM cadence (11.5.2); physical CHD media inventory is at least every 12 months (9.4.5.1).",
+      "Waiting three years violates the mandatory 12-month media inventory frequency.",
+      "Annual inventories exist proactively to detect unrecorded media loss.",
+      "Correct: Requirement 9.4.5.1 mandates conducting media inventories of stored CHD media at least once every 12 months."
+    ],
+    "memoryTip": "Req 9.4.5.1: Physical/electronic CHD media inventory = **at least once every 12 months**!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 696,
+    "question": "Under PCI DSS v4.0.1 Requirement 11.5.1.1 (an additional requirement for Service Providers only), what specific threat must a service provider's intrusion-detection and/or intrusion-prevention (IDS/IPS) techniques detect, alert on/prevent, and address?",
+    "options": [
+      "Covert malware communication channels (such as DNS tunnelling or command-and-control beaconing).",
+      "Physical tailgating by unescorted delivery drivers at loading bays.",
+      "Accidental cardholder Luhn check-digit typing mistakes on checkout forms.",
+      "Expired sslv2 ciphers on legacy analogue dial-up fax machines."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Req 11 & 12: Testing, Monitoring & Policy",
+    "explanation": "While Requirement 11.5.1 requires all entities to monitor network traffic at the CDE perimeter and critical points via IDS/IPS, Requirement 11.5.1.1 specifically requires **Service Providers** to use IDS/IPS techniques to detect, alert on/prevent, and address **covert malware communication channels** (such as DNS tunnelling or encrypted C2 beaconing used to exfiltrate stolen data).",
+    "tip": "Service-Provider-Only technical gems in v4.0.1: **3.6.1.1** (Crypto architecture doc) · **10.7.1** (Control failures) · **11.4.6** (6-monthly segmentation pen test) · **11.5.1.1** (IDS/IPS for **covert malware channels**) · **12.4.2** (Quarterly personnel compliance reviews) · **12.5.2.1** (6-monthly scope confirmation) · **12.5.3** (Re-org scope review) · **12.9** (Written TPSP acknowledgment)!",
+    "v4_ref": "PCI DSS v4.0.1 Requirement 11.5.1.1 (Service Providers Only)",
+    "examCategory": "Requirements",
+    "secondaryTags": [
+      "Req 11 & 12: Testing, Monitoring & Policy",
+      "Req 11.5.1.1",
+      "Service Provider Covert Malware Channels"
+    ],
+    "studyGroups": [
+      "PCI DSS Requirements"
+    ],
+    "isScenario": false,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Requirement 11.5.1.1 (Service Providers Only)",
+    "whyCorrect": "While Requirement 11.5.1 requires all entities to monitor network traffic at the CDE perimeter and critical points via IDS/IPS, Requirement 11.5.1.1 specifically requires **Service Providers** to use IDS/IPS techniques to detect, alert on/prevent, and address **covert malware communication channels** (such as DNS tunnelling or encrypted C2 beaconing used to exfiltrate stolen data).",
+    "optionReasons": [
+      "Correct: Requirement 11.5.1.1 requires Service Providers to detect, alert on/prevent, and address covert malware communication channels.",
+      "Physical tailgating is addressed under Requirement 9 physical entry controls.",
+      "Typing errors are application input checks, not network IDS/IPS threats.",
+      "Analogue fax lines do not run IP IDS/IPS inspection for covert malware channels."
+    ],
+    "memoryTip": "Service-Provider-Only technical gems in v4.0.1: **3.6.1.1** (Crypto architecture doc) · **10.7.1** (Control failures) · **11.4.6** (6-monthly segmentation pen test) · **11.5.1.1** (IDS/IPS for **covert malware channels**) · **12.4.2** (Quarterly personnel compliance reviews) · **12.5.2.1** (6-monthly scope confirmation) · **12.5.3** (Re-org scope review) · **12.9** (Written TPSP acknowledgment)!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 697,
+    "question": "When manual cleartext cryptographic key-management operations occur (such as loading master key components into an HSM), which two human governance controls are mandated under Requirements 3.7.6 and 3.7.8?",
+    "options": [
+      "A single trusted Chief Technology Officer holds the entire cleartext master key inside an encrypted USB drive.",
+      "Split knowledge and dual control (so at least two people are required and no one person ever sees the whole key — 3.7.6), PLUS formal written/electronic acknowledgment from every key custodian confirming they understand and accept their key-custodian responsibilities (3.7.8).",
+      "Uploading key shares to a public source-code repository protected by twelve-character passwords.",
+      "Rotating key custodians every fifteen minutes to match idle session lock timers."
+    ],
+    "correct": [
+      1
+    ],
+    "type": "single",
+    "category": "Req 3 & 4: Data Protection & Crypto",
+    "explanation": "Know both halves of manual cleartext key management: **Split Knowledge** (each custodian knows only their own partial key component, which yields zero knowledge of the final combined key) + **Dual Control** (at least two people must act together so no single person can access or use the key alone — Req 3.7.6), AND every key custodian must formally acknowledge in writing/electronically that they understand and accept their key-custodian duties (Req 3.7.8).",
+    "tip": "Don't confuse the two terms! **Split Knowledge** = no single person *knows* the whole key (each holds only a separate piece). **Dual Control** = at least 2 people must *act together* to perform the key operation! (+ **Req 3.7.8** signed key-custodian acknowledgment).",
+    "v4_ref": "PCI DSS v4.0.1 Requirements 3.7.6 & 3.7.8",
+    "examCategory": "Requirements",
+    "secondaryTags": [
+      "Req 3 & 4: Data Protection & Crypto",
+      "Req 3.7.6 & 3.7.8",
+      "Key Custodian Rules"
+    ],
+    "studyGroups": [
+      "PCI DSS Requirements"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Requirements 3.7.6 & 3.7.8",
+    "whyCorrect": "Know both halves of manual cleartext key management: **Split Knowledge** (each custodian knows only their own partial key component, which yields zero knowledge of the final combined key) + **Dual Control** (at least two people must act together so no single person can access or use the key alone — Req 3.7.6), AND every key custodian must formally acknowledge in writing/electronically that they understand and accept their key-custodian duties (Req 3.7.8).",
+    "optionReasons": [
+      "Letting any single person—even the CTO—possess an entire cleartext cryptographic key violates both split knowledge and dual control.",
+      "Correct: Requirement 3.7.6 mandates split knowledge and dual control for manual cleartext key management, and Requirement 3.7.8 requires formal key-custodian responsibility acknowledgments.",
+      "Cleartext keys or shares must never be placed in source-code repositories.",
+      "15 minutes is idle screen lock (Req 8.2.8), unrelated to key custodians."
+    ],
+    "memoryTip": "Don't confuse the two terms! **Split Knowledge** = no single person *knows* the whole key (each holds only a separate piece). **Dual Control** = at least 2 people must *act together* to perform the key operation! (+ **Req 3.7.8** signed key-custodian acknowledgment).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 698,
+    "question": "PCI DSS v4.0.1 combats phishing through a two-layered 'defence-in-depth' pair across two different requirements. Which two requirements pair together to address phishing?",
+    "options": [
+      "Requirement 1.3.1 (DMZ routing) and Requirement 9.4.6 (cross-cut paper shredding).",
+      "Requirement 3.4.1 (PAN receipt masking) and Requirement 10.6.1 (NTP clock synchronisation).",
+      "Requirement 5.4.1 (automated TECHNICAL anti-phishing mechanisms such as DMARC/DKIM/SPF, link/mail blocking) AND Requirement 12.6.3.1 (annual personnel SECURITY AWARENESS training on recognising phishing and social engineering).",
+      "Requirement 11.2.1 (quarterly rogue Wi-Fi checks) and Requirement 2.2.3 (single primary server function)."
+    ],
+    "correct": [
+      2
+    ],
+    "type": "single",
+    "category": "Req 5 & 6: Vulnerability & Secure Systems",
+    "explanation": "Great cross-requirement v4.0.1 question! PCI DSS v4.0.1 tackles phishing both technically and humanly: **Requirement 5.4.1** requires automated technical controls to detect and protect personnel against phishing attacks (cannot be satisfied by training alone!), while **Requirement 12.6.3.1** requires security awareness training at least annually covering phishing and related social-engineering threats!",
+    "tip": "v4.0.1 Anti-Phishing Pair: **Req 5.4.1** = Automated *Technical* anti-phishing controls + **Req 12.6.3.1** = Annual *Human* phishing & social-engineering training (neither replaces the other!).",
+    "v4_ref": "PCI DSS v4.0.1 Requirements 5.4.1 & 12.6.3.1",
+    "examCategory": "Requirements",
+    "secondaryTags": [
+      "Req 5 & 6: Vulnerability & Secure Systems",
+      "Req 5.4.1 vs 12.6.3.1",
+      "Technical vs Training Phishing Defence"
+    ],
+    "studyGroups": [
+      "PCI DSS Requirements"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Requirements 5.4.1 & 12.6.3.1",
+    "whyCorrect": "Great cross-requirement v4.0.1 question! PCI DSS v4.0.1 tackles phishing both technically and humanly: **Requirement 5.4.1** requires automated technical controls to detect and protect personnel against phishing attacks (cannot be satisfied by training alone!), while **Requirement 12.6.3.1** requires security awareness training at least annually covering phishing and related social-engineering threats!",
+    "optionReasons": [
+      "DMZ routing and paper shredding do not detect phishing emails.",
+      "PAN masking and NTP time sync are unrelated to phishing protection.",
+      "Correct: Requirement 5.4.1 mandates automated technical anti-phishing defences, paired with Requirement 12.6.3.1 annual phishing/social-engineering awareness training.",
+      "Wireless scanning and server hardening are unrelated to phishing protection."
+    ],
+    "memoryTip": "v4.0.1 Anti-Phishing Pair: **Req 5.4.1** = Automated *Technical* anti-phishing controls + **Req 12.6.3.1** = Annual *Human* phishing & social-engineering training (neither replaces the other!).",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 699,
+    "question": "Requirement 7.2.4 mandates reviewing human USER accounts and privileges at least once every six months. How does PCI DSS v4.0.1 Requirement 7.2.5.1 handle reviewing access privileges assigned to automated **application and system accounts**?",
+    "options": [
+      "Application and system accounts never require privilege reviews once deployed into production.",
+      "Application and system account privileges are reviewed exclusively by external Approved Scanning Vendors.",
+      "Application and system accounts must be deleted and recreated every twenty-four hours.",
+      "Access by application and system accounts (and related privileges) must also be assigned on least privilege (7.2.5) and reviewed periodically—at the frequency defined in the entity's Requirement 12.3.1 Targeted Risk Analysis (7.2.5.1)."
+    ],
+    "correct": [
+      3
+    ],
+    "type": "single",
+    "category": "Req 7 & 8: Access Control & Authentication",
+    "explanation": "Notice the clean v4.0.1 parallel between human users and service accounts in Requirement 7: Human user accounts/privileges = reviewed **at least every 6 months** (`Req 7.2.4`); Application & system accounts/privileges = least privilege (`Req 7.2.5`) + reviewed **periodically per the entity's Req 12.3.1 Targeted Risk Analysis** (`Req 7.2.5.1`)!",
+    "tip": "Privilege Review Pair: Human user accounts (**Req 7.2.4**) = **every 6 months** (fixed!). Application & system accounts (**Req 7.2.5.1**) = **periodically per Req 12.3.1 TRA**!",
+    "v4_ref": "PCI DSS v4.0.1 Requirements 7.2.4, 7.2.5 & 7.2.5.1",
+    "examCategory": "Requirements",
+    "secondaryTags": [
+      "Req 7 & 8: Access Control & Authentication",
+      "Req 7.2.5 & 7.2.5.1",
+      "System & Application Account Privilege Reviews"
+    ],
+    "studyGroups": [
+      "PCI DSS Requirements"
+    ],
+    "isScenario": false,
+    "difficulty": "Intermediate",
+    "pciReference": "PCI DSS v4.0.1 Requirements 7.2.4, 7.2.5 & 7.2.5.1",
+    "whyCorrect": "Notice the clean v4.0.1 parallel between human users and service accounts in Requirement 7: Human user accounts/privileges = reviewed **at least every 6 months** (`Req 7.2.4`); Application & system accounts/privileges = least privilege (`Req 7.2.5`) + reviewed **periodically per the entity's Req 12.3.1 Targeted Risk Analysis** (`Req 7.2.5.1`)!",
+    "optionReasons": [
+      "Over-privileged service accounts (like giving a web app `sa` / `root` DB rights) are a major breach multiplier and must be periodically reviewed.",
+      "ASVs run external IP vulnerability scans, not internal IAM privilege reviews.",
+      "Deleting production service accounts daily is not required.",
+      "Correct: Requirement 7.2.5 mandates least privilege for system/application accounts, and Requirement 7.2.5.1 requires periodic review of those accounts/privileges per the entity's Req 12.3.1 TRA."
+    ],
+    "memoryTip": "Privilege Review Pair: Human user accounts (**Req 7.2.4**) = **every 6 months** (fixed!). Application & system accounts (**Req 7.2.5.1**) = **periodically per Req 12.3.1 TRA**!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
+  },
+  {
+    "id": 700,
+    "question": "An exam question asks which PCI DSS requirement obligates a **Service Provider** being assessed to provide written acknowledgment TO ITS CUSTOMERS confirming the service provider is responsible for the security of account data it possesses—versus the requirement obligating a **Customer/Merchant** to maintain that written agreement WITH ITS TPSPs. Which requirement numbers apply to each side?",
+    "options": [
+      "Requirement 12.8 (specifically 12.8.2) applies to the Customer/Entity managing its TPSPs, whereas Requirement 12.9 (specifically 12.9.1, for Service Providers only) obligates the assessed Service Provider to provide that written acknowledgment to its customers!",
+      "Both sides are assessed under Requirement 12.1.1.",
+      "Requirement 12.9 applies solely to brick-and-mortar merchants, whereas Requirement 12.8 applies solely to banks.",
+      "Requirement 3.3.1 governs written TPSP contracts for merchants, and Appendix A2 governs contracts for service providers."
+    ],
+    "correct": [
+      0
+    ],
+    "type": "single",
+    "category": "Req 11 & 12: Testing, Monitoring & Policy",
+    "explanation": "One of the most famous Req 12 mirror-image traps on the PCIP exam! **Requirement 12.8** (`12.8.1–12.8.5`) is tested when assessing the **Customer/Entity** that outsources to TPSPs (list of TPSPs, written agreements, pre-engagement due diligence, annual compliance monitoring, responsibility matrix). **Requirement 12.9** (`12.9.1–12.9.2`, an Additional Requirement for Service Providers Only!) is the mirror side tested when assessing the **Service Provider itself**—requiring the TPSP to provide written acknowledgment to customers (12.9.1) and support customers' compliance information requests (12.9.2)!",
+    "tip": "Classic Req 12 Mirror Trap: **Req 12.8** = You managing YOUR vendors (TPSPs). **Req 12.9** (Service Providers Only!) = A Service Provider giving written security acknowledgment & compliance info to ITS customers!",
+    "v4_ref": "PCI DSS v4.0.1 Requirements 12.8.2 & 12.9.1",
+    "examCategory": "Requirements",
+    "secondaryTags": [
+      "Req 11 & 12: Testing, Monitoring & Policy",
+      "Req 12.8 vs 12.9",
+      "Customer vs Service Provider View"
+    ],
+    "studyGroups": [
+      "PCI DSS Requirements",
+      "Exam Scenarios"
+    ],
+    "isScenario": true,
+    "difficulty": "Exam-Level",
+    "pciReference": "PCI DSS v4.0.1 Requirements 12.8.2 & 12.9.1",
+    "whyCorrect": "One of the most famous Req 12 mirror-image traps on the PCIP exam! **Requirement 12.8** (`12.8.1–12.8.5`) is tested when assessing the **Customer/Entity** that outsources to TPSPs (list of TPSPs, written agreements, pre-engagement due diligence, annual compliance monitoring, responsibility matrix). **Requirement 12.9** (`12.9.1–12.9.2`, an Additional Requirement for Service Providers Only!) is the mirror side tested when assessing the **Service Provider itself**—requiring the TPSP to provide written acknowledgment to customers (12.9.1) and support customers' compliance information requests (12.9.2)!",
+    "optionReasons": [
+      "Correct: Requirement 12.8 governs an entity managing its upstream TPSPs, whereas Requirement 12.9 governs a Service Provider's duties toward its downstream customers!",
+      "Requirement 12.1.1 covers the overarching information security policy, not TPSP contractual mirror clauses.",
+      "This reverses the actual direction: 12.8 applies to any entity using TPSPs, while 12.9 applies exclusively to Service Providers.",
+      "3.3.1 is SAD non-retention and Appendix A2 is card-present POS SSL/early TLS."
+    ],
+    "memoryTip": "Classic Req 12 Mirror Trap: **Req 12.8** = You managing YOUR vendors (TPSPs). **Req 12.9** (Service Providers Only!) = A Service Provider giving written security acknowledgment & compliance info to ITS customers!",
+    "reviewFlag": false,
+    "reviewReason": "",
+    "isOriginalPractice": true
   }
 ];

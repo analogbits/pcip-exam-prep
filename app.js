@@ -350,6 +350,61 @@ document.addEventListener('DOMContentLoaded', () => {
   let activityLog = JSON.parse(localStorage.getItem('pcip_activity_log') || '[]');
   let mockHistory = JSON.parse(localStorage.getItem('pcip_mock_history') || '[]');
   let balancedRotationIdx = parseInt(localStorage.getItem('pcip_balanced_rotation_idx') || '0', 10) || 0;
+  let questionNotes = JSON.parse(localStorage.getItem('pcip_question_notes') || '{}'); // qid -> string
+  let practiceStrikes = {}; // qid -> Set of struck origIdx
+  let examStrikes = {}; // qid -> Set of struck origIdx
+  let isDarkMode = (localStorage.getItem('pcip_dark_mode') === 'true');
+
+  function applyDarkModeUi() {
+    const root = document.documentElement || document.body;
+    if (root && root.classList) {
+      if (isDarkMode) root.classList.add('dark-mode');
+      else root.classList.remove('dark-mode');
+    }
+    const icon = document.getElementById('theme-toggle-icon');
+    const lbl = document.getElementById('theme-toggle-label');
+    if (icon) icon.textContent = isDarkMode ? '☀️' : '🌙';
+    if (lbl) lbl.textContent = isDarkMode ? 'Light' : 'Dark';
+  }
+  window.toggleDarkMode = function() {
+    isDarkMode = !isDarkMode;
+    localStorage.setItem('pcip_dark_mode', isDarkMode ? 'true' : 'false');
+    applyDarkModeUi();
+  };
+  applyDarkModeUi();
+
+  window.editQuestionNote = function(qid) {
+    const cur = questionNotes[qid] || '';
+    const next = typeof prompt === 'function'
+      ? prompt(`Personal study note for Question #${qid} (leave empty to clear):`, cur)
+      : null;
+    if (next === null) return;
+    const trimmed = String(next).trim();
+    if (trimmed) questionNotes[qid] = trimmed;
+    else delete questionNotes[qid];
+    localStorage.setItem('pcip_question_notes', JSON.stringify(questionNotes));
+    if (currentTab === 'practice') renderPracticeQuestion();
+    else if (currentTab === 'review' && typeof renderReviewView === 'function') renderReviewView();
+  };
+
+  window.jumpToCheatSheetForQuestion = function(qid) {
+    const q = allQuestions.find(x => x.id === Number(qid));
+    let targetId = 'cheat-12-requirements';
+    if (q) {
+      const ec = getQuestionExamCategory(q);
+      const blob = `${q.category || ''} ${q.v4_ref || ''} ${q.question || ''}`;
+      if (ec === 'SAQ Reporting' || /\bSAQ\b/i.test(blob)) targetId = 'cheat-saq-decision';
+      else if (/\b(CHD|SAD|CVV|PAN|truncat|masking|tokeni[sz])/i.test(blob)) targetId = 'cheat-chd-vs-sad';
+      else if (ec === 'PCI Welcome' || ec === 'PCI Essentials' || /\b(Issuer|Acquirer|QSA|ISA|PCIP|PCI SSC)\b/i.test(blob)) targetId = 'cheat-ecosystem-roles';
+      else if (ec === 'PCI Standard Overview' || /\b(Appendix|PTS|P2PE|SSF|MPoC|3DS|Connected-To|Security-Impacting)\b/i.test(blob)) targetId = 'cheat-scoping-segmentation';
+      else if (/\b(every three months|every six months|within 30|within one month|12 months|90 days|15 minutes|quarterly|semi-annual)\b/i.test(blob)) targetId = 'cheat-table-frequencies';
+    }
+    if (typeof window.switchAppTab === 'function') window.switchAppTab('cheatsheet');
+    const secEl = document.getElementById(targetId);
+    if (secEl && typeof secEl.scrollIntoView === 'function') {
+      secEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   // Safe migration: backfill revisionMeta for any pre-existing answered questions without overwriting existing records
   completedQids.forEach(qid => {
@@ -385,6 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('pcip_revision_meta', JSON.stringify(revisionMeta));
     localStorage.setItem('pcip_activity_log', JSON.stringify(activityLog.slice(-3000)));
     localStorage.setItem('pcip_mock_history', JSON.stringify(mockHistory.slice(-50)));
+    localStorage.setItem('pcip_question_notes', JSON.stringify(questionNotes));
   }
   saveAllState();
 
@@ -967,8 +1023,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <div class="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
           <div><strong class="font-extrabold text-slate-800 uppercase text-[11px]">PCI DSS REFERENCE:</strong> <span>${refText}</span></div>
-          ${q.difficulty ? `<span class="px-2 py-0.5 rounded bg-slate-200/70 text-slate-700 font-semibold text-[11px]">Difficulty: ${q.difficulty}</span>` : ''}
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="window.jumpToCheatSheetForQuestion(${q.id})" class="px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold text-[11px] cursor-pointer">
+              📋 Open in Cheat Sheet
+            </button>
+            <button type="button" onclick="window.editQuestionNote(${q.id})" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 text-amber-800 border border-amber-200 font-bold text-[11px] cursor-pointer">
+              ✏️ ${questionNotes[q.id] ? 'Edit My Note' : 'Add Note'}
+            </button>
+            ${q.difficulty ? `<span class="px-2 py-0.5 rounded bg-slate-200/70 text-slate-700 font-semibold text-[11px]">Difficulty: ${q.difficulty}</span>` : ''}
+          </div>
         </div>
+
+        ${questionNotes[q.id] ? `
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 space-y-0.5">
+            <span class="font-extrabold uppercase tracking-wider text-[11px] text-amber-900 block">📝 My Personal Study Note</span>
+            <p class="leading-relaxed">${String(questionNotes[q.id]).replace(/</g, '&lt;')}</p>
+          </div>
+        ` : ''}
 
         ${reviewFlagHtml}
       </div>
@@ -1916,9 +1987,10 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       panel.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200">
-          <span><strong>Browse &amp; Search All 540 Questions:</strong> Filter by any of the 7 official categories, 5 simplified groups, status, or keyword below.</span>
+          <span><strong>Browse &amp; Search All ${allQuestions.length} Questions:</strong> Filter by any of the 7 official categories, 5 simplified groups, status, or keyword below.</span>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="activateRetakeNewMode()" class="px-2.5 py-1 rounded-lg font-bold bg-rose-50 text-rose-800 border border-rose-200 cursor-pointer">⚡ Q501–Q540 Retake Qs</button>
+            <button type="button" onclick="window.activateNewExpansionMode()" class="px-2.5 py-1 rounded-lg font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-pointer">🆕 160 New v4.0.1 Qs (Q541–Q700)</button>
+            <button type="button" onclick="activateRetakeNewMode()" class="px-2.5 py-1 rounded-lg font-bold bg-rose-50 text-rose-800 border border-rose-200 cursor-pointer">⚡ Q501–Q700 Retake &amp; Expansion</button>
             <button type="button" onclick="activateEqualizerMode()" class="px-2.5 py-1 rounded-lg font-bold bg-amber-50 text-amber-900 border border-amber-200 cursor-pointer">⚖️ Equalise Categories</button>
           </div>
         </div>
@@ -2070,6 +2142,10 @@ document.addEventListener('DOMContentLoaded', () => {
         matchStatus = !!q.isScenario;
       } else if (practiceStatusFilter === 'flagged_review') {
         matchStatus = !!q.reviewFlag;
+      } else if (practiceStatusFilter === 'new_expansion') {
+        matchStatus = (q.id >= 541);
+      } else if (practiceStatusFilter === 'has_note') {
+        matchStatus = !!questionNotes[q.id];
       } else if (practiceStatusFilter === 'retake_new') {
         matchStatus = (q.id >= 501);
       } else if (practiceStatusFilter === 'equalize') {
@@ -2235,10 +2311,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const idxEl = document.getElementById('practice-current-index');
     if (idxEl) idxEl.textContent = practiceIndex + 1;
 
+    const struckSet = practiceStrikes[q.id] || new Set();
     const optionsHtml = perm.map((origIdx, dispIdx) => {
       const optText = q.options[origIdx];
       const letter = letters[dispIdx];
       const isChecked = selectedOrig.includes(origIdx);
+      const isStruck = !isSubmitted && struckSet.has(origIdx);
       let btnClass = 'border-slate-200 hover:border-indigo-400 bg-white text-slate-800';
       let badgeHtml = `<span class="w-7 h-7 rounded-full border border-slate-300 text-slate-700 flex items-center justify-center mr-3 font-bold text-xs shrink-0">${letter}</span>`;
 
@@ -2259,10 +2337,17 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       return `
-        <button type="button" data-orig-idx="${origIdx}" class="practice-opt-btn w-full text-left p-4 rounded-2xl border flex items-start transition-colors ${btnClass} ${isSubmitted ? 'cursor-default' : 'cursor-pointer'}">
-          ${badgeHtml}
-          <div class="flex-1 text-sm sm:text-base leading-relaxed"><strong class="mr-1">${letter}.</strong> ${optText}</div>
-        </button>
+        <div class="relative flex items-stretch gap-1.5 ${isStruck ? 'opt-struck' : ''}">
+          <button type="button" data-orig-idx="${origIdx}" class="practice-opt-btn flex-1 text-left p-4 rounded-2xl border flex items-start transition-colors ${btnClass} ${isSubmitted ? 'cursor-default' : 'cursor-pointer'}" title="Click (or press ${letter}) to select · Right-click to strike out">
+            ${badgeHtml}
+            <div class="opt-label-text flex-1 text-sm sm:text-base leading-relaxed"><strong class="mr-1">${letter}.</strong> ${optText}</div>
+          </button>
+          ${!isSubmitted ? `
+            <button type="button" data-strike-orig="${origIdx}" class="practice-strike-btn px-2.5 rounded-xl border text-xs font-bold shrink-0 cursor-pointer ${isStruck ? 'bg-slate-200 border-slate-300 text-slate-700' : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-400 hover:text-slate-700'}" title="Eliminate / strike through option ${letter}">
+              ✂
+            </button>
+          ` : ''}
+        </div>
       `;
     }).join('');
 
@@ -2305,14 +2390,18 @@ document.addEventListener('DOMContentLoaded', () => {
             ${secTags.map(t => `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">${t}</span>`).join('')}
             ${q.isScenario ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">Scenario</span>` : ''}
             ${q.difficulty ? `<span class="px-2 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${q.difficulty}</span>` : ''}
+            ${q.isOriginalPractice ? `<span class="px-2 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200" title="Newly authored PCI DSS v4.0.1 original practice question">Original Practice</span>` : ''}
             ${q.reviewFlag ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300" title="Contains a PCI DSS v4.0.1 manual-review note shown after submission">🚩 v4.0.1 Note</span>` : ''}
           </div>
 
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="window.toggleQuestionDifficult(${q.id})" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${revEntry.difficult ? 'bg-rose-100 border-rose-300 text-rose-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="window.editQuestionNote(${q.id})" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${questionNotes[q.id] ? 'bg-amber-50 border-amber-300 text-amber-900' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}" title="Add or edit a personal memory note on this question">
+              ✏️ ${questionNotes[q.id] ? 'Note' : '+ Note'}
+            </button>
+            <button type="button" onclick="window.toggleQuestionDifficult(${q.id})" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${revEntry.difficult ? 'bg-rose-100 border-rose-300 text-rose-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}" title="Shortcut: F">
               ${revEntry.difficult ? '⚑ Difficult' : '⚐ Mark Difficult'}
             </button>
-            <button id="bookmark-btn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}">
+            <button id="bookmark-btn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}" title="Shortcut: S">
               ${isBookmarked ? '★ Saved' : '☆ Save'}
             </button>
           </div>
@@ -2336,13 +2425,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <!-- Footer Controls -->
         <div class="mt-7 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <button id="practice-prev-btn" type="button" ${(practiceIndex === 0 && !practiceShuffle && !inSession) ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-slate-700 cursor-pointer">
               ← Previous
             </button>
             <button id="practice-next-btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border ${isLastInSession && isSubmitted ? 'border-indigo-600 bg-indigo-600 hover:bg-indigo-700 text-white' : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'} cursor-pointer">
               ${nextBtnLabel}
             </button>
+            <span class="hidden md:inline-block text-[11px] text-slate-400 ml-1">⌨️ Keys: <strong>A–D</strong> select · <strong>Enter</strong> check/next · <strong>←/→</strong> move · <strong>Right-click/✂</strong> strike out</span>
           </div>
 
           <div class="flex items-center gap-2">
@@ -2378,6 +2468,26 @@ document.addEventListener('DOMContentLoaded', () => {
           userAnswers[q.id] = nextSel;
           localStorage.setItem('pcip_practice_answers', JSON.stringify(userAnswers));
         }
+        renderPracticeQuestion();
+      });
+      btn.addEventListener('contextmenu', e => {
+        if (isSubmitted) return;
+        e.preventDefault();
+        const origIdx = parseInt(btn.getAttribute('data-orig-idx'), 10);
+        if (!practiceStrikes[q.id]) practiceStrikes[q.id] = new Set();
+        if (practiceStrikes[q.id].has(origIdx)) practiceStrikes[q.id].delete(origIdx);
+        else practiceStrikes[q.id].add(origIdx);
+        renderPracticeQuestion();
+      });
+    });
+
+    container.querySelectorAll('.practice-strike-btn').forEach(sbtn => {
+      sbtn.addEventListener('click', () => {
+        if (isSubmitted) return;
+        const origIdx = parseInt(sbtn.getAttribute('data-strike-orig'), 10);
+        if (!practiceStrikes[q.id]) practiceStrikes[q.id] = new Set();
+        if (practiceStrikes[q.id].has(origIdx)) practiceStrikes[q.id].delete(origIdx);
+        else practiceStrikes[q.id].add(origIdx);
         renderPracticeQuestion();
       });
     });
@@ -2613,7 +2723,66 @@ document.addEventListener('DOMContentLoaded', () => {
   let examTotalDurationSec = 90 * 60;
   let examTimeRemaining = 90 * 60;
   let examTimerInterval = null;
-  let examReviewFilter = 'incorrect'; // 'incorrect' | 'all'
+    const ACTIVE_EXAM_SAVE_KEY = 'pcip_active_exam_state';
+
+    function persistActiveExamProgress() {
+      if (!examActive || examFinished || !examQuestions.length) {
+        localStorage.removeItem(ACTIVE_EXAM_SAVE_KEY);
+        return;
+      }
+      try {
+        localStorage.setItem(ACTIVE_EXAM_SAVE_KEY, JSON.stringify({
+          savedAt: Date.now(),
+          examConfig,
+          qids: examQuestions.map(q => q.id),
+          examOptionPerms,
+          examAnswers,
+          examMarked: Array.from(examMarked),
+          examCurrentIndex,
+          examTotalDurationSec,
+          examTimeRemaining
+        }));
+      } catch (_) {}
+    }
+
+    window.resumeSavedMockExam = function() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(ACTIVE_EXAM_SAVE_KEY) || 'null');
+        if (!raw || !Array.isArray(raw.qids) || !raw.qids.length) return;
+        if (!allQuestions.length) allQuestions = getQuestions();
+        const byId = new Map(allQuestions.map(q => [q.id, q]));
+        const restoredQs = raw.qids.map(id => byId.get(Number(id))).filter(Boolean);
+        if (!restoredQs.length) return;
+        examConfig = { ...examConfig, ...(raw.examConfig || {}) };
+        examQuestions = restoredQs;
+        examOptionPerms = raw.examOptionPerms || {};
+        examAnswers = raw.examAnswers || {};
+        examMarked = new Set((raw.examMarked || []).map(Number));
+        examCurrentIndex = Math.min(restoredQs.length - 1, Math.max(0, Number(raw.examCurrentIndex) || 0));
+        examTotalDurationSec = Number(raw.examTotalDurationSec) || (90 * 60);
+        examTimeRemaining = Math.max(10, Number(raw.examTimeRemaining) || examTotalDurationSec);
+        examActive = true;
+        examFinished = false;
+
+        if (examTimerInterval) clearInterval(examTimerInterval);
+        examTimerInterval = setInterval(() => {
+          examTimeRemaining--;
+          updateExamTimerDisplay();
+          if (examTimeRemaining % 5 === 0) persistActiveExamProgress();
+          if (examTimeRemaining <= 0) {
+            clearInterval(examTimerInterval);
+            alert('Time has expired. Submitting your examination now.');
+            finishExam();
+          }
+        }, 1000);
+        renderExamInterface();
+      } catch (_) {}
+    };
+
+    window.discardSavedMockExam = function() {
+      localStorage.removeItem(ACTIVE_EXAM_SAVE_KEY);
+      renderExamStartScreen();
+    };
 
   function buildFullExamQuestionSet(cfg) {
     if (!allQuestions.length) allQuestions = getQuestions();
@@ -2736,11 +2905,14 @@ document.addEventListener('DOMContentLoaded', () => {
     examActive = true;
     examFinished = false;
     examReviewFilter = 'incorrect';
+    examStrikes = {};
+    persistActiveExamProgress();
 
     if (examTimerInterval) clearInterval(examTimerInterval);
     examTimerInterval = setInterval(() => {
       examTimeRemaining--;
       updateExamTimerDisplay();
+      if (examTimeRemaining % 5 === 0) persistActiveExamProgress();
       if (examTimeRemaining <= 0) {
         clearInterval(examTimerInterval);
         alert('Time has expired. Submitting your examination now.');
@@ -2783,6 +2955,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (examTimerInterval) clearInterval(examTimerInterval);
     examActive = false;
     examFinished = true;
+    localStorage.removeItem(ACTIVE_EXAM_SAVE_KEY);
 
     let correctCount = 0;
     const catBreakdown = {};
@@ -2849,9 +3022,30 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!viewExam) return;
     const freshCount = allQuestions.filter(q => !completedQids.has(q.id)).length;
     const lastMock = mockHistory.length > 0 ? mockHistory[mockHistory.length - 1] : null;
+    let savedExamBannerHtml = '';
+    try {
+      const savedEx = JSON.parse(localStorage.getItem(ACTIVE_EXAM_SAVE_KEY) || 'null');
+      if (savedEx && Array.isArray(savedEx.qids) && savedEx.qids.length > 0) {
+        const ansCnt = Object.keys(savedEx.examAnswers || {}).filter(k => (savedEx.examAnswers[k] || []).length > 0).length;
+        const remMins = Math.ceil((Number(savedEx.examTimeRemaining) || 0) / 60);
+        savedExamBannerHtml = `
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div>
+              <strong class="text-amber-950 font-black block text-sm">⏸ Unfinished Mock Examination Saved Automatically</strong>
+              <span class="text-amber-900">Progress: ${ansCnt} / ${savedEx.qids.length} answered (currently on Q${(Number(savedEx.examCurrentIndex) || 0) + 1}) · ~${remMins} min remaining.</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="window.resumeSavedMockExam()" class="px-4 py-2 rounded-xl font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">▶ Resume Saved Exam</button>
+              <button type="button" onclick="window.discardSavedMockExam()" class="px-3 py-2 rounded-xl font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer">✕ Discard</button>
+            </div>
+          </div>
+        `;
+      }
+    } catch (_) {}
 
     viewExam.innerHTML = `
       <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-6">
+        ${savedExamBannerHtml}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
           <div class="space-y-1">
             <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase bg-indigo-100 text-indigo-800">Mode C · Timed Examination Simulation</span>
@@ -2983,16 +3177,23 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     }).join('');
 
+    const exStruck = examStrikes[q.id] || new Set();
     const optionsHtml = perm.map((origIdx, dispIdx) => {
       const isChecked = selectedOrig.includes(origIdx);
+      const isStruck = exStruck.has(origIdx);
       const letter = letters[dispIdx];
       return `
-        <button type="button" data-exam-orig="${origIdx}" class="exam-opt-btn w-full text-left p-4 rounded-2xl border flex items-start transition-colors cursor-pointer ${isChecked ? 'border-indigo-600 bg-indigo-50 text-indigo-950 ring-2 ring-indigo-500 font-medium' : 'border-slate-200 hover:border-slate-300 bg-white text-slate-800'}">
-          <span class="w-7 h-7 rounded-full border flex items-center justify-center mr-3 font-bold text-xs shrink-0 ${isChecked ? 'bg-indigo-600 text-white border-indigo-600' : 'border-slate-300 text-slate-700'}">
-            ${letter}
-          </span>
-          <span class="flex-1 text-sm sm:text-base leading-relaxed"><strong class="mr-1">${letter}.</strong> ${q.options[origIdx]}</span>
-        </button>
+        <div class="relative flex items-stretch gap-1.5 ${isStruck ? 'opt-struck' : ''}">
+          <button type="button" data-exam-orig="${origIdx}" class="exam-opt-btn flex-1 text-left p-4 rounded-2xl border flex items-start transition-colors cursor-pointer ${isChecked ? 'border-indigo-600 bg-indigo-50 text-indigo-950 ring-2 ring-indigo-500 font-medium' : 'border-slate-200 hover:border-slate-300 bg-white text-slate-800'}" title="Click (or press ${letter}) to select · Right-click to strike out">
+            <span class="w-7 h-7 rounded-full border flex items-center justify-center mr-3 font-bold text-xs shrink-0 ${isChecked ? 'bg-indigo-600 text-white border-indigo-600' : 'border-slate-300 text-slate-700'}">
+              ${letter}
+            </span>
+            <span class="opt-label-text flex-1 text-sm sm:text-base leading-relaxed"><strong class="mr-1">${letter}.</strong> ${q.options[origIdx]}</span>
+          </button>
+          <button type="button" data-exam-strike="${origIdx}" class="exam-strike-btn px-2.5 rounded-xl border text-xs font-bold shrink-0 cursor-pointer ${isStruck ? 'bg-slate-200 border-slate-300 text-slate-700' : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-400 hover:text-slate-700'}" title="Eliminate / strike through option ${letter}">
+            ✂
+          </button>
+        </div>
       `;
     }).join('');
 
@@ -3070,6 +3271,25 @@ document.addEventListener('DOMContentLoaded', () => {
           cur = [origIdx];
         }
         examAnswers[q.id] = cur;
+        persistActiveExamProgress();
+        renderExamInterface();
+      });
+      btn.addEventListener('contextmenu', e => {
+        e.preventDefault();
+        const origIdx = parseInt(btn.getAttribute('data-exam-orig'), 10);
+        if (!examStrikes[q.id]) examStrikes[q.id] = new Set();
+        if (examStrikes[q.id].has(origIdx)) examStrikes[q.id].delete(origIdx);
+        else examStrikes[q.id].add(origIdx);
+        renderExamInterface();
+      });
+    });
+
+    viewExam.querySelectorAll('.exam-strike-btn').forEach(sbtn => {
+      sbtn.addEventListener('click', () => {
+        const origIdx = parseInt(sbtn.getAttribute('data-exam-strike'), 10);
+        if (!examStrikes[q.id]) examStrikes[q.id] = new Set();
+        if (examStrikes[q.id].has(origIdx)) examStrikes[q.id].delete(origIdx);
+        else examStrikes[q.id].add(origIdx);
         renderExamInterface();
       });
     });
@@ -3077,6 +3297,7 @@ document.addEventListener('DOMContentLoaded', () => {
     viewExam.querySelectorAll('.exam-grid-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         examCurrentIndex = parseInt(btn.getAttribute('data-exam-idx'), 10);
+        persistActiveExamProgress();
         renderExamInterface();
       });
     });
@@ -3084,13 +3305,14 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('exam-mark-btn').addEventListener('click', () => {
       if (examMarked.has(q.id)) examMarked.delete(q.id);
       else examMarked.add(q.id);
+      persistActiveExamProgress();
       renderExamInterface();
     });
     document.getElementById('exam-prev-btn').addEventListener('click', () => {
-      if (examCurrentIndex > 0) { examCurrentIndex--; renderExamInterface(); }
+      if (examCurrentIndex > 0) { examCurrentIndex--; persistActiveExamProgress(); renderExamInterface(); }
     });
     document.getElementById('exam-next-btn').addEventListener('click', () => {
-      if (examCurrentIndex < examQuestions.length - 1) { examCurrentIndex++; renderExamInterface(); }
+      if (examCurrentIndex < examQuestions.length - 1) { examCurrentIndex++; persistActiveExamProgress(); renderExamInterface(); }
     });
     document.getElementById('exam-top-submit-btn').addEventListener('click', finishExamWithPrompt);
     document.getElementById('exam-card-submit-btn').addEventListener('click', finishExamWithPrompt);
@@ -4994,7 +5216,8 @@ document.addEventListener('DOMContentLoaded', () => {
       bookmarks: Array.from(bookmarks),
       revisionMeta,
       activityLog,
-      mockHistory
+      mockHistory,
+      questionNotes
     };
   }
 
@@ -5011,6 +5234,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (Array.isArray(data.everIncorrectQids)) data.everIncorrectQids.forEach(id => everIncorrectQids.add(Number(id)));
     if (Array.isArray(data.bookmarks)) data.bookmarks.forEach(id => bookmarks.add(Number(id)));
     if (data.revisionMeta && typeof data.revisionMeta === 'object') Object.assign(revisionMeta, data.revisionMeta);
+    if (data.questionNotes && typeof data.questionNotes === 'object') Object.assign(questionNotes, data.questionNotes);
     if (Array.isArray(data.activityLog)) activityLog = [...activityLog, ...data.activityLog].slice(-3000);
     if (Array.isArray(data.mockHistory)) mockHistory = [...mockHistory, ...data.mockHistory].slice(-50);
 
@@ -5109,31 +5333,31 @@ document.addEventListener('DOMContentLoaded', () => {
       id: 3,
       category: "data",
       categoryName: "Data Protection & SAD",
-      req: "Req 3.2.1 - 3.2.3",
+      req: "Req 3.3.1 - 3.3.3",
       title: "Post-Authorization SAD Storage vs. PAN Encryption",
       clueKeywords: ["post-authorization", "CVV / CAV2 / CID", "full track data", "PIN block"],
       clueExplanation: "Whenever you spot the qualifier 'post-authorization' paired with Sensitive Authentication Data (SAD), the answer is absolute: NEVER store, regardless of encryption strength.",
       trapDistractor: "Stored in a dedicated database encrypted with AES-256 with split-knowledge key custody.",
       trapReasoning: "Item-writers describe bulletproof encryption, HSMs, and split-custody key management to tempt candidates into believing storage is permitted if secure enough.",
       correctAnswer: "Sensitive Authentication Data (SAD) must NEVER be retained or stored after transaction authorization, even if encrypted.",
-      citation: "PCI DSS v4.0.1 Req 3.2.1: Sensitive authentication data is not retained after authorization, even if encrypted. (Exception strictly limited to documented issuers with legitimate business need under Req 3.2.2).",
-      stemExample: "A merchant processes e-commerce payments. Under Requirement 3.2.1, which security control is required for storing card verification codes (CVV2/CVC2) post-authorization?",
-      searchRel: "3.2.1"
+      citation: "PCI DSS v4.0.1 Req 3.3.1: Sensitive authentication data is not retained after authorization, even if encrypted. (Exception strictly limited to documented issuers with legitimate business need under Req 3.3.3).",
+      stemExample: "A merchant processes e-commerce payments. Under Requirement 3.3.1, which security control is required for storing card verification codes (CVV2/CVC2) post-authorization?",
+      searchRel: "3.3.1"
     },
     {
       id: 4,
       category: "data",
       categoryName: "Data Protection & SAD",
-      req: "Req 3.3.1 vs 3.5.1",
+      req: "Req 3.4.1 vs 3.5.1",
       title: "Screen Masking vs. Database Cryptographic Storage",
       clueKeywords: ["display", "viewing on screen / receipt", "masking", "at rest storage"],
       clueExplanation: "Look for 'displayed' vs 'stored'. Masking applies ONLY when displaying PANs to humans. Cryptography, truncation, or one-way hashing applies to data stored at rest in databases and files.",
-      trapDistractor: "Masking the PAN to only show the first 6 and last 4 digits satisfies Requirement 3.5.1 for database storage.",
+      trapDistractor: "Masking the PAN to only show the BIN and last 4 digits satisfies Requirement 3.5.1 for database storage.",
       trapReasoning: "Candidates confuse masking (replacing digits with asterisks on a display/receipt) with truncation (permanently deleting middle digits from storage). Masking on screen does not render stored database records unreadable.",
-      correctAnswer: "Masking (first 6 / last 4 or BIN + last 4) is strictly for displays and paper receipts (Req 3.3.1). Stored PANs require strong encryption (AES-256), keyed one-way hash, index tokens, or truncation (Req 3.5.1).",
-      citation: "PCI DSS v4.0.1 Req 3.3.1 & 3.5.1: Masking PAN when displayed protects visual exposure; render PAN unreadable anywhere it is stored using cryptography.",
-      stemExample: "When customer service representatives view account details on internal portals, what is the maximum number of PAN digits that may be displayed under Requirement 3.3.1 without documented business need?",
-      searchRel: "3.3.1"
+      correctAnswer: "Masking (BIN + last 4 digits) is strictly for displays and paper receipts (Req 3.4.1). Stored PANs require strong encryption (AES-256), keyed one-way hash, index tokens, or truncation (Req 3.5.1).",
+      citation: "PCI DSS v4.0.1 Req 3.4.1 & 3.5.1: Masking PAN when displayed protects visual exposure; render PAN unreadable anywhere it is stored using cryptography.",
+      stemExample: "When customer service representatives view account details on internal portals, what is the maximum number of PAN digits that may be displayed under Requirement 3.4.1 without documented business need?",
+      searchRel: "3.4.1"
     },
     {
       id: 5,
@@ -5394,16 +5618,16 @@ document.addEventListener('DOMContentLoaded', () => {
       id: 22,
       category: "data",
       categoryName: "Data Protection & SAD",
-      req: "Req 6.5.3",
+      req: "Req 6.5.5",
       title: "Live Production PAN in Development & Test Environments: Absolute Prohibition",
       clueKeywords: ["production PAN", "live cardholder data", "development / test / QA", "sanitized data"],
       clueExplanation: "Under no circumstances is live production PAN allowed in development, staging, or test environments. Even with CISO sign-off or strong encryption, it is strictly non-compliant.",
       trapDistractor: "Permitted if the database is encrypted with AES-256 and restricted to vetted developers.",
-      trapReasoning: "Candidates believe strong controls can justify using production data for testing. PCI DSS Req 6.5.3 contains a strict, non-negotiable prohibition.",
+      trapReasoning: "Candidates believe strong controls can justify using production data for testing. PCI DSS Req 6.5.5 contains a strict, non-negotiable prohibition.",
       correctAnswer: "Live PANs are NEVER permitted in pre-production, development, or test environments. Test data must be fictionalized, masked, or synthetic.",
-      citation: "PCI DSS v4.0.1 Req 6.5.3: Production cardholder data is not used in pre-production environments.",
-      stemExample: "A development team wants to test database performance using a copy of real customer card numbers stored in an air-gapped test lab. Under Req 6.5.3, is this permitted?",
-      searchRel: "6.5.3"
+      citation: "PCI DSS v4.0.1 Req 6.5.5: Live PANs are not used in pre-production environments, except where those environments are included in the CDE and protected in accordance with all PCI DSS requirements.",
+      stemExample: "A development team wants to test database performance using a copy of real customer card numbers stored in an air-gapped test lab. Under Req 6.5.5, is this permitted?",
+      searchRel: "6.5.5"
     },
     {
       id: 23,
@@ -5630,6 +5854,163 @@ document.addEventListener('DOMContentLoaded', () => {
   Object.entries(tabButtons).forEach(([k, btn]) => {
     if (btn) btn.addEventListener('click', () => switchTab(k));
   });
+
+  window.activateNewExpansionMode = function() {
+    practiceSession = null;
+    activePracticeMode = 'browse';
+    practiceFilter = 'all';
+    practiceStatusFilter = 'new_expansion';
+    practiceSearch = '';
+    practiceIndex = 0;
+    if (categoryFilterSelect) categoryFilterSelect.value = 'all';
+    if (practiceStatusSelect) practiceStatusSelect.value = 'new_expansion';
+    if (searchInput) searchInput.value = '';
+    switchTab('practice');
+  };
+
+  // Instant Cheat Sheet Live Search & Highlighting
+  const cheatSearchInput = document.getElementById('cheatsheet-search-input');
+  const cheatSearchCount = document.getElementById('cheatsheet-search-count');
+  const cheatSearchClear = document.getElementById('cheatsheet-search-clear');
+
+  function applyCheatSheetFilter(queryRaw) {
+    const q = String(queryRaw || '').trim().toLowerCase();
+    const blocks = document.querySelectorAll('#view-cheatsheet [data-audio-seg]');
+    let matches = 0;
+    blocks.forEach(el => {
+      if (!el || !el.classList) return;
+      el.classList.remove('cheat-search-match');
+      if (!q) {
+        if (el.style) el.style.opacity = '';
+        return;
+      }
+      const txt = (el.innerText || el.textContent || '').toLowerCase();
+      if (txt.includes(q)) {
+        matches++;
+        el.classList.add('cheat-search-match');
+        if (el.style) el.style.opacity = '1';
+      } else if (el.style) {
+        el.style.opacity = '0.32';
+      }
+    });
+    if (cheatSearchCount) {
+      if (q) {
+        cheatSearchCount.textContent = `${matches} matching block${matches === 1 ? '' : 's'}`;
+        cheatSearchCount.classList.remove('hidden');
+      } else {
+        cheatSearchCount.classList.add('hidden');
+      }
+    }
+    if (cheatSearchClear) {
+      if (q) cheatSearchClear.classList.remove('hidden');
+      else cheatSearchClear.classList.add('hidden');
+    }
+  }
+
+  if (cheatSearchInput) {
+    cheatSearchInput.addEventListener('input', e => applyCheatSheetFilter(e.target.value));
+  }
+  if (cheatSearchClear) {
+    cheatSearchClear.addEventListener('click', () => {
+      if (cheatSearchInput) cheatSearchInput.value = '';
+      applyCheatSheetFilter('');
+    });
+  }
+
+  // Global Keyboard Shortcuts (Practice, Mock Exam & Flashcards)
+  if (typeof document.addEventListener === 'function') {
+    document.addEventListener('keydown', e => {
+      if (!e || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tgt = e.target;
+      if (tgt && (tgt.tagName === 'INPUT' || tgt.tagName === 'TEXTAREA' || tgt.tagName === 'SELECT' || tgt.isContentEditable)) {
+        return;
+      }
+      // Do not intercept keys while an overlay modal is open
+      const drillModal = document.getElementById('remediation-drill-modal');
+      const analyticsModal = document.getElementById('score-analytics-modal');
+      if ((drillModal && !drillModal.classList.contains('hidden')) || (analyticsModal && !analyticsModal.classList.contains('hidden'))) {
+        return;
+      }
+
+      const key = (e.key || '').toLowerCase();
+      const keyToDispIdx = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+
+      if (currentTab === 'practice') {
+        const optBtns = document.querySelectorAll('#practice-card-container .practice-opt-btn');
+        if (Object.prototype.hasOwnProperty.call(keyToDispIdx, key)) {
+          const idx = keyToDispIdx[key];
+          if (optBtns && optBtns[idx]) {
+            e.preventDefault();
+            optBtns[idx].click();
+          }
+          return;
+        }
+        if (key === 'enter') {
+          const subBtn = document.getElementById('practice-submit-btn');
+          const nxtBtn = document.getElementById('practice-next-btn');
+          if (subBtn) { e.preventDefault(); subBtn.click(); }
+          else if (nxtBtn) { e.preventDefault(); nxtBtn.click(); }
+          return;
+        }
+        if (key === 'arrowright') {
+          const nxtBtn = document.getElementById('practice-next-btn');
+          if (nxtBtn) { e.preventDefault(); nxtBtn.click(); }
+          return;
+        }
+        if (key === 'arrowleft') {
+          const prvBtn = document.getElementById('practice-prev-btn');
+          if (prvBtn && !prvBtn.disabled) { e.preventDefault(); prvBtn.click(); }
+          return;
+        }
+        if (key === 'f' && practiceFilteredList[practiceIndex]) {
+          e.preventDefault();
+          window.toggleQuestionDifficult(practiceFilteredList[practiceIndex].id);
+          return;
+        }
+        if (key === 's') {
+          const bBtn = document.getElementById('bookmark-btn');
+          if (bBtn) { e.preventDefault(); bBtn.click(); }
+          return;
+        }
+      } else if (currentTab === 'exam' && examActive && !examFinished) {
+        const optBtns = document.querySelectorAll('#view-exam .exam-opt-btn');
+        if (Object.prototype.hasOwnProperty.call(keyToDispIdx, key)) {
+          const idx = keyToDispIdx[key];
+          if (optBtns && optBtns[idx]) {
+            e.preventDefault();
+            optBtns[idx].click();
+          }
+          return;
+        }
+        if (key === 'arrowright') {
+          const nxtBtn = document.getElementById('exam-next-btn');
+          if (nxtBtn && !nxtBtn.disabled) { e.preventDefault(); nxtBtn.click(); }
+          return;
+        }
+        if (key === 'arrowleft') {
+          const prvBtn = document.getElementById('exam-prev-btn');
+          if (prvBtn && !prvBtn.disabled) { e.preventDefault(); prvBtn.click(); }
+          return;
+        }
+        if (key === 'f') {
+          const mBtn = document.getElementById('exam-mark-btn');
+          if (mBtn) { e.preventDefault(); mBtn.click(); }
+          return;
+        }
+      } else if (currentTab === 'flashcards') {
+        if (key === 'arrowright') {
+          const nBtn = document.getElementById('flashcard-next-btn');
+          if (nBtn && !nBtn.disabled) { e.preventDefault(); nBtn.click(); }
+        } else if (key === 'arrowleft') {
+          const pBtn = document.getElementById('flashcard-prev-btn');
+          if (pBtn && !pBtn.disabled) { e.preventDefault(); pBtn.click(); }
+        } else if (key === ' ') {
+          const card = document.querySelector('#flashcard-inner > div');
+          if (card && typeof card.click === 'function') { e.preventDefault(); card.click(); }
+        }
+      }
+    });
+  }
 
   // Initial startup on clean MY PCIP EXAM PREPARATION Dashboard
   populateCategories();

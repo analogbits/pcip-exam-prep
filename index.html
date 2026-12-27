@@ -37,6 +37,32 @@
       border-radius: 0.75rem;
       transition: background-color 0.2s ease, outline-color 0.2s ease;
     }
+    .opt-struck .opt-label-text {
+      text-decoration: line-through;
+      opacity: 0.45;
+    }
+    /* Eye-Comfort Dark Mode */
+    html.dark-mode body { background-color: #0f172a !important; color: #e2e8f0 !important; }
+    html.dark-mode .bg-white, html.dark-mode .bg-white\/95 { background-color: #1e293b !important; color: #f1f5f9 !important; }
+    html.dark-mode .bg-slate-50, html.dark-mode .bg-slate-100 { background-color: #0f172a !important; color: #cbd5e1 !important; }
+    html.dark-mode .border-slate-100, html.dark-mode .border-slate-200, html.dark-mode .border-slate-300 { border-color: #334155 !important; }
+    html.dark-mode .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #334155 !important; }
+    html.dark-mode .text-slate-900, html.dark-mode .text-slate-800 { color: #f8fafc !important; }
+    html.dark-mode .text-slate-700, html.dark-mode .text-slate-600 { color: #cbd5e1 !important; }
+    html.dark-mode .text-slate-500, html.dark-mode .text-slate-400 { color: #94a3b8 !important; }
+    html.dark-mode select, html.dark-mode input[type="text"], html.dark-mode textarea {
+      background-color: #0f172a !important; color: #f1f5f9 !important; border-color: #475569 !important;
+    }
+    html.dark-mode .bg-indigo-50, html.dark-mode .bg-indigo-50\/60, html.dark-mode .bg-indigo-50\/80 { background-color: rgba(79, 70, 229, 0.18) !important; color: #e0e7ff !important; }
+    html.dark-mode .bg-emerald-50, html.dark-mode .bg-emerald-50\/50, html.dark-mode .bg-emerald-50\/60, html.dark-mode .bg-emerald-50\/80 { background-color: rgba(16, 185, 129, 0.16) !important; color: #d1fae5 !important; }
+    html.dark-mode .bg-rose-50, html.dark-mode .bg-rose-50\/50, html.dark-mode .bg-rose-50\/70 { background-color: rgba(244, 63, 94, 0.16) !important; color: #ffe4e6 !important; }
+    html.dark-mode .bg-amber-50, html.dark-mode .bg-amber-100 { background-color: rgba(245, 158, 11, 0.18) !important; color: #fef3c7 !important; }
+    html.dark-mode .text-indigo-950, html.dark-mode .text-indigo-900, html.dark-mode .text-indigo-800, html.dark-mode .text-indigo-700 { color: #a5b4fc !important; }
+    html.dark-mode .text-emerald-950, html.dark-mode .text-emerald-900, html.dark-mode .text-emerald-800, html.dark-mode .text-emerald-700 { color: #6ee7b7 !important; }
+    html.dark-mode .text-rose-950, html.dark-mode .text-rose-900, html.dark-mode .text-rose-800, html.dark-mode .text-rose-700 { color: #fda4af !important; }
+    html.dark-mode .text-amber-950, html.dark-mode .text-amber-900, html.dark-mode .text-amber-800, html.dark-mode .text-amber-700 { color: #fcd34d !important; }
+    html.dark-mode .tts-active-reading { background-color: rgba(99, 102, 241, 0.25) !important; outline-color: #818cf8; }
+    .cheat-search-match { outline: 2px solid #f59e0b; outline-offset: 2px; border-radius: 0.75rem; }
   </style>
   <script>
     function openScoreAnalyticsModal() {
@@ -125,6 +151,9 @@
         <button id="backup-sync-btn" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-indigo-500/30 whitespace-nowrap flex items-center gap-1.5 cursor-pointer" title="Export or restore your progress (.json)">
           <span>💾</span> <span>Backup</span>
         </button>
+        <button id="theme-toggle-btn" type="button" onclick="window.toggleDarkMode && window.toggleDarkMode()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 whitespace-nowrap flex items-center gap-1.5 cursor-pointer" title="Toggle Eye-Comfort Dark Mode">
+          <span id="theme-toggle-icon">🌙</span> <span id="theme-toggle-label">Dark</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -157,7 +186,7 @@
           <div class="text-left lg:text-right text-xs text-slate-500 space-y-1 shrink-0">
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 font-semibold">
               <span>📚 Question Bank:</span>
-              <strong id="dash-total-bank-count" class="text-slate-900">540 Questions</strong>
+              <strong id="dash-total-bank-count" class="text-slate-900">700 Questions</strong>
             </div>
             <p class="text-[11px] text-slate-400">Practice benchmarks only — not official PCI SSC exam predictions.</p>
           </div>
@@ -318,21 +347,23 @@
             <div class="w-full sm:w-auto">
               <label for="category-filter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Category / Simplified Group / Topic</label>
               <select id="category-filter" class="w-full sm:w-80 lg:w-96 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none">
-                <option value="all">All 7 Exam Categories (540 Questions)</option>
+                <option value="all">All 7 Exam Categories (700 Questions)</option>
               </select>
             </div>
 
             <div class="w-full sm:w-auto">
               <label for="practice-status-filter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Question Filter</label>
-              <select id="practice-status-filter" class="w-full sm:w-60 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+              <select id="practice-status-filter" class="w-full sm:w-64 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none">
                 <option value="unanswered">Unanswered Only</option>
                 <option value="all">All Questions (Answered &amp; Unanswered)</option>
+                <option value="new_expansion">🆕 160 New v4.0.1 Exam Questions (Q541–Q700)</option>
                 <option value="incorrect">Previously Incorrect (Active)</option>
                 <option value="difficult">Marked Difficult / Unsure / Guessed</option>
+                <option value="has_note">📝 Questions With My Personal Notes</option>
                 <option value="due_sr">Due for Spaced-Repetition Review</option>
                 <option value="scenarios">Exam Scenarios Only</option>
                 <option value="flagged_review">Flagged for Manual Quality Review</option>
-                <option value="retake_new">40 Targeted Retake Questions (Q501–Q540)</option>
+                <option value="retake_new">200 Targeted Retake &amp; Expansion Qs (Q501–Q700)</option>
                 <option value="equalize">Equalise Least-Attempted Categories</option>
                 <option value="answered">Answered Only</option>
               </select>
@@ -348,7 +379,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 text-xs">
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="font-bold text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-100">
-                <span id="practice-answered-count">0</span> / <span id="practice-total-available">540</span> Attempted (<span id="practice-progress-pct">0%</span>)
+                <span id="practice-answered-count">0</span> / <span id="practice-total-available">700</span> Attempted (<span id="practice-progress-pct">0%</span>)
               </span>
               <button id="practice-accuracy-badge" type="button" onclick="openScoreAnalyticsModal()" class="font-bold text-slate-700 bg-slate-50 hover:bg-indigo-50 px-2.5 py-1 rounded-lg border border-slate-200 inline-flex items-center gap-1.5 cursor-pointer">
                 <span>Practice Accuracy:</span>
@@ -406,7 +437,7 @@
           <label for="flashcard-deck-select" class="text-xs font-bold text-slate-500 uppercase tracking-wider">Deck:</label>
           <select id="flashcard-deck-select" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-indigo-500">
             <option value="core">⚡ Core PCI DSS v4.0.1 Concepts (50 Cards)</option>
-            <option value="questions">📚 Full 540 Questions Bank (Flip Q&amp;A)</option>
+            <option value="questions">📚 Full 700 Questions Bank (Flip Q&amp;A)</option>
             <option value="missed">✕ Previously Incorrect Questions</option>
           </select>
         </div>
@@ -494,16 +525,25 @@
         </div>
       </div>
 
-      <!-- Quick Jump Links -->
-      <div class="flex flex-wrap gap-2 text-xs font-bold">
-        <a href="#cheat-12-requirements" class="px-3 py-2 bg-white rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">A. 12 Requirements</a>
-        <a href="#cheat-table-frequencies" class="px-3 py-2 bg-white rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">B. Frequencies</a>
-        <a href="#cheat-saq-decision" class="px-3 py-2 bg-white rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">C. SAQ Comparison</a>
-        <a href="#cheat-chd-vs-sad" class="px-3 py-2 bg-white rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">D. Cardholder Data</a>
-        <a href="#cheat-ecosystem-roles" class="px-3 py-2 bg-white rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">E. PCI Ecosystem</a>
-        <a href="#cheat-top-traps" class="px-3 py-2 bg-rose-50 rounded-xl border border-rose-200 hover:border-rose-500 text-rose-800">F. Common Exam Traps</a>
-        <a href="#cheat-scoping-segmentation" class="px-3 py-2 bg-white rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">G. Scoping, Appendices &amp; Standards</a>
-        <a href="#cheatsheet-weak-areas-section" class="px-3 py-2 bg-indigo-50 rounded-xl border border-indigo-200 hover:border-indigo-500 text-indigo-800">⚡ Dynamic Weak Areas</a>
+      <!-- Quick Jump Links & Instant Cheat Sheet Search -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex-1 min-w-[220px] relative">
+            <input type="text" id="cheatsheet-search-input" placeholder="🔍 Quick-filter Cheat Sheet (e.g. 11.4.6, SAQ A-EP, SAD, 90 days, Customised, P2PE)..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+          </div>
+          <span id="cheatsheet-search-count" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold"></span>
+          <button id="cheatsheet-search-clear" type="button" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">✕ Clear</button>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-bold">
+          <a href="#cheat-12-requirements" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">A. 12 Requirements</a>
+          <a href="#cheat-table-frequencies" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">B. Frequencies</a>
+          <a href="#cheat-saq-decision" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">C. SAQ Comparison</a>
+          <a href="#cheat-chd-vs-sad" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">D. Cardholder Data</a>
+          <a href="#cheat-ecosystem-roles" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">E. PCI Ecosystem</a>
+          <a href="#cheat-top-traps" class="px-3 py-2 bg-rose-50 rounded-xl border border-rose-200 hover:border-rose-500 text-rose-800">F. Common Exam Traps</a>
+          <a href="#cheat-scoping-segmentation" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">G. Scoping, Appendices &amp; Standards</a>
+          <a href="#cheatsheet-weak-areas-section" class="px-3 py-2 bg-indigo-50 rounded-xl border border-indigo-200 hover:border-indigo-500 text-indigo-800">⚡ Dynamic Weak Areas</a>
+        </div>
       </div>
 
       <!-- A. THE 12 PCI DSS REQUIREMENTS -->
@@ -615,7 +655,7 @@
             <button type="button" data-target="cheat-saq-decision" class="section-audio-btn text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg cursor-pointer">🔊 Listen</button>
           </div>
           <p class="text-xs text-slate-600">
-            <strong>Two Golden Rules:</strong> (1) Any merchant that stores cardholder data electronically is disqualified from all shorter SAQs and must complete <strong>SAQ D for Merchants</strong>. (2) Service providers are <strong>never</strong> eligible for SAQs A through P2PE — an SAQ-eligible service provider must always complete <strong>SAQ D for Service Providers</strong>. SAQs cannot use the Customised Approach.
+            <strong>Three Golden Rules:</strong> (1) Any merchant that stores cardholder data <em>electronically</em> is disqualified from all shorter SAQs and must complete <strong>SAQ D for Merchants</strong> (paper-only receipts protected under Req 9.4 do not disqualify short SAQs). (2) Service providers are <strong>never</strong> eligible for SAQs A through P2PE — an SAQ-eligible service provider must always complete <strong>SAQ D for Service Providers</strong>. (3) SAQs cannot use the Customised Approach (only Compensating Controls via Appendix C), and under v4.0.1 SAQ A (r1) e-commerce merchants embedding iframes must confirm their site is not susceptible to script attacks.
           </p>
         </div>
         <div class="overflow-x-auto">
@@ -1062,8 +1102,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="questions.js?v=5.0.0"></script>
-  <script src="audio/cheat-audio-manifest.js?v=5.2.0"></script>
-  <script src="app.js?v=5.2.0"></script>
+  <script src="questions.js?v=6.0.0"></script>
+  <script src="audio/cheat-audio-manifest.js?v=6.0.0"></script>
+  <script src="app.js?v=6.0.0"></script>
 </body>
 </html>
