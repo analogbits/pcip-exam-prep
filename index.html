@@ -63,6 +63,8 @@
     html.dark-mode .text-amber-950, html.dark-mode .text-amber-900, html.dark-mode .text-amber-800, html.dark-mode .text-amber-700 { color: #fcd34d !important; }
     html.dark-mode .tts-active-reading { background-color: rgba(99, 102, 241, 0.25) !important; outline-color: #818cf8; }
     .cheat-search-match { outline: 2px solid #f59e0b; outline-offset: 2px; border-radius: 0.75rem; }
+    .cheat-section, #cheatsheet-weak-areas-section { scroll-margin-top: var(--cheat-scroll-margin, 200px); }
+    #tts-sticky-bar { top: var(--tts-sticky-top, 118px); }
   </style>
   <script>
     function openScoreAnalyticsModal() {
@@ -106,7 +108,7 @@
 <body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-600 selection:text-white">
 
   <!-- Top Navigation Header -->
-  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-50 shadow-sm">
+  <header id="app-top-header" class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-50 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
       <button type="button" onclick="window.switchAppTab && window.switchAppTab('dashboard')" class="flex items-center gap-3 text-left cursor-pointer">
         <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-black text-white text-base shadow-xs">
@@ -478,10 +480,10 @@
         </div>
       </div>
 
-      <!-- Sticky Audio Narration Bar (Natural Voice & Stability Upgraded) -->
-      <div class="sticky top-16 z-30 bg-white/95 backdrop-blur-xs rounded-2xl border border-slate-200 p-3.5 shadow-xs space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5 min-w-[200px] flex-1">
+      <!-- Sticky Audio Narration Bar (Pinned Below Header on Scroll + Section Skipping) -->
+      <div id="tts-sticky-bar" class="sticky z-40 bg-white/95 backdrop-blur-md rounded-2xl border border-indigo-200/80 p-3.5 shadow-md ring-1 ring-slate-900/5 space-y-2.5 transition-shadow">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-[190px] flex-1">
             <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-lg font-bold shrink-0">🎧</div>
             <div class="min-w-0">
               <div class="flex items-center gap-2">
@@ -492,8 +494,8 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <select id="tts-section-select" aria-label="Cheat sheet section to read" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[225px]">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <select id="tts-section-select" aria-label="Cheat sheet section to read" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[215px]">
               <option value="all">📖 Entire Cheat Sheet (Quick + A–J)</option>
               <option value="cheat-quick-telltales">⚡ Quick Tell-Tales &amp; 60s Numbers</option>
               <option value="dynamic-weak">🎯 My Dynamic Weak Areas (Live Neural Playlist)</option>
@@ -508,7 +510,10 @@
               <option value="cheat-payment-lifecycle-brands">I. Payment Lifecycle, Brands &amp; CPEs</option>
               <option value="cheat-v401-changes">J. What's New in PCI DSS v4.0.1</option>
             </select>
-            <select id="tts-voice-select" aria-label="Narrator voice" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[235px]" title="Choose Studio UK Neural HD narrator or browser fallback">
+            <button id="tts-filter-sections-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 cursor-pointer whitespace-nowrap" title="Choose which sections to include or skip when listening to Entire Cheat Sheet">
+              🎛️ Sections (<span id="tts-included-count">11/11</span>)
+            </button>
+            <select id="tts-voice-select" aria-label="Narrator voice" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[215px]" title="Choose Studio UK Neural HD narrator or browser fallback">
               <option value="neural:hollie" selected>🎙️ Hollie — Studio UK Female (Neural HD)</option>
               <option value="neural:oliver">🎙️ Oliver — Studio UK Male (Neural HD)</option>
             </select>
@@ -518,13 +523,28 @@
               <option value="1.1">1.1x Brisk</option>
               <option value="1.25">1.25x Fast</option>
             </select>
-            <button id="tts-prev-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer" title="Previous topic card">⏮</button>
+            <button id="tts-prev-section-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 cursor-pointer" title="Skip back to previous section">⏪ Sect</button>
+            <button id="tts-prev-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer" title="Previous card within section">⏮</button>
             <button id="tts-play-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">▶ Play</button>
             <button id="tts-pause-btn" type="button" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white cursor-pointer">⏸ Pause</button>
-            <button id="tts-next-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer" title="Next topic card">⏭</button>
+            <button id="tts-next-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer" title="Next card within section">⏭</button>
+            <button id="tts-next-section-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 cursor-pointer" title="Skip straight to next section">Sect ⏩</button>
             <button id="tts-stop-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer">⏹ Stop</button>
           </div>
         </div>
+
+        <!-- Collapsible "Skip / Include Sections in Listen All" Strip -->
+        <div id="tts-section-filter-panel" class="hidden pt-2.5 border-t border-slate-200/80 space-y-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-slate-700">☑️ Listen-All Playlist — tap any section below to skip or include it:</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="window.setTtsSectionPreset('all')" class="px-2.5 py-1 rounded-lg font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Select All</button>
+              <button type="button" onclick="window.setTtsSectionPreset('weak-focus')" class="px-2.5 py-1 rounded-lg font-bold bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 cursor-pointer">⚡ Skip Strong Areas (Weak Focus)</button>
+            </div>
+          </div>
+          <div id="tts-section-filter-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
         <div id="tts-progress-container" class="hidden w-full bg-slate-100 rounded-full h-2 overflow-hidden cursor-pointer" title="Click anywhere on bar to seek">
           <div id="tts-progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-150" style="width: 0%"></div>
         </div>
@@ -1319,8 +1339,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="questions.js?v=6.2.1"></script>
-  <script src="audio/cheat-audio-manifest.js?v=6.2.1"></script>
-  <script src="app.js?v=6.2.1"></script>
+  <script src="questions.js?v=6.3.0"></script>
+  <script src="audio/cheat-audio-manifest.js?v=6.3.0"></script>
+  <script src="app.js?v=6.3.0"></script>
 </body>
 </html>

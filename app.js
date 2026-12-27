@@ -4475,16 +4475,182 @@ document.addEventListener('DOMContentLoaded', () => {
   const ttsSectionSelect = document.getElementById('tts-section-select');
   const ttsVoiceSelect = document.getElementById('tts-voice-select');
   const ttsSpeedSelect = document.getElementById('tts-speed-select');
+  const ttsPrevSectionBtn = document.getElementById('tts-prev-section-btn');
   const ttsPrevBtn = document.getElementById('tts-prev-btn');
   const ttsPlayBtn = document.getElementById('tts-play-btn');
   const ttsPauseBtn = document.getElementById('tts-pause-btn');
   const ttsNextBtn = document.getElementById('tts-next-btn');
+  const ttsNextSectionBtn = document.getElementById('tts-next-section-btn');
   const ttsStopBtn = document.getElementById('tts-stop-btn');
   const ttsStatusText = document.getElementById('tts-status-text');
   const ttsProgressContainer = document.getElementById('tts-progress-container');
   const ttsProgressBar = document.getElementById('tts-progress-bar');
+  const ttsStickyBar = document.getElementById('tts-sticky-bar');
+  const ttsFilterSectionsBtn = document.getElementById('tts-filter-sections-btn');
+  const ttsSectionFilterPanel = document.getElementById('tts-section-filter-panel');
+  const ttsSectionFilterPills = document.getElementById('tts-section-filter-pills');
+  const ttsIncludedCountEl = document.getElementById('tts-included-count');
 
   const AUDIO_PREF_KEY = 'pcip_audio_narrator_v52';
+  const SKIPPED_SECTIONS_KEY = 'pcip_tts_skipped_sections';
+
+  const CHEAT_SECTION_META = [
+    { id: 'cheat-quick-telltales', shortLabel: '⚡ Quick Clues', weakDefault: true },
+    { id: 'cheat-12-requirements', shortLabel: 'A. 12 Reqs', weakDefault: true },
+    { id: 'cheat-table-frequencies', shortLabel: 'B. Frequencies', weakDefault: true },
+    { id: 'cheat-saq-decision', shortLabel: 'C. SAQs', weakDefault: true },
+    { id: 'cheat-chd-vs-sad', shortLabel: 'D. CHD & SAD', weakDefault: true },
+    { id: 'cheat-ecosystem-roles', shortLabel: 'E. Ecosystem', weakDefault: false },
+    { id: 'cheat-top-traps', shortLabel: 'F. Exam Traps', weakDefault: true },
+    { id: 'cheat-scoping-segmentation', shortLabel: 'G. Scoping', weakDefault: true },
+    { id: 'cheat-reporting-roc-aoc', shortLabel: 'H. ROC & AOC', weakDefault: false },
+    { id: 'cheat-payment-lifecycle-brands', shortLabel: 'I. Flow & CPEs', weakDefault: false },
+    { id: 'cheat-v401-changes', shortLabel: 'J. v4.0.1 New', weakDefault: true }
+  ];
+
+  let ttsSkippedSections = new Set();
+  try {
+    const rawSkipped = JSON.parse(localStorage.getItem(SKIPPED_SECTIONS_KEY) || '[]');
+    if (Array.isArray(rawSkipped)) rawSkipped.forEach(s => ttsSkippedSections.add(String(s)));
+  } catch (_) {}
+
+  function saveSkippedSections() {
+    try {
+      localStorage.setItem(SKIPPED_SECTIONS_KEY, JSON.stringify(Array.from(ttsSkippedSections)));
+    } catch (_) {}
+  }
+
+  // Keep the Studio Neural Audio Tutor bar pinned cleanly right below the top header on scroll at every screen width!
+  function syncStickyAudioBarOffset() {
+    const hdr = document.getElementById('app-top-header');
+    if (!hdr || typeof hdr.getBoundingClientRect !== 'function') return;
+    const hdrH = Math.ceil(hdr.getBoundingClientRect().height || 0);
+    const barH = (ttsStickyBar && typeof ttsStickyBar.getBoundingClientRect === 'function')
+      ? Math.ceil(ttsStickyBar.getBoundingClientRect().height || 86)
+      : 86;
+    if (hdrH > 20 && document.documentElement && document.documentElement.style && typeof document.documentElement.style.setProperty === 'function') {
+      document.documentElement.style.setProperty('--tts-sticky-top', `${hdrH + 8}px`);
+      document.documentElement.style.setProperty('--cheat-scroll-margin', `${hdrH + barH + 20}px`);
+    }
+  }
+  syncStickyAudioBarOffset();
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('resize', syncStickyAudioBarOffset);
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    const hdrEl = document.getElementById('app-top-header');
+    if (hdrEl) {
+      try { new ResizeObserver(() => syncStickyAudioBarOffset()).observe(hdrEl); } catch (_) {}
+    }
+  }
+
+  function getIncludedCheatSectionOrder() {
+    const manifest = getNeuralManifest();
+    const baseOrder = (manifest && Array.isArray(manifest.sectionOrder) && manifest.sectionOrder.length)
+      ? manifest.sectionOrder
+      : CHEAT_SECTION_META.map(s => s.id);
+    const included = baseOrder.filter(sid => !ttsSkippedSections.has(sid));
+    return included.length > 0 ? included : [...baseOrder];
+  }
+
+  function renderTtsSectionFilterPills() {
+    const total = CHEAT_SECTION_META.length;
+    const includedCount = CHEAT_SECTION_META.filter(s => !ttsSkippedSections.has(s.id)).length;
+    if (ttsIncludedCountEl) {
+      ttsIncludedCountEl.textContent = `${includedCount}/${total}`;
+    }
+    if (ttsSectionFilterPills) {
+      ttsSectionFilterPills.innerHTML = CHEAT_SECTION_META.map(sec => {
+        const isSkipped = ttsSkippedSections.has(sec.id);
+        const cls = isSkipped
+          ? 'bg-slate-100 text-slate-400 border-slate-200 line-through hover:bg-slate-200'
+          : 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100';
+        return `
+          <button type="button" onclick="window.toggleTtsSkipSection('${sec.id}')" class="px-2.5 py-1 rounded-lg border font-bold text-[11px] transition cursor-pointer ${cls}" title="${isSkipped ? 'Skipped in Listen All — click to include' : 'Included in Listen All — click to skip'}">
+            ${isSkipped ? '⏭' : '✓'} ${sec.shortLabel}
+          </button>
+        `;
+      }).join('');
+    }
+    // Also update inline per-section "In Listen All / Skipped" toggle buttons on each Cheat Sheet card header
+    document.querySelectorAll('.section-skip-toggle-btn').forEach(btn => {
+      const sid = btn.getAttribute('data-sec');
+      const isSkipped = ttsSkippedSections.has(sid);
+      btn.textContent = isSkipped ? '⏭ Skipped in All' : '✓ In Listen All';
+      btn.className = isSkipped
+        ? 'section-skip-toggle-btn text-[11px] font-bold text-slate-400 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-lg cursor-pointer'
+        : 'section-skip-toggle-btn text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg cursor-pointer';
+    });
+    syncStickyAudioBarOffset();
+  }
+
+  window.toggleTtsSkipSection = function(sectionId) {
+    if (!sectionId) return;
+    if (ttsSkippedSections.has(sectionId)) {
+      ttsSkippedSections.delete(sectionId);
+    } else {
+      // Always keep at least 1 section active in Listen All
+      const remaining = CHEAT_SECTION_META.filter(s => !ttsSkippedSections.has(s.id) && s.id !== sectionId);
+      if (!remaining.length) {
+        alert('Keep at least one Cheat Sheet section enabled for Listen All.');
+        return;
+      }
+      ttsSkippedSections.add(sectionId);
+    }
+    saveSkippedSections();
+    renderTtsSectionFilterPills();
+
+    // If currently playing "Entire Cheat Sheet" (all), dynamically update the active playlist — and immediately skip forward if user just skipped the section currently speaking!
+    if ((ttsIsSpeaking || ttsIsPaused) && activeAudioEngine === 'neural' && ttsSectionSelect && ttsSectionSelect.value === 'all') {
+      const curSid = neuralPlaylist[neuralPlaylistIdx];
+      const newOrder = getIncludedCheatSectionOrder();
+      if (ttsSkippedSections.has(curSid)) {
+        // Find next included section after curSid in full order
+        const fullOrder = CHEAT_SECTION_META.map(s => s.id);
+        const oldPos = fullOrder.indexOf(curSid);
+        let nextSid = newOrder[0];
+        for (let i = oldPos + 1; i < fullOrder.length; i++) {
+          if (!ttsSkippedSections.has(fullOrder[i])) {
+            nextSid = fullOrder[i];
+            break;
+          }
+        }
+        neuralPlaylist = newOrder;
+        neuralPlaylistIdx = Math.max(0, newOrder.indexOf(nextSid));
+        neuralActiveCueIdx = 0;
+        ttsSessionToken++;
+        const wasPaused = ttsIsPaused;
+        ttsIsPaused = false;
+        playCurrentNeuralSection(ttsSessionToken, 0, null);
+        if (wasPaused) pauseAudioNarration();
+      } else {
+        neuralPlaylist = newOrder;
+        neuralPlaylistIdx = Math.max(0, newOrder.indexOf(curSid));
+      }
+    }
+  };
+
+  window.setTtsSectionPreset = function(preset) {
+    ttsSkippedSections.clear();
+    if (preset === 'weak-focus') {
+      CHEAT_SECTION_META.forEach(s => {
+        if (!s.weakDefault) ttsSkippedSections.add(s.id);
+      });
+    }
+    saveSkippedSections();
+    renderTtsSectionFilterPills();
+    if ((ttsIsSpeaking || ttsIsPaused) && ttsSectionSelect && ttsSectionSelect.value === 'all') {
+      ttsIsPaused = false;
+      startAudioNarration('all');
+    }
+  };
+
+  if (ttsFilterSectionsBtn && ttsSectionFilterPanel) {
+    ttsFilterSectionsBtn.addEventListener('click', () => {
+      ttsSectionFilterPanel.classList.toggle('hidden');
+      renderTtsSectionFilterPills();
+    });
+  }
   const NOVELTY_OR_ROBOTIC_VOICE_RE = /\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Junior|Organ|Princess|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Compact|Eloquence|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|espeak)\b/i;
 
   function getNeuralManifest() {
@@ -4721,8 +4887,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const sections = [];
     if (!targetId || targetId === 'all') {
       const allSec = document.querySelectorAll('#view-cheatsheet .cheat-section');
-      if (allSec && allSec.length) allSec.forEach(sec => sections.push(sec));
-      else {
+      if (allSec && allSec.length) {
+        allSec.forEach(sec => {
+          if (!sec.id || !ttsSkippedSections.has(sec.id)) sections.push(sec);
+        });
+      }
+      if (!sections.length) {
         const fallbackRoot = document.getElementById('view-cheatsheet');
         if (fallbackRoot) sections.push(fallbackRoot);
       }
@@ -4796,7 +4966,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (typeof ttsHighlightedEl.getBoundingClientRect === 'function') {
         const rect = ttsHighlightedEl.getBoundingClientRect();
         const vh = window.innerHeight || 800;
-        if (rect.top < 130 || rect.bottom > vh - 60) {
+        const hdr = document.getElementById('app-top-header');
+        const hdrH = (hdr && typeof hdr.getBoundingClientRect === 'function') ? hdr.getBoundingClientRect().height : 80;
+        const barH = (ttsStickyBar && typeof ttsStickyBar.getBoundingClientRect === 'function') ? ttsStickyBar.getBoundingClientRect().height : 88;
+        const minTop = Math.max(160, Math.ceil(hdrH + barH + 18));
+        if (rect.top < minTop || rect.bottom > vh - 50) {
           ttsHighlightedEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
       }
@@ -5189,7 +5363,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ? currentDisplayed.slice(startPos).map(t => `weak:${t.id}`)
           : [target];
       } else if (target === 'all') {
-        neuralPlaylist = [...(manifest.sectionOrder || Object.keys(manifest.sections))];
+        neuralPlaylist = getIncludedCheatSectionOrder();
       } else {
         neuralPlaylist = [target];
       }
@@ -5269,11 +5443,70 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Skip entire Cheat Sheet sections (or dynamic weak-topic modules) forward/backward in 1 click!
+  function skipTtsSection(delta) {
+    const step = delta >= 0 ? 1 : -1;
+    if (activeAudioEngine === 'neural' && (ttsIsSpeaking || ttsIsPaused)) {
+      if (neuralPlaylist.length > 1) {
+        if (step < 0 && neuralAudio && (Number(neuralAudio.currentTime) || 0) > 4 && neuralPlaylistIdx === 0) {
+          try { neuralAudio.currentTime = 0; } catch (_) {}
+          syncNeuralCueAndUi();
+          return;
+        }
+        const nextPlaylistIdx = neuralPlaylistIdx + step;
+        if (nextPlaylistIdx >= 0 && nextPlaylistIdx < neuralPlaylist.length) {
+          neuralPlaylistIdx = nextPlaylistIdx;
+          neuralActiveCueIdx = 0;
+          ttsSessionToken++;
+          const wasPaused = ttsIsPaused;
+          ttsIsPaused = false;
+          playCurrentNeuralSection(ttsSessionToken, 0, null);
+          if (wasPaused) pauseAudioNarration();
+        } else if (nextPlaylistIdx >= neuralPlaylist.length) {
+          stopAudioNarration();
+          if (ttsStatusText) ttsStatusText.textContent = 'Finished Cheat Sheet narration';
+        }
+        return;
+      }
+
+      // Single section currently loaded -> advance/rewind across included Cheat Sheet sections seamlessly!
+      const curSid = neuralPlaylist[0];
+      const order = getIncludedCheatSectionOrder();
+      const pos = order.indexOf(curSid);
+      if (pos !== -1) {
+        const nextPos = pos + step;
+        if (nextPos >= 0 && nextPos < order.length) {
+          const targetSid = order[nextPos];
+          if (ttsSectionSelect) ttsSectionSelect.value = targetSid;
+          ttsIsPaused = false;
+          startAudioNarration(targetSid);
+        }
+      }
+      return;
+    }
+
+    // If not yet playing, step the dropdown to the next/previous included section and start playing!
+    const order = getIncludedCheatSectionOrder();
+    const curVal = (ttsSectionSelect && ttsSectionSelect.value) || 'all';
+    if (curVal === 'all') {
+      startAudioNarration('all');
+      if (step > 0) skipTtsSection(1);
+    } else {
+      const idx = order.indexOf(curVal);
+      const nextIdx = idx === -1 ? 0 : Math.max(0, Math.min(order.length - 1, idx + step));
+      if (ttsSectionSelect) ttsSectionSelect.value = order[nextIdx];
+      startAudioNarration(order[nextIdx]);
+    }
+  }
+  window.skipTtsSection = skipTtsSection;
+
   if (ttsPlayBtn) ttsPlayBtn.addEventListener('click', () => startAudioNarration());
   if (ttsPauseBtn) ttsPauseBtn.addEventListener('click', () => pauseAudioNarration());
   if (ttsStopBtn) ttsStopBtn.addEventListener('click', stopAudioNarration);
   if (ttsPrevBtn) ttsPrevBtn.addEventListener('click', () => skipTtsChunk(-1));
   if (ttsNextBtn) ttsNextBtn.addEventListener('click', () => skipTtsChunk(1));
+  if (ttsPrevSectionBtn) ttsPrevSectionBtn.addEventListener('click', () => skipTtsSection(-1));
+  if (ttsNextSectionBtn) ttsNextSectionBtn.addEventListener('click', () => skipTtsSection(1));
 
   // Click anywhere on the progress bar to scrub/seek
   if (ttsProgressContainer) {
@@ -5298,12 +5531,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const val = e.target.value || 'neural:hollie';
       localStorage.setItem(AUDIO_PREF_KEY, val);
       if (ttsIsSpeaking && !ttsIsPaused) {
-        // Seamlessly switch narrator at the exact current Cheat Sheet card!
+        // Seamlessly switch narrator at the exact current card WITHOUT losing the remaining multi-section playlist!
+        const desc = getSelectedNarratorDescriptor();
         const info = getActiveSectionTrackInfo();
         const activeCue = info && info.track.cues && info.track.cues[neuralActiveCueIdx];
-        const curSection = (activeAudioEngine === 'neural' && info) ? info.sectionId : ((ttsSectionSelect && ttsSectionSelect.value) || 'all');
-        ttsIsPaused = false;
-        startAudioNarration(curSection, activeCue ? activeCue.segId : null);
+        if (activeAudioEngine === 'neural' && desc.engine === 'neural' && neuralPlaylist.length > 0) {
+          neuralActiveVoiceKey = desc.voiceKey || 'hollie';
+          ttsSessionToken++;
+          playCurrentNeuralSection(ttsSessionToken, 0, activeCue ? activeCue.segId : null);
+        } else {
+          const curSection = (activeAudioEngine === 'neural' && info) ? info.sectionId : ((ttsSectionSelect && ttsSectionSelect.value) || 'all');
+          ttsIsPaused = false;
+          startAudioNarration(curSection, activeCue ? activeCue.segId : null);
+        }
       } else if (!ttsIsSpeaking) {
         updateReadyStatusLabel();
       }
@@ -5339,15 +5579,29 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('beforeunload', stopAudioNarration);
   }
 
+  // Auto-inject inline "✓ In Listen All / ⏭ Skipped" toggle pills right beside every Cheat Sheet section's "🔊 Listen" button!
   document.querySelectorAll('.section-audio-btn').forEach(btn => {
+    const tid = btn.getAttribute('data-target');
+    if (tid && btn.parentNode && typeof btn.parentNode.insertBefore === 'function') {
+      const skipBtn = document.createElement('button');
+      skipBtn.type = 'button';
+      skipBtn.setAttribute('data-sec', tid);
+      skipBtn.className = 'section-skip-toggle-btn text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg cursor-pointer';
+      skipBtn.title = 'Include or skip this section when playing Entire Cheat Sheet';
+      skipBtn.addEventListener('click', ev => {
+        ev.preventDefault();
+        window.toggleTtsSkipSection(tid);
+      });
+      btn.parentNode.insertBefore(skipBtn, btn);
+    }
     btn.addEventListener('click', e => {
       e.preventDefault();
-      const tid = btn.getAttribute('data-target');
       if (ttsSectionSelect) ttsSectionSelect.value = tid;
       ttsIsPaused = false;
       startAudioNarration(tid);
     });
   });
+  renderTtsSectionFilterPills();
 
   // ---------------------------------------------------------------------
   // 12. ISOLATED SANDBOX REMEDIATION DRILL & BACKUP/SYNC (PRESERVED)
@@ -8268,6 +8522,8 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (currentTab === 'review') {
       renderReviewView();
     } else if (currentTab === 'cheatsheet') {
+      syncStickyAudioBarOffset();
+      renderTtsSectionFilterPills();
       window.renderCheatsheetWeakAreas();
     } else if (currentTab === 'flashcards') {
       renderFlashcard();
