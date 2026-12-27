@@ -1166,6 +1166,454 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
+  // ---------------------------------------------------------------------
+  // MAIN PAGE: 23 OCTOBER ORIGINAL EXAM WEAK-AREAS HUB & STUDY SCHEDULE
+  // ---------------------------------------------------------------------
+  const SCHEDULE_STORAGE_KEY = 'pcip_study_schedule_checks_v1';
+  let scheduleChecks = {};
+  try {
+    const rawSched = JSON.parse(localStorage.getItem(SCHEDULE_STORAGE_KEY) || '{}');
+    if (rawSched && typeof rawSched === 'object') scheduleChecks = rawSched;
+  } catch (_) {}
+
+  function saveScheduleChecks() {
+    try {
+      localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(scheduleChecks));
+    } catch (_) {}
+  }
+
+  window.toggleStudyScheduleItem = function(stepId) {
+    if (!stepId) return;
+    if (scheduleChecks[stepId]) delete scheduleChecks[stepId];
+    else scheduleChecks[stepId] = Date.now();
+    saveScheduleChecks();
+    renderDashboard();
+  };
+
+  window.resetStudyScheduleChecks = function() {
+    if (!Object.keys(scheduleChecks).length) return;
+    if (confirm('Reset all study schedule checkboxes? (Your question progress and scores will NOT be affected.)')) {
+      scheduleChecks = {};
+      saveScheduleChecks();
+      renderDashboard();
+    }
+  };
+
+  // Weighted drill strictly targeting the 4 weak areas from the 23 October 2026 original exam (50% / 57% / 60% / 66%)
+  window.startOriginalExamWeakAreasSession = function(count = 25) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const total = Math.max(8, Number(count) || 25);
+    const weights = [
+      { id: 'PCI DSS Overview', share: 0.32 },
+      { id: 'SAQ Reporting', share: 0.28 },
+      { id: 'Requirements', share: 0.24 },
+      { id: 'PCI Welcome', share: 0.16 }
+    ];
+    const used = new Set();
+    const picked = [];
+    const counts = {};
+    let assigned = 0;
+    weights.forEach((w, idx) => {
+      const n = idx === weights.length - 1 ? Math.max(1, total - assigned) : Math.max(1, Math.round(total * w.share));
+      counts[w.id] = n;
+      assigned += n;
+    });
+    weights.forEach(w => {
+      const pool = allQuestions.filter(q => getQuestionExamCategory(q) === w.id);
+      picked.push(...selectPrioritisedQuestionsFromPool(pool, counts[w.id], used, 'weak'));
+    });
+    const summary = weights.map(w => `${w.id}: ${counts[w.id]}`).join(' · ');
+    startStructuredSession(
+      'weak',
+      `23 Oct Original Exam Weak-Areas Blitz (${picked.length} Questions)`,
+      `Targeted to your 4 original weak sections — ${summary} (prioritising wrong, unsure & unattempted items).`,
+      shuffleArrayCopy(picked.slice(0, total))
+    );
+  };
+
+  // Targeted combined drill for Schedule Block 4: Requirements (60%) + PCI Welcome (66%)
+  window.startReqsAndWelcomeSession = function(count = 25) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const total = Math.max(10, Number(count) || 25);
+    const reqCount = Math.round(total * 0.68);
+    const welCount = total - reqCount;
+    const used = new Set();
+    const reqPool = allQuestions.filter(q => getQuestionExamCategory(q) === 'Requirements');
+    const welPool = allQuestions.filter(q => getQuestionExamCategory(q) === 'PCI Welcome');
+    const picked = [
+      ...selectPrioritisedQuestionsFromPool(reqPool, reqCount, used, 'weak'),
+      ...selectPrioritisedQuestionsFromPool(welPool, welCount, used, 'weak')
+    ];
+    startStructuredSession(
+      'weak',
+      `Requirements (60%) & PCI Welcome (66%) Focus Drill (${picked.length} Questions)`,
+      `Requirements: ${reqCount} Qs · PCI Welcome: ${welCount} Qs — prioritising missed, uncertain & fresh items.`,
+      shuffleArrayCopy(picked)
+    );
+  };
+
+  // Maintenance drill across the 3 strong areas passed on 23 October 2026 (80% / 80% / 100%)
+  window.startOriginalStrongMaintenanceSession = function(count = 15) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const perCat = Math.max(3, Math.floor((Number(count) || 15) / 3));
+    const strongCats = ['PCI Essentials', 'PCI Standard Overview', 'Reporting Fundamentals'];
+    const used = new Set();
+    const picked = [];
+    strongCats.forEach(cid => {
+      const pool = allQuestions.filter(q => getQuestionExamCategory(q) === cid);
+      picked.push(...selectPrioritisedQuestionsFromPool(pool, perCat, used, 'balanced'));
+    });
+    startStructuredSession(
+      'balanced',
+      `Strong-Areas Maintenance Check (${picked.length} Questions)`,
+      `Keeps your 3 passed 23 Oct categories sharp: PCI Essentials (${perCat}) · PCI Standard Overview (${perCat}) · Reporting Fundamentals (${perCat}).`,
+      shuffleArrayCopy(picked)
+    );
+  };
+
+  window.playOriginalWeakCategoryAudio = function(catId) {
+    const firstTopicByCat = {
+      'PCI DSS Overview': 'ov-scoping-cde',
+      'SAQ Reporting': 'saq-ecommerce',
+      'Requirements': 'req-7-8-access-mfa',
+      'PCI Welcome': 'wel-pcip-ethics'
+    };
+    const tid = firstTopicByCat[catId];
+    if (tid && typeof window.listenToTelltaleAudio === 'function') {
+      window.listenToTelltaleAudio(tid);
+    } else if (typeof window.openExamCramWithVoice === 'function') {
+      window.openExamCramWithVoice(true);
+    }
+  };
+
+  window.openTelltaleWordMatcherDrill = function() {
+    if (typeof window.switchAppTab === 'function') window.switchAppTab('telltales');
+    const dc = document.getElementById('telltale-drill-container');
+    if (dc && dc.classList.contains('hidden')) {
+      const btn = document.getElementById('toggle-telltale-drill-btn');
+      if (btn && typeof btn.click === 'function') btn.click();
+      else dc.classList.remove('hidden');
+    }
+  };
+
+  const ORIGINAL_WEAK_FOCUS_CARDS = [
+    {
+      id: 'PCI DSS Overview',
+      rankLabel: 'Priority 1 · Critical',
+      octScore: 50,
+      drillCount: 15,
+      cheatSec: 'cheat-chd-vs-sad',
+      mustFixTopics: '3 scope buckets (CDE + Connected-To + Security-Impacting; VLAN ≠ seg), 12m Merch vs 6m SP seg/scope, CHD (Service Code) vs SAD (CVV/Track/PIN — 3.3.1 never post-auth, 3.3.2 pre-auth crypto, 3.3.3 Issuer-only), Masking (BIN+4) vs Keyed Hash (3.5.1.1) & Removable-only Disk Crypto (3.5.1.2), CCW vs Customised & TRAs (12.3.1 vs 12.3.2).'
+    },
+    {
+      id: 'SAQ Reporting',
+      rankLabel: 'Priority 2 · Critical',
+      octScore: 57,
+      drillCount: 15,
+      cheatSec: 'cheat-saq-decision',
+      mustFixTopics: 'SAQ A (redirect/TPSP iframe + v4.0.1 script check) vs SAQ A-EP (e-comm ONLY, merchant HTML/Direct Post/JS) vs SAQ D (RAM-proxied API/electronic CHD), SAQ B (no VoIP!) vs B-IP (4G/IP standalone, no PC link!) vs C vs C-VT (no USB reader!) vs Listed P2PE + PIM (non-listed E2EE fails!), Paper/Tokens keep short SAQs, Service Provider = SAQ D-SP only.'
+    },
+    {
+      id: 'Requirements',
+      rankLabel: 'Priority 3 · Critical',
+      octScore: 60,
+      drillCount: 20,
+      cheatSec: 'cheat-12-requirements',
+      mustFixTopics: '12-char passwords (8.3.6), ≤10 tries/≥30m lock, universal CDE MFA (8.4.2), no 90d rotation with MFA (8.3.9), mandatory automated WAF (6.4.2), browser scripts (6.4.3 + 11.6.1), tech anti-phishing (5.4.1), 30d critical patches, automated daily logs (10.4.1.1), 12m/3m logs, auth internal & ASV <4.0 scans, 12.8 vs 12.9 mirror, stray PAN (12.10.7).'
+    },
+    {
+      id: 'PCI Welcome',
+      rankLabel: 'Priority 4 · High',
+      octScore: 66,
+      drillCount: 12,
+      cheatSec: 'cheat-ecosystem-roles',
+      mustFixTopics: 'PCI SSC writes standards & qualifies assessors (NEVER fines!) vs 5 Founding Brands & Acquirers (enforce, fine, set levels), POs & SIGs (Info Supplements never supersede PCI DSS), PCIP portable 3 yrs / 30 CPEs (min 10/yr) vs employer-sponsored ISA, QSA/AQSA/ASV/QIR/PFI/QPA & Ethics sanctions.'
+    }
+  ];
+
+  const COUNTDOWN_STUDY_SCHEDULE = [
+    {
+      phaseKey: 'day1',
+      dayBadge: 'Day 1 · Sun 27 Dec',
+      title: 'Attack Your 4 Original Weak Areas (50% · 57% · 60% · 66%)',
+      matchDaysRem: d => d >= 2,
+      steps: [
+        {
+          id: 'sched-d1-1',
+          duration: '25 mins',
+          label: 'Core Exam Cram + Voice Warm-Up (All 6 Tight Cards)',
+          note: 'Read & listen to Hollie/Oliver lock in every baseline v4.0.1 rule and number.',
+          ctaLabel: '🎧 Cram + Voice',
+          ctaFn: 'window.openExamCramWithVoice(true)'
+        },
+        {
+          id: 'sched-d1-2',
+          duration: '35 mins',
+          label: 'Priority 1 Fix: PCI DSS Overview (50% on 23 Oct)',
+          note: 'Drill scoping, CHD vs SAD, masking vs keyed hash/removable disk crypto & TRAs.',
+          ctaLabel: '▶ 20-Q Overview Drill',
+          ctaFn: "window.startCategoryQuickSession('PCI DSS Overview', 20)"
+        },
+        {
+          id: 'sched-d1-3',
+          duration: '35 mins',
+          label: 'Priority 2 Fix: SAQ Reporting (57% on 23 Oct)',
+          note: 'Drill SAQ A vs A-EP vs D, B vs B-IP vs C-VT, listed P2PE + PIM & paper vs electronic.',
+          ctaLabel: '▶ 20-Q SAQ Drill',
+          ctaFn: "window.startCategoryQuickSession('SAQ Reporting', 20)"
+        },
+        {
+          id: 'sched-d1-4',
+          duration: '40 mins',
+          label: 'Priority 3 & 4 Fix: Requirements (60%) + PCI Welcome (66%)',
+          note: 'Combined 25-question session across v4.0.1 technical controls, frequencies, CPEs & roles.',
+          ctaLabel: '▶ 25-Q Reqs + Welcome',
+          ctaFn: 'window.startReqsAndWelcomeSession(25)'
+        },
+        {
+          id: 'sched-d1-5',
+          duration: '20 mins',
+          label: 'Evening Cleanup: Retry Today\'s Wrong & Unsure Questions',
+          note: 'Review every missed option explanation while fresh so mistakes don\'t repeat tomorrow.',
+          ctaLabel: '✕ Review Wrong Queue',
+          ctaFn: "window.switchAppTab('review')"
+        }
+      ]
+    },
+    {
+      phaseKey: 'day2',
+      dayBadge: 'Day 2 · Mon 28 Dec',
+      title: 'Full Timed Dress Rehearsal, Word Tell-Tales & Final Polish',
+      matchDaysRem: d => d === 1,
+      steps: [
+        {
+          id: 'sched-d2-1',
+          duration: '20 mins',
+          label: '45 Question-to-Answer Word Tell-Tales Drill',
+          note: 'Train your eye on yellow question trigger words ➔ green matching answer words.',
+          ctaLabel: '🎯 Word-Matcher Drill',
+          ctaFn: 'window.openTelltaleWordMatcherDrill()'
+        },
+        {
+          id: 'sched-d2-2',
+          duration: '90 mins',
+          label: 'Full 75-Question Timed Mock Exam (All 7 Categories)',
+          note: 'Sit under real 90-minute exam conditions (personal readiness target: ≥85%).',
+          ctaLabel: '⏱️ Start 75-Q Mock',
+          ctaFn: "window.switchAppTab('exam')"
+        },
+        {
+          id: 'sched-d2-3',
+          duration: '30 mins',
+          label: '25-Q Original Weak-Areas Blitz + Mock Mistake Cleanup',
+          note: 'Reinforce your 23 Oct weak areas (50%/57%/60%/66%) and clear any mock slips.',
+          ctaLabel: '🔥 25-Q Weak Blitz',
+          ctaFn: 'window.startOriginalExamWeakAreasSession(25)'
+        },
+        {
+          id: 'sched-d2-4',
+          duration: '20 mins',
+          label: '15-Q Strong-Areas Maintenance Check (80% / 80% / 100%)',
+          note: 'Keep PCI Essentials, PCI Standard Overview & Reporting Fundamentals sharp.',
+          ctaLabel: '🟢 15-Q Strong Check',
+          ctaFn: 'window.startOriginalStrongMaintenanceSession(15)'
+        }
+      ]
+    },
+    {
+      phaseKey: 'examday',
+      dayBadge: 'Exam Day · Tue 29 Dec',
+      title: 'Calm Morning Recall Only — Save Your Mental Energy for the Exam!',
+      matchDaysRem: d => d <= 0,
+      steps: [
+        {
+          id: 'sched-d3-1',
+          duration: '15 mins',
+          label: 'Calm Audio Listen: Top 6 Exam Cram Cards & Timeframe Ladder',
+          note: 'Listen to Hollie or Oliver review key numbers (15m ➔ 3 yrs), SAD rules & SAQ triggers.',
+          ctaLabel: '🎧 Play Cram Audio',
+          ctaFn: 'window.openExamCramWithVoice(true)'
+        },
+        {
+          id: 'sched-d3-2',
+          duration: '10 mins',
+          label: 'Final Skim: Yellow Question ➔ Green Answer Quick Table',
+          note: 'Quickly scan the Cheat Sheet word pairs, close the app 45 mins before exam, breathe & go!',
+          ctaLabel: '⚡ Quick Word Table',
+          ctaFn: "window.openCheatSheetSection('cheat-quick-telltales')"
+        }
+      ]
+    }
+  ];
+
+  function renderWeakAreasAndScheduleHub(daysRem, catStatsMap) {
+    const hubEl = document.getElementById('dashboard-weak-and-schedule-container');
+    if (!hubEl) return;
+
+    const allStepIds = [];
+    COUNTDOWN_STUDY_SCHEDULE.forEach(p => p.steps.forEach(s => allStepIds.push(s.id)));
+    const doneSteps = allStepIds.filter(id => !!scheduleChecks[id]).length;
+    const schedPct = allStepIds.length > 0 ? Math.round((doneSteps / allStepIds.length) * 100) : 0;
+
+    const strongCats = [
+      { id: 'PCI Essentials', oct: 80 },
+      { id: 'PCI Standard Overview', oct: 80 },
+      { id: 'Reporting Fundamentals', oct: 100 }
+    ];
+
+    hubEl.innerHTML = `
+      <!-- 1. 23 OCTOBER ORIGINAL EXAM WEAK-AREAS FOCUS HUB -->
+      <div class="bg-white rounded-3xl border-2 border-rose-200 shadow-xs p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-900 border border-rose-300 text-[11px] font-black uppercase">🎯 23 Oct Original Exam Weak-Areas Focus</span>
+              <span class="text-xs font-bold text-slate-500">Personal target: lift all 4 weak sections to ≥80%–85% while keeping strong sections sharp</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-slate-900">Your 4 Original Weak Areas to Turn Into Strengths</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" onclick="window.startOriginalExamWeakAreasSession(25)" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer shadow-xs">
+              🔥 Start 25-Q Original Weak-Areas Blitz
+            </button>
+            <button type="button" onclick="window.openExamCramWithVoice(false)" class="px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 cursor-pointer">
+              📋 Cram Sheet
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          ${ORIGINAL_WEAK_FOCUS_CARDS.map(w => {
+            const st = catStatsMap[w.id] || getOfficialCategoryStats(w.id);
+            const curPct = st.accPct;
+            const delta = curPct !== null ? (curPct - w.octScore) : null;
+            const deltaChip = delta !== null
+              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${delta >= 0 ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}">${delta >= 0 ? `+${delta}%` : `${delta}%`} vs Oct</span>`
+              : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Practise to measure lift</span>`;
+            const targetMet = curPct !== null && st.attempted >= 5 && curPct >= 80;
+
+            return `
+              <div class="p-4 rounded-2xl border ${targetMet ? 'border-emerald-300 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} flex flex-col justify-between gap-3">
+                <div class="space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+                    <span class="px-2 py-0.5 rounded-md font-black text-[11px] ${w.octScore <= 60 ? 'bg-rose-600 text-white' : 'bg-amber-500 text-slate-950'}">${w.rankLabel}</span>
+                    ${deltaChip}
+                  </div>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h4 class="text-base font-black text-slate-900">${w.id}</h4>
+                    <div class="text-xs font-bold">
+                      <span class="text-rose-700">23 Oct: <strong>${w.octScore}%</strong></span>
+                      <span class="text-slate-400 mx-1">➔</span>
+                      <span class="${st.band.colorText}">Now: <strong>${curPct !== null ? `${curPct}%` : 'Not yet assessed'}</strong></span>
+                      <span class="text-slate-400 text-[11px]">(${st.attempted}/${st.total})</span>
+                    </div>
+                  </div>
+                  <p class="text-xs text-slate-700 leading-relaxed"><strong>Focus points:</strong> ${w.mustFixTopics}</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200/70 text-xs">
+                  <button type="button" onclick="window.startCategoryQuickSession('${w.id}', ${w.drillCount})" class="px-3 py-1.5 rounded-xl font-extrabold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">
+                    ▶ Drill ${w.drillCount} Qs
+                  </button>
+                  <button type="button" onclick="window.startCategoryTargetedMode('${w.id}', 'incorrect')" class="px-2.5 py-1.5 rounded-xl font-bold bg-white hover:bg-rose-50 text-rose-800 border border-rose-200 cursor-pointer">
+                    ✕ Wrong (${st.incorrect})
+                  </button>
+                  <button type="button" onclick="window.playOriginalWeakCategoryAudio('${w.id}')" class="px-2.5 py-1.5 rounded-xl font-bold bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 cursor-pointer">
+                    🎧 Audio
+                  </button>
+                  <button type="button" onclick="window.openCheatSheetSection('${w.cheatSec}')" class="px-2.5 py-1.5 rounded-xl font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer">
+                    📖 Notes
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Compact Maintenance Strip for the 3 Passed 23 Oct Categories (80% / 80% / 100%) -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black text-[11px] uppercase">🟢 23 Oct Strong Areas (Keep Sharp)</span>
+            ${strongCats.map(sc => {
+              const st = catStatsMap[sc.id] || getOfficialCategoryStats(sc.id);
+              return `<button type="button" onclick="window.startCategoryQuickSession('${sc.id}', 10)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 text-slate-800 font-bold cursor-pointer">${sc.id}: Oct ${sc.oct}% ➔ Now ${st.accPct !== null ? `${st.accPct}%` : '—'}</button>`;
+            }).join('')}
+          </div>
+          <button type="button" onclick="window.startOriginalStrongMaintenanceSession(15)" class="px-3.5 py-1.5 rounded-xl font-extrabold bg-emerald-700 hover:bg-emerald-800 text-white whitespace-nowrap cursor-pointer self-start md:self-auto">
+            🟢 15-Q Maintenance Check
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. STEP-BY-STEP STUDY SCHEDULE TO EXAM DAY (TUE 29 DEC 2026) -->
+      <div class="bg-white rounded-3xl border-2 border-indigo-200 shadow-xs p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900 border border-indigo-200 text-[11px] font-black uppercase">🗓️ Resit Study Schedule · Sun 27 Dec ➔ Tue 29 Dec 2026</span>
+              <span id="schedule-progress-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold">${doneSteps}/${allStepIds.length} Blocks Done (${schedPct}%)</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-slate-900">Step-by-Step Revision Schedule to Follow</h3>
+            <p class="text-xs text-slate-600">Tick off each block as you finish it — every block launches its exact cram, weak-area drill, or mock exam in one click.</p>
+          </div>
+          <div class="flex items-center gap-3 self-start md:self-center">
+            <div class="w-32 bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
+              <div class="bg-emerald-500 h-full rounded-full transition-all" style="width: ${schedPct}%"></div>
+            </div>
+            ${doneSteps > 0 ? `<button type="button" onclick="window.resetStudyScheduleChecks()" class="text-xs font-bold text-slate-500 hover:text-slate-800 underline cursor-pointer">Reset ticks</button>` : ''}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          ${COUNTDOWN_STUDY_SCHEDULE.map(phase => {
+            const isTodayPhase = phase.matchDaysRem(daysRem);
+            const phaseDone = phase.steps.every(s => !!scheduleChecks[s.id]);
+            return `
+              <div class="rounded-2xl border-2 ${isTodayPhase ? 'border-indigo-500 bg-indigo-50/30' : (phaseDone ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200 bg-slate-50/60')} p-4 space-y-3 flex flex-col justify-between">
+                <div class="space-y-3">
+                  <div class="space-y-1 border-b border-slate-200/80 pb-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                      <span class="px-2.5 py-0.5 rounded-md font-black text-[11px] ${isTodayPhase ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-white'}">${phase.dayBadge}</span>
+                      ${isTodayPhase ? `<span class="px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 font-black text-[10px] uppercase">⚡ Today's Focus</span>` : (phaseDone ? `<span class="text-emerald-700 font-black text-xs">✓ Completed</span>` : '')}
+                    </div>
+                    <h4 class="text-xs sm:text-sm font-black text-slate-900 leading-snug pt-0.5">${phase.title}</h4>
+                  </div>
+
+                  <div class="space-y-2">
+                    ${phase.steps.map(step => {
+                      const checked = !!scheduleChecks[step.id];
+                      return `
+                        <div class="p-3 rounded-xl border ${checked ? 'bg-emerald-50/70 border-emerald-300' : 'bg-white border-slate-200'} space-y-2 text-xs">
+                          <div class="flex items-start gap-2.5">
+                            <button type="button" onclick="window.toggleStudyScheduleItem('${step.id}')" aria-label="Mark ${step.label} complete" class="mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 font-black cursor-pointer ${checked ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-300 hover:border-indigo-500 text-transparent'}">
+                              ✓
+                            </button>
+                            <div class="space-y-0.5 flex-1 min-w-0">
+                              <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-mono font-bold text-[10px]">${step.duration}</span>
+                                <span class="font-extrabold text-slate-900 ${checked ? 'line-through opacity-70' : ''}">${step.label}</span>
+                              </div>
+                              <p class="text-[11px] text-slate-600 leading-relaxed">${step.note}</p>
+                            </div>
+                          </div>
+                          <div class="flex justify-end">
+                            <button type="button" onclick="${step.ctaFn}" class="px-2.5 py-1 rounded-lg font-extrabold text-[11px] ${checked ? 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50' : 'bg-indigo-600 hover:bg-indigo-700 text-white'} cursor-pointer">
+                              ${step.ctaLabel}
+                            </button>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
   window.setDashboardCategoryView = function(viewMode) {
     dashboardCategoryView = viewMode === 'simplified5' ? 'simplified5' : 'official7';
     localStorage.setItem('pcip_dash_cat_view', dashboardCategoryView);
@@ -1230,6 +1678,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const rec = computeActionableRecommendation(catStatsMap);
     const dailyPlan = computeDailyRecommendedPlan();
+
+    renderWeakAreasAndScheduleHub(daysRem, catStatsMap);
 
     const readinessContainer = document.getElementById('dashboard-readiness-container');
     if (readinessContainer) {
@@ -5793,7 +6243,8 @@ document.addEventListener('DOMContentLoaded', () => {
       revisionMeta,
       activityLog,
       mockHistory,
-      questionNotes
+      questionNotes,
+      scheduleChecks
     };
   }
 
@@ -5811,6 +6262,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (Array.isArray(data.bookmarks)) data.bookmarks.forEach(id => bookmarks.add(Number(id)));
     if (data.revisionMeta && typeof data.revisionMeta === 'object') Object.assign(revisionMeta, data.revisionMeta);
     if (data.questionNotes && typeof data.questionNotes === 'object') Object.assign(questionNotes, data.questionNotes);
+    if (data.scheduleChecks && typeof data.scheduleChecks === 'object') {
+      Object.assign(scheduleChecks, data.scheduleChecks);
+      saveScheduleChecks();
+    }
     if (Array.isArray(data.activityLog)) activityLog = [...activityLog, ...data.activityLog].slice(-3000);
     if (Array.isArray(data.mockHistory)) mockHistory = [...mockHistory, ...data.mockHistory].slice(-50);
 
