@@ -5597,7 +5597,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ---------------------------------------------------------------------
-  // 13. QUESTION TELL-TALES & STEM KEYWORD SPOTTER (45 v4.0.1 CLUES)
+  // 13. QUESTION TELL-TALES & QUESTION-TO-ANSWER WORD MATCHER (45 CLUES)
   // ---------------------------------------------------------------------
 
   const telltalesData = [
@@ -5629,7 +5629,26 @@ document.addEventListener('DOMContentLoaded', () => {
             "Manual daily review of employee inboxes"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "5.4.1"
+        "searchRel": "5.4.1",
+        "qHighlights": [
+            "Requirement 5.4.1",
+            "detect and protect",
+            "phishing attacks"
+        ],
+        "aHighlights": [
+            "Automated technical mechanisms",
+            "SPF, DKIM, DMARC",
+            "email filtering"
+        ],
+        "cHighlights": [
+            "Automated technical mechanisms",
+            "SPF, DKIM, DMARC",
+            "email filtering"
+        ],
+        "tHighlights": [
+            "security awareness training"
+        ],
+        "simpleRule": "'Detect and protect' (Req 5.4.1) means automated email/domain technology — whereas 'awareness training' belongs to Req 12.6.3.1."
     },
     {
         "id": 2,
@@ -5659,7 +5678,26 @@ document.addEventListener('DOMContentLoaded', () => {
             "Only when acquiring a new company"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "12.5.2"
+        "searchRel": "12.5.2",
+        "qHighlights": [
+            "how frequently",
+            "Third-Party Service Provider",
+            "confirm its PCI DSS scope"
+        ],
+        "aHighlights": [
+            "every six months",
+            "significant changes"
+        ],
+        "cHighlights": [
+            "Service Provider itself",
+            "every six months",
+            "significant changes"
+        ],
+        "tHighlights": [
+            "every 12 months",
+            "external QSA"
+        ],
+        "simpleRule": "Service Providers confirm scope every 6 months (Merchants do it every 12 months), and the organisation itself must do it."
     },
     {
         "id": 3,
@@ -5691,7 +5729,24 @@ document.addEventListener('DOMContentLoaded', () => {
             "Truncated to the last two digits in the order table"
         ],
         "drillCorrectIdx": 2,
-        "searchRel": "3.3.1"
+        "searchRel": "3.3.1",
+        "qHighlights": [
+            "CVV2",
+            "stored after authorisation"
+        ],
+        "aHighlights": [
+            "not be retained at all",
+            "authorisation completes"
+        ],
+        "cHighlights": [
+            "NEVER be retained after authorisation",
+            "even if encrypted"
+        ],
+        "tHighlights": [
+            "encrypted with AES-256",
+            "Customised Approach"
+        ],
+        "simpleRule": "CVV2 is Sensitive Authentication Data (SAD) — once Day-1 authorisation finishes, it must never be stored, even encrypted."
     },
     {
         "id": 4,
@@ -5722,7 +5777,25 @@ document.addEventListener('DOMContentLoaded', () => {
             "No protection is needed until authorisation finishes"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "3.3.2"
+        "searchRel": "3.3.2",
+        "qHighlights": [
+            "prior to completion of authorisation",
+            "Requirement 3.3.2",
+            "SAD"
+        ],
+        "aHighlights": [
+            "Encrypting the SAD",
+            "strong cryptography",
+            "prior to authorisation completion"
+        ],
+        "cHighlights": [
+            "prior to completion of authorisation",
+            "encrypted using strong cryptography"
+        ],
+        "tHighlights": [
+            "plaintext"
+        ],
+        "simpleRule": "Before authorisation finishes, queued electronic SAD is allowed only if protected with strong encryption (then deleted straight after)."
     },
     {
         "id": 5,
@@ -5746,7 +5819,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "trapReasoning": "Candidates mix up visual masking (hiding digits on display) with truncation (permanently deleting middle digits in storage).",
         "correctAnswer": "Masking (minimum digits needed, max BIN 6–8 digits + last 4 under Req 3.4.1) protects displays/receipts only; stored PANs require strong crypto, keyed hash, truncation, or index tokens (Req 3.5.1).",
         "citation": "PCI DSS v4.0.1 Req 3.4.1 & 3.5.1: PAN is masked when displayed; PAN is rendered unreadable anywhere it is stored.",
-        "stemExample": "Customer service staff without a documented business need view full PANs look up orders on screen. Under Requirement 3.4.1, what is the maximum PAN portion that may be displayed?",
+        "stemExample": "Customer service staff without a documented business need view customer orders on screen. Under Requirement 3.4.1, what is the maximum PAN portion that may be displayed?",
         "drillChoices": [
             "Full PAN if the workstation uses BitLocker",
             "At most the BIN (first 6–8 digits) and the last four digits",
@@ -5754,7 +5827,25 @@ document.addEventListener('DOMContentLoaded', () => {
             "First four digits and CVV2"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "3.4.1"
+        "searchRel": "3.4.1",
+        "qHighlights": [
+            "on screen",
+            "maximum PAN portion",
+            "displayed"
+        ],
+        "aHighlights": [
+            "BIN (first 6–8 digits)",
+            "last four digits"
+        ],
+        "cHighlights": [
+            "Masking",
+            "BIN 6–8 digits + last 4",
+            "displays/receipts only"
+        ],
+        "tHighlights": [
+            "SQL database"
+        ],
+        "simpleRule": "'Displayed on screen or receipt' points to visual masking (at most BIN + last 4 digits), whereas 'stored' requires encryption, hashing, truncation, or tokens."
     },
     {
         "id": 6,
@@ -5786,7 +5877,24 @@ document.addEventListener('DOMContentLoaded', () => {
             "External scans allow CVSS 6.9 vulnerabilities without remediation"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "11.3.2"
+        "searchRel": "11.3.2",
+        "qHighlights": [
+            "internal vulnerability scans",
+            "external vulnerability scans"
+        ],
+        "aHighlights": [
+            "Internal scans must be authenticated",
+            "external scans must be run by a PCI SSC ASV"
+        ],
+        "cHighlights": [
+            "External scans: quarterly by a PCI SSC ASV",
+            "Internal scans: quarterly authenticated scans"
+        ],
+        "tHighlights": [
+            "Internal IT staff run quarterly external scans",
+            "unauthenticated"
+        ],
+        "simpleRule": "Internal quarterly scans must be authenticated (logged-in); external quarterly scans must be run by an independent PCI SSC ASV."
     },
     {
         "id": 7,
@@ -5817,7 +5925,23 @@ document.addEventListener('DOMContentLoaded', () => {
             "Semi-annual firewall ruleset review (Req 1.2.7)"
         ],
         "drillCorrectIdx": 2,
-        "searchRel": "11.4"
+        "searchRel": "11.4",
+        "qHighlights": [
+            "actively attempt to exploit",
+            "network and application layers"
+        ],
+        "aHighlights": [
+            "Annual internal and external penetration testing"
+        ],
+        "cHighlights": [
+            "penetration testing",
+            "network and application layers",
+            "every 12 months"
+        ],
+        "tHighlights": [
+            "vulnerability scans"
+        ],
+        "simpleRule": "'Actively exploit weaknesses' always points to annual Penetration Testing (Req 11.4), not quarterly vulnerability scanning."
     },
     {
         "id": 8,
@@ -5848,7 +5972,25 @@ document.addEventListener('DOMContentLoaded', () => {
             "Once every three years"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "11.4.6"
+        "searchRel": "11.4.6",
+        "qHighlights": [
+            "Service Provider",
+            "How frequently",
+            "penetration-test those segmentation controls"
+        ],
+        "aHighlights": [
+            "every six months",
+            "after any segmentation changes"
+        ],
+        "cHighlights": [
+            "Service Providers",
+            "penetration-test segmentation controls",
+            "every six months"
+        ],
+        "tHighlights": [
+            "Every 12 months"
+        ],
+        "simpleRule": "Service Providers penetration-test network segmentation every 6 months (Merchants test segmentation every 12 months)."
     },
     {
         "id": 9,
@@ -5879,7 +6021,23 @@ document.addEventListener('DOMContentLoaded', () => {
             "Within three months prior to the next ASV scan"
         ],
         "drillCorrectIdx": 2,
-        "searchRel": "6.3.3"
+        "searchRel": "6.3.3",
+        "qHighlights": [
+            "maximum timeframe",
+            "critical security patch"
+        ],
+        "aHighlights": [
+            "Within one month (30 days) of release"
+        ],
+        "cHighlights": [
+            "critical and high-security patches",
+            "within one month (30 days)"
+        ],
+        "tHighlights": [
+            "Within 14 days",
+            "within 90 days"
+        ],
+        "simpleRule": "Critical and high-security patches always have a strict 1-month (30-day) installation deadline from vendor release."
     },
     {
         "id": 10,
@@ -5911,7 +6069,26 @@ document.addEventListener('DOMContentLoaded', () => {
             "Quarterly rogue wireless access point scanning (Req 11.2.1)"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "6.4.3"
+        "searchRel": "6.4.3",
+        "qHighlights": [
+            "e-skimming",
+            "JavaScript",
+            "consumer's browser",
+            "checkout page"
+        ],
+        "aHighlights": [
+            "Payment-page script authorisation, inventory & integrity",
+            "weekly tamper detection"
+        ],
+        "cHighlights": [
+            "Authorise, inventory, justify, and assure integrity",
+            "payment-page script",
+            "at least weekly"
+        ],
+        "tHighlights": [
+            "Web Application Firewall (WAF)"
+        ],
+        "simpleRule": "Scripts running in the shopper's browser bypass server firewalls — they need script inventory/integrity (6.4.3) and weekly tamper alerts (11.6.1)."
     },
     {
         "id": 11,
@@ -5942,7 +6119,26 @@ document.addEventListener('DOMContentLoaded', () => {
             "Only Service Providers need a WAF under v4.0.1"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "6.4.2"
+        "searchRel": "6.4.2",
+        "qHighlights": [
+            "manual secure code review",
+            "Requirement 6.4.2",
+            "public-facing web application",
+            "without deploying a WAF"
+        ],
+        "aHighlights": [
+            "No",
+            "automated technical solution (e.g. WAF)",
+            "continually detects and prevents web attacks"
+        ],
+        "cHighlights": [
+            "automated technical solution (such as a WAF)",
+            "continually detects and prevents web-based attacks"
+        ],
+        "tHighlights": [
+            "manual secure code review"
+        ],
+        "simpleRule": "In PCI DSS v4.0.1, public-facing web apps MUST have a continually active automated WAF — manual code review alone is no longer allowed."
     },
     {
         "id": 12,
@@ -5974,7 +6170,24 @@ document.addEventListener('DOMContentLoaded', () => {
             "Only if the password is shorter than 12 characters"
         ],
         "drillCorrectIdx": 2,
-        "searchRel": "8.4.2"
+        "searchRel": "8.4.2",
+        "qHighlights": [
+            "corporate office LAN",
+            "logs into a CDE",
+            "non-administrative account",
+            "is MFA required"
+        ],
+        "aHighlights": [
+            "Yes",
+            "MFA for all individual workforce access into the CDE"
+        ],
+        "cHighlights": [
+            "MFA is required for ALL individual access into the CDE"
+        ],
+        "tHighlights": [
+            "only need a 12-character password"
+        ],
+        "simpleRule": "In v4.0.1 (Req 8.4.2), MFA is mandatory for ALL workforce logins into the CDE — even non-admin staff sitting inside the office LAN."
     },
     {
         "id": 13,
@@ -6005,7 +6218,24 @@ document.addEventListener('DOMContentLoaded', () => {
             "Valid only on SAQ D"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "Compensating"
+        "searchRel": "Compensating",
+        "qHighlights": [
+            "Compensating Control Worksheet",
+            "cost-prohibitive"
+        ],
+        "aHighlights": [
+            "Invalid",
+            "financial cost is never a legitimate constraint"
+        ],
+        "cHighlights": [
+            "Reject financial cost",
+            "legitimate technical or business constraint"
+        ],
+        "tHighlights": [
+            "CFO signs off",
+            "IT budget"
+        ],
+        "simpleRule": "Money or budget cost is NEVER accepted as a reason for a Compensating Control — only genuine technical or business constraints count."
     },
     {
         "id": 14,
@@ -6037,7 +6267,25 @@ document.addEventListener('DOMContentLoaded', () => {
             "Only if the merchant writes the assessor's testing procedures"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "Customised"
+        "searchRel": "Customised",
+        "qHighlights": [
+            "validating via SAQ D",
+            "Customised Approach",
+            "Is this permitted"
+        ],
+        "aHighlights": [
+            "No",
+            "SAQ entities are ineligible for the Customised Approach",
+            "requires a ROC"
+        ],
+        "cHighlights": [
+            "Customised Approach",
+            "never eligible on any SAQ"
+        ],
+        "tHighlights": [
+            "SAQ D merchant uses the Customised Approach"
+        ],
+        "simpleRule": "The Customised Approach is strictly banned on every SAQ — it can only be used in a full QSA or ISA Report on Compliance (ROC)."
     },
     {
         "id": 15,
@@ -6068,7 +6316,24 @@ document.addEventListener('DOMContentLoaded', () => {
             "Appendix C (Compensating Control Worksheet)"
         ],
         "drillCorrectIdx": 0,
-        "searchRel": "12.3.1"
+        "searchRel": "12.3.1",
+        "qHighlights": [
+            "Targeted Risk Analysis",
+            "flexible control frequencies",
+            "Defined Approach"
+        ],
+        "aHighlights": [
+            "Requirement 12.3.1",
+            "every 12 months"
+        ],
+        "cHighlights": [
+            "Targeted Risk Analysis under Requirement 12.3.1",
+            "every 12 months"
+        ],
+        "tHighlights": [
+            "Requirement 12.3.2"
+        ],
+        "simpleRule": "Flexible frequencies in the Defined Approach use a Req 12.3.1 TRA (reviewed every 12 months) — Req 12.3.2 is only for the Customised Approach."
     },
     {
         "id": 16,
@@ -6100,7 +6365,23 @@ document.addEventListener('DOMContentLoaded', () => {
             "SAQ B-IP"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "SAQ A-EP"
+        "searchRel": "SAQ A-EP",
+        "qHighlights": [
+            "online shop hosts its own checkout HTML page",
+            "Direct Post",
+            "Which SAQ"
+        ],
+        "aHighlights": [
+            "SAQ A-EP"
+        ],
+        "cHighlights": [
+            "SAQ A-EP",
+            "merchant web server serves the checkout page/Direct Post/JS"
+        ],
+        "tHighlights": [
+            "picks SAQ A"
+        ],
+        "simpleRule": "When the merchant's own web server delivers the checkout HTML or Direct Post script, it cannot use SAQ A — it needs SAQ A-EP."
     },
     {
         "id": 17,
@@ -6131,7 +6412,25 @@ document.addEventListener('DOMContentLoaded', () => {
             "SAQ D for Merchants"
         ],
         "drillCorrectIdx": 3,
-        "searchRel": "SAQ A-EP"
+        "searchRel": "SAQ A-EP",
+        "qHighlights": [
+            "merchant's cloud API",
+            "holds it solely in RAM",
+            "never writes to disk",
+            "Which SAQ"
+        ],
+        "aHighlights": [
+            "SAQ D for Merchants"
+        ],
+        "cHighlights": [
+            "SAQ D for Merchants",
+            "merchant's own backend servers—even exclusively in RAM"
+        ],
+        "tHighlights": [
+            "SAQ A-EP",
+            "volatile RAM"
+        ],
+        "simpleRule": "If card numbers touch the merchant's own server even briefly in RAM without saving to disk, SAQ A and A-EP are disqualified — pick SAQ D."
     },
     {
         "id": 18,
@@ -6163,7 +6462,25 @@ document.addEventListener('DOMContentLoaded', () => {
             "They qualify for SAQ A instead"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "SAQ C-VT"
+        "searchRel": "SAQ C-VT",
+        "qHighlights": [
+            "web-browser Virtual Terminal",
+            "plugs in a USB magnetic-stripe reader",
+            "qualify for SAQ C-VT"
+        ],
+        "aHighlights": [
+            "No",
+            "attaching a hardware card reader immediately disqualifies SAQ C-VT"
+        ],
+        "cHighlights": [
+            "manual keyboard entry only",
+            "zero attached card readers"
+        ],
+        "tHighlights": [
+            "USB swipe reader",
+            "still qualifies for SAQ C-VT"
+        ],
+        "simpleRule": "SAQ C-VT allows manual keyboard typing ONLY — plugging any USB swipe or chip reader into that PC immediately disqualifies SAQ C-VT."
     },
     {
         "id": 19,
@@ -6194,7 +6511,23 @@ document.addEventListener('DOMContentLoaded', () => {
             "SAQ D for Service Providers"
         ],
         "drillCorrectIdx": 3,
-        "searchRel": "SAQ D"
+        "searchRel": "SAQ D",
+        "qHighlights": [
+            "Third-Party Service Provider",
+            "stores zero cardholder data",
+            "Which SAQ"
+        ],
+        "aHighlights": [
+            "SAQ D for Service Providers"
+        ],
+        "cHighlights": [
+            "SAQ D for Service Providers",
+            "ONLY Self-Assessment Questionnaire ever available to a Service Provider"
+        ],
+        "tHighlights": [
+            "SAQ A"
+        ],
+        "simpleRule": "Service Providers can NEVER use short merchant SAQs (A, B, C, or P2PE) — even with zero stored data, they must use SAQ D for Service Providers."
     },
     {
         "id": 20,
@@ -6226,7 +6559,26 @@ document.addEventListener('DOMContentLoaded', () => {
             "SAQ C-VT"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "paper"
+        "searchRel": "paper",
+        "qHighlights": [
+            "standalone IP terminal",
+            "stores zero electronic CHD",
+            "paper terminal receipts",
+            "Which SAQ"
+        ],
+        "aHighlights": [
+            "SAQ B-IP",
+            "paper-only storage protected per Req 9 does not disqualify short SAQs"
+        ],
+        "cHighlights": [
+            "Paper-only receipts",
+            "preserve short-SAQ eligibility",
+            "electronic CHD storage (even encrypted) mandates SAQ D"
+        ],
+        "tHighlights": [
+            "paper merchant receipts forces SAQ D"
+        ],
+        "simpleRule": "Paper receipts locked in a cabinet do NOT disqualify short SAQs like SAQ B-IP — only electronic card storage forces SAQ D."
     },
     {
         "id": 21,
@@ -6258,7 +6610,23 @@ document.addEventListener('DOMContentLoaded', () => {
             "SAQ A"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "SAQ B-IP"
+        "searchRel": "SAQ B-IP",
+        "qHighlights": [
+            "standalone PTS-approved terminal",
+            "4G cellular SIM",
+            "IP packets directly to the acquirer",
+            "Which SAQ"
+        ],
+        "aHighlights": [
+            "SAQ B-IP"
+        ],
+        "cHighlights": [
+            "standalone PTS terminal over IP/Ethernet/Wi-Fi/4G SIM = SAQ B-IP"
+        ],
+        "tHighlights": [
+            "4G cellular SIM uses SAQ B"
+        ],
+        "simpleRule": "A standalone card terminal using a 4G/5G SIM sends IP data packets (not analogue dial-up), so it qualifies for SAQ B-IP rather than SAQ B."
     },
     {
         "id": 22,
@@ -6290,7 +6658,26 @@ document.addEventListener('DOMContentLoaded', () => {
             "They qualify for SAQ A instead"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "P2PE"
+        "searchRel": "P2PE",
+        "qHighlights": [
+            "proprietary 'End-to-End Encryption (E2EE)'",
+            "NOT listed on the PCI SSC Validated P2PE Solutions list",
+            "Can it use SAQ P2PE"
+        ],
+        "aHighlights": [
+            "No",
+            "restricted strictly to solutions listed on the official PCI SSC Validated P2PE list",
+            "PIM"
+        ],
+        "cHighlights": [
+            "officially PCI SSC-listed Validated P2PE Solution",
+            "P2PE Instruction Manual (PIM)"
+        ],
+        "tHighlights": [
+            "proprietary AES-256 End-to-End Encryption",
+            "automatically qualifies for SAQ P2PE"
+        ],
+        "simpleRule": "Vendor 'E2EE' is NOT enough for SAQ P2PE — the solution MUST appear on the official PCI SSC Validated P2PE list and follow the PIM."
     },
     {
         "id": 23,
@@ -6321,7 +6708,27 @@ document.addEventListener('DOMContentLoaded', () => {
             "Only reviewed following a confirmed breach"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "10.4.1"
+        "searchRel": "10.4.1",
+        "qHighlights": [
+            "how must audit logs",
+            "CDE databases and perimeter firewalls",
+            "be reviewed"
+        ],
+        "aHighlights": [
+            "at least once daily",
+            "automated mechanisms"
+        ],
+        "cHighlights": [
+            "automated mechanisms",
+            "at least once daily",
+            "CDE components",
+            "security-function systems"
+        ],
+        "tHighlights": [
+            "Manual human reading",
+            "weekly"
+        ],
+        "simpleRule": "CDE systems and security devices (firewalls, IDS, MFA) require automated log reviews every single day — not manual or weekly checks."
     },
     {
         "id": 24,
@@ -6352,7 +6759,26 @@ document.addEventListener('DOMContentLoaded', () => {
             "Screen masking of PAN displays (Req 3.4.1)"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "11.5.2"
+        "searchRel": "11.5.2",
+        "qHighlights": [
+            "alert personnel",
+            "unauthorised modifications",
+            "critical operating system binaries and configuration files",
+            "at least weekly"
+        ],
+        "aHighlights": [
+            "change-detection mechanism",
+            "File Integrity Monitoring (Req 11.5.2)"
+        ],
+        "cHighlights": [
+            "change-detection mechanism (such as FIM)",
+            "unauthorised modification of critical files",
+            "at least once weekly"
+        ],
+        "tHighlights": [
+            "anti-malware scanning"
+        ],
+        "simpleRule": "'Alert to unauthorised changes in critical system/config files' is the textbook definition of weekly File Integrity Monitoring (FIM)."
     },
     {
         "id": 25,
@@ -6383,7 +6809,26 @@ document.addEventListener('DOMContentLoaded', () => {
             "Wait until the next annual QSA audit to review the folder"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "12.10.7"
+        "searchRel": "12.10.7",
+        "qHighlights": [
+            "finds unencrypted customer PANs",
+            "out-of-scope corporate marketing share",
+            "Req 12.10.7"
+        ],
+        "aHighlights": [
+            "incident response procedures",
+            "check for SAD",
+            "securely delete/migrate data",
+            "remediate the leak"
+        ],
+        "cHighlights": [
+            "invoke Req 12.10.7 procedures",
+            "check for SAD, securely delete/migrate data, trace origin, and fix the leak"
+        ],
+        "tHighlights": [
+            "Simply delete the stray spreadsheet"
+        ],
+        "simpleRule": "Finding unexpected PAN outside the CDE triggers full Incident Response (12.10.7) to check for SAD, secure/delete the files, and close the leak."
     },
     {
         "id": 26,
@@ -6415,7 +6860,22 @@ document.addEventListener('DOMContentLoaded', () => {
             "The PCI Security Standards Council"
         ],
         "drillCorrectIdx": 2,
-        "searchRel": "Issuer"
+        "searchRel": "Issuer",
+        "qHighlights": [
+            "which entity",
+            "real-time decision to approve or decline",
+            "authorisation request"
+        ],
+        "aHighlights": [
+            "The Issuer (Issuing Bank)"
+        ],
+        "cHighlights": [
+            "Only the Card Issuer approves or declines authorisation"
+        ],
+        "tHighlights": [
+            "Payment Gateway or Acquiring Bank approves"
+        ],
+        "simpleRule": "Gateways and acquirers only pass messages along — ONLY the cardholder's Issuing Bank can approve or decline an authorisation."
     },
     {
         "id": 27,
@@ -6447,7 +6907,23 @@ document.addEventListener('DOMContentLoaded', () => {
             "Participating Organisations (POs)"
         ],
         "drillCorrectIdx": 2,
-        "searchRel": "enforces"
+        "searchRel": "enforces",
+        "qHighlights": [
+            "Which entities",
+            "enforce PCI DSS compliance",
+            "define Merchant Levels",
+            "levy financial penalties"
+        ],
+        "aHighlights": [
+            "Individual Payment Brands and Acquirers"
+        ],
+        "cHighlights": [
+            "Payment Brands and Acquirers enforce compliance, set levels, and levy fines"
+        ],
+        "tHighlights": [
+            "PCI Security Standards Council levies"
+        ],
+        "simpleRule": "The PCI SSC only writes standards and qualifies assessors — Payment Brands and Acquirers enforce compliance, set levels, and issue fines."
     },
     {
         "id": 28,
@@ -6478,7 +6954,25 @@ document.addEventListener('DOMContentLoaded', () => {
             "Permitted for up to 30 days per year"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "6.5.5"
+        "searchRel": "6.5.5",
+        "qHighlights": [
+            "clone last month's encrypted production orders",
+            "live PANs",
+            "QA staging environment"
+        ],
+        "aHighlights": [
+            "Prohibited",
+            "live PANs must not be used in pre-production/test environments",
+            "synthetic test data"
+        ],
+        "cHighlights": [
+            "Live PANs must NOT be used in pre-production, test, or development environments"
+        ],
+        "tHighlights": [
+            "Allowed for 48 hours",
+            "CISO approves"
+        ],
+        "simpleRule": "Real customer PANs (even encrypted) are strictly banned in test, dev, or QA staging — developers must use fictional/synthetic test cards."
     },
     {
         "id": 29,
@@ -6510,7 +7004,21 @@ document.addEventListener('DOMContentLoaded', () => {
             "Requirement 12.6.3"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "12.8"
+        "searchRel": "12.8",
+        "qHighlights": [
+            "Service-Provider-Only requirement",
+            "Third-Party Service Provider provide written acknowledgment to its customers"
+        ],
+        "aHighlights": [
+            "Requirement 12.9.1"
+        ],
+        "cHighlights": [
+            "Req 12.9 = Service Provider's duty to acknowledge responsibility to customers"
+        ],
+        "tHighlights": [
+            "citing Req 12.8"
+        ],
+        "simpleRule": "Watch who is the subject: Merchant managing its vendors = Req 12.8; Service Provider giving written acknowledgment TO its customers = Req 12.9.1."
     },
     {
         "id": 30,
@@ -6541,7 +7049,24 @@ document.addEventListener('DOMContentLoaded', () => {
             "Only administrators must rotate every 30 days"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "8.3.9"
+        "searchRel": "8.3.9",
+        "qHighlights": [
+            "passwords combined with MFA",
+            "Req 8.3.9",
+            "changing those passwords every 90 days"
+        ],
+        "aHighlights": [
+            "No",
+            "90-day rotation applies only to user access via passwords alone without MFA"
+        ],
+        "cHighlights": [
+            "90d rotation (8.3.9) ONLY when MFA is NOT present"
+        ],
+        "tHighlights": [
+            "protected by MFA must still rotate",
+            "every 90 days"
+        ],
+        "simpleRule": "In PCI DSS v4.0.1, when MFA protects an account, forced 90-day password changes are NO LONGER required (8.3.9 applies only to password-only access)."
     },
     {
         "id": 31,
@@ -6573,7 +7098,24 @@ document.addEventListener('DOMContentLoaded', () => {
             "Call-centre agent laptop SSDs"
         ],
         "drillCorrectIdx": 2,
-        "searchRel": "3.5.1.2"
+        "searchRel": "3.5.1.2",
+        "qHighlights": [
+            "Requirement 3.5.1.2",
+            "which storage medium",
+            "standalone full-disk encryption permitted"
+        ],
+        "aHighlights": [
+            "Removable electronic media only",
+            "portable backup tapes or USB drives"
+        ],
+        "cHighlights": [
+            "ONLY on removable electronic media (Req 3.5.1.2)"
+        ],
+        "tHighlights": [
+            "BitLocker full-disk encryption",
+            "production SQL server"
+        ],
+        "simpleRule": "Standalone full-disk encryption (like BitLocker) unlocks as soon as a server boots, so v4.0.1 allows it ONLY on removable media (USB/tapes)."
     },
     {
         "id": 32,
@@ -6605,7 +7147,25 @@ document.addEventListener('DOMContentLoaded', () => {
             "Only if MD5 is disabled"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "3.5.1.1"
+        "searchRel": "3.5.1.1",
+        "qHighlights": [
+            "SHA-256 with a random salt",
+            "no secret cryptographic key",
+            "Does this meet PCI DSS v4.0.1 Req 3.5.1.1"
+        ],
+        "aHighlights": [
+            "No",
+            "keyed cryptographic hashes (e.g. HMAC)",
+            "secret key management"
+        ],
+        "cHighlights": [
+            "keyed cryptographic hashes of the entire PAN (e.g. HMAC)",
+            "protected secret keys"
+        ],
+        "tHighlights": [
+            "SHA-256 hashing with a unique random per-record salt"
+        ],
+        "simpleRule": "Plain or salted SHA-256 can be brute-forced across 16-digit card numbers — v4.0.1 requires a KEYED cryptographic hash (HMAC) with a secret key."
     },
     {
         "id": 33,
@@ -6637,7 +7197,23 @@ document.addEventListener('DOMContentLoaded', () => {
             "Requirement 10.5.1"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "4.2.2"
+        "searchRel": "4.2.2",
+        "qHighlights": [
+            "plaintext PANs via customer chat",
+            "by email",
+            "end-user messaging of PAN"
+        ],
+        "aHighlights": [
+            "Requirement 4.2.2"
+        ],
+        "cHighlights": [
+            "Requirement 4",
+            "never send unprotected PAN via email/SMS/chat (4.2.2)"
+        ],
+        "tHighlights": [
+            "Requirement 3.5.1"
+        ],
+        "simpleRule": "Sending PAN over networks, email, SMS, or chat is data IN TRANSIT — so it always falls under Requirement 4 (specifically Req 4.2.2), not Req 3."
     },
     {
         "id": 34,
@@ -6669,7 +7245,23 @@ document.addEventListener('DOMContentLoaded', () => {
             "Weekly via automated FIM"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "7.2.4"
+        "searchRel": "7.2.4",
+        "qHighlights": [
+            "Requirement 7.2.4",
+            "how frequently",
+            "all user accounts and related access privileges",
+            "be reviewed"
+        ],
+        "aHighlights": [
+            "At least once every six months"
+        ],
+        "cHighlights": [
+            "6-monthly reviews (7.2.4)"
+        ],
+        "tHighlights": [
+            "every 12 months"
+        ],
+        "simpleRule": "All user and vendor access privileges must be reviewed at least every 6 months under Req 7.2.4 (just like firewall rulesets under Req 1.2.7)."
     },
     {
         "id": 35,
@@ -6701,7 +7293,22 @@ document.addEventListener('DOMContentLoaded', () => {
             "At least three years"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "9.3.4"
+        "searchRel": "9.3.4",
+        "qHighlights": [
+            "minimum retention period",
+            "visitor logs",
+            "CCTV recordings"
+        ],
+        "aHighlights": [
+            "At least three months (90 days)"
+        ],
+        "cHighlights": [
+            "visitor logs (9.3.4) and CDE CCTV footage (9.2.1.1) for at least 3 months"
+        ],
+        "tHighlights": [
+            "12 months"
+        ],
+        "simpleRule": "Physical security records (visitor logs and CDE CCTV video) must be kept for at least 3 months (90 days) — whereas digital audit logs are 12 months."
     },
     {
         "id": 36,
@@ -6733,7 +7340,24 @@ document.addEventListener('DOMContentLoaded', () => {
             "Retain for six months total"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "10.5.1"
+        "searchRel": "10.5.1",
+        "qHighlights": [
+            "Requirement 10.5.1",
+            "two mandatory timeframes",
+            "retaining system audit log history"
+        ],
+        "aHighlights": [
+            "at least 12 months",
+            "most recent three months immediately available"
+        ],
+        "cHighlights": [
+            "≥12 months",
+            "≥3 months immediately available (10.5.1)"
+        ],
+        "tHighlights": [
+            "3 months total"
+        ],
+        "simpleRule": "Digital audit logs always use the 12 / 3 rule: retain at least 12 months in total, with the latest 3 months immediately searchable online."
     },
     {
         "id": 37,
@@ -6765,7 +7389,24 @@ document.addEventListener('DOMContentLoaded', () => {
             "In Place with CCW"
         ],
         "drillCorrectIdx": 2,
-        "searchRel": "In Place with Remediation"
+        "searchRel": "In Place with Remediation",
+        "qHighlights": [
+            "missed six months ago",
+            "before the assessment closed",
+            "ran passing scans AND fixed its BAU",
+            "Which ROC finding"
+        ],
+        "aHighlights": [
+            "In Place with Remediation"
+        ],
+        "cHighlights": [
+            "'In Place with Remediation'",
+            "control fixed + BAU root-cause addressed prior to ROC close"
+        ],
+        "tHighlights": [
+            "Mark 'In Place' silently"
+        ],
+        "simpleRule": "When a control lapsed earlier in the year, and BOTH the control and the BAU process were fixed before the ROC closed, pick 'In Place with Remediation'."
     },
     {
         "id": 38,
@@ -6796,7 +7437,23 @@ document.addEventListener('DOMContentLoaded', () => {
             "Mark the requirement Not Applicable"
         ],
         "drillCorrectIdx": 2,
-        "searchRel": "sampling"
+        "searchRel": "sampling",
+        "qHighlights": [
+            "samples 15 identically managed Linux servers",
+            "1 server is missing",
+            "critical security patch"
+        ],
+        "aHighlights": [
+            "Investigate the BAU patch-management failure",
+            "remediate across the entire server population"
+        ],
+        "cHighlights": [
+            "any sample failure requires remediating the root cause across the entire population"
+        ],
+        "tHighlights": [
+            "draw 5 extra servers"
+        ],
+        "simpleRule": "If even 1 sampled server fails, the shared BAU process failed — you must investigate and fix the issue across the ENTIRE server population."
     },
     {
         "id": 39,
@@ -6828,7 +7485,24 @@ document.addEventListener('DOMContentLoaded', () => {
             "Mark Requirement 12.8 Not Applicable"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "SOC 2"
+        "searchRel": "SOC 2",
+        "qHighlights": [
+            "TPSP holds ISO 27001 and SOC 2 Type II",
+            "not completed its own PCI DSS assessment",
+            "achieve PCI DSS compliance"
+        ],
+        "aHighlights": [
+            "assessed on-demand as part of the merchant's own PCI DSS assessment",
+            "obtain a PCI DSS AOC"
+        ],
+        "cHighlights": [
+            "own annual PCI DSS assessment and provide a Service Provider AOC",
+            "tested on-demand during each customer's PCI DSS assessment"
+        ],
+        "tHighlights": [
+            "ISO 27001 certificate and SOC 2 Type II report in place of PCI DSS"
+        ],
+        "simpleRule": "ISO 27001 and SOC 2 never replace PCI DSS — without its own PCI AOC, the vendor's controls must be tested inside the customer's PCI audit."
     },
     {
         "id": 40,
@@ -6860,7 +7534,23 @@ document.addEventListener('DOMContentLoaded', () => {
             "Exempt if running on a separate VLAN tag"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "Security-Impacting"
+        "searchRel": "Security-Impacting",
+        "qHighlights": [
+            "Active Directory server",
+            "stores zero cardholder data",
+            "authenticates administrators logging into CDE"
+        ],
+        "aHighlights": [
+            "In scope",
+            "Security-Impacting / Connected-To system component"
+        ],
+        "cHighlights": [
+            "CDE + Connected-To + Security-Impacting systems (AD, DNS, NTP, SIEM, NSCs)"
+        ],
+        "tHighlights": [
+            "out of scope because they never store PANs"
+        ],
+        "simpleRule": "Systems like Active Directory, DNS, NTP, SIEM, and firewalls control CDE security — so they are ALWAYS in PCI DSS scope even with zero PANs."
     },
     {
         "id": 41,
@@ -6892,7 +7582,23 @@ document.addEventListener('DOMContentLoaded', () => {
             "The Luhn check digit"
         ],
         "drillCorrectIdx": 2,
-        "searchRel": "Service Code"
+        "searchRel": "Service Code",
+        "qHighlights": [
+            "three-digit value encoded in magnetic-stripe track data",
+            "card acceptance rules",
+            "classified as Cardholder Data (CHD)"
+        ],
+        "aHighlights": [
+            "The three-digit Service Code"
+        ],
+        "cHighlights": [
+            "Service Code = CHD",
+            "CVV1/iCVV/CVV2 = SAD"
+        ],
+        "tHighlights": [
+            "3-digit Service Code is SAD"
+        ],
+        "simpleRule": "Don't mix up the two 3-digit codes: the 3-digit Service Code (chip/international rules) is storable CHD, whereas 3-digit CVV2 is never-store SAD."
     },
     {
         "id": 42,
@@ -6924,7 +7630,26 @@ document.addEventListener('DOMContentLoaded', () => {
             "It requires 120 CPE hours every year"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "PCIP"
+        "searchRel": "PCIP",
+        "qHighlights": [
+            "certified PCIP resigns",
+            "changing employers",
+            "what CPE requirement"
+        ],
+        "aHighlights": [
+            "remains with the individual (portable)",
+            "30 CPE hours over its 3-year term",
+            "at least 10 CPEs per year"
+        ],
+        "cHighlights": [
+            "individual & portable across employers",
+            "3 years requiring 30 total CPEs (at least 10 CPEs/year)"
+        ],
+        "tHighlights": [
+            "40 or 120 CPEs",
+            "loses their credential"
+        ],
+        "simpleRule": "PCIP belongs to YOU (portable across jobs, 3-year term, 30 CPEs total / min 10 per year) — whereas an ISA belongs to the sponsoring employer."
     },
     {
         "id": 43,
@@ -6956,7 +7681,23 @@ document.addEventListener('DOMContentLoaded', () => {
             "Check the firewall on the PCI SSF Validated Payment Software list"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "SSF"
+        "searchRel": "SSF",
+        "qHighlights": [
+            "firewall vendor",
+            "Officially PCI SSC Certified Hardware",
+            "evaluate this claim"
+        ],
+        "aHighlights": [
+            "claim is false",
+            "PCI SSC does not certify or list general network firewalls"
+        ],
+        "cHighlights": [
+            "No 'PCI-certified firewall/OS/AV' list exists"
+        ],
+        "tHighlights": [
+            "PCI SSC Approved Firewalls List"
+        ],
+        "simpleRule": "The PCI SSC never certifies general network firewalls, operating systems, or antivirus products — only payment terminals (PTS) and payment apps (SSF)."
     },
     {
         "id": 44,
@@ -6988,7 +7729,25 @@ document.addEventListener('DOMContentLoaded', () => {
             "Run an external ASV scan instead"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "11.2.1"
+        "searchRel": "11.2.1",
+        "qHighlights": [
+            "zero wireless networks",
+            "'No Wireless Devices' policy",
+            "Requirement 11.2.1",
+            "what wireless testing"
+        ],
+        "aHighlights": [
+            "detect unauthorised wireless access points",
+            "every three months",
+            "despite the no-wireless policy"
+        ],
+        "cHighlights": [
+            "3 months: rogue wireless checks (11.2.1, even with a no-Wi-Fi policy!)"
+        ],
+        "tHighlights": [
+            "eliminates quarterly rogue wireless testing"
+        ],
+        "simpleRule": "Even when a company bans Wi-Fi completely, someone could plug in a rogue router — so rogue wireless checks are still required every 3 months."
     },
     {
         "id": 45,
@@ -7020,19 +7779,37 @@ document.addEventListener('DOMContentLoaded', () => {
             "Any service provider with more than 10 employees"
         ],
         "drillCorrectIdx": 1,
-        "searchRel": "300,000"
+        "searchRel": "300,000",
+        "qHighlights": [
+            "Visa (CISP) and Mastercard (SDP)",
+            "transaction threshold",
+            "Third-Party Service Provider as Level 1"
+        ],
+        "aHighlights": [
+            "Over 300,000 brand transactions per year"
+        ],
+        "cHighlights": [
+            "Service Provider L1 >300k brand txns/yr",
+            "Merchant L1 typically >6M"
+        ],
+        "tHighlights": [
+            "Merchant Level 1 threshold is 300,000"
+        ],
+        "simpleRule": "Watch whether the stem asks for a Service Provider (>300,000 annual brand transactions = Level 1) or a Merchant (>6 million = Level 1)."
     }
 ];
 
   let telltaleSearchTerm = '';
   let telltaleSelectedCategory = 'all';
   let telltaleSelectedExamCat = 'all';
-  let telltaleExpandedCards = new Set([1, 3, 16]);
+  let telltaleExpandedCards = new Set([1, 43]);
 
-  // Interactive Stem Keyword Spotter Mini-Drill state (Zero main stat impact)
+  // Interactive Question-to-Answer Word-Matcher Drill state (Zero main stat impact)
+  // Defaults to Visual Study Mode (highlights ON!) so yellow question words -> green answer words are immediately clear
   let telltaleDrillIdx = 0;
   let telltaleDrillOrder = telltalesData.map(x => x.id);
-  let telltaleDrillShowClues = false;
+  let telltaleDrillQuizMode = false; // false = Visual Study Mode (highlights ON); true = Quiz Mode (hide highlights until answered/clicked)
+  let telltaleDrillShowClues = true;
   let telltaleDrillChosenOpt = null;
   let telltaleDrillWeakOnly = false;
 
@@ -7049,30 +7826,33 @@ document.addEventListener('DOMContentLoaded', () => {
     return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   }
 
-  function highlightStemKeywordsHtml(stemText, keywords, forceHighlight = true) {
-    let out = String(stemText || '');
-    if (!forceHighlight || !Array.isArray(keywords)) return out;
-    // Extract clean searchable phrases/tokens (2+ chars) sorted longest-first
-    const tokens = [];
-    keywords.forEach(kw => {
-      String(kw || '').split(/\s*\/\s*|\s+vs\s+/i).forEach(part => {
-        const clean = part.trim();
-        if (clean.length >= 3) tokens.push(clean);
-      });
+  // Single-pass alternation highlighter so multiple phrases highlight cleanly without ever nesting <mark> tags
+  function highlightPhrasesHtml(rawText, phrases, markClasses, enabled = true) {
+    const text = String(rawText || '');
+    if (!enabled || !Array.isArray(phrases) || !phrases.length) return text;
+    const cleaned = [];
+    const seen = new Set();
+    phrases.forEach(p => {
+      const s = String(p || '').trim();
+      if (s.length >= 2 && !seen.has(s.toLowerCase())) {
+        seen.add(s.toLowerCase());
+        cleaned.push(s);
+      }
     });
-    tokens.sort((a, b) => b.length - a.length);
-    const used = new Set();
-    tokens.forEach(tok => {
-      const key = tok.toLowerCase();
-      if (used.has(key)) return;
-      used.add(key);
-      try {
-        const re = new RegExp(`(${escapeRegexStr(tok)})`, 'gi');
-        out = out.replace(re, '<mark class="bg-amber-200 text-slate-950 px-1 rounded font-extrabold">$1</mark>');
-      } catch (_) {}
-    });
-    return out;
+    if (!cleaned.length) return text;
+    cleaned.sort((a, b) => b.length - a.length);
+    try {
+      const pattern = cleaned.map(escapeRegexStr).join('|');
+      const re = new RegExp(`(${pattern})`, 'gi');
+      return text.replace(re, `<mark class="${markClasses}">$1</mark>`);
+    } catch (_) {
+      return text;
+    }
   }
+
+  const Q_MARK_CLS = 'bg-amber-200 text-slate-950 px-1.5 py-0.5 rounded-md border-b-2 border-amber-500 font-black';
+  const A_MARK_CLS = 'bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded-md border-b-2 border-emerald-600 font-black';
+  const T_MARK_CLS = 'bg-rose-200 text-rose-950 px-1 py-0.5 rounded font-extrabold';
 
   function getActiveWeakTopicIdSet() {
     const activeWeak = computeDynamicWeakTopics(false);
@@ -7098,9 +7878,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (shuffleNow) ids = shuffleArrayCopy(ids);
     telltaleDrillOrder = ids;
     telltaleDrillIdx = 0;
-    telltaleDrillShowClues = false;
     telltaleDrillChosenOpt = null;
+    telltaleDrillShowClues = !telltaleDrillQuizMode;
   }
+
+  window.setTelltaleDrillQuizMode = function(isQuiz) {
+    telltaleDrillQuizMode = !!isQuiz;
+    telltaleDrillChosenOpt = null;
+    telltaleDrillShowClues = !telltaleDrillQuizMode;
+    renderTelltaleSpotterDrill();
+  };
 
   window.toggleTelltaleDrillClues = function() {
     telltaleDrillShowClues = !telltaleDrillShowClues;
@@ -7108,7 +7895,6 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.answerTelltaleDrill = function(optIdx) {
-    if (telltaleDrillChosenOpt !== null) return;
     telltaleDrillChosenOpt = Number(optIdx);
     telltaleDrillShowClues = true;
     renderTelltaleSpotterDrill();
@@ -7117,8 +7903,8 @@ document.addEventListener('DOMContentLoaded', () => {
   window.nextTelltaleDrillItem = function(delta = 1) {
     if (!telltaleDrillOrder.length) rebuildTelltaleDrillPool(false);
     telltaleDrillIdx = (telltaleDrillIdx + delta + telltaleDrillOrder.length) % telltaleDrillOrder.length;
-    telltaleDrillShowClues = false;
     telltaleDrillChosenOpt = null;
+    telltaleDrillShowClues = !telltaleDrillQuizMode;
     renderTelltaleSpotterDrill();
   };
 
@@ -7141,60 +7927,91 @@ document.addEventListener('DOMContentLoaded', () => {
     const letters = ['A', 'B', 'C', 'D'];
     const answered = telltaleDrillChosenOpt !== null;
     const isCorrect = answered && telltaleDrillChosenOpt === item.drillCorrectIdx;
-    const stemHtml = highlightStemKeywordsHtml(item.stemExample, item.clueKeywords, telltaleDrillShowClues || answered);
+    const showHighlights = telltaleDrillShowClues || answered;
+
+    const stemHtml = highlightPhrasesHtml(item.stemExample, item.qHighlights, Q_MARK_CLS, showHighlights);
 
     telltaleDrillContainer.innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-200/80 pb-3">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[11px] font-black uppercase">🎯 Stem Keyword Spotter (${telltaleDrillIdx + 1} / ${telltaleDrillOrder.length})</span>
+          <span class="px-2.5 py-1 rounded-full bg-indigo-600 text-white text-[11px] font-black uppercase">🎯 Word-Matcher Drill (${telltaleDrillIdx + 1} / ${telltaleDrillOrder.length})</span>
           <span class="px-2 py-0.5 rounded bg-white border border-indigo-200 text-indigo-900 text-xs font-bold">${item.examCategory}</span>
           <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600 text-xs font-mono font-bold">${item.req}</span>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <div class="inline-flex rounded-xl bg-white p-0.5 border border-slate-200">
+            <button type="button" onclick="window.setTelltaleDrillQuizMode(false)" class="px-2.5 py-1 rounded-lg font-extrabold cursor-pointer ${!telltaleDrillQuizMode ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:text-slate-900'}">
+              👁️ Study Highlights
+            </button>
+            <button type="button" onclick="window.setTelltaleDrillQuizMode(true)" class="px-2.5 py-1 rounded-lg font-extrabold cursor-pointer ${telltaleDrillQuizMode ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:text-slate-900'}">
+              🎯 Quiz Yourself
+            </button>
+          </div>
           <button type="button" onclick="window.toggleTelltaleDrillWeakMode()" class="px-2.5 py-1.5 rounded-xl font-bold cursor-pointer ${telltaleDrillWeakOnly ? 'bg-rose-600 text-white' : 'bg-white text-rose-800 border border-rose-200 hover:bg-rose-50'}">
-            ⚡ ${telltaleDrillWeakOnly ? 'Weak Areas Only (On)' : 'Filter to Weak Areas'}
+            ⚡ ${telltaleDrillWeakOnly ? 'Weak Areas Only (On)' : 'Weak Areas'}
           </button>
           <button type="button" onclick="window.toggleTelltaleDrillClues()" class="px-2.5 py-1.5 rounded-xl font-bold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 cursor-pointer">
-            💡 ${telltaleDrillShowClues ? 'Hide Keyword Hints' : 'Spot Giveaway Keywords'}
+            💡 ${showHighlights ? 'Hide Highlights' : 'Highlight Question & Answer'}
           </button>
           <button type="button" onclick="window.shuffleTelltaleDrill()" class="px-2.5 py-1.5 rounded-xl font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer">🔀 Shuffle</button>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-indigo-100 space-y-4">
-        <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${stemHtml}</p>
+      <div class="bg-white rounded-2xl p-4 sm:p-6 border border-indigo-100 space-y-4">
+        <div class="space-y-1.5">
+          <span class="text-[11px] font-black uppercase tracking-wider text-slate-400">Exam Question</span>
+          <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${stemHtml}</p>
+        </div>
 
-        ${telltaleDrillShowClues ? `
-          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5 text-xs">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="font-black text-amber-950 uppercase">🔑 Giveaway Stem Keywords:</span>
-              ${item.clueKeywords.map(kw => `<span class="px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-950 font-extrabold">"${kw}"</span>`).join('')}
+        ${showHighlights ? `
+          <div class="rounded-2xl border-2 border-slate-200 bg-slate-50 p-3.5 space-y-2.5 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-2.5">
+              <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300 space-y-1.5">
+                <span class="block text-[11px] font-black uppercase text-amber-950">🟡 1. Spot These Words in the Question:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${(item.qHighlights || []).map(w => `<span class="px-2 py-0.5 rounded-md bg-amber-200 text-slate-950 border-b-2 border-amber-500 font-black">"${w}"</span>`).join('')}
+                </div>
+              </div>
+              <div class="text-center font-black text-lg text-slate-400">➔</div>
+              <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 space-y-1.5">
+                <span class="block text-[11px] font-black uppercase text-emerald-950">🟢 2. Match These Words in Answer ${letters[item.drillCorrectIdx]}:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${(item.aHighlights || []).map(w => `<span class="px-2 py-0.5 rounded-md bg-emerald-200 text-emerald-950 border-b-2 border-emerald-600 font-black">"${w}"</span>`).join('')}
+                </div>
+              </div>
             </div>
-            <p class="text-amber-950 font-semibold">${item.instantHint}</p>
+            <p class="text-slate-800 font-semibold px-1">💡 <strong>Why they connect:</strong> ${item.simpleRule}</p>
           </div>
         ` : ''}
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           ${(item.drillChoices || []).map((choice, idx) => {
+            const isWinningOpt = idx === item.drillCorrectIdx;
+            const choiceHtml = (showHighlights && isWinningOpt)
+              ? highlightPhrasesHtml(choice, item.aHighlights, A_MARK_CLS, true)
+              : choice;
+
             let cls = 'border-slate-200 bg-slate-50 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800';
             if (answered) {
-              if (idx === item.drillCorrectIdx) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold';
+              if (isWinningOpt) cls = 'border-2 border-emerald-500 bg-emerald-50/70 text-slate-950 font-semibold shadow-2xs';
               else if (idx === telltaleDrillChosenOpt) cls = 'border-rose-400 bg-rose-50 text-rose-950 line-through';
               else cls = 'border-slate-200 bg-white text-slate-500 opacity-75';
+            } else if (showHighlights && isWinningOpt) {
+              cls = 'border-2 border-emerald-500 bg-emerald-50/50 text-slate-950 font-semibold shadow-2xs';
             }
+
             return `
-              <button type="button" onclick="window.answerTelltaleDrill(${idx})" class="text-left p-3 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${cls}">
-                <span class="font-black mr-1.5">${letters[idx]}.</span> ${choice}
+              <button type="button" onclick="window.answerTelltaleDrill(${idx})" class="text-left p-3.5 rounded-xl border text-xs sm:text-sm leading-relaxed transition cursor-pointer ${cls}">
+                <span class="font-black mr-1.5">${letters[idx]}.</span> ${choiceHtml}
               </button>
             `;
           }).join('')}
         </div>
 
         ${answered ? `
-          <div class="p-3.5 rounded-xl ${isCorrect ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-rose-50 border border-rose-200 text-rose-950'} space-y-1.5 text-xs">
-            <p class="font-black">${isCorrect ? '✓ Spot on — you caught the tell-tale clue!' : '✕ Watch the stem keyword trap!'}</p>
-            <p><strong>Why the keywords gave it away:</strong> ${item.clueExplanation}</p>
-            <p class="text-rose-800"><strong>Classic Trap to Reject:</strong> ${item.trapDistractor}</p>
+          <div class="p-3.5 rounded-xl ${isCorrect ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-rose-50 border border-rose-200 text-rose-950'} space-y-1 text-xs">
+            <p class="font-black">${isCorrect ? '✓ Spot on — you connected the yellow question clue to the green answer!' : `✕ Correct answer is ${letters[item.drillCorrectIdx]} — check the yellow ➔ green highlighted words above!`}</p>
+            <p><strong>Trap to Watch For:</strong> ${highlightPhrasesHtml(item.trapDistractor, item.tHighlights, T_MARK_CLS, true)}</p>
           </div>
         ` : ''}
 
@@ -7205,7 +8022,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <div class="flex items-center gap-1.5">
             <button type="button" onclick="window.nextTelltaleDrillItem(-1)" class="px-3 py-1.5 rounded-xl font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">← Prev</button>
-            <button type="button" onclick="window.nextTelltaleDrillItem(1)" class="px-4 py-1.5 rounded-xl font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">Next Stem Clue →</button>
+            <button type="button" onclick="window.nextTelltaleDrillItem(1)" class="px-4 py-1.5 rounded-xl font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">Next Clue →</button>
           </div>
         </div>
       </div>
@@ -7265,12 +8082,13 @@ document.addEventListener('DOMContentLoaded', () => {
           item.req,
           item.categoryName,
           item.examCategory,
-          item.instantHint,
-          item.clueKeywords.join(' '),
-          item.clueExplanation,
-          item.trapDistractor,
+          item.simpleRule,
+          (item.qHighlights || []).join(' '),
+          (item.aHighlights || []).join(' '),
+          (item.clueKeywords || []).join(' '),
+          item.stemExample,
           item.correctAnswer,
-          item.stemExample
+          item.trapDistractor
         ].join(' ').toLowerCase();
         if (!blob.includes(telltaleSearchTerm)) return false;
       }
@@ -7311,7 +8129,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (telltaleCountBadge) telltaleCountBadge.textContent = `${filtered.length} Tell-Tale${filtered.length === 1 ? '' : 's'}`;
     if (telltaleToggleAllBtn) {
       const allExp = filtered.length > 0 && filtered.every(i => telltaleExpandedCards.has(i.id));
-      telltaleToggleAllBtn.textContent = allExp ? 'Collapse All' : 'Expand All';
+      telltaleToggleAllBtn.textContent = allExp ? 'Hide All Traps' : 'Show All Traps & Notes';
     }
 
     if (!filtered.length) {
@@ -7327,61 +8145,68 @@ document.addEventListener('DOMContentLoaded', () => {
     telltalesCardsContainer.innerHTML = filtered.map(item => {
       const isExp = telltaleExpandedCards.has(item.id);
       const isWeak = isTelltaleInWeakAreas(item);
-      const highlightedStem = highlightStemKeywordsHtml(item.stemExample, item.clueKeywords, true);
+      const winningOpt = (item.drillChoices && item.drillChoices[item.drillCorrectIdx]) || item.correctAnswer;
+      const highlightedQ = highlightPhrasesHtml(item.stemExample, item.qHighlights, Q_MARK_CLS, true);
+      const highlightedA = highlightPhrasesHtml(winningOpt, item.aHighlights, A_MARK_CLS, true);
+      const highlightedFullRule = highlightPhrasesHtml(item.correctAnswer, item.cHighlights, A_MARK_CLS, true);
+      const highlightedTrap = highlightPhrasesHtml(item.trapDistractor, item.tHighlights, T_MARK_CLS, true);
 
       return `
         <div class="bg-white rounded-2xl border ${isWeak ? 'border-rose-200' : 'border-slate-200'} shadow-2xs overflow-hidden">
-          <div class="p-4 sm:p-5 cursor-pointer flex items-start justify-between gap-4 hover:bg-slate-50/70 transition" onclick="window.toggleTelltaleCard(${item.id})">
-            <div class="space-y-2 flex-1 min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                <span class="px-2 py-0.5 rounded bg-slate-900 text-white font-extrabold text-[11px]">#${item.id} · ${item.examCategory}</span>
-                ${isWeak ? `<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-200 font-extrabold text-[11px]">⚡ Priority Weak Area</span>` : ''}
-                <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-bold">${item.categoryName}</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono font-bold">${item.req}</span>
+          <div class="p-4 sm:p-5 space-y-3.5">
+            <!-- Card Header -->
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="px-2 py-0.5 rounded bg-slate-900 text-white font-extrabold text-[11px]">#${item.id} · ${item.examCategory}</span>
+                  ${isWeak ? `<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-200 font-extrabold text-[11px]">⚡ Priority Weak Area</span>` : ''}
+                  <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono font-bold">${item.req}</span>
+                </div>
+                <h3 class="text-sm sm:text-base font-black text-slate-900">${item.title}</h3>
               </div>
-
-              <h3 class="text-sm sm:text-base font-black text-slate-900">${item.title}</h3>
-
-              <!-- Trigger Keyword Chips + Instant 1-Line Hint Always Visible for Rapid Scanning! -->
-              <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                <span class="text-[11px] font-black uppercase tracking-wide text-amber-800">🔑 Stem Words:</span>
-                ${(item.clueKeywords || []).map(kw => `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-950 border border-amber-200 text-[11px] font-extrabold">"${kw}"</span>`).join('')}
-              </div>
-              <p class="text-xs font-bold text-indigo-950 bg-indigo-50/70 border border-indigo-100 rounded-xl px-3 py-2">
-                ⚡ ${item.instantHint}
-              </p>
+              <button type="button" onclick="window.toggleTelltaleCard(${item.id})" class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 cursor-pointer">
+                ${isExp ? '▲ Hide Trap' : '▼ Trap & Links'}
+              </button>
             </div>
-            <span class="text-xs font-bold text-slate-500 pt-1 shrink-0">${isExp ? '▲ Hide' : '▼ Details'}</span>
+
+            <!-- Side-by-Side Highlighted QUESTION (Yellow) ➔ ANSWER (Green) Always Visible! -->
+            <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_auto_1fr] items-stretch gap-2.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1">
+                <span class="block text-[11px] font-black uppercase tracking-wide text-amber-900">🟡 Question (Spot the Yellow Words)</span>
+                <p class="text-slate-900 font-medium leading-relaxed">${highlightedQ}</p>
+              </div>
+              <div class="flex items-center justify-center font-black text-lg text-slate-400 px-1">➔</div>
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-300 space-y-1">
+                <span class="block text-[11px] font-black uppercase tracking-wide text-emerald-900">🟢 Correct Answer (Match the Green Words)</span>
+                <p class="text-slate-900 font-semibold leading-relaxed">${highlightedA}</p>
+              </div>
+            </div>
+
+            <!-- One-Line Plain-English Connection -->
+            <p class="text-xs text-slate-700 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2 leading-relaxed">
+              💡 <strong>Simple connection:</strong> ${item.simpleRule}
+            </p>
           </div>
 
           ${isExp ? `
-            <div class="px-4 sm:px-5 pb-5 pt-3 border-t border-slate-100 space-y-3.5 text-xs leading-relaxed">
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                <span class="text-[11px] font-black uppercase tracking-wide text-slate-500 block">📝 Example Exam Question Stem (Keywords Highlighted)</span>
-                <p class="font-semibold text-slate-900 text-xs sm:text-sm">"${highlightedStem}"</p>
-              </div>
-
-              <p class="text-slate-700"><strong>Why Those Keywords Give Away the Answer:</strong> ${item.clueExplanation}</p>
-
+            <div class="px-4 sm:px-5 pb-5 pt-3 border-t border-slate-100 bg-slate-50/50 space-y-3 text-xs leading-relaxed">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 space-y-1">
-                  <strong class="block text-rose-800">✕ Plausible Exam Trap to Eliminate:</strong>
-                  <p class="font-semibold">${item.trapDistractor}</p>
-                  <p class="text-[11px] text-rose-800/90"><em>Why people fall for it:</em> ${item.trapReasoning}</p>
+                  <strong class="block text-rose-800">✕ Wrong-Answer Trap to Ignore:</strong>
+                  <p class="font-medium">${highlightedTrap}</p>
+                  <p class="text-[11px] text-rose-800/90"><em>Why it's a trap:</em> ${item.trapReasoning}</p>
                 </div>
-                <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-1">
-                  <strong class="block text-emerald-800">✓ Winning PCI DSS v4.0.1 Answer:</strong>
-                  <p class="font-semibold">${item.correctAnswer}</p>
+                <div class="p-3.5 rounded-xl bg-white border border-emerald-200 text-slate-800 space-y-1">
+                  <strong class="block text-emerald-800">📖 Full PCI DSS v4.0.1 Rule:</strong>
+                  <p class="font-medium">${highlightedFullRule}</p>
+                  <p class="text-[11px] text-slate-500">${item.citation}</p>
                 </div>
               </div>
 
-              <div class="flex flex-wrap justify-between items-center gap-2 pt-1">
-                <span class="text-slate-500">${item.citation}</span>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <button type="button" onclick="window.listenToTelltaleAudio('${item.weakTopicId}')" class="px-3 py-1.5 rounded-xl font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 cursor-pointer">🔊 Listen (Neural HD)</button>
-                  <button type="button" onclick="window.openCheatSheetSection('${item.cheatSectionId}')" class="px-3 py-1.5 rounded-xl font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">📋 Open in Cheat Sheet</button>
-                  <button type="button" onclick="window.jumpToPracticeSearch('${item.searchRel}')" class="px-3.5 py-1.5 rounded-xl font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">🎯 Practise Questions →</button>
-                </div>
+              <div class="flex flex-wrap justify-end items-center gap-1.5 pt-1">
+                <button type="button" onclick="window.listenToTelltaleAudio('${item.weakTopicId}')" class="px-3 py-1.5 rounded-xl font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 cursor-pointer">🔊 Listen (Neural HD)</button>
+                <button type="button" onclick="window.openCheatSheetSection('${item.cheatSectionId}')" class="px-3 py-1.5 rounded-xl font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer">📋 Open in Cheat Sheet</button>
+                <button type="button" onclick="window.jumpToPracticeSearch('${item.searchRel}')" class="px-3.5 py-1.5 rounded-xl font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">🎯 Practise Questions →</button>
               </div>
             </div>
           ` : ''}
