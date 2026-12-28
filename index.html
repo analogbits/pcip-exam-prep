@@ -436,36 +436,59 @@
     <div id="view-exam" class="hidden"></div>
 
     <!-- ========================================================== -->
-    <!-- VIEW 3: RAPID CRAM FLASHCARDS (PRESERVED)                  -->
+    <!-- VIEW 3: RAPID CRAM FLASHCARDS (SMART DECKS + 60 v4.0.1)     -->
     <!-- ========================================================== -->
-    <div id="view-flashcards" class="hidden max-w-2xl mx-auto space-y-6">
-      <div class="text-center">
-        <h2 class="text-2xl font-extrabold text-slate-900">PCIP Rapid Revision Flashcards</h2>
-        <p class="text-sm text-slate-500 mt-1">Flip through key PCI DSS v4.0.1 definitions, frequencies, SAQ rules, and your previously wrong questions.</p>
+    <div id="view-flashcards" class="hidden max-w-3xl mx-auto space-y-5">
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-7 shadow-xs border border-slate-800 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-extrabold uppercase">⚡ Smart Revision Flashcards</span>
+          <span id="flashcard-deck-badge" class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200 text-xs font-bold">60 Cards</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-black text-white">PCIP v4.0.1 Rapid Flashcards &amp; Past-Mistake Recall</h2>
+        <p class="text-xs sm:text-sm text-slate-300">Flip through your past wrong questions (including ones marked wrong once &amp; fixed after!), guessed items, your 4 failed 23 Oct exam areas, or all 60 core PCI DSS v4.0.1 cram cards.</p>
+
+        <!-- 1-Click Smart Deck Quick-Switch Pills -->
+        <div class="flex flex-wrap gap-1.5 pt-1 text-xs" id="flashcard-quick-pills">
+          <button type="button" onclick="window.switchFlashcardDeck('priority_focus')" class="px-3 py-1.5 rounded-xl font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer">🔥 Priority Focus Mix</button>
+          <button type="button" onclick="window.switchFlashcardDeck('missed')" class="px-3 py-1.5 rounded-xl font-bold bg-rose-500/25 hover:bg-rose-500/35 text-rose-200 border border-rose-400/30 cursor-pointer">🕒 All Past Wrong (Active + Fixed)</button>
+          <button type="button" onclick="window.switchFlashcardDeck('fixed_after_wrong')" class="px-3 py-1.5 rounded-xl font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 cursor-pointer">🔄 Fixed After Wrong</button>
+          <button type="button" onclick="window.switchFlashcardDeck('guessed_unsure')" class="px-3 py-1.5 rounded-xl font-bold bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/30 cursor-pointer">? Guessed &amp; Unsure</button>
+          <button type="button" onclick="window.switchFlashcardDeck('failed_oct_4')" class="px-3 py-1.5 rounded-xl font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 cursor-pointer">🎯 4 Failed Oct Areas</button>
+          <button type="button" onclick="window.switchFlashcardDeck('core')" class="px-3 py-1.5 rounded-xl font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 cursor-pointer">⚡ 60 Core Cram Cards</button>
+        </div>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
-        <div class="flex items-center gap-2">
-          <label for="flashcard-deck-select" class="text-xs font-bold text-slate-500 uppercase tracking-wider">Deck:</label>
-          <select id="flashcard-deck-select" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-indigo-500">
-            <option value="core">⚡ Core PCI DSS v4.0.1 Concepts (50 Cards)</option>
+        <div class="flex items-center gap-2 flex-1 min-w-[230px]">
+          <label for="flashcard-deck-select" class="text-xs font-bold text-slate-500 uppercase tracking-wider shrink-0">Deck:</label>
+          <select id="flashcard-deck-select" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500">
+            <option value="priority_focus">🔥 Priority Focus Mix (Past Wrong + Fixed-After + Guessed + 4 Failed Oct Areas)</option>
+            <option value="missed">🕒 All Past Wrong Questions (Still Wrong + Fixed After)</option>
+            <option value="fixed_after_wrong">🔄 Wrong Once, Fixed After Only (Verify Retention!)</option>
+            <option value="guessed_unsure">? My Guessed, Unsure &amp; Difficult Questions</option>
+            <option value="failed_oct_4">🎯 My 4 Failed 23 Oct Areas (Overview 50% · SAQ 57% · Reqs 60% · Welcome 66%)</option>
+            <option value="core">⚡ 60 Core PCI DSS v4.0.1 Cram Concepts</option>
             <option value="questions">📚 Full 700 Questions Bank (Flip Q&amp;A)</option>
-            <option value="missed">✕ Previously Incorrect Questions</option>
           </select>
         </div>
-        <button id="flashcard-shuffle-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
-          🔀 Shuffle Deck
-        </button>
+        <div class="flex items-center gap-2">
+          <button id="flashcard-speak-btn" type="button" onclick="window.speakCurrentFlashcard()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 cursor-pointer">
+            🔊 Read Card
+          </button>
+          <button id="flashcard-shuffle-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+            🔀 Shuffle
+          </button>
+        </div>
       </div>
 
       <div id="flashcard-inner"></div>
 
-      <div class="flex items-center justify-between pt-2">
+      <div class="flex items-center justify-between pt-1">
         <button id="flashcard-prev-btn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-slate-700 cursor-pointer">
           ← Previous Card
         </button>
         <span class="text-xs font-bold text-slate-500">
-          Card <span id="flashcard-current">1</span> of <span id="flashcard-total">50</span>
+          Card <span id="flashcard-current">1</span> of <span id="flashcard-total">60</span>
         </span>
         <button id="flashcard-next-btn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 cursor-pointer">
           Next Card →
@@ -598,7 +621,23 @@
             <h3 class="text-lg sm:text-xl font-black text-slate-900">Exam-Required Knowledge Cram (Tight High-Yield Facts)</h3>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="window.startAllPreviouslyWrongSession(30)" class="text-xs font-bold text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-2 rounded-xl cursor-pointer">🕒 Retest All Past Wrong</button>
+            <button type="button" onclick="window.switchFlashcardDeck('priority_focus'); window.switchAppTab('flashcards');" class="text-xs font-bold text-amber-950 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-3 py-2 rounded-xl cursor-pointer">⚡ Priority Flashcards</button>
             <button type="button" data-target="cheat-exam-cram" class="section-audio-btn text-xs font-extrabold text-white bg-indigo-600 hover:bg-indigo-700 px-3.5 py-2 rounded-xl cursor-pointer shadow-2xs">🔊 Listen to Exam Cram</button>
+          </div>
+        </div>
+
+        <!-- 🎯 PRE-EXAM 4 PERSONAL FOCUS PRIORITIES CALLOUT (23 OCT FAILED AREAS + GUESSING TRAPS) -->
+        <div class="p-4 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-2.5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-black text-rose-900 uppercase tracking-wide">🎯 Your 4 Exact Pre-Exam Focus Areas (From 23 Oct Failed Sections &amp; Live Guessing Ratings)</span>
+            <a href="#cheatsheet-weak-areas-section" class="font-extrabold text-indigo-700 hover:underline">Jump to Section K (Past Wrong &amp; Live Audio) ↓</a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-slate-800">
+            <div class="p-2.5 rounded-xl bg-white border border-rose-100"><strong>1. Guessing Traps (Reporting &amp; Standards):</strong> <strong>In Place with Remediation</strong> (fixed + BAU fixed before ROC close) vs <strong>Not Tested</strong> (Partial Assessment ONLY — no full Compliant AOC!) vs <strong>Not Applicable</strong>; <strong>CCW</strong> (constraint, never cost, allowed on SAQs) vs <strong>Customised</strong> (no constraint, QSA writes tests, <strong>ROC ONLY</strong>); <strong>PTS expiry</strong> stops new sales (not overnight merchant fail); <strong>SSF</strong> excludes bespoke 1-merchant code (Req 6); <strong>MPoC</strong> = tap-on-phone; <strong>no PCI-certified firewalls/AV</strong>!</div>
+            <div class="p-2.5 rounded-xl bg-white border border-rose-100"><strong>2. Failed Oct #1 &amp; #2 — Overview (50%) &amp; SAQs (57%):</strong> Scope = <strong>CDE + Connected-To + Security-Impacting</strong> (AD/DNS/NTP/VoIP in scope; VLAN ≠ seg); <strong>3-digit Service Code = CHD</strong> vs <strong>CVV2 = SAD</strong> (<code>3.3.2</code> pre-auth crypto, <code>3.3.3</code> Issuer-only); <strong>Keyed HMAC</strong> (<code>3.5.1.1</code>) &amp; <strong>removable-only disk crypto</strong> (<code>3.5.1.2</code>); <strong>3.4.2</strong> blocks remote VDI PAN copy. SAQs: Redirect/iframe = <strong>A</strong> (<code>r1</code> script check) · Merchant HTML/Direct Post = <strong>A-EP</strong> · Server RAM = <strong>D</strong> · VoIP kills <strong>B</strong> · 4G/IP = <strong>B-IP</strong> · USB reader kills <strong>C-VT</strong> · Non-listed E2EE kills <strong>P2PE</strong> · Paper/tokens keep short SAQs · SP = <strong>SAQ D-SP only</strong>!</div>
+            <div class="p-2.5 rounded-xl bg-white border border-rose-100"><strong>3. Failed Oct #3 — Requirements 1–12 (60%):</strong> <strong>12-char</strong> passwords (<code>8.3.6</code>), <code>≤10</code> tries/<code>≥30m</code> lock, universal CDE MFA (<code>8.4.2</code>), <strong>no 90d rotation with MFA</strong> (<code>8.3.9</code>), service IDs ban interactive login &amp; script passwords (<code>8.6</code>), mandatory automated <strong>WAF</strong> (<code>6.4.2</code>), scripts (<code>6.4.3 + 11.6.1</code>), tech anti-phishing (<code>5.4.1</code>), <strong>automated daily</strong> logs (<code>10.4.1.1</code>), critical failure alerts for <strong>Merchants too</strong> (<code>10.7.2</code>), 3m rogue Wi-Fi/auth internal/ASV <code>&lt;4.0</code> scans, <strong>6m SP</strong> vs 12m Merch scope/seg, <code>12.8</code> vs <code>12.9</code>, stray PAN (<code>12.10.7</code>).</div>
+            <div class="p-2.5 rounded-xl bg-white border border-rose-100"><strong>4. Failed Oct #4 — PCI Welcome (66%):</strong> <strong>PCI SSC</strong> writes standards, qualifies assessors &amp; hosts lists (<strong>never fines or sets levels!</strong>) vs <strong>5 Brands &amp; Acquirers</strong> (<code>&gt;6M</code> Merch L1 / <code>&gt;300k</code> SP L1); <strong>Issuer ONLY</strong> approves authorisation; <strong>PCIP</strong> is individual &amp; portable (<strong>3 yrs / 30 CPEs, ≥10/yr</strong>, keep proof 12m, no external ROCs) vs employer-bound <strong>ISA</strong>; <strong>PO/SIG Information Supplements never supersede PCI DSS</strong>!</div>
           </div>
         </div>
 
@@ -1288,7 +1327,7 @@
               <span class="px-2.5 py-1 rounded-md bg-emerald-300 text-slate-950 font-black">🟢 Green = Matching Words in the Answer</span>
               <span class="px-2.5 py-1 rounded-md bg-rose-400/20 text-rose-200 border border-rose-400/30 font-bold">✕ Red = Trap Words</span>
             </div>
-            <h2 class="text-2xl sm:text-3xl font-black text-white">Question-to-Answer Word Matcher (45 Tell-Tales)</h2>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">Question-to-Answer Word Matcher (55 Tell-Tales)</h2>
             <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
               Every card highlights the exact trigger words in the <strong>Question</strong> in <span class="text-amber-300 font-bold">yellow</span> and highlights the matching words they point to in the <strong>Correct Answer</strong> in <span class="text-emerald-300 font-bold">green</span> so you can spot the connection at a glance.
             </p>
@@ -1326,13 +1365,14 @@
               <option value="PCI Standard Overview">PCI Standard Overview (80% Prev)</option>
               <option value="Reporting Fundamentals">Reporting Fundamentals (100% Prev)</option>
             </select>
-            <span id="telltale-count-badge" class="text-xs font-bold px-3 py-2 rounded-xl bg-slate-100 text-slate-700">45 Tell-Tales</span>
+            <span id="telltale-count-badge" class="text-xs font-bold px-3 py-2 rounded-xl bg-slate-100 text-slate-700">55 Tell-Tales</span>
             <button id="telltale-toggle-all-btn" type="button" class="text-xs font-bold px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Expand All</button>
           </div>
         </div>
 
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs" id="telltale-category-pills">
-          <button type="button" class="telltale-cat-pill active px-3 py-1.5 rounded-lg font-bold bg-indigo-600 text-white whitespace-nowrap cursor-pointer" data-cat="all">All 45 Clues</button>
+          <button type="button" class="telltale-cat-pill active px-3 py-1.5 rounded-lg font-bold bg-indigo-600 text-white whitespace-nowrap cursor-pointer" data-cat="all">All 55 Clues</button>
+          <button type="button" class="telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 whitespace-nowrap cursor-pointer" data-cat="past-wrong-failed">🕒 My Past Wrong &amp; 4 Failed Areas</button>
           <button type="button" class="telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 whitespace-nowrap cursor-pointer" data-cat="weak">⚡ My Weak Areas</button>
           <button type="button" class="telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 whitespace-nowrap cursor-pointer" data-cat="verbs">Action Verbs &amp; Controls</button>
           <button type="button" class="telltale-cat-pill px-3 py-1.5 rounded-lg font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 whitespace-nowrap cursor-pointer" data-cat="data">Data Protection &amp; SAD</button>
@@ -1437,8 +1477,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="questions.js?v=6.6.0"></script>
-  <script src="audio/cheat-audio-manifest.js?v=6.6.0"></script>
-  <script src="app.js?v=6.6.0"></script>
+  <script src="questions.js?v=6.7.0"></script>
+  <script src="audio/cheat-audio-manifest.js?v=6.7.0"></script>
+  <script src="app.js?v=6.7.0"></script>
 </body>
 </html>
