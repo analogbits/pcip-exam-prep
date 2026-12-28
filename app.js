@@ -655,6 +655,12 @@ document.addEventListener('DOMContentLoaded', () => {
     return false;
   }
 
+  function isQuestionUncertain(q) {
+    const m = q && revisionMeta[q.id];
+    if (!m) return false;
+    return !!(m.difficult || m.confidence === 'guessed' || m.confidence === 'unsure');
+  }
+
   function getPerformanceBand(accPct, attemptedCount) {
     if (attemptedCount === 0 || accPct === null) {
       return {
@@ -1199,6 +1205,139 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  // Detect blank unanswered items stamped by an early-submitted Mock Exam (where userAnswers[qid] is [])
+  function getUnansweredMockBlankQids() {
+    const blanks = [];
+    completedQids.forEach(qid => {
+      const ans = userAnswers[qid];
+      const entry = revisionMeta[qid];
+      const isAnsEmpty = Array.isArray(ans) && ans.length === 0;
+      const neverHadRealChoice = !entry || (
+        (entry.correctCount || 0) === 0
+        && (!Array.isArray(entry.lastAnswer) || entry.lastAnswer.length === 0)
+        && !entry.confidence
+        && !entry.difficult
+      );
+      if (isAnsEmpty && neverHadRealChoice) {
+        blanks.push(Number(qid));
+      }
+    });
+    return blanks;
+  }
+
+  window.cleanUnansweredMockBlanks = function() {
+    const blanks = getUnansweredMockBlankQids();
+    if (!blanks.length) {
+      alert('No unanswered blank mock items found — your stats only reflect answered questions.');
+      return;
+    }
+    const blankSet = new Set(blanks);
+    blanks.forEach(qid => {
+      completedQids.delete(qid);
+      incorrectQids.delete(qid);
+      everIncorrectQids.delete(qid);
+      delete userAnswers[qid];
+      delete userSubmitted[qid];
+      delete revisionMeta[qid];
+    });
+    activityLog = activityLog.filter(ev => !(ev && ev.mode === 'mock_exam' && blankSet.has(Number(ev.qid)) && !ev.correct));
+    // Also remove any accidental <20% early-abandoned mock from mockHistory if >=25 blanks were cleaned
+    if (blanks.length >= 25 && mockHistory.length > 0) {
+      mockHistory = mockHistory.filter(m => !(m && m.total >= 30 && m.pct <= 15));
+    }
+    saveAllState();
+    updatePracticeList();
+    renderDashboard();
+    alert(`Cleaned ${blanks.length} unanswered blank mock items! Your dashboard and Wrong Answers queue now reflect only questions you genuinely answered.`);
+  };
+
+  // Retest ALL Previously Wrong Questions (including items later answered right / marked understood, to verify retention!)
+  window.startAllPreviouslyWrongSession = function(maxCount = 30) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const blankSet = new Set(getUnansweredMockBlankQids());
+    let pool = allQuestions.filter(q => (everIncorrectQids.has(q.id) || incorrectQids.has(q.id)) && !blankSet.has(q.id));
+    if (!pool.length) {
+      pool = allQuestions.filter(q => everIncorrectQids.has(q.id) || incorrectQids.has(q.id));
+    }
+    if (!pool.length) {
+      alert('You have no previously incorrect questions recorded yet! Try a Guessed/Unsure or Weak-Areas drill.');
+      return;
+    }
+    // Put active wrong first, then previously wrong sorted oldest-reviewed first
+    pool.sort((a, b) => {
+      const aAct = incorrectQids.has(a.id) ? 1 : 0;
+      const bAct = incorrectQids.has(b.id) ? 1 : 0;
+      if (aAct !== bAct) return bAct - aAct;
+      const aTs = (revisionMeta[a.id] && revisionMeta[a.id].lastAttemptAt) || 0;
+      const bTs = (revisionMeta[b.id] && revisionMeta[b.id].lastAttemptAt) || 0;
+      return aTs - bTs;
+    });
+    const picked = pool.slice(0, Math.min(Number(maxCount) || 30, pool.length));
+    startStructuredSession(
+      'weak',
+      `All Previously Wrong Retest (${picked.length} Questions)`,
+      'Includes both active wrong items AND questions you previously missed and fixed earlier — verifying genuine retention.',
+      shuffleArrayCopy(picked)
+    );
+  };
+
+  // Drill all Guessed, Unsure & Difficult-flagged questions
+  window.startUncertainAndGuessedSession = function(maxCount = 25) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const pool = allQuestions.filter(q => isQuestionUncertain(q));
+    if (!pool.length) {
+      alert('You have no questions marked Unsure, Guessed, or Difficult right now.');
+      return;
+    }
+    // Prioritise 'guessed' first, then 'difficult', then 'unsure'
+    pool.sort((a, b) => {
+      const ma = revisionMeta[a.id] || {};
+      const mb = revisionMeta[b.id] || {};
+      const score = m => (m.confidence === 'guessed' ? 3 : 0) + (m.difficult ? 2 : 0) + (m.confidence === 'unsure' ? 1 : 0);
+      return score(mb) - score(ma);
+    });
+    const picked = pool.slice(0, Math.min(Number(maxCount) || 25, pool.length));
+    startStructuredSession(
+      'weak',
+      `Guessed, Unsure & Difficult Drill (${picked.length} Questions)`,
+      'Turns lucky guesses and uncertain topics into confident answers with full British English reasoning.',
+      shuffleArrayCopy(picked)
+    );
+  };
+
+  // Combined Master Drill: Active Wrong + Previously Wrong + Guessed/Unsure + 23 Oct Weak Areas
+  window.startCombinedMistakesAndWeakSession = function(count = 25) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const target = Math.max(10, Number(count) || 25);
+    const blankSet = new Set(getUnansweredMockBlankQids());
+    const used = new Set();
+    const picked = [];
+
+    // 1. Pull real active wrong first (up to 40% of session)
+    const realActiveWrong = shuffleArrayCopy(allQuestions.filter(q => incorrectQids.has(q.id) && !blankSet.has(q.id)));
+    realActiveWrong.slice(0, Math.ceil(target * 0.4)).forEach(q => { used.add(q.id); picked.push(q); });
+
+    // 2. Pull guessed / unsure / difficult + historical previously wrong next (up to 75% cumulative)
+    const histAndGuessed = shuffleArrayCopy(allQuestions.filter(q =>
+      !used.has(q.id) && !blankSet.has(q.id) && (isQuestionUncertain(q) || everIncorrectQids.has(q.id))
+    ));
+    histAndGuessed.slice(0, Math.max(0, Math.ceil(target * 0.75) - picked.length)).forEach(q => { used.add(q.id); picked.push(q); });
+
+    // 3. Top up remaining slots from the 4 original 23 Oct weak areas (50% / 57% / 60% / 66%)
+    if (picked.length < target) {
+      const weakSet = new Set(['PCI DSS Overview', 'SAQ Reporting', 'Requirements', 'PCI Welcome']);
+      const weakPool = allQuestions.filter(q => weakSet.has(getQuestionExamCategory(q)));
+      picked.push(...selectPrioritisedQuestionsFromPool(weakPool, target - picked.length, used, 'weak'));
+    }
+
+    startStructuredSession(
+      'weak',
+      `Mistakes, Guesses & 23 Oct Weak-Areas Master Blitz (${picked.length} Questions)`,
+      'Combines your genuine wrong answers, previously missed items, guessed/unsure flags, and 23 Oct weak categories.',
+      shuffleArrayCopy(picked.slice(0, target))
+    );
+  };
+
   // Weighted drill strictly targeting the 4 weak areas from the 23 October 2026 original exam (50% / 57% / 60% / 66%)
   window.startOriginalExamWeakAreasSession = function(count = 25) {
     if (!allQuestions.length) allQuestions = getQuestions();
@@ -1405,10 +1544,10 @@ document.addEventListener('DOMContentLoaded', () => {
         {
           id: 'sched-d2-3',
           duration: '30 mins',
-          label: '25-Q Original Weak-Areas Blitz + Mock Mistake Cleanup',
-          note: 'Reinforce your 23 Oct weak areas (50%/57%/60%/66%) and clear any mock slips.',
-          ctaLabel: '🔥 25-Q Weak Blitz',
-          ctaFn: 'window.startOriginalExamWeakAreasSession(25)'
+          label: 'Retest Previously Wrong + Guessed/Unsure + 23 Oct Weak Areas',
+          note: 'Re-verify every question you previously got wrong or guessed on, plus your 4 October weak areas.',
+          ctaLabel: '🔁 25-Q Mistakes & Guesses',
+          ctaFn: 'window.startCombinedMistakesAndWeakSession(25)'
         },
         {
           id: 'sched-d2-4',
@@ -1461,7 +1600,75 @@ document.addEventListener('DOMContentLoaded', () => {
       { id: 'Reporting Fundamentals', oct: 100 }
     ];
 
+    const blankMockQids = getUnansweredMockBlankQids();
+    const blankSet = new Set(blankMockQids);
+    const realActiveWrongCount = allQuestions.filter(q => incorrectQids.has(q.id) && !blankSet.has(q.id)).length;
+    const realEverWrongCount = allQuestions.filter(q => (everIncorrectQids.has(q.id) || incorrectQids.has(q.id)) && !blankSet.has(q.id)).length;
+    const uncertainGuessedCount = allQuestions.filter(q => isQuestionUncertain(q)).length;
+    const guessedOnlyCount = allQuestions.filter(q => revisionMeta[q.id] && revisionMeta[q.id].confidence === 'guessed').length;
+
     hubEl.innerHTML = `
+      <!-- 0. PREVIOUSLY WRONG, ACTIVE WRONG & GUESSED/UNSURE REVISION HUB (+ BLANK MOCK CLEANUP) -->
+      <div class="bg-slate-900 text-white rounded-3xl border border-slate-800 shadow-xs p-5 sm:p-6 space-y-4">
+        ${blankMockQids.length > 0 ? `
+          <div class="p-3.5 rounded-2xl bg-amber-400/15 border border-amber-400/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="space-y-0.5">
+              <span class="font-black text-amber-300 uppercase tracking-wide block">🧹 ${blankMockQids.length} Unanswered Mock-Exam Blanks Detected in Your Stats</span>
+              <p class="text-amber-100/90">An early-submitted Mock Exam recorded ${blankMockQids.length} blank unanswered questions as "Wrong". Clean them in 1 click to reveal your true accuracy and real wrong answers.</p>
+            </div>
+            <button type="button" onclick="window.cleanUnansweredMockBlanks()" class="px-3.5 py-2 rounded-xl font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 whitespace-nowrap cursor-pointer shrink-0">
+              🧹 Clean ${blankMockQids.length} Blank Mock Items
+            </button>
+          </div>
+        ` : ''}
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-400/30 text-[11px] font-black uppercase">🔁 Mistake &amp; Guess Recovery Queue</span>
+            <h3 class="text-lg sm:text-xl font-black text-white">Previously Answered Wrong, Active Wrong &amp; Guessed Questions</h3>
+            <p class="text-xs text-slate-300">Retest questions you got wrong earlier (even ones you later fixed) and turn lucky guesses / unsure answers into solid marks.</p>
+          </div>
+          <button type="button" onclick="window.startCombinedMistakesAndWeakSession(25)" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer shrink-0 shadow-xs">
+            ⚡ Start 25-Q Mistakes, Guesses &amp; Weak Blitz
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-rose-300 font-bold block">✕ Active Real Wrong</span>
+              <strong class="text-xl font-black text-white">${realActiveWrongCount}</strong>
+              ${blankMockQids.length > 0 ? `<span class="text-[11px] text-slate-400 block">(+${blankMockQids.length} mock blanks)</span>` : `<span class="text-[11px] text-slate-400 block">Needs immediate fix</span>`}
+            </div>
+            <button type="button" onclick="window.startWrongAnswersPracticeSession()" class="px-3 py-2 rounded-xl font-extrabold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer whitespace-nowrap">
+              ▶ Retry Wrong
+            </button>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-amber-300 font-bold block">🕒 All Previously Wrong</span>
+              <strong class="text-xl font-black text-white">${realEverWrongCount}</strong>
+              <span class="text-[11px] text-slate-400 block">Includes fixed items to re-verify</span>
+            </div>
+            <button type="button" onclick="window.startAllPreviouslyWrongSession(30)" class="px-3 py-2 rounded-xl font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer whitespace-nowrap">
+              🔁 Retest All
+            </button>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-indigo-300 font-bold block">? Guessed / Unsure / Hard</span>
+              <strong class="text-xl font-black text-white">${uncertainGuessedCount}</strong>
+              <span class="text-[11px] text-slate-400 block">${guessedOnlyCount} marked Guessed</span>
+            </div>
+            <button type="button" onclick="window.startUncertainAndGuessedSession(25)" class="px-3 py-2 rounded-xl font-extrabold bg-white/15 hover:bg-white/25 text-white border border-white/20 cursor-pointer whitespace-nowrap">
+              🎯 Drill Guesses
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- 1. 23 OCTOBER ORIGINAL EXAM WEAK-AREAS FOCUS HUB -->
       <div class="bg-white rounded-3xl border-2 border-rose-200 shadow-xs p-5 sm:p-7 space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
@@ -3449,7 +3656,10 @@ document.addEventListener('DOMContentLoaded', () => {
         catBreakdown[ec].incorrect++;
       }
 
-      recordQuestionAttempt(q, sel, isPerfect, 'mock_exam');
+      // Only record into lifetime practice / Wrong Answers history if the candidate actually selected an option (never flood Wrong Answers with blank items from an early-exited mock!)
+      if (sel.length > 0) {
+        recordQuestionAttempt(q, sel, isPerfect, 'mock_exam');
+      }
     });
 
     const total = examQuestions.length;
