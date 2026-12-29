@@ -502,14 +502,24 @@
     <div id="view-cheatsheet" class="hidden space-y-6">
       <!-- Top Banner -->
       <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xs border border-slate-800">
-        <div class="max-w-4xl space-y-2">
-          <span class="px-3 py-1 bg-indigo-500/25 text-indigo-200 rounded-full text-xs font-bold uppercase tracking-wider border border-indigo-400/30">
-            PCIP Revision Reference · PCI DSS v4.0.1
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-black">PCIP Master Cheat Sheet</h2>
-          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-            Straightforward British English revision guide covering all 12 PCI DSS Requirements, testing frequencies and exceptions, SAQ real-world scenarios, Cardholder Data rules, PCI Ecosystem roles, and common examination traps.
-          </p>
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="max-w-3xl space-y-2">
+            <span class="px-3 py-1 bg-indigo-500/25 text-indigo-200 rounded-full text-xs font-bold uppercase tracking-wider border border-indigo-400/30">
+              PCIP Revision Reference · PCI DSS v4.0.1
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black">PCIP Master Cheat Sheet</h2>
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+              <strong>13-Hour Calm Focus Mode:</strong> 5 plain-English cards + conversational British tutor voiceover + Yellow-to-Green word spotter (no jargon walls). Switch to Full Reference anytime.
+            </p>
+          </div>
+          <div class="inline-flex rounded-2xl bg-white/10 p-1.5 border border-white/15 shrink-0 self-start lg:self-center">
+            <button id="cheat-mode-calm-btn" type="button" onclick="window.setCheatSheetDisplayMode('calm')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 cursor-pointer shadow-xs">
+              🌙 13-Hour Simple View
+            </button>
+            <button id="cheat-mode-full-btn" type="button" onclick="window.setCheatSheetDisplayMode('full')" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white cursor-pointer">
+              📚 Full Reference (A–J)
+            </button>
+          </div>
         </div>
       </div>
 
@@ -528,11 +538,12 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5">
-            <select id="tts-section-select" aria-label="Cheat sheet section to read" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[215px]">
-              <option value="all">📖 Entire Cheat Sheet (Cram + A–J)</option>
-              <option value="cheat-exam-cram">🔥 Top Exam Cram (Required Knowledge)</option>
+            <select id="tts-section-select" aria-label="Cheat sheet section to read" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[230px]">
+              <option value="cheat-calm-focus" selected>🌙 13-Hour Calm Plain-English Tutor</option>
               <option value="cheat-quick-telltales">⚡ Quick Tell-Tales &amp; 60s Numbers</option>
               <option value="dynamic-weak">🎯 My Dynamic Weak Areas (Live Neural Playlist)</option>
+              <option value="all">📖 Entire Cheat Sheet (Calm + A–J)</option>
+              <option value="cheat-exam-cram">🔥 Dense Technical Cram (6 Cards)</option>
               <option value="cheat-12-requirements">A. The 12 PCI DSS Requirements</option>
               <option value="cheat-table-frequencies">B. Important Frequencies &amp; Exceptions</option>
               <option value="cheat-saq-decision">C. SAQ Comparison &amp; Scenarios</option>
@@ -545,7 +556,7 @@
               <option value="cheat-v401-changes">J. What's New in PCI DSS v4.0.1</option>
             </select>
             <button id="tts-filter-sections-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 cursor-pointer whitespace-nowrap" title="Choose which sections to include or skip when listening to Entire Cheat Sheet">
-              🎛️ Sections (<span id="tts-included-count">12/12</span>)
+              🎛️ Sections (<span id="tts-included-count">13/13</span>)
             </button>
             <select id="tts-voice-select" aria-label="Narrator voice" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[215px]" title="Choose Studio UK Neural HD narrator or browser fallback">
               <option value="neural:hollie" selected>🎙️ Hollie — Studio UK Female (Neural HD)</option>
@@ -594,22 +605,210 @@
           <button id="cheatsheet-search-clear" type="button" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">✕ Clear</button>
         </div>
         <div class="flex flex-wrap gap-2 text-xs font-bold">
-          <a href="#cheat-exam-cram" class="px-3 py-2 bg-slate-900 rounded-xl border border-slate-900 hover:bg-slate-800 text-amber-300">🔥 Exam Cram (Required Knowledge)</a>
-          <a href="#cheat-quick-telltales" class="px-3 py-2 bg-amber-50 rounded-xl border border-amber-300 hover:border-amber-500 text-amber-900">⚡ Quick Tell-Tales &amp; Numbers</a>
-          <a href="#cheat-12-requirements" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">A. 12 Requirements</a>
-          <a href="#cheat-table-frequencies" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">B. Frequencies</a>
-          <a href="#cheat-saq-decision" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">C. SAQ Comparison</a>
-          <a href="#cheat-chd-vs-sad" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">D. Cardholder Data</a>
-          <a href="#cheat-ecosystem-roles" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">E. PCI Ecosystem</a>
-          <a href="#cheat-top-traps" class="px-3 py-2 bg-rose-50 rounded-xl border border-rose-200 hover:border-rose-500 text-rose-800">F. Common Exam Traps</a>
-          <a href="#cheat-scoping-segmentation" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">G. Scoping &amp; Standards</a>
-          <a href="#cheat-reporting-roc-aoc" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">H. ROC, AOC &amp; Sampling</a>
-          <a href="#cheat-payment-lifecycle-brands" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">I. Payment Flow &amp; CPEs</a>
-          <a href="#cheat-v401-changes" class="px-3 py-2 bg-emerald-50 rounded-xl border border-emerald-200 hover:border-emerald-500 text-emerald-800">J. v4.0.1 Upgrades</a>
-          <a href="#cheatsheet-weak-areas-section" class="px-3 py-2 bg-indigo-600 rounded-xl border border-indigo-600 hover:bg-indigo-700 text-white">🎯 K. Live Weak-Area Tutor</a>
+          <a href="#cheat-calm-focus" onclick="window.openCheatSheetSection('cheat-calm-focus'); return false;" class="px-3 py-2 bg-emerald-600 rounded-xl border border-emerald-600 hover:bg-emerald-700 text-white">🌙 5 Plain-English Cards</a>
+          <a href="#cheat-quick-telltales" onclick="window.openCheatSheetSection('cheat-quick-telltales'); return false;" class="px-3 py-2 bg-amber-50 rounded-xl border border-amber-300 hover:border-amber-500 text-amber-900">⚡ Yellow ➔ Green Spotter</a>
+          <a href="#cheatsheet-weak-areas-section" onclick="window.openCheatSheetSection('cheatsheet-weak-areas-section'); return false;" class="px-3 py-2 bg-indigo-600 rounded-xl border border-indigo-600 hover:bg-indigo-700 text-white">🎯 K. My Past Wrong &amp; Live Tutor</a>
+          <a href="#cheat-12-requirements" onclick="window.openCheatSheetSection('cheat-12-requirements'); return false;" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">A. 12 Reqs</a>
+          <a href="#cheat-table-frequencies" onclick="window.openCheatSheetSection('cheat-table-frequencies'); return false;" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">B. Frequencies</a>
+          <a href="#cheat-saq-decision" onclick="window.openCheatSheetSection('cheat-saq-decision'); return false;" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">C. SAQs</a>
+          <a href="#cheat-chd-vs-sad" onclick="window.openCheatSheetSection('cheat-chd-vs-sad'); return false;" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">D. CHD/SAD</a>
+          <a href="#cheat-ecosystem-roles" onclick="window.openCheatSheetSection('cheat-ecosystem-roles'); return false;" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">E. Ecosystem</a>
+          <a href="#cheat-top-traps" onclick="window.openCheatSheetSection('cheat-top-traps'); return false;" class="px-3 py-2 bg-rose-50 rounded-xl border border-rose-200 hover:border-rose-500 text-rose-800">F. Traps</a>
+          <a href="#cheat-scoping-segmentation" onclick="window.openCheatSheetSection('cheat-scoping-segmentation'); return false;" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">G. Scope &amp; Standards</a>
+          <a href="#cheat-reporting-roc-aoc" onclick="window.openCheatSheetSection('cheat-reporting-roc-aoc'); return false;" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">H. ROC &amp; AOC</a>
+          <a href="#cheat-payment-lifecycle-brands" onclick="window.openCheatSheetSection('cheat-payment-lifecycle-brands'); return false;" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">I. Flow &amp; CPEs</a>
+          <a href="#cheat-v401-changes" onclick="window.openCheatSheetSection('cheat-v401-changes'); return false;" class="px-3 py-2 bg-emerald-50 rounded-xl border border-emerald-200 hover:border-emerald-500 text-emerald-800">J. v4.0.1</a>
         </div>
       </div>
 
+      <!-- 🌙 13-HOUR CALM PLAIN-ENGLISH FOCUS (CONVERSATIONAL TUTOR — ZERO JARGON WALLS) -->
+      <section id="cheat-calm-focus" class="cheat-section bg-white rounded-3xl border-2 border-emerald-500 shadow-sm p-6 sm:p-8 space-y-5">
+        <div data-audio-seg="calm-intro" class="border-b border-slate-100 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-black uppercase tracking-wider">🌙 13-Hour Calm Focus · Plain English</span>
+              <span class="text-xs font-bold text-slate-500">Covers your 4 failed Oct sections + past wrong/guessed traps (~2 mins per card)</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900">5 Simple Things to Know Cold for Tomorrow's Exam</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Press <strong>Listen to Calm Tutor</strong> to sit back and hear Hollie or Oliver explain each card in natural, unhurried British English — or tap <strong>🔊 Hear Card</strong> on any single topic.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" data-target="cheat-calm-focus" class="section-audio-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black text-white bg-emerald-600 hover:bg-emerald-700 cursor-pointer shadow-xs">
+              🎧 Listen to Calm Tutor (~11–12m)
+            </button>
+            <button type="button" onclick="window.startAllPreviouslyWrongSession(30)" class="px-3.5 py-2.5 rounded-2xl text-xs font-bold text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 cursor-pointer">
+              🕒 Retest Past Wrong
+            </button>
+            <button type="button" onclick="window.switchFlashcardDeck('priority_focus'); window.switchAppTab('flashcards');" class="px-3.5 py-2.5 rounded-2xl text-xs font-bold text-amber-950 bg-amber-100 hover:bg-amber-200 border border-amber-300 cursor-pointer">
+              ⚡ Flashcards
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-4 text-sm text-slate-800 leading-relaxed">
+          <!-- Calm Card 1 -->
+          <div data-audio-seg="calm-1-data" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-900 font-black text-xs">Fixes Oct 50% · PCI DSS Overview</span>
+                <h4 class="font-black text-slate-900 text-base">1. Card Data Rules: What You Can Keep vs NEVER Keep</h4>
+              </div>
+              <button type="button" onclick="window.playCalmFocusSegment('calm-1-data')" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs cursor-pointer">🔊 Hear Card 1</button>
+            </div>
+            <ul class="space-y-2">
+              <li>🟢 <strong>Allowed to Keep (Cardholder Data — if needed &amp; protected):</strong> Card Number (<strong>PAN</strong>), Cardholder Name, Expiry Date, and the <strong>3-digit Service Code</strong> (sets chip/magstripe acceptance rules).</li>
+              <li>🔴 <strong>NEVER Keep After Authorisation (Sensitive Authentication Data):</strong> The printed 3/4-digit security code (<strong>CVV2 / CVC2 / CID</strong>), <strong>Full Magnetic-Stripe or Chip Track</strong>, and <strong>PIN / PIN Block</strong>. <strong>Never store them after authorisation — not even encrypted!</strong> <em>(Before authorisation finishes, any temporary copy must be strongly encrypted; only <strong>Issuing Banks</strong> ever have a post-auth exception.)</em></li>
+              <li>🖥️ <strong>Screen Display vs Saving on Disk:</strong> <strong>Masking</strong> (showing at most the <strong>first 6–8 BIN digits + last 4</strong>) is <strong>ONLY for screens and paper receipts</strong> — it does not protect files on disk! Saving PAN on disk requires <strong>Strong Encryption</strong> (split-knowledge + dual-control keys), <strong>Truncation</strong>, <strong>Tokens</strong>, or a <strong>Keyed Hash (HMAC + secret key)</strong> — plain SHA-256 fails.</li>
+              <li>⚠️ <strong>Two Classic Exam Traps:</strong> <strong>Full-disk encryption (BitLocker)</strong> counts <strong>ONLY on removable media</strong> (USB drives / backup tapes), never on live servers! And <strong>EMV chip cards</strong> generate a one-time dynamic code to stop cloning — they do <em>not</em> encrypt the card number.</li>
+            </ul>
+          </div>
+
+          <!-- Calm Card 2 -->
+          <div data-audio-seg="calm-2-saq" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-900 font-black text-xs">Fixes Oct 57% · SAQ Reporting</span>
+                <h4 class="font-black text-slate-900 text-base">2. Picking the Right SAQ in 10 Seconds</h4>
+              </div>
+              <button type="button" onclick="window.playCalmFocusSegment('calm-2-saq')" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs cursor-pointer">🔊 Hear Card 2</button>
+            </div>
+            <ul class="space-y-2">
+              <li>🚨 <strong>Two Instant Knock-Outs to SAQ D:</strong> (1) Any <strong>Service Provider</strong> using an SAQ must ALWAYS use <strong>SAQ D for Service Providers</strong>. (2) Any merchant storing <strong>even one card number electronically</strong>, letting card data touch its <strong>server RAM</strong>, or mixing payment channels on an <strong>unsegmented flat network</strong> (like a hotel linking front-desk tills and office PCs) goes straight to <strong>SAQ D for Merchants</strong>. <em>(Locked <strong>paper receipts</strong> and <strong>processor tokens</strong> still allow short SAQs!)</em></li>
+              <li>🌐 <strong>Online Shopping:</strong> <strong>SAQ A</strong> = 100% URL redirect or third-party hosted iframe <em>(in v4.0.1 you confirm your page is protected from malicious scripts)</em>. <strong>SAQ A-EP</strong> = <strong>e-commerce ONLY</strong> (never phone orders) where your own server delivers the checkout HTML or Direct Post JavaScript.</li>
+              <li>💳 <strong>Physical Terminals &amp; Phone Orders:</strong> <strong>SAQ B</strong> = analogue phone line / imprinter <em>(internet VoIP kills SAQ B!)</em> · <strong>SAQ B-IP</strong> = standalone Ethernet / Wi-Fi / 4G card machine <em>(not wired to a till PC!)</em> · <strong>SAQ C</strong> = till PC running checkout software + card reader on an isolated network · <strong>SAQ C-VT</strong> = typing phone orders on a computer keyboard into a web browser Virtual Terminal <em>(no USB card reader!)</em> · <strong>SAQ P2PE</strong> = <strong>PCI-listed</strong> hardware P2PE terminal following its PIM manual <em>(unlisted vendor encryption fails!)</em>.</li>
+            </ul>
+          </div>
+
+          <!-- Calm Card 3 -->
+          <div data-audio-seg="calm-3-scope-standards" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-950 font-black text-xs">Fixes Oct 50% + Your Missed 3DS / SSF / MPoC Qs</span>
+                <h4 class="font-black text-slate-900 text-base">3. What Is In Scope &amp; Which Companion PCI Standard Applies</h4>
+              </div>
+              <button type="button" onclick="window.playCalmFocusSegment('calm-3-scope-standards')" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs cursor-pointer">🔊 Hear Card 3</button>
+            </div>
+            <ul class="space-y-2">
+              <li>🔭 <strong>Three Buckets Are Always In Scope:</strong> <strong>(1) CDE</strong> systems touching card data (including flat LANs &amp; VoIP phone systems taking spoken card numbers), <strong>(2) Connected-To</strong> systems, and <strong>(3) Security-Impacting</strong> systems (firewalls, Active Directory login servers, DNS, NTP time servers, log servers). <strong>VLAN tags alone never reduce scope</strong> — block traffic with firewall rules and pen-test segmentation <strong>once a year for Merchants</strong> vs <strong>every 6 months for Service Providers</strong> <em>(and Appendix A3 Designated Entities)</em>.</li>
+              <li>🧰 <strong>Match Product ➔ PCI Standard:</strong> <strong>PTS</strong> = hardware card readers &amp; HSM vaults <em>(if PTS expires, keep existing terminals, just don't buy new ones)</em> · <strong>SSF</strong> <em>(Secure Software + Secure Software Lifecycle, replacing PA-DSS)</em> = commercial payment apps sold to merchants <em>(custom software built for just 1 merchant uses PCI DSS Req 6)</em> · <strong>MPoC</strong> = contactless tap + PIN on an everyday smartphone · <strong>3DS Core</strong> = 3 back-end servers (<strong>3DS Server, Directory Server, Access Control Server</strong>) · <strong>Key Injection Facility (PCI PIN)</strong> = audited room loading keys into PIN pads.</li>
+              <li>🚫 <strong>Fake Vendor Marketing Trap:</strong> The PCI Council <strong>NEVER</strong> certifies or lists general network firewalls, operating systems, or antivirus!</li>
+            </ul>
+          </div>
+
+          <!-- Calm Card 4 -->
+          <div data-audio-seg="calm-4-controls-numbers" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-900 font-black text-xs">Fixes Oct 60% · Requirements 1–12 &amp; MFA Trap</span>
+                <h4 class="font-black text-slate-900 text-base">4. Must-Know v4.0.1 Controls &amp; Easy Timeframe Ladder</h4>
+              </div>
+              <button type="button" onclick="window.playCalmFocusSegment('calm-4-controls-numbers')" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs cursor-pointer">🔊 Hear Card 4</button>
+            </div>
+            <ul class="space-y-2">
+              <li>🔐 <strong>Logins &amp; MFA:</strong> <strong>12-character</strong> minimum passwords · lock for <strong>≥30 mins</strong> after <strong>≤10 failed tries</strong> · <strong>15-min</strong> idle lock · disable inactive IDs in <strong>90 days</strong>. <strong>MFA is mandatory for ALL human logins into the CDE</strong> — and <strong>when MFA is active, you do NOT need 90-day password changes</strong> <em>(90-day rotation is ONLY for password-only accounts without MFA!)</em>. Vendor support accounts stay <strong>disabled until needed</strong>; service accounts ban interactive human login; legacy shared admin accounts must log <strong>which individual</strong> used them.</li>
+              <li>🛡️ <strong>Web &amp; Email Defences:</strong> Automated technical <strong>anti-phishing</strong> filters (SPF/DKIM/DMARC) + annual staff phishing training · <strong>Mandatory automated WAF</strong> in front of public web apps (manual code review alone banned) · <strong>Payment-page JavaScript</strong> inventory, integrity check &amp; <strong>weekly</strong> tamper monitoring.</li>
+              <li>⏱️ <strong>Simple Timeframe Ladder:</strong> <strong>Daily</strong> = automated CDE &amp; security log reviews · <strong>Weekly</strong> = file-integrity &amp; payment-page tamper checks · <strong>30 Days</strong> = critical/high security patches · <strong>Every 3 Months (90d)</strong> = rogue Wi-Fi checks (even with a no-Wi-Fi policy!), card data disposal, <strong>authenticated</strong> internal scans, external <strong>ASV scans (&lt; 4.0)</strong>, CCTV &amp; visitor logs · <strong>Every 6 Months</strong> = firewall rules, user access reviews, <strong>Service Provider</strong> scope &amp; segmentation · <strong>Every 12 Months</strong> = <strong>12m logs (3m immediate)</strong>, policies, pen-tests, <strong>Merchant</strong> scope &amp; segmentation, TRAs, incident response test <em>(and run incident response if stray PAN turns up outside the CDE)</em>.</li>
+            </ul>
+          </div>
+
+          <!-- Calm Card 5 -->
+          <div data-audio-seg="calm-5-audits-roles" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-950 font-black text-xs">Fixes Oct 66% Welcome + ROC / Customised Traps</span>
+                <h4 class="font-black text-slate-900 text-base">5. Who Does What, ROC Verdicts &amp; Customised vs Compensating</h4>
+              </div>
+              <button type="button" onclick="window.playCalmFocusSegment('calm-5-audits-roles')" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs cursor-pointer">🔊 Hear Card 5</button>
+            </div>
+            <ul class="space-y-2">
+              <li>🏛️ <strong>PCI SSC vs Payment Brands:</strong> <strong>PCI SSC</strong> writes standards, qualifies assessors &amp; hosts validated lists (<strong>never fines or sets levels!</strong>). The <strong>5 Founding Brands</strong> (Visa <code>CISP</code>, Mastercard <code>SDP</code>, Amex <code>DSOP</code>, Discover <code>DISC</code>, JCB) &amp; <strong>Acquirers</strong> enforce compliance, levy fines, can escalate a breached small merchant to Level 1, and set tiers (<strong>&gt;6M/yr</strong> Merchant L1, <strong>&gt;300k/yr</strong> SP L1). Only the <strong>Issuing Bank</strong> approves/declines authorisation <em>(Clearing = batch records; Settlement = money moves)</em>.</li>
+              <li>🎓 <strong>Credentials &amp; Guidance:</strong> <strong>PCIP</strong> is personal &amp; portable across employers (<strong>3 yrs / 30 CPEs, ≥10/yr</strong>, cannot sign external ROCs), whereas <strong>ISA</strong> ends when you leave your sponsoring employer. <strong>Information Supplements</strong> give helpful guidance — they never override PCI DSS.</li>
+              <li>📋 <strong>ROC Verdicts, Sampling &amp; Approaches:</strong> <strong>In Place with Remediation</strong> = failed during audit, fixed + root-cause BAU process fixed <em>before</em> ROC closes · <strong>Not Applicable</strong> = doesn't exist (document why; full Compliant Executive-signed AOC ok!) · <strong>Not Tested</strong> = <strong>Partial Assessment ONLY</strong> (blocks a full Compliant AOC!) · <strong>1 sampled server fails</strong> = fix the <strong>entire population</strong>. <strong>Compensating Control</strong> needs a technical/business constraint (<em>never cost!</em>) and <strong>IS allowed on SAQs</strong>; <strong>Customised Approach</strong> needs <strong>no constraint</strong>, QSA writes custom tests + special TRA, and is <strong>ROC ONLY (banned on all SAQs &amp; post-auth SAD!)</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ⚡ QUICK SECTION: STEM KEYWORD TELL-TALES & 60-SECOND NUMBERS CRAM -->
+      <section id="cheat-quick-telltales" class="cheat-section bg-white rounded-3xl border-2 border-amber-300 shadow-xs p-6 sm:p-8 space-y-5">
+        <div data-audio-seg="q-intro" class="border-b border-slate-100 pb-4 flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300 font-black uppercase">⚡ Quick Exam Spotter</span>
+              <span class="px-2 py-0.5 rounded bg-amber-200 text-slate-950 font-extrabold">🟡 Yellow = Words in Question</span>
+              <span class="font-black text-slate-400">➔</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-200 text-emerald-950 font-extrabold">🟢 Green = Words in Answer</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-slate-900">Quick Section: Question-to-Answer Word Matcher &amp; 60-Second Numbers</h3>
+            <p class="text-xs text-slate-600">Spot the <mark class="bg-amber-200 text-slate-950 px-1 rounded font-bold">yellow words</mark> in the exam question and match them straight to the <mark class="bg-emerald-200 text-emerald-950 px-1 rounded font-bold">green words</mark> in the correct answer.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="window.switchAppTab('telltales')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">🎯 Open All 55 Highlighted Questions →</button>
+            <button type="button" data-target="cheat-quick-telltales" class="section-audio-btn text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-2 rounded-xl cursor-pointer">🔊 Listen</button>
+          </div>
+        </div>
+
+        <!-- 60-Second Numbers Strip -->
+        <div data-audio-seg="q-numbers" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <h4 class="text-xs sm:text-sm font-black text-slate-900 uppercase tracking-wide">⏱️ 60-Second Numbers: Question Clue ➔ Answer Number</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-slate-800">
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">minimum password length</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">12 characters</mark> (or 8 if legacy system can't · <code>8.3.6</code>)</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">failed login lockout / idle session</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">≤10 attempts for ≥30 mins</mark> · <mark class="bg-emerald-200 px-1 rounded font-extrabold">15 mins idle</mark></div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">critical security patches</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">Within 1 month (30 days)</mark> (<code>6.3.3</code>)</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">CDE &amp; firewall log reviews</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">Automated daily</mark> (<code>10.4.1.1</code>) · <mark class="bg-amber-200 px-1 rounded font-bold">FIM / page tamper</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">Weekly</mark></div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">inactive IDs / CCTV / visitor logs</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">90 days (3 months)</mark></div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">wireless / CHD disposal / scans</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">Every 3 months</mark> (internal = authenticated; external = ASV &lt; 4.0)</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">firewall rules / user access reviews</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">Every 6 months</mark> (<code>1.2.7</code> / <code>7.2.4</code>)</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">Service Provider scope OR seg test</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">Every 6 months</mark> (Merchants = 12 months!)</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">audit log retention</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">12 months total, 3 months immediate</mark> · <mark class="bg-amber-200 px-1 rounded font-bold">PCIP</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">3 yrs / 30 CPEs (≥10/yr)</mark></div>
+          </div>
+        </div>
+
+        <!-- Visual Paired Rows: Data, Crypto & SAQs -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs text-slate-800">
+          <div data-audio-seg="q-keywords-data-saq" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <h4 class="text-xs sm:text-sm font-black text-slate-900">1️⃣ Data, Encryption &amp; SAQ Word Pairs</h4>
+            <div class="space-y-1.5">
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">CVV2 / Track / PIN</mark> + <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">after authorisation</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Never retain, even if encrypted</mark> <span class="text-slate-500">(Issuer-only 3.3.3)</span></div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">SAD</mark> + <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">prior to completion of authorisation</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Encrypted using strong cryptography</mark> <span class="text-slate-500">(3.3.2)</span></div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">displayed / on screen / receipt</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Masking: BIN (6–8 digits) + last 4</mark> <span class="text-rose-700">(not for disk storage!)</span></div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">standalone full-disk encryption (BitLocker)</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Removable electronic media only</mark> <span class="text-rose-700">(fails on servers!)</span></div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">one-way hash of PAN</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Keyed cryptographic hash (HMAC + secret key)</mark> <span class="text-rose-700">(plain SHA-256 fails!)</span></div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">3-digit code for acceptance rules</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Service Code (CHD — may store)</mark> · <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">EMV chip</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Dynamic cryptogram (not PAN crypto)</mark></div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">URL redirect / TPSP hosted iframe</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">SAQ A</mark> · <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">merchant HTML / Direct Post</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">SAQ A-EP</mark> · <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">server RAM</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">SAQ D</mark></div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">4G SIM / IP standalone terminal</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">SAQ B-IP</mark> · <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">browser Virtual Terminal (no reader)</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">SAQ C-VT</mark></div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">PCI SSC-listed P2PE + PIM</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">SAQ P2PE</mark> <span class="text-rose-700">(non-listed E2EE fails!)</span> · <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">Service Provider SAQ</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">SAQ D-SP only</mark></div>
+            </div>
+          </div>
+
+          <div data-audio-seg="q-keywords-controls-gov" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <h4 class="text-xs sm:text-sm font-black text-slate-900">2️⃣ Controls, Roles &amp; Reporting Word Pairs</h4>
+            <div class="space-y-1.5">
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">detect and protect</mark> + <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">phishing</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Automated technical mechanisms (SPF/DKIM/DMARC)</mark> <span class="text-rose-700">(not training!)</span></div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">JavaScript in consumer's browser</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Script inventory &amp; integrity (6.4.3) + weekly tamper (11.6.1)</mark> <span class="text-rose-700">(not WAF!)</span></div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">public-facing web application (6.4.2)</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Mandatory automated WAF</mark> <span class="text-rose-700">(code review alone banned!)</span></div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">MFA active</mark> + <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">90-day password change?</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">No — 90d rotation is only for password-only accounts</mark></div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">unexpected PAN found outside CDE</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Initiate Incident Response (12.10.7): check SAD &amp; fix leak</mark></div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">cost-prohibitive</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Invalid compensating control</mark> · <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">Customised Approach on SAQ</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Ineligible (ROC only!)</mark></div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">fixed + BAU fixed before ROC closed</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">In Place with Remediation</mark> · <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">1 sampled server fails</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Fix entire population</mark></div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">approves or declines authorisation</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">The Issuer</mark> · <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">enforces / fines / Merchant Levels</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Payment Brands &amp; Acquirers</mark></div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">PCI SSC certified firewall / antivirus</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Claim is false (PCI SSC never lists firewalls/OS/AV)</mark></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLLAPSIBLE DETAILED REFERENCE (A–J + DENSE TECHNICAL CRAM) — HIDDEN BY DEFAULT IN 13-HOUR SIMPLE VIEW -->
+      <div class="bg-slate-100 rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-slate-700">
+          <strong>📚 Detailed Reference Encyclopaedia (Sections A–J &amp; Sub-Clause Tables):</strong> Tucked away so you can focus cleanly tonight — expand anytime if you want to look up a specific table.
+        </div>
+        <button id="toggle-detailed-ref-btn" type="button" onclick="window.toggleCheatSheetDetailedRef()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 cursor-pointer shrink-0">
+          📚 Show Detailed Reference Tables (A–J) ▼
+        </button>
+      </div>
+
+      <div id="cheat-detailed-reference-wrapper" class="hidden space-y-6">
       <!-- 🔥 TOP SECTION: TIGHT EXAM-REQUIRED KNOWLEDGE CRAM (WITH SYNCED UK NEURAL HD VOICE) -->
       <section id="cheat-exam-cram" class="cheat-section bg-white rounded-3xl border-2 border-indigo-500 shadow-sm p-5 sm:p-7 space-y-4">
         <div data-audio-seg="cram-intro" class="border-b border-slate-100 pb-3.5 flex flex-wrap items-center justify-between gap-3">
@@ -708,75 +907,6 @@
             <p>• <strong>Daily / Weekly / 30 Days:</strong> <strong>Automated daily</strong> CDE &amp; security logs (<code>10.4.1.1</code>) · <strong>Weekly (or TRA)</strong> FIM (<code>11.5.2</code>) &amp; page-tamper (<code>11.6.1</code>) · <strong>1 Month (30d)</strong> critical/high patches (<code>6.3.3</code>).</p>
             <p>• <strong>90 Days (Every 3 Months):</strong> Disable inactive IDs (<code>8.2.6</code>), keep CCTV &amp; visitor logs (<code>9.2/9.3</code>), password-only expiry when NO MFA (<code>8.3.9</code>), rogue Wi-Fi checks (<code>11.2.1</code>), CHD disposal (<code>3.2.1</code>), authenticated internal scans (<code>11.3.1.2</code>), external ASV scans <code>&lt;4.0</code> (<code>11.3.2</code>), SP staff compliance reviews (<code>12.4.2</code>).</p>
             <p>• <strong>6 Months / 12 Months / 3 Years:</strong> <strong>6m</strong> NSC rules (<code>1.2.7</code>), user access (<code>7.2.4</code>), <strong>SP</strong> scope (<code>12.5.2.1</code>) &amp; <strong>SP</strong> seg pen-test (<code>11.4.6</code>) · <strong>12m</strong> logs (<strong>3m immediate</strong>, <code>10.5.1</code>), policy, pen-test, <strong>Merchant</strong> scope &amp; seg test, TRAs, cipher &amp; EOL reviews, TPSP check, media inventory, IRP test, CPE proof · <strong>3 Yrs</strong> PCIP (<strong>30 CPEs, ≥10/yr</strong>) &amp; QSA workpapers.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ⚡ QUICK SECTION: STEM KEYWORD TELL-TALES & 60-SECOND NUMBERS CRAM -->
-      <section id="cheat-quick-telltales" class="cheat-section bg-white rounded-3xl border-2 border-amber-300 shadow-xs p-6 sm:p-8 space-y-5">
-        <div data-audio-seg="q-intro" class="border-b border-slate-100 pb-4 flex flex-wrap items-start justify-between gap-3">
-          <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300 font-black uppercase">⚡ Quick Exam Spotter</span>
-              <span class="px-2 py-0.5 rounded bg-amber-200 text-slate-950 font-extrabold">🟡 Yellow = Words in Question</span>
-              <span class="font-black text-slate-400">➔</span>
-              <span class="px-2 py-0.5 rounded bg-emerald-200 text-emerald-950 font-extrabold">🟢 Green = Words in Answer</span>
-            </div>
-            <h3 class="text-lg sm:text-xl font-black text-slate-900">Quick Section: Question-to-Answer Word Matcher &amp; 60-Second Numbers</h3>
-            <p class="text-xs text-slate-600">Spot the <mark class="bg-amber-200 text-slate-950 px-1 rounded font-bold">yellow words</mark> in the exam question and match them straight to the <mark class="bg-emerald-200 text-emerald-950 px-1 rounded font-bold">green words</mark> in the correct answer.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="window.switchAppTab('telltales')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">🎯 Open All 45 Highlighted Questions →</button>
-            <button type="button" data-target="cheat-quick-telltales" class="section-audio-btn text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-2 rounded-xl cursor-pointer">🔊 Listen</button>
-          </div>
-        </div>
-
-        <!-- 60-Second Numbers Strip -->
-        <div data-audio-seg="q-numbers" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
-          <h4 class="text-xs sm:text-sm font-black text-slate-900 uppercase tracking-wide">⏱️ 60-Second Numbers: Question Clue ➔ Answer Number</h4>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-slate-800">
-            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">minimum password length</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">12 characters</mark> (or 8 if legacy system can't · <code>8.3.6</code>)</div>
-            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">failed login lockout / idle session</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">≤10 attempts for ≥30 mins</mark> · <mark class="bg-emerald-200 px-1 rounded font-extrabold">15 mins idle</mark></div>
-            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">critical security patches</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">Within 1 month (30 days)</mark> (<code>6.3.3</code>)</div>
-            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">CDE &amp; firewall log reviews</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">Automated daily</mark> (<code>10.4.1.1</code>) · <mark class="bg-amber-200 px-1 rounded font-bold">FIM / page tamper</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">Weekly</mark></div>
-            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">inactive IDs / CCTV / visitor logs</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">90 days (3 months)</mark></div>
-            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">wireless / CHD disposal / scans</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">Every 3 months</mark> (internal = authenticated; external = ASV &lt; 4.0)</div>
-            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">firewall rules / user access reviews</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">Every 6 months</mark> (<code>1.2.7</code> / <code>7.2.4</code>)</div>
-            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">Service Provider scope OR seg test</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">Every 6 months</mark> (Merchants = 12 months!)</div>
-            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><mark class="bg-amber-200 px-1 rounded font-bold">audit log retention</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">12 months total, 3 months immediate</mark> · <mark class="bg-amber-200 px-1 rounded font-bold">PCIP</mark> ➔ <mark class="bg-emerald-200 px-1 rounded font-extrabold">3 yrs / 30 CPEs (≥10/yr)</mark></div>
-          </div>
-        </div>
-
-        <!-- Visual Paired Rows: Data, Crypto & SAQs -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs text-slate-800">
-          <div data-audio-seg="q-keywords-data-saq" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-            <h4 class="text-xs sm:text-sm font-black text-slate-900">1️⃣ Data, Encryption &amp; SAQ Word Pairs</h4>
-            <div class="space-y-1.5">
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">CVV2 / Track / PIN</mark> + <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">after authorisation</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Never retain, even if encrypted</mark> <span class="text-slate-500">(Issuer-only 3.3.3)</span></div>
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">SAD</mark> + <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">prior to completion of authorisation</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Encrypted using strong cryptography</mark> <span class="text-slate-500">(3.3.2)</span></div>
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">displayed / on screen / receipt</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Masking: BIN (6–8 digits) + last 4</mark> <span class="text-rose-700">(not for disk storage!)</span></div>
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">standalone full-disk encryption (BitLocker)</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Removable electronic media only</mark> <span class="text-rose-700">(fails on servers!)</span></div>
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">one-way hash of PAN</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Keyed cryptographic hash (HMAC + secret key)</mark> <span class="text-rose-700">(plain SHA-256 fails!)</span></div>
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">3-digit code for acceptance rules</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Service Code (CHD — may store)</mark> · <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">EMV chip</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Dynamic cryptogram (not PAN crypto)</mark></div>
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">URL redirect / TPSP hosted iframe</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">SAQ A</mark> · <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">merchant HTML / Direct Post</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">SAQ A-EP</mark> · <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">server RAM</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">SAQ D</mark></div>
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">4G SIM / IP standalone terminal</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">SAQ B-IP</mark> · <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">browser Virtual Terminal (no reader)</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">SAQ C-VT</mark></div>
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">PCI SSC-listed P2PE + PIM</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">SAQ P2PE</mark> <span class="text-rose-700">(non-listed E2EE fails!)</span> · <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">Service Provider SAQ</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">SAQ D-SP only</mark></div>
-            </div>
-          </div>
-
-          <div data-audio-seg="q-keywords-controls-gov" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-            <h4 class="text-xs sm:text-sm font-black text-slate-900">2️⃣ Controls, Roles &amp; Reporting Word Pairs</h4>
-            <div class="space-y-1.5">
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">detect and protect</mark> + <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">phishing</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Automated technical mechanisms (SPF/DKIM/DMARC)</mark> <span class="text-rose-700">(not training!)</span></div>
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">JavaScript in consumer's browser</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Script inventory &amp; integrity (6.4.3) + weekly tamper (11.6.1)</mark> <span class="text-rose-700">(not WAF!)</span></div>
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">public-facing web application (6.4.2)</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Mandatory automated WAF</mark> <span class="text-rose-700">(code review alone banned!)</span></div>
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">MFA active</mark> + <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">90-day password change?</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">No — 90d rotation is only for password-only accounts</mark></div>
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">unexpected PAN found outside CDE</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Initiate Incident Response (12.10.7): check SAD &amp; fix leak</mark></div>
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">cost-prohibitive</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Invalid compensating control</mark> · <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">Customised Approach on SAQ</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Ineligible (ROC only!)</mark></div>
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">fixed + BAU fixed before ROC closed</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">In Place with Remediation</mark> · <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">1 sampled server fails</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Fix entire population</mark></div>
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">approves or declines authorisation</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">The Issuer</mark> · <mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">enforces / fines / Merchant Levels</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Payment Brands &amp; Acquirers</mark></div>
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-1.5"><mark class="bg-amber-200 px-1.5 py-0.5 rounded font-extrabold">PCI SSC certified firewall / antivirus</mark> <span class="font-black text-slate-400">➔</span> <mark class="bg-emerald-200 text-emerald-950 px-1.5 py-0.5 rounded font-extrabold">Claim is false (PCI SSC never lists firewalls/OS/AV)</mark></div>
-            </div>
           </div>
         </div>
       </section>
@@ -1196,6 +1326,7 @@
           </div>
         </div>
       </section>
+      </div>
 
       <!-- K. LIVE ADAPTIVE WEAK-AREA TUTOR WITH STUDIO NEURAL HD VOICES -->
       <section id="cheatsheet-weak-areas-section" class="space-y-4 pt-2">
@@ -1477,8 +1608,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="questions.js?v=6.7.0"></script>
-  <script src="audio/cheat-audio-manifest.js?v=6.7.0"></script>
-  <script src="app.js?v=6.7.0"></script>
+  <script src="questions.js?v=6.8.0"></script>
+  <script src="audio/cheat-audio-manifest.js?v=6.8.0"></script>
+  <script src="app.js?v=6.8.0"></script>
 </body>
 </html>

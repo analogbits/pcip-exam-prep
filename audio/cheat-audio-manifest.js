@@ -1,6 +1,6 @@
-// Auto-generated Studio British Neural Audio Manifest (Top Exam Cram + Quick Section + Sections A-J + 24 Live Adaptive Weak-Area Modules)
+// Auto-generated Studio British Neural Audio Manifest (13-Hour Calm Tutor + Top Exam Cram + Quick Section + Sections A-J + 24 Live Adaptive Weak-Area Modules)
 window.PCIP_CHEAT_AUDIO_MANIFEST = {
-  "version": "6.4.0",
+  "version": "6.8.0",
   "voices": {
     "hollie": {
       "label": "🎙️ Hollie — Studio British Female (Neural HD)",
@@ -12,6 +12,7 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
     }
   },
   "sectionOrder": [
+    "cheat-calm-focus",
     "cheat-exam-cram",
     "cheat-quick-telltales",
     "cheat-12-requirements",
@@ -1089,6 +1090,95 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "label": "Card 6: Master Timeframe Ladder",
               "start": 545.664,
               "end": 626.472
+            }
+          ]
+        }
+      }
+    },
+    "cheat-calm-focus": {
+      "title": "🌙 13-Hour Calm Plain-English Tutor (5 Key Exam Areas)",
+      "voices": {
+        "hollie": {
+          "src": "audio/hollie/cheat-calm-focus.mp3",
+          "duration": 746.544,
+          "cues": [
+            {
+              "segId": "calm-intro",
+              "label": "Welcome: 5 Simple Things to Know Cold",
+              "start": 0.0,
+              "end": 17.568
+            },
+            {
+              "segId": "calm-1-data",
+              "label": "1. Card Data Rules: What You Can Keep vs Never Keep",
+              "start": 17.568,
+              "end": 137.52
+            },
+            {
+              "segId": "calm-2-saq",
+              "label": "2. Picking the Right SAQ in 10 Seconds",
+              "start": 137.52,
+              "end": 270.528
+            },
+            {
+              "segId": "calm-3-scope-standards",
+              "label": "3. What Is In Scope & Which PCI Standard Applies",
+              "start": 270.528,
+              "end": 400.536
+            },
+            {
+              "segId": "calm-4-controls-numbers",
+              "label": "4. Must-Know v4.0.1 Controls & Timeframes",
+              "start": 400.536,
+              "end": 568.512
+            },
+            {
+              "segId": "calm-5-audits-roles",
+              "label": "5. Who Does What, ROC Verdicts & Validation Rules",
+              "start": 568.512,
+              "end": 746.544
+            }
+          ]
+        },
+        "oliver": {
+          "src": "audio/oliver/cheat-calm-focus.mp3",
+          "duration": 678.864,
+          "cues": [
+            {
+              "segId": "calm-intro",
+              "label": "Welcome: 5 Simple Things to Know Cold",
+              "start": 0.0,
+              "end": 16.464
+            },
+            {
+              "segId": "calm-1-data",
+              "label": "1. Card Data Rules: What You Can Keep vs Never Keep",
+              "start": 16.464,
+              "end": 126.12
+            },
+            {
+              "segId": "calm-2-saq",
+              "label": "2. Picking the Right SAQ in 10 Seconds",
+              "start": 126.12,
+              "end": 247.776
+            },
+            {
+              "segId": "calm-3-scope-standards",
+              "label": "3. What Is In Scope & Which PCI Standard Applies",
+              "start": 247.776,
+              "end": 366.288
+            },
+            {
+              "segId": "calm-4-controls-numbers",
+              "label": "4. Must-Know v4.0.1 Controls & Timeframes",
+              "start": 366.288,
+              "end": 517.584
+            },
+            {
+              "segId": "calm-5-audits-roles",
+              "label": "5. Who Does What, ROC Verdicts & Validation Rules",
+              "start": 517.584,
+              "end": 678.864
             }
           ]
         }

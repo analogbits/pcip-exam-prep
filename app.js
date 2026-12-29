@@ -387,6 +387,58 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (currentTab === 'review' && typeof renderReviewView === 'function') renderReviewView();
   };
 
+  const DETAILED_REF_SECTION_IDS = new Set([
+    'cheat-exam-cram',
+    'cheat-12-requirements',
+    'cheat-table-frequencies',
+    'cheat-saq-decision',
+    'cheat-chd-vs-sad',
+    'cheat-ecosystem-roles',
+    'cheat-top-traps',
+    'cheat-scoping-segmentation',
+    'cheat-reporting-roc-aoc',
+    'cheat-payment-lifecycle-brands',
+    'cheat-v401-changes'
+  ]);
+  let cheatSheetDisplayMode = 'calm';
+
+  window.setCheatSheetDisplayMode = function(mode) {
+    cheatSheetDisplayMode = mode === 'full' ? 'full' : 'calm';
+    const wrapper = document.getElementById('cheat-detailed-reference-wrapper');
+    const toggleBtn = document.getElementById('toggle-detailed-ref-btn');
+    const calmBtn = document.getElementById('cheat-mode-calm-btn');
+    const fullBtn = document.getElementById('cheat-mode-full-btn');
+    if (wrapper && wrapper.classList) {
+      if (cheatSheetDisplayMode === 'full') wrapper.classList.remove('hidden');
+      else wrapper.classList.add('hidden');
+    }
+    if (toggleBtn) {
+      toggleBtn.textContent = cheatSheetDisplayMode === 'full'
+        ? '🌙 Hide Detailed Reference Tables (Simple View) ▲'
+        : '📚 Show Detailed Reference Tables (A–J) ▼';
+    }
+    if (calmBtn && fullBtn) {
+      if (cheatSheetDisplayMode === 'calm') {
+        calmBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950 cursor-pointer shadow-xs';
+        fullBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white cursor-pointer';
+      } else {
+        fullBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-slate-950 cursor-pointer shadow-xs';
+        calmBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white cursor-pointer';
+      }
+    }
+  };
+
+  window.toggleCheatSheetDetailedRef = function() {
+    window.setCheatSheetDisplayMode(cheatSheetDisplayMode === 'full' ? 'calm' : 'full');
+  };
+  window.setCheatSheetDisplayMode('calm');
+
+  function ensureCheatSectionVisibleById(sectionId) {
+    if (sectionId && DETAILED_REF_SECTION_IDS.has(sectionId) && cheatSheetDisplayMode !== 'full') {
+      window.setCheatSheetDisplayMode('full');
+    }
+  }
+
   window.jumpToCheatSheetForQuestion = function(qid) {
     const q = allQuestions.find(x => x.id === Number(qid));
     let targetId = 'cheat-12-requirements';
@@ -401,6 +453,7 @@ document.addEventListener('DOMContentLoaded', () => {
       else if (/\b(every three months|every six months|within 30|within one month|12 months|90 days|15 minutes|quarterly|semi-annual)\b/i.test(blob)) targetId = 'cheat-table-frequencies';
     }
     if (typeof window.switchAppTab === 'function') window.switchAppTab('cheatsheet');
+    ensureCheatSectionVisibleById(targetId);
     const secEl = document.getElementById(targetId);
     if (secEl && typeof secEl.scrollIntoView === 'function') {
       secEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -408,8 +461,9 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.openCheatSheetSection = function(sectionId) {
-    const targetId = sectionId || 'cheat-quick-telltales';
+    const targetId = sectionId || 'cheat-calm-focus';
     if (typeof window.switchAppTab === 'function') window.switchAppTab('cheatsheet');
+    ensureCheatSectionVisibleById(targetId);
     const secEl = document.getElementById(targetId);
     if (secEl && typeof secEl.scrollIntoView === 'function') {
       secEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -5443,6 +5497,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const SKIPPED_SECTIONS_KEY = 'pcip_tts_skipped_sections';
 
   const CHEAT_SECTION_META = [
+    { id: 'cheat-calm-focus', shortLabel: '🌙 Calm Tutor', weakDefault: true },
     { id: 'cheat-exam-cram', shortLabel: '🔥 Exam Cram', weakDefault: true },
     { id: 'cheat-quick-telltales', shortLabel: '⚡ Quick Clues', weakDefault: true },
     { id: 'cheat-12-requirements', shortLabel: 'A. 12 Reqs', weakDefault: true },
@@ -5980,6 +6035,7 @@ document.addEventListener('DOMContentLoaded', () => {
     neuralActiveCueIdx = matchedIdx;
     const cue = cues[matchedIdx];
     if (cue) {
+      ensureCheatSectionVisibleById(info.sectionId);
       const el = findElementBySegId(cue.segId) || document.getElementById(info.sectionId);
       if (el) highlightSpokenElement(el);
     }
@@ -6449,7 +6505,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   window.skipTtsSection = skipTtsSection;
 
+  window.playCalmFocusSegment = function(segId) {
+    if (ttsSectionSelect) ttsSectionSelect.value = 'cheat-calm-focus';
+    ttsIsPaused = false;
+    startAudioNarration('cheat-calm-focus', segId || null);
+  };
+
   window.playExamCramSegment = function(segId) {
+    ensureCheatSectionVisibleById('cheat-exam-cram');
     if (ttsSectionSelect) ttsSectionSelect.value = 'cheat-exam-cram';
     ttsIsPaused = false;
     startAudioNarration('cheat-exam-cram', segId || null);
@@ -6457,14 +6520,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.openExamCramWithVoice = function(autoPlay = false) {
     if (typeof window.switchAppTab === 'function') window.switchAppTab('cheatsheet');
-    const sec = document.getElementById('cheat-exam-cram');
+    if (typeof window.setCheatSheetDisplayMode === 'function') window.setCheatSheetDisplayMode('calm');
+    const sec = document.getElementById('cheat-calm-focus');
     if (sec && typeof sec.scrollIntoView === 'function') {
       sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     if (autoPlay) {
-      if (ttsSectionSelect) ttsSectionSelect.value = 'cheat-exam-cram';
+      if (ttsSectionSelect) ttsSectionSelect.value = 'cheat-calm-focus';
       ttsIsPaused = false;
-      startAudioNarration('cheat-exam-cram');
+      startAudioNarration('cheat-calm-focus');
     }
   };
 
@@ -10038,6 +10102,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function applyCheatSheetFilter(queryRaw) {
     const q = String(queryRaw || '').trim().toLowerCase();
+    if (q) {
+      const wrapper = document.getElementById('cheat-detailed-reference-wrapper');
+      if (wrapper && wrapper.classList) wrapper.classList.remove('hidden');
+    } else if (typeof window.setCheatSheetDisplayMode === 'function') {
+      window.setCheatSheetDisplayMode(cheatSheetDisplayMode);
+    }
     const blocks = document.querySelectorAll('#view-cheatsheet [data-audio-seg]');
     let matches = 0;
     blocks.forEach(el => {
