@@ -248,11 +248,17 @@
         <!-- Secondary Quick Launch Strip: Exam Cram + Balanced Practice & Learn and Practise -->
         <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="window.openCatchOutTrapsWithVoice(false)" class="px-3.5 py-1.5 rounded-xl font-extrabold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer shadow-2xs">
+              ⚠️ Catch-Out Exam Traps
+            </button>
+            <button type="button" onclick="window.openCatchOutTrapsWithVoice(true)" class="px-3 py-1.5 rounded-xl font-extrabold bg-rose-100 hover:bg-rose-200 text-rose-950 border border-rose-300 cursor-pointer">
+              🎧 Listen to Catch-Out Traps
+            </button>
             <button type="button" onclick="window.openExamCramWithVoice(false)" class="px-3.5 py-1.5 rounded-xl font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer shadow-2xs">
-              🔥 Cram Required Knowledge
+              🔥 All 7 Areas (Calm Cram)
             </button>
             <button type="button" onclick="window.openExamCramWithVoice(true)" class="px-3 py-1.5 rounded-xl font-extrabold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">
-              🎧 Listen to Exam Cram
+              🎧 Listen to All 7 Areas
             </button>
             <button type="button" onclick="window.openPracticeMode('balanced')" class="px-3 py-1.5 rounded-xl font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 cursor-pointer">
               ⚖️ Balanced Practice (10–75 Qs)
@@ -509,7 +515,7 @@
             </span>
             <h2 class="text-2xl sm:text-3xl font-black">PCIP Master Cheat Sheet</h2>
             <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-              <strong>13-Hour Calm Focus Mode:</strong> All 7 official exam areas in 7 plain-English cards (weak areas first, plus strong-area refresh) + verified UK Neural tutor voiceover + Yellow-to-Green word spotter.
+              <strong>Exam-Day Calm Focus Mode:</strong> 6 One-Word Catch-Out Trap cards + All 7 exam areas in plain English + verified UK Neural tutor voiceover + Yellow-to-Green word spotter.
             </p>
           </div>
           <div class="inline-flex rounded-2xl bg-white/10 p-1.5 border border-white/15 shrink-0 self-start lg:self-center">
@@ -538,11 +544,12 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5">
-            <select id="tts-section-select" aria-label="Cheat sheet section to read" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[230px]">
-              <option value="cheat-calm-focus" selected>🌙 Calm Plain-English Tutor (All 7 Areas)</option>
+            <select id="tts-section-select" aria-label="Cheat sheet section to read" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[235px]">
+              <option value="cheat-catch-out-traps" selected>⚠️ Exam-Day Catch-Out Traps (One-Word Flippers)</option>
+              <option value="cheat-calm-focus">🌙 Calm Plain-English Tutor (All 7 Areas)</option>
               <option value="cheat-quick-telltales">⚡ Quick Tell-Tales &amp; 60s Numbers</option>
               <option value="dynamic-weak">🎯 My Dynamic Weak Areas (Live Neural Playlist)</option>
-              <option value="all">📖 Entire Cheat Sheet (Calm + A–J)</option>
+              <option value="all">📖 Entire Cheat Sheet (Traps + Calm + A–J)</option>
               <option value="cheat-exam-cram">🔥 Dense Technical Cram (6 Cards)</option>
               <option value="cheat-12-requirements">A. The 12 PCI DSS Requirements</option>
               <option value="cheat-table-frequencies">B. Important Frequencies &amp; Exceptions</option>
@@ -556,7 +563,7 @@
               <option value="cheat-v401-changes">J. What's New in PCI DSS v4.0.1</option>
             </select>
             <button id="tts-filter-sections-btn" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 cursor-pointer whitespace-nowrap" title="Choose which sections to include or skip when listening to Entire Cheat Sheet">
-              🎛️ Sections (<span id="tts-included-count">13/13</span>)
+              🎛️ Sections (<span id="tts-included-count">14/14</span>)
             </button>
             <select id="tts-voice-select" aria-label="Narrator voice" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[215px]" title="Choose Studio UK Neural HD narrator or browser fallback">
               <option value="neural:hollie" selected>🎙️ Hollie — Studio UK Female (Neural HD)</option>
@@ -605,6 +612,7 @@
           <button id="cheatsheet-search-clear" type="button" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">✕ Clear</button>
         </div>
         <div class="flex flex-wrap gap-2 text-xs font-bold">
+          <a href="#cheat-catch-out-traps" onclick="window.openCheatSheetSection('cheat-catch-out-traps'); return false;" class="px-3 py-2 bg-rose-600 rounded-xl border border-rose-600 hover:bg-rose-700 text-white">⚠️ Catch-Out Traps (One-Word Flippers)</a>
           <a href="#cheat-calm-focus" onclick="window.openCheatSheetSection('cheat-calm-focus'); return false;" class="px-3 py-2 bg-emerald-600 rounded-xl border border-emerald-600 hover:bg-emerald-700 text-white">🌙 All 7 Areas (Plain English)</a>
           <a href="#cheat-quick-telltales" onclick="window.openCheatSheetSection('cheat-quick-telltales'); return false;" class="px-3 py-2 bg-amber-50 rounded-xl border border-amber-300 hover:border-amber-500 text-amber-900">⚡ Yellow ➔ Green Spotter</a>
           <a href="#cheatsheet-weak-areas-section" onclick="window.openCheatSheetSection('cheatsheet-weak-areas-section'); return false;" class="px-3 py-2 bg-indigo-600 rounded-xl border border-indigo-600 hover:bg-indigo-700 text-white">🎯 K. My Past Wrong &amp; Live Tutor</a>
@@ -620,6 +628,107 @@
           <a href="#cheat-v401-changes" onclick="window.openCheatSheetSection('cheat-v401-changes'); return false;" class="px-3 py-2 bg-emerald-50 rounded-xl border border-emerald-200 hover:border-emerald-500 text-emerald-800">J. v4.0.1</a>
         </div>
       </div>
+
+      <!-- ⚠️ EXAM-DAY CATCH-OUT TRAPS: WHERE ONE WORD IN THE QUESTION FLIPS THE ANSWER -->
+      <section id="cheat-catch-out-traps" class="cheat-section bg-white rounded-3xl border-2 border-rose-500 shadow-sm p-6 sm:p-8 space-y-5">
+        <div data-audio-seg="trap-intro" class="border-b border-slate-100 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-0.5 rounded-full bg-rose-600 text-white text-xs font-black uppercase tracking-wider">⚠️ Exam-Day Must-Read · Question-Reading Traps</span>
+              <span class="text-xs font-bold text-slate-500">Re-read the LAST sentence of every question for: <code class="bg-rose-50 text-rose-800 px-1 rounded">except</code> · <code class="bg-rose-50 text-rose-800 px-1 rounded">only</code> · <code class="bg-rose-50 text-rose-800 px-1 rounded">after</code> vs <code class="bg-rose-50 text-rose-800 px-1 rounded">prior to</code> · <code class="bg-rose-50 text-rose-800 px-1 rounded">Merchant</code> vs <code class="bg-rose-50 text-rose-800 px-1 rounded">Service Provider</code></span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900">6 Easy-to-Get-Caught-Out Traps (Where One Word Flips the Answer)</h3>
+            <p class="text-xs sm:text-sm text-slate-600">You already know the syllabus — these are the exact stem-word traps where candidates lose marks by reading one word too fast.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" data-target="cheat-catch-out-traps" class="section-audio-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black text-white bg-rose-600 hover:bg-rose-700 cursor-pointer shadow-xs">
+              🎧 Listen to Catch-Out Traps (~9m)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-sm text-slate-800 leading-relaxed">
+          <!-- Trap Card 1 -->
+          <div data-audio-seg="trap-1-before-who" class="p-5 rounded-2xl bg-rose-50/40 border border-rose-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-rose-200/70">
+              <h4 class="font-black text-slate-900 text-base">1. The "Before vs. After" &amp; "Who Does What" Traps</h4>
+              <button type="button" onclick="window.playCatchOutTrapSegment('trap-1-before-who')" class="px-3 py-1 rounded-xl bg-white border border-rose-300 hover:bg-rose-50 text-rose-800 font-extrabold text-xs cursor-pointer shrink-0">🔊 Hear</button>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm">
+              <li>⏱️ <strong>SAD Storage (<mark class="bg-amber-200 px-1 rounded">prior to</mark> vs. <mark class="bg-amber-200 px-1 rounded">after</mark> authorisation):</strong> If the question says <strong>prior to completion of authorisation</strong>, electronic SAD <em>can</em> be stored temporarily (<strong>strongly encrypted</strong>). The <strong>"never store, not even encrypted"</strong> rule kicks in <strong>immediately after authorisation</strong> (even if shipping happens days later!). Only <strong>Issuing Banks</strong> have a post-auth exception.</li>
+              <li>🔢 <strong>3-Digit Code Flip:</strong> 3-digit <strong>Service Code</strong> = <strong>CHD</strong> (allowed to store!) vs. 3-digit <strong>CVV2 / CVC2</strong> = <strong>SAD</strong> (never store!).</li>
+              <li>🏛️ <strong>Who Does What:</strong> <strong>PCI SSC</strong> = writes standards, qualifies assessors, hosts lists (<strong>never fines, enforces, or sets levels!</strong>). <strong>Payment Brands &amp; Acquirers</strong> = enforce compliance, set levels &amp; impose fines (the <strong>Acquirer</strong> enforces merchant SAQ/AOC). <strong>The Issuer</strong> = <strong>solely approves or declines authorisation</strong> (not the acquirer or processor!).</li>
+            </ul>
+          </div>
+
+          <!-- Trap Card 2 -->
+          <div data-audio-seg="trap-2-saq-one-detail" class="p-5 rounded-2xl bg-rose-50/40 border border-rose-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-rose-200/70">
+              <h4 class="font-black text-slate-900 text-base">2. The SAQ "One Detail Ruins It" Traps</h4>
+              <button type="button" onclick="window.playCatchOutTrapSegment('trap-2-saq-one-detail')" class="px-3 py-1 rounded-xl bg-white border border-rose-300 hover:bg-rose-50 text-rose-800 font-extrabold text-xs cursor-pointer shrink-0">🔊 Hear</button>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm">
+              <li>💻 <strong><mark class="bg-amber-200 px-1 rounded">Server RAM / API</mark> vs. Disk:</strong> Never saving card numbers to disk, yet letting them pass briefly through your server's <strong>RAM or backend API</strong> before hitting the gateway, kills SAQ A and A-EP ➔ straight to <strong>SAQ D</strong>!</li>
+              <li>☎️ <strong><mark class="bg-amber-200 px-1 rounded">VoIP</mark> &amp; Hidden Cables:</strong> Dial-up terminal on a broadband <strong>VoIP</strong> adapter fails <strong>SAQ B</strong> (VoIP is IP!). Wiring an IP terminal to a till PC fails <strong>SAQ B-IP</strong>. Plugging a <strong>USB card swipe reader</strong> into a Virtual Terminal PC fails <strong>SAQ C-VT</strong>.</li>
+              <li>🌐 <strong>SAQ A-EP vs. <mark class="bg-amber-200 px-1 rounded">MOTO</mark> &amp; Unlisted E2EE:</strong> <strong>SAQ A-EP</strong> is <strong>strictly online e-commerce</strong> — it <strong>never</strong> covers Mail/Telephone Order! Non-listed vendor "E2EE" fails <strong>SAQ P2PE</strong> (must be <strong>PCI SSC–listed + PIM</strong>).</li>
+              <li>🏨 <strong>Mixed Flat LAN vs. Paper/Tokens:</strong> Combining an outsourced SAQ A website with an office POS on an <strong>unsegmented flat LAN</strong> drops the whole business to <strong>SAQ D</strong> — whereas <strong>locked paper receipts</strong> and <strong>processor tokens</strong> keep short SAQs alive! And any <strong>Service Provider</strong> = <strong>SAQ D-SP only</strong>.</li>
+            </ul>
+          </div>
+
+          <!-- Trap Card 3 -->
+          <div data-audio-seg="trap-3-v321-numbers" class="p-5 rounded-2xl bg-amber-50/50 border border-amber-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-amber-200/70">
+              <h4 class="font-black text-slate-900 text-base">3. The v3.2.1 Outdated-Memory Number Traps</h4>
+              <button type="button" onclick="window.playCatchOutTrapSegment('trap-3-v321-numbers')" class="px-3 py-1 rounded-xl bg-white border border-amber-300 hover:bg-amber-50 text-amber-950 font-extrabold text-xs cursor-pointer shrink-0">🔊 Hear</button>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm">
+              <li>🔑 <strong>Passwords &amp; Lockout:</strong> <strong>12 characters</strong> minimum (8 only if legacy hardware physically can't) — <em>not 7</em>! Lockout after <strong>≤10 failed attempts</strong> for <strong>≥30 minutes</strong> — <em>not 6 attempts</em>! (<strong>15-min</strong> idle lock; <strong>90 days</strong> inactive disable).</li>
+              <li>🔄 <strong><mark class="bg-amber-200 px-1 rounded">90-Day Password Changes</mark> + MFA:</strong> <strong>NOT required when MFA is enforced</strong> on that login! 90-day rotation is <strong>only for password-only accounts without MFA</strong> — and MFA is now mandatory for <strong>ALL human logins into the CDE</strong> (not just remote!).</li>
+              <li>🩹 <strong>Patching &amp; v4.0.1 Word Upgrades:</strong> Critical/high security patches within <strong>1 month (30 days)</strong> · Daily CDE &amp; security log reviews must be <strong>automated</strong> (manual eyeball reading fails!) · Quarterly internal vulnerability scans must be <strong>authenticated</strong> · Quarterly rogue Wi-Fi checks are still required <strong>even under a strict no-wireless policy</strong>!</li>
+            </ul>
+          </div>
+
+          <!-- Trap Card 4 -->
+          <div data-audio-seg="trap-4-sounds-valid" class="p-5 rounded-2xl bg-amber-50/50 border border-amber-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-amber-200/70">
+              <h4 class="font-black text-slate-900 text-base">4. The "Sounds Like It Counts, But Doesn't" Traps</h4>
+              <button type="button" onclick="window.playCatchOutTrapSegment('trap-4-sounds-valid')" class="px-3 py-1 rounded-xl bg-white border border-amber-300 hover:bg-amber-50 text-amber-950 font-extrabold text-xs cursor-pointer shrink-0">🔊 Hear</button>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm">
+              <li>💸 <strong>Cost vs. Compensating Control &amp; Customised on SAQs:</strong> <em>"Too expensive / no budget"</em> is <strong>never</strong> a valid business constraint for a Compensating Control! And the <strong>Customised Approach is banned on ALL SAQs</strong> (and on post-auth SAD) — strictly <strong>ROC only</strong>!</li>
+              <li>📄 <strong>SOC 2 / ISO 27001 &amp; "PCI-Certified Firewalls":</strong> Neither SOC 2 nor ISO 27001 substitutes for a TPSP's PCI DSS AOC — and PCI SSC <strong>never</strong> certifies general firewalls, OSs, or antivirus!</li>
+              <li>💾 <strong>BitLocker, Plain SHA-256, Masking &amp; EMV:</strong> Standalone <strong>BitLocker / full-disk encryption</strong> counts <strong>only on removable media</strong> (USB/tapes), never on live database servers! <strong>Plain SHA-256 fails</strong> (must be a <strong>keyed hash / HMAC + secret key</strong>). <strong>Masking</strong> (BIN + last 4) is screens/receipts only, not disk storage. <strong>EMV chips</strong> stop cloning with a dynamic code, <em>not</em> PAN encryption.</li>
+              <li>🛡️ <strong>Training vs. Phishing &amp; WAF vs. Scripts:</strong> Staff training (Req 12) does <strong>not</strong> satisfy automated technical anti-phishing (<strong>Req 5.4.1 SPF/DKIM/DMARC</strong>). Manual code review does <strong>not</strong> replace the <strong>mandatory automated WAF (Req 6.4.2)</strong>. And a WAF does <strong>not</strong> stop browser-side script skimming (<strong>Req 6.4.3 + 11.6.1</strong>)!</li>
+            </ul>
+          </div>
+
+          <!-- Trap Card 5 -->
+          <div data-audio-seg="trap-5-roc-reporting" class="p-5 rounded-2xl bg-indigo-50/50 border border-indigo-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-indigo-200/70">
+              <h4 class="font-black text-slate-900 text-base">5. ROC Verdicts, Sampling &amp; 6m vs. 12m Frequency Traps</h4>
+              <button type="button" onclick="window.playCatchOutTrapSegment('trap-5-roc-reporting')" class="px-3 py-1 rounded-xl bg-white border border-indigo-300 hover:bg-indigo-50 text-indigo-900 font-extrabold text-xs cursor-pointer shrink-0">🔊 Hear</button>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm">
+              <li>🔧 <strong>"In Place with Remediation" vs. "Not in Place":</strong> Both the technical issue <strong>AND</strong> the underlying BAU process must be <strong>100% fixed before ROC sign-off</strong>. <em>"Scheduled to fix next month"</em> is always <strong>Not in Place</strong>!</li>
+              <li>🚫 <strong>"Not Applicable" vs. "Not Tested":</strong> <strong>Not Applicable</strong> (verified absent + documented why) <strong>still allows a full Compliant AOC</strong>. <strong>Not Tested</strong> means a <strong>Partial Assessment ONLY</strong> and <strong>blocks a full Compliant AOC</strong>!</li>
+              <li>📊 <strong>One Failed Sample &amp; 6m vs. 12m:</strong> If you sample 10 uniform servers and <strong>just 1 fails</strong>, you must investigate and <strong>remediate the entire population</strong>! Scope confirmation &amp; segmentation pen-tests are every <strong>12 months for Merchants</strong>, vs every <strong>6 months for Service Providers (and Appendix A3 DESV)</strong>. (<strong>12.8</strong> = customer managing vendors; <strong>12.9</strong> = Service Provider written acknowledgment).</li>
+            </ul>
+          </div>
+
+          <!-- Trap Card 6 -->
+          <div data-audio-seg="trap-6-stem-qualifiers" class="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-emerald-200/70">
+              <h4 class="font-black text-slate-900 text-base">6. Last-Sentence Habit &amp; 4 Extra Sneaky Catch-Outs</h4>
+              <button type="button" onclick="window.playCatchOutTrapSegment('trap-6-stem-qualifiers')" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-900 font-extrabold text-xs cursor-pointer shrink-0">🔊 Hear</button>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm">
+              <li>👀 <strong>Always Re-Read the Last Sentence Slowly:</strong> Check for <mark class="bg-amber-200 px-1 rounded font-bold">EXCEPT / NOT / LEAST likely</mark>, <mark class="bg-amber-200 px-1 rounded font-bold">displayed vs. stored</mark>, <mark class="bg-amber-200 px-1 rounded font-bold">internal authenticated scan</mark> vs. <mark class="bg-amber-200 px-1 rounded font-bold">external ASV scan (&lt; 4.0)</mark>.</li>
+              <li>🚨 <strong>Stray PAN Outside CDE (<code>12.10.7</code>) &amp; Live Breach:</strong> Finding unexpected PAN outside the CDE triggers <strong>Incident Response</strong> (don't just quietly delete — check for SAD, trace origin &amp; close leak!). On a suspected live breach, <strong>isolate from network WITHOUT rebooting</strong> so volatile RAM evidence survives!</li>
+              <li>🧾 <strong>PTS Expiry, Bespoke Code &amp; Scope Ownership:</strong> Routine <strong>PTS terminal expiry</strong> stops buying new units (deployed merchant terminals don't fail overnight). Bespoke payment code built for <strong>1 single merchant</strong> uses <strong>PCI DSS Req 6</strong> (not <code>SSF</code>). <strong>VLAN tags alone ≠ segmentation</strong>, encrypted PAN stays in scope if you hold keys, and the <strong>entity itself</strong> (never just the QSA) confirms scope!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <!-- 🌙 13-HOUR CALM PLAIN-ENGLISH FOCUS (ALL 7 EXAM AREAS — CONVERSATIONAL TUTOR) -->
       <section id="cheat-calm-focus" class="cheat-section bg-white rounded-3xl border-2 border-emerald-500 shadow-sm p-6 sm:p-8 space-y-5">
@@ -1640,8 +1749,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="questions.js?v=6.9.0"></script>
-  <script src="audio/cheat-audio-manifest.js?v=6.9.0"></script>
-  <script src="app.js?v=6.9.0"></script>
+  <script src="questions.js?v=7.0.0"></script>
+  <script src="audio/cheat-audio-manifest.js?v=7.0.0"></script>
+  <script src="app.js?v=7.0.0"></script>
 </body>
 </html>

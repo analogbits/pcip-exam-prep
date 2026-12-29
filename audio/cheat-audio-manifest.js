@@ -1,6 +1,6 @@
-// Auto-generated Studio British Neural Audio Manifest (7-Area Calm Tutor + Phonetic Verified Sections A-J + 24 Live Weak-Area Modules)
+// Auto-generated Studio British Neural Audio Manifest (Exam-Day Catch-Out Traps + 7-Area Calm Tutor + Sections A-J + 24 Live Weak-Area Modules)
 window.PCIP_CHEAT_AUDIO_MANIFEST = {
-  "version": "6.9.0",
+  "version": "7.0.0",
   "voices": {
     "hollie": {
       "label": "🎙️ Hollie — Studio British Female (Neural HD)",
@@ -12,6 +12,7 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
     }
   },
   "sectionOrder": [
+    "cheat-catch-out-traps",
     "cheat-calm-focus",
     "cheat-exam-cram",
     "cheat-quick-telltales",
@@ -1203,6 +1204,107 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "label": "7. ROC Verdicts, AOC, Sampling, Vendors & Validation Paths",
               "start": 893.64,
               "end": 1065.456
+            }
+          ]
+        }
+      }
+    },
+    "cheat-catch-out-traps": {
+      "title": "⚠️ Exam-Day Catch-Out Traps (One-Word Question Flippers)",
+      "voices": {
+        "hollie": {
+          "src": "audio/hollie/cheat-catch-out-traps.mp3",
+          "duration": 597.984,
+          "cues": [
+            {
+              "segId": "trap-intro",
+              "label": "Exam-Day Focus: One-Word Question-Reading Traps",
+              "start": 0.0,
+              "end": 15.792
+            },
+            {
+              "segId": "trap-1-before-who",
+              "label": "1. The 'Before vs After' & 'Who Does What' Traps",
+              "start": 15.792,
+              "end": 108.456
+            },
+            {
+              "segId": "trap-2-saq-one-detail",
+              "label": "2. The SAQ 'One Detail Ruins It' Traps",
+              "start": 108.456,
+              "end": 211.776
+            },
+            {
+              "segId": "trap-3-v321-numbers",
+              "label": "3. The Old v3.2.1 Outdated-Memory Number Traps",
+              "start": 211.776,
+              "end": 295.44
+            },
+            {
+              "segId": "trap-4-sounds-valid",
+              "label": "4. The 'Sounds Like It Counts, But Doesn't' Traps",
+              "start": 295.44,
+              "end": 408.384
+            },
+            {
+              "segId": "trap-5-roc-reporting",
+              "label": "5. ROC Verdicts, Sampling & 6-Month vs 12-Month Traps",
+              "start": 408.384,
+              "end": 496.68
+            },
+            {
+              "segId": "trap-6-stem-qualifiers",
+              "label": "6. Last-Sentence Exam Habit & Final Quick Catch-Outs",
+              "start": 496.68,
+              "end": 597.984
+            }
+          ]
+        },
+        "oliver": {
+          "src": "audio/oliver/cheat-catch-out-traps.mp3",
+          "duration": 542.808,
+          "cues": [
+            {
+              "segId": "trap-intro",
+              "label": "Exam-Day Focus: One-Word Question-Reading Traps",
+              "start": 0.0,
+              "end": 14.952
+            },
+            {
+              "segId": "trap-1-before-who",
+              "label": "1. The 'Before vs After' & 'Who Does What' Traps",
+              "start": 14.952,
+              "end": 98.568
+            },
+            {
+              "segId": "trap-2-saq-one-detail",
+              "label": "2. The SAQ 'One Detail Ruins It' Traps",
+              "start": 98.568,
+              "end": 194.28
+            },
+            {
+              "segId": "trap-3-v321-numbers",
+              "label": "3. The Old v3.2.1 Outdated-Memory Number Traps",
+              "start": 194.28,
+              "end": 270.672
+            },
+            {
+              "segId": "trap-4-sounds-valid",
+              "label": "4. The 'Sounds Like It Counts, But Doesn't' Traps",
+              "start": 270.672,
+              "end": 373.56
+            },
+            {
+              "segId": "trap-5-roc-reporting",
+              "label": "5. ROC Verdicts, Sampling & 6-Month vs 12-Month Traps",
+              "start": 373.56,
+              "end": 452.256
+            },
+            {
+              "segId": "trap-6-stem-qualifiers",
+              "label": "6. Last-Sentence Exam Habit & Final Quick Catch-Outs",
+              "start": 452.256,
+              "end": 542.808
             }
           ]
         }

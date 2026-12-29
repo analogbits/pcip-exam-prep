@@ -1665,10 +1665,10 @@ document.addEventListener('DOMContentLoaded', () => {
         {
           id: 'sched-d3-1',
           duration: '15 mins',
-          label: 'Calm Audio Listen: Top 6 Exam Cram Cards & Timeframe Ladder',
-          note: 'Listen to Hollie or Oliver review key numbers (15m ➔ 3 yrs), SAD rules & SAQ triggers.',
-          ctaLabel: '🎧 Play Cram Audio',
-          ctaFn: 'window.openExamCramWithVoice(true)'
+          label: 'Exam-Morning Audio: 6 Catch-Out Traps + All 7 Plain-English Cards',
+          note: 'Listen to Hollie or Oliver lock in one-word flippers (prior to vs after, RAM, no 90d with MFA, Not Tested vs N/A).',
+          ctaLabel: '⚠️ Catch-Out Traps + Voice',
+          ctaFn: 'window.openCatchOutTrapsWithVoice(true)'
         },
         {
           id: 'sched-d3-2',
@@ -5497,6 +5497,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const SKIPPED_SECTIONS_KEY = 'pcip_tts_skipped_sections';
 
   const CHEAT_SECTION_META = [
+    { id: 'cheat-catch-out-traps', shortLabel: '⚠️ Catch-Outs', weakDefault: true },
     { id: 'cheat-calm-focus', shortLabel: '🌙 Calm Tutor', weakDefault: true },
     { id: 'cheat-exam-cram', shortLabel: '🔥 Exam Cram', weakDefault: true },
     { id: 'cheat-quick-telltales', shortLabel: '⚡ Quick Clues', weakDefault: true },
@@ -6523,6 +6524,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   window.skipTtsSection = skipTtsSection;
+
+  window.playCatchOutTrapSegment = function(segId) {
+    if (typeof window.setCheatSheetDisplayMode === 'function') window.setCheatSheetDisplayMode('calm');
+    if (ttsSectionSelect) ttsSectionSelect.value = 'cheat-catch-out-traps';
+    ttsIsPaused = false;
+    startAudioNarration('cheat-catch-out-traps', segId || null);
+  };
+
+  window.openCatchOutTrapsWithVoice = function(autoPlay = false) {
+    if (typeof window.switchAppTab === 'function') window.switchAppTab('cheatsheet');
+    if (typeof window.setCheatSheetDisplayMode === 'function') window.setCheatSheetDisplayMode('calm');
+    const sec = document.getElementById('cheat-catch-out-traps');
+    if (sec && typeof sec.scrollIntoView === 'function') {
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (autoPlay) {
+      if (ttsSectionSelect) ttsSectionSelect.value = 'cheat-catch-out-traps';
+      ttsIsPaused = false;
+      startAudioNarration('cheat-catch-out-traps');
+    }
+  };
 
   window.playCalmFocusSegment = function(segId) {
     if (ttsSectionSelect) ttsSectionSelect.value = 'cheat-calm-focus';
