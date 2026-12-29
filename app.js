@@ -21,89 +21,128 @@ document.addEventListener('DOMContentLoaded', () => {
   const PERSONAL_CATEGORY_TARGET = 80;
   const DEFAULT_PRACTICE_PASS_THRESHOLD = 75;
 
-  // Ordered by revision priority from 23 October 2026 exam report (section percentages only — never weighted into a fake exam score)
+  // Ordered by revision priority from 29 Dec 2026 retake vs 23 Oct 2026 original exam report
+  // (Section diagnostic percentages only — never weighted into a fake overall exam score)
   const OFFICIAL_CATEGORIES = [
-    {
-      id: 'PCI DSS Overview',
-      title: 'PCI DSS Overview',
-      prevExamPct: 50,
-      priority: 'Critical',
-      priorityBadge: 'bg-rose-100 text-rose-800 border-rose-300',
-      balancedWeight: 20,
-      dailyBaseCount: 10,
-      summary: 'Applicability, 6 goals & 12 requirements overview, CDE, CHD vs SAD, scope, segmentation & multi-tenant boundaries.'
-    },
     {
       id: 'SAQ Reporting',
       title: 'SAQ Reporting',
+      octExamPct: 57,
       prevExamPct: 57,
+      examDelta: 0,
+      statusTag: 'Stuck (0%)',
       priority: 'Critical',
       priorityBadge: 'bg-rose-100 text-rose-800 border-rose-300',
-      balancedWeight: 20,
-      dailyBaseCount: 10,
-      summary: 'SAQ A, A-EP, B, B-IP, C, C-VT, P2PE, SAQ D (Merchant & Service Provider) eligibility, disqualifiers & scenarios.'
+      sprintWeight: 28,
+      balancedWeight: 22,
+      dailyBaseCount: 8,
+      summary: 'SAQ A, A-EP, B, B-IP, C, C-VT, P2PE, SAQ D (Merchant & Service Provider) selection scenarios, Sections 1–3, AOC & disqualifiers.'
     },
     {
-      id: 'Requirements',
-      title: 'Requirements',
-      prevExamPct: 60,
+      id: 'PCI DSS Overview',
+      title: 'PCI DSS Overview',
+      octExamPct: 50,
+      prevExamPct: 50,
+      examDelta: 0,
+      statusTag: 'Stuck (0%)',
       priority: 'Critical',
       priorityBadge: 'bg-rose-100 text-rose-800 border-rose-300',
-      balancedWeight: 20,
-      dailyBaseCount: 10,
-      summary: 'PCI DSS Requirements 1–12 technical and operational controls, requirement numbers, testing frequencies & exceptions.'
-    },
-    {
-      id: 'PCI Welcome',
-      title: 'PCI Welcome',
-      prevExamPct: 66,
-      priority: 'High',
-      priorityBadge: 'bg-amber-100 text-amber-900 border-amber-300',
-      balancedWeight: 15,
-      dailyBaseCount: 5,
-      summary: 'PCIP credential rules, 3-year validity, CPE maintenance, Code of Professional Responsibility & PCI SSC assessor roles.'
+      sprintWeight: 26,
+      balancedWeight: 22,
+      dailyBaseCount: 8,
+      summary: 'High-level structure, 6 control objectives / 12 requirements mapping, Section 7 timeframes, Compensating vs Customised Approach & CDE/segmentation.'
     },
     {
       id: 'PCI Essentials',
       title: 'PCI Essentials',
-      prevExamPct: 80,
-      priority: 'Maintenance',
-      priorityBadge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
-      balancedWeight: 10,
+      octExamPct: 80,
+      prevExamPct: 60,
+      examDelta: -20,
+      statusTag: 'Dropped (-20%)',
+      priority: 'Critical',
+      priorityBadge: 'bg-rose-100 text-rose-800 border-rose-300',
+      sprintWeight: 20,
+      balancedWeight: 18,
+      dailyBaseCount: 7,
+      summary: 'Payment ecosystem roles (cardholder, merchant, acquirer, issuer, card brands, processors, TPSPs), auth/clearing/settlement, PCI SSC vs brands & CHD vs SAD.'
+    },
+    {
+      id: 'PCIP Welcome',
+      title: 'PCIP Welcome',
+      octExamPct: 66,
+      prevExamPct: 33,
+      examDelta: -33,
+      statusTag: 'Dropped (-33%)',
+      priority: 'Critical',
+      priorityBadge: 'bg-rose-100 text-rose-800 border-rose-300',
+      sprintWeight: 18,
+      balancedWeight: 16,
+      dailyBaseCount: 7,
+      summary: 'PCIP credential scope/limitations, Code of Professional Responsibility, 365-day retake policy, 14-day expiry grace period & annual CPE maintenance.'
+    },
+    {
+      id: 'Requirements',
+      title: 'Requirements',
+      octExamPct: 60,
+      prevExamPct: 77,
+      examDelta: 17,
+      statusTag: 'Improved (+17% · Passed!)',
+      priority: 'Light Maint.',
+      priorityBadge: 'bg-amber-100 text-amber-900 border-amber-300',
+      sprintWeight: 8,
+      balancedWeight: 12,
       dailyBaseCount: 5,
-      summary: 'Payment card ecosystem (PCI SSC, Brands, Issuers, Acquirers), authorisation/clearing/settlement, 3- vs 4-party models & brand programmes.'
+      summary: 'PCI DSS Requirements 1–12 technical and operational controls, requirement numbers, testing frequencies & exceptions (lighter maintenance rotation).'
     },
     {
       id: 'PCI Standard Overview',
       title: 'PCI Standard Overview',
+      octExamPct: 80,
       prevExamPct: 80,
+      examDelta: 0,
+      statusTag: 'Held (80%)',
       priority: 'Maintenance',
       priorityBadge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
-      balancedWeight: 10,
-      dailyBaseCount: 5,
+      sprintWeight: 0,
+      balancedWeight: 5,
+      dailyBaseCount: 3,
       summary: 'Companion PCI SSC standards: PTS (POI/HSM/EPP), P2PE, Software Security Framework (SSF replacing PA-DSS), PIN, 3DS & MPoC.'
     },
     {
       id: 'Reporting Fundamentals',
       title: 'Reporting Fundamentals',
+      octExamPct: 100,
       prevExamPct: 100,
+      examDelta: 0,
+      statusTag: 'Perfect (100%)',
       priority: 'Maintenance',
       priorityBadge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+      sprintWeight: 0,
       balancedWeight: 5,
-      dailyBaseCount: 5,
-      summary: 'ROC vs AOC vs SAQ reporting rules, AOC sections & signatures, sampling, Defined Approach/Compensating Controls vs Customised Approach & TRA.'
+      dailyBaseCount: 2,
+      summary: 'ROC vs AOC vs SAQ reporting rules, 5 ROC verdicts, AOC Part 3 outcomes, representative sampling, TPSP evidence & QSA workpaper retention.'
     }
   ];
 
+  const LOWEST_FOUR_DOMAIN_IDS = ['SAQ Reporting', 'PCI DSS Overview', 'PCI Essentials', 'PCIP Welcome'];
+  const LOWEST_FOUR_DOMAIN_SET = new Set(LOWEST_FOUR_DOMAIN_IDS);
+  const CRITICAL_THREE_DOMAIN_SET = new Set(['PCIP Welcome', 'PCI DSS Overview', 'SAQ Reporting']);
+
+  function normaliseExamCategoryName(cat) {
+    if (cat === 'PCI Welcome' || cat === 'PCIP Welcome') return 'PCIP Welcome';
+    return cat || '';
+  }
+
   const OFFICIAL_CATEGORY_MAP = {};
   OFFICIAL_CATEGORIES.forEach(c => { OFFICIAL_CATEGORY_MAP[c.id] = c; });
+  OFFICIAL_CATEGORY_MAP['PCI Welcome'] = OFFICIAL_CATEGORY_MAP['PCIP Welcome'];
 
   const SIMPLIFIED_GROUPS = [
     {
       id: 'PCI Fundamentals',
       title: 'Group 1: PCI Fundamentals',
-      includesText: 'PCI Welcome · PCI Essentials · PCI Standard Overview',
-      summary: 'Payment ecosystem roles, transaction flow, PCI SSC vs payment brands, companion standards (PTS, P2PE, SSF) and PCIP ethics.'
+      includesText: 'PCIP Welcome · PCI Essentials · PCI Standard Overview',
+      summary: 'Payment ecosystem roles, transaction flow, PCI SSC vs payment brands, CHD vs SAD, companion standards (PTS, P2PE, SSF) and PCIP rules/ethics.'
     },
     {
       id: 'PCI DSS Overview',
@@ -168,16 +207,25 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       trap: 'Watch Merchant vs Service Provider frequencies: merchants confirm scope and test segmentation annually (Reqs 12.5.2, 11.4.5); service providers must do both at least every 6 months (Reqs 12.5.2.1, 11.4.6).'
     },
-    'PCI Welcome': {
-      title: 'PCI Welcome & PCIP Qualification — Core Study Guide',
-      intro: 'This section covers the PCIP credential lifecycle, the PCI SSC Code of Professional Responsibility, and how PCI SSC qualifications differ from one another.',
+    'PCIP Welcome': {
+      title: 'PCIP Welcome & Qualification Rules — Core Study Guide',
+      intro: 'Covers PCIP credential scope/limitations, the PCI SSC Code of Professional Responsibility, retake policies, 14-day renewal grace rules, and annual CPE maintenance.',
       bullets: [
-        'PCIP Credential: Valid for 3 years and maintained via Continuing Professional Education (CPE) hours (retaining CPE evidence records). It is an individual, portable credential — if you change employers, your PCIP stays with you.',
-        'Authority Limits: A PCIP demonstrates foundational PCI knowledge, but is NOT authorised to sign third-party Reports on Compliance (ROCs) as a QSA or change an employer\'s merchant level.',
-        'QSA vs ISA: QSAs are independent third-party assessors employed by QSA Companies to audit clients and sign ROCs. ISAs are company-sponsored internal employees qualified to perform internal assessments for their own employer.',
-        'Code of Professional Responsibility: Requires integrity, confidentiality, disclosing conflicts of interest in writing, and resisting pressure to falsify compliance. Sanctions by the PCI SSC are: (1) Warning, (2) Suspension, or (3) Revocation.'
+        'PCIP Credential & Portability: Individual, sponsorship-free, 3-year credential that stays with you across job moves. Maintain with ≥30 CPEs over 3 years (minimum 10 CPEs every year, logged in 0.5-hour units in the PCI Portal before anniversary; keep proof ≥12 months) + annual maintenance fee.',
+        'Retake & Expiry Rules: Failed first exam attempt can be retaken within 365 days by paying the exam retake fee (2nd fail or >365 days = full initial programme fee). Upon expiry, your name is removed from the public List of PCIPs the VERY NEXT DAY, with a strict 14-day renewal grace period.',
+        'Authority & Marketing Limits: Active PCIPs may use "PCIP" and the logo next to their own personal name, never to market their employer company as "PCI Certified" or to sign external third-party QSA ROCs.',
+        'Code of Professional Responsibility: Requires honesty, competence, due care, confidentiality, written conflict disclosure, and refusing executive pressure to falsify "In Place". Sanctions: Written Warning, Suspension, or Revocation.'
       ],
-      trap: 'If management pressures a PCIP or assessor to overlook a missing control, you must refuse to falsify records and follow the Code of Professional Responsibility.'
+      trap: 'Unlike ISA (employer-sponsored; ends when you leave that company) and QSA (employed by a QSA Company), PCIP requires ZERO employer sponsorship — and after 14 days expired, maintenance renewal closes!'
+    },
+    'PCI Welcome': {
+      title: 'PCIP Welcome & Qualification Rules — Core Study Guide',
+      intro: 'Covers PCIP credential scope/limitations, the PCI SSC Code of Professional Responsibility, retake policies, 14-day renewal grace rules, and annual CPE maintenance.',
+      bullets: [
+        'PCIP Credential & Portability: Individual, sponsorship-free, 3-year credential maintained with ≥30 CPEs over 3 years (min 10 CPEs/year in 0.5-hr units) + annual fee.',
+        'Retake & Expiry Rules: Retake within 365 days (+ retake fee); removed from public List of PCIPs the day after expiry with a strict 14-day renewal grace period.'
+      ],
+      trap: 'PCIP is personal and portable, cannot sign third-party QSA ROCs, and never certifies your employer company.'
     },
     'PCI Essentials': {
       title: 'PCI Essentials & Payment Ecosystem — Core Study Guide',
@@ -257,7 +305,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   function getQuestionExamCategory(q) {
-    if (q && q.examCategory && OFFICIAL_CATEGORY_MAP[q.examCategory]) return q.examCategory;
+    if (q && q.examCategory) {
+      const norm = normaliseExamCategoryName(q.examCategory);
+      if (OFFICIAL_CATEGORY_MAP[norm]) return OFFICIAL_CATEGORY_MAP[norm].id;
+    }
     const cat = (q && q.category) || '';
     if (cat.startsWith('Req ')) return 'Requirements';
     if (cat.includes('SAQ')) return 'SAQ Reporting';
@@ -271,7 +322,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (q && Array.isArray(q.studyGroups) && q.studyGroups.length > 0) return q.studyGroups;
     const ec = getQuestionExamCategory(q);
     const groups = [];
-    if (ec === 'PCI Welcome' || ec === 'PCI Essentials' || ec === 'PCI Standard Overview') groups.push('PCI Fundamentals');
+    if (ec === 'PCIP Welcome' || ec === 'PCI Welcome' || ec === 'PCI Essentials' || ec === 'PCI Standard Overview') groups.push('PCI Fundamentals');
     else if (ec === 'PCI DSS Overview') groups.push('PCI DSS Overview');
     else if (ec === 'Requirements') groups.push('PCI DSS Requirements');
     else groups.push('Compliance Reporting');
@@ -303,12 +354,13 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentTab = 'dashboard';
   let dashboardCategoryView = localStorage.getItem('pcip_dash_cat_view') || 'official7'; // 'official7' | 'simplified5'
 
-  // Active Practice Mode: 'quick' | 'weak' | 'balanced' | 'learn' | 'browse'
-  let activePracticeMode = 'quick';
+  // Active Practice Mode: 'sprint' | 'quick' | 'weak' | 'balanced' | 'learn' | 'browse'
+  let activePracticeMode = 'sprint';
+  let sprintConfig = { count: 25, includeReqsMaint: true };
   let quickConfig = { count: 10, target: 'all' };
   let weakConfig = { count: 20 };
   let balancedConfig = { count: 20, useAdaptive: false };
-  let learnConfig = { target: 'PCI DSS Overview', hideGuide: false };
+  let learnConfig = { target: 'SAQ Reporting', hideGuide: false };
 
   let practiceFilter = 'all';
   let practiceSearch = '';
@@ -326,28 +378,109 @@ document.addEventListener('DOMContentLoaded', () => {
   // Persistent option permutations for Browse / Learn mode so options don't jump while clicking an answer
   let browseOptionPerms = {};
 
-  // Historical preserved localStorage keys
+  // Build lookup tables for the verified 160-question bank (IDs 1..160 + legacyId mapping from 700-Q bank)
+  const validQidSet = new Set(allQuestions.map(q => Number(q.id)));
+  const legacyToNewQidMap = new Map();
+  allQuestions.forEach(q => {
+    if (q && q.legacyId) legacyToNewQidMap.set(Number(q.legacyId), Number(q.id));
+  });
+
+  // 1-Time Safe Non-Destructive Migration from legacy 700-Q localStorage IDs -> curated 160-Q IDs
+  const BANK_V8_MIGRATION_KEY = 'pcip_bank_v8_160_migrated';
+  if (localStorage.getItem(BANK_V8_MIGRATION_KEY) !== 'true') {
+    const rawComp = JSON.parse(localStorage.getItem('pcip_completed_qids') || '[]');
+    const rawAns = JSON.parse(localStorage.getItem('pcip_practice_answers') || '{}');
+    const rawInc = JSON.parse(localStorage.getItem('pcip_incorrect') || '[]');
+    const rawEver = JSON.parse(localStorage.getItem('pcip_ever_incorrect') || '[]');
+    const rawBm = JSON.parse(localStorage.getItem('pcip_bookmarks') || '[]');
+    const rawRev = JSON.parse(localStorage.getItem('pcip_revision_meta') || '{}');
+    const rawNotes = JSON.parse(localStorage.getItem('pcip_question_notes') || '{}');
+    const rawAct = JSON.parse(localStorage.getItem('pcip_activity_log') || '[]');
+
+    const hasLegacyProgress = rawComp.length > 0 || Object.keys(rawAns).length > 0 || rawEver.length > 0 || rawBm.length > 0;
+    if (hasLegacyProgress && legacyToNewQidMap.size > 0) {
+      try {
+        localStorage.setItem('pcip_legacy_700q_snapshot', JSON.stringify({
+          migratedAt: new Date().toISOString(),
+          completedQids: rawComp,
+          userAnswers: rawAns,
+          incorrectQids: rawInc,
+          everIncorrectQids: rawEver,
+          bookmarks: rawBm,
+          revisionMeta: rawRev,
+          questionNotes: rawNotes
+        }));
+      } catch (_) {}
+
+      const remapArr = arr => Array.from(new Set(
+        (arr || []).map(id => legacyToNewQidMap.get(Number(id))).filter(id => id && validQidSet.has(id))
+      ));
+      const remapObj = obj => {
+        const out = {};
+        Object.keys(obj || {}).forEach(k => {
+          const nid = legacyToNewQidMap.get(Number(k));
+          if (nid && validQidSet.has(nid)) out[nid] = obj[k];
+        });
+        return out;
+      };
+
+      const newComp = remapArr(rawComp);
+      const newAns = remapObj(rawAns);
+      const newSub = {};
+      newComp.forEach(id => { newSub[id] = true; });
+      const newInc = remapArr(rawInc);
+      const newEver = remapArr([...rawEver, ...rawInc]);
+      const newBm = remapArr(rawBm);
+      const newRev = remapObj(rawRev);
+      const newNotes = remapObj(rawNotes);
+      const newAct = (rawAct || []).map(ev => {
+        if (!ev) return null;
+        const nid = legacyToNewQidMap.get(Number(ev.qid)) || (validQidSet.has(Number(ev.qid)) ? Number(ev.qid) : null);
+        if (!nid) return null;
+        return { ...ev, qid: nid, examCategory: normaliseExamCategoryName(ev.examCategory) };
+      }).filter(Boolean);
+
+      localStorage.setItem('pcip_completed_qids', JSON.stringify(newComp));
+      localStorage.setItem('pcip_practice_answers', JSON.stringify(newAns));
+      localStorage.setItem('pcip_practice_submitted', JSON.stringify(newSub));
+      localStorage.setItem('pcip_incorrect', JSON.stringify(newInc));
+      localStorage.setItem('pcip_ever_incorrect', JSON.stringify(newEver));
+      localStorage.setItem('pcip_bookmarks', JSON.stringify(newBm));
+      localStorage.setItem('pcip_revision_meta', JSON.stringify(newRev));
+      localStorage.setItem('pcip_question_notes', JSON.stringify(newNotes));
+      localStorage.setItem('pcip_activity_log', JSON.stringify(newAct));
+    }
+    localStorage.setItem(BANK_V8_MIGRATION_KEY, 'true');
+  }
+
+  // Historical preserved localStorage keys (strictly validated against validQidSet 1..160)
   let userAnswers = JSON.parse(localStorage.getItem('pcip_practice_answers') || '{}');
   let userSubmitted = JSON.parse(localStorage.getItem('pcip_practice_submitted') || '{}');
   const storedCompleted = JSON.parse(localStorage.getItem('pcip_completed_qids') || '[]');
-  let completedQids = new Set(storedCompleted.map(Number));
+  let completedQids = new Set(storedCompleted.map(Number).filter(id => validQidSet.has(id)));
 
   Object.keys(userSubmitted).forEach(qid => {
-    if (userSubmitted[qid]) completedQids.add(Number(qid));
+    const num = Number(qid);
+    if (userSubmitted[qid] && validQidSet.has(num)) completedQids.add(num);
+    else if (!validQidSet.has(num)) delete userSubmitted[qid];
   });
   Object.keys(userAnswers).forEach(qid => {
-    if (Array.isArray(userAnswers[qid]) && userAnswers[qid].length > 0) completedQids.add(Number(qid));
+    const num = Number(qid);
+    if (!validQidSet.has(num)) delete userAnswers[qid];
+    else if (Array.isArray(userAnswers[qid]) && userAnswers[qid].length > 0) completedQids.add(num);
   });
   completedQids.forEach(qid => { userSubmitted[qid] = true; });
 
-  let bookmarks = new Set(JSON.parse(localStorage.getItem('pcip_bookmarks') || '[]').map(Number));
-  let incorrectQids = new Set(JSON.parse(localStorage.getItem('pcip_incorrect') || '[]').map(Number));
-  let everIncorrectQids = new Set(JSON.parse(localStorage.getItem('pcip_ever_incorrect') || '[]').map(Number));
+  let bookmarks = new Set(JSON.parse(localStorage.getItem('pcip_bookmarks') || '[]').map(Number).filter(id => validQidSet.has(id)));
+  let incorrectQids = new Set(JSON.parse(localStorage.getItem('pcip_incorrect') || '[]').map(Number).filter(id => validQidSet.has(id)));
+  let everIncorrectQids = new Set(JSON.parse(localStorage.getItem('pcip_ever_incorrect') || '[]').map(Number).filter(id => validQidSet.has(id)));
   incorrectQids.forEach(id => everIncorrectQids.add(Number(id)));
 
   // Smart Revision & Spaced-Repetition Metadata
   let revisionMeta = JSON.parse(localStorage.getItem('pcip_revision_meta') || '{}');
-  let activityLog = JSON.parse(localStorage.getItem('pcip_activity_log') || '[]');
+  let activityLog = (JSON.parse(localStorage.getItem('pcip_activity_log') || '[]') || []).map(e => (
+    e ? { ...e, examCategory: normaliseExamCategoryName(e.examCategory) } : e
+  )).filter(Boolean);
   let mockHistory = JSON.parse(localStorage.getItem('pcip_mock_history') || '[]');
   let balancedRotationIdx = parseInt(localStorage.getItem('pcip_balanced_rotation_idx') || '0', 10) || 0;
   let questionNotes = JSON.parse(localStorage.getItem('pcip_question_notes') || '{}'); // qid -> string
@@ -447,7 +580,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const blob = `${q.category || ''} ${q.v4_ref || ''} ${q.question || ''}`;
       if (ec === 'SAQ Reporting' || /\bSAQ\b/i.test(blob)) targetId = 'cheat-saq-decision';
       else if (ec === 'Reporting Fundamentals' || /\b(ROC|AOC|In Place with Remediation|Not Tested|Sampling|Compensating|Customi[sz]ed)\b/i.test(blob)) targetId = 'cheat-reporting-roc-aoc';
-      else if (ec === 'PCI Welcome' || ec === 'PCI Essentials' || /\b(CPE|PCIP|Clearing|Settlement|Open-Loop|Closed-Loop|CISP|SDP|DSOP|DISC|EMV|Luhn|PayFac)\b/i.test(blob)) targetId = 'cheat-payment-lifecycle-brands';
+      else if (ec === 'PCIP Welcome' || ec === 'PCI Welcome' || ec === 'PCI Essentials' || /\b(CPE|PCIP|Clearing|Settlement|Open-Loop|Closed-Loop|CISP|SDP|DSOP|DISC|EMV|Luhn|PayFac)\b/i.test(blob)) targetId = 'cheat-payment-lifecycle-brands';
       else if (/\b(CHD|SAD|CVV|PAN|truncat|masking|tokeni[sz])/i.test(blob)) targetId = 'cheat-chd-vs-sad';
       else if (ec === 'PCI Standard Overview' || /\b(Appendix|PTS|SRED|P2PE|SSF|MPoC|3DS|Connected-To|Security-Impacting)\b/i.test(blob)) targetId = 'cheat-scoping-segmentation';
       else if (/\b(every three months|every six months|within 30|within one month|12 months|90 days|15 minutes|quarterly|semi-annual)\b/i.test(blob)) targetId = 'cheat-table-frequencies';
@@ -813,7 +946,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let recentAcc = accPct;
     let declinedFromStrong = false;
     if (catId) {
-      const catEvents = activityLog.filter(e => e.examCategory === catId);
+      const normCatId = normaliseExamCategoryName(catId);
+      const catEvents = activityLog.filter(e => normaliseExamCategoryName(e.examCategory) === normCatId);
       if (catEvents.length >= 4) {
         const lastWindow = catEvents.slice(-5);
         recentAcc = Math.round((lastWindow.filter(e => e.correct).length / lastWindow.length) * 100);
@@ -1176,10 +1310,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const totalAttempted = completedQids.size;
     if (totalAttempted === 0) {
       return {
-        headline: 'Not yet assessed.',
-        detail: 'Complete a 20-question Balanced Practice session across all seven examination categories to establish your starting practice baseline.',
-        ctaLabel: 'Start 20-Question Balanced Practice',
-        ctaFn: "window.startBalancedSession(20, false)"
+        headline: 'Ready for Your Post-29 Dec Weak Area Sprint (160 High-Signal Questions).',
+        detail: 'Start a 25-question Weak Area Sprint weighted 92% across SAQ Reporting (57%), PCI DSS Overview (50%), PCI Essentials (60%), and PCIP Welcome (33%) + 8% Requirements maintenance.',
+        ctaLabel: '🔥 Start 25-Q Weak Area Sprint',
+        ctaFn: 'window.startWeakAreaSprint(25, true)'
       };
     }
 
@@ -1188,31 +1322,30 @@ document.addEventListener('DOMContentLoaded', () => {
     const fixedAfterWrong = allQuestions.filter(q => !incorrectQids.has(q.id) && everIncorrectQids.has(q.id) && !blankSet.has(q.id)).length;
     const guessedCount = allQuestions.filter(q => isQuestionUncertain(q)).length;
 
-    // 1. Prioritise active real wrong or "wrong once, fixed after" questions so past mistakes never repeat on exam day!
+    // 1. Prioritise active real wrong or "wrong once, fixed after" questions so past mistakes never repeat!
     if (realActiveWrong + fixedAfterWrong > 0) {
       return {
         headline: `You have ${realActiveWrong} active wrong and ${fixedAfterWrong} "wrong once, fixed after" question(s) to lock in.`,
-        detail: `Re-verify your past mistakes${guessedCount > 0 ? ` plus ${guessedCount} guessed/unsure question(s)` : ''} alongside your 4 failed 23 Oct areas so none slip back tomorrow.`,
-        ctaLabel: 'Retest Past Mistakes & Guesses (25 Qs)',
+        detail: `Re-verify your past mistakes${guessedCount > 0 ? ` plus ${guessedCount} guessed/unsure question(s)` : ''} alongside your 4 <75% 29 Dec retake domains.`,
+        ctaLabel: 'Retest Past Mistakes & Weak Domains (25 Qs)',
         ctaFn: 'window.startCombinedMistakesAndWeakSession(25)'
       };
     }
 
-    // 2. Prioritise the 4 failed 23 Oct categories (50% Overview, 57% SAQ, 60% Reqs, 66% Welcome) below 80%
-    const failedOctIds = ['PCI DSS Overview', 'SAQ Reporting', 'Requirements', 'PCI Welcome'];
-    const weakFailedOct = OFFICIAL_CATEGORIES
-      .filter(c => failedOctIds.includes(c.id) && catStatsMap[c.id] && (catStatsMap[c.id].attempted < 5 || catStatsMap[c.id].accPct === null || catStatsMap[c.id].accPct < 80))
+    // 2. Prioritise the 4 <75% 29 Dec retake categories (33% Welcome, 50% Overview, 57% SAQ, 60% Essentials) below 80%
+    const weakRetake = OFFICIAL_CATEGORIES
+      .filter(c => LOWEST_FOUR_DOMAIN_SET.has(c.id) && catStatsMap[c.id] && (catStatsMap[c.id].attempted < 5 || catStatsMap[c.id].accPct === null || catStatsMap[c.id].accPct < 80))
       .sort((a, b) => (catStatsMap[a.id].accPct ?? a.prevExamPct) - (catStatsMap[b.id].accPct ?? b.prevExamPct));
 
-    if (weakFailedOct.length > 0) {
-      const targetCat = weakFailedOct[0];
+    if (weakRetake.length > 0) {
+      const targetCat = weakRetake[0];
       const st = catStatsMap[targetCat.id];
-      const curStr = st.accPct !== null ? `${st.accPct}%` : `23 Oct: ${targetCat.prevExamPct}%`;
+      const curStr = st.accPct !== null ? `${st.accPct}% live` : `29 Dec: ${targetCat.prevExamPct}%`;
       return {
-        headline: `Focus Area: ${targetCat.title} (${curStr} · 23 Oct Exam: ${targetCat.prevExamPct}%).`,
-        detail: `Complete 15 targeted ${targetCat.title} questions to lift this failed 23 Oct section above your ≥80% target.`,
-        ctaLabel: `Practise 15 ${targetCat.title} Questions`,
-        ctaFn: `window.startCategoryQuickSession('${targetCat.id}', 15)`
+        headline: `Focus Domain: ${targetCat.title} (${curStr} · Oct ${targetCat.octExamPct}% ➔ Dec ${targetCat.prevExamPct}%).`,
+        detail: `Complete 12 targeted ${targetCat.title} scenario questions or run a 25-Q Weak Area Sprint to lift this section well above the 75% pass mark.`,
+        ctaLabel: `Practise 12 ${targetCat.title} Questions`,
+        ctaFn: `window.startCategoryQuickSession('${targetCat.id}', 12)`
       };
     }
 
@@ -1420,101 +1553,185 @@ document.addEventListener('DOMContentLoaded', () => {
     ));
     histAndGuessed.slice(0, Math.max(0, Math.ceil(target * 0.75) - picked.length)).forEach(q => { used.add(q.id); picked.push(q); });
 
-    // 3. Top up remaining slots from the 4 original 23 Oct weak areas (50% / 57% / 60% / 66%)
+    // 3. Top up remaining slots from the 4 <75% 29 Dec retake weak areas (SAQ, Overview, Essentials, PCIP Welcome)
     if (picked.length < target) {
-      const weakSet = new Set(['PCI DSS Overview', 'SAQ Reporting', 'Requirements', 'PCI Welcome']);
-      const weakPool = allQuestions.filter(q => weakSet.has(getQuestionExamCategory(q)));
+      const weakPool = allQuestions.filter(q => LOWEST_FOUR_DOMAIN_SET.has(getQuestionExamCategory(q)));
       picked.push(...selectPrioritisedQuestionsFromPool(weakPool, target - picked.length, used, 'weak'));
     }
 
     startStructuredSession(
-      'weak',
-      `Mistakes, Guesses & 23 Oct Weak-Areas Master Blitz (${picked.length} Questions)`,
-      'Combines your genuine wrong answers, previously missed items, guessed/unsure flags, and 23 Oct weak categories.',
+      'sprint',
+      `Mistakes, Guesses & 4 Weak-Domains Master Blitz (${picked.length} Questions)`,
+      'Combines your wrong answers, previously missed items, guessed/unsure flags, and your 4 <75% 29 Dec retake domains.',
       shuffleArrayCopy(picked.slice(0, target))
     );
   };
 
-  // Weighted drill strictly targeting the 4 weak areas from the 23 October 2026 original exam (50% / 57% / 60% / 66%)
-  window.startOriginalExamWeakAreasSession = function(count = 25) {
+  // Dedicated Targeted "Weak Area Sprint" Focus Mode (29 Dec vs 23 Oct Retake Upgrade)
+  // Heavily weights SAQ Reporting (28%), PCI DSS Overview (26%), PCI Essentials (20%), PCIP Welcome (18%)
+  // while keeping Requirements (8%) on lighter maintenance rotation!
+  window.startWeakAreaSprint = function(count = 25, includeReqsMaint = true) {
     if (!allQuestions.length) allQuestions = getQuestions();
-    const total = Math.max(8, Number(count) || 25);
-    const weights = [
-      { id: 'PCI DSS Overview', share: 0.32 },
-      { id: 'SAQ Reporting', share: 0.28 },
-      { id: 'Requirements', share: 0.24 },
-      { id: 'PCI Welcome', share: 0.16 }
-    ];
-    const used = new Set();
-    const picked = [];
-    const counts = {};
+    const total = Math.min(allQuestions.length, Math.max(5, Number(count) || sprintConfig.count || 25));
+    const useReqs = (includeReqsMaint !== undefined) ? !!includeReqsMaint : sprintConfig.includeReqsMaint;
+    sprintConfig.count = total;
+    sprintConfig.includeReqsMaint = useReqs;
+
+    const weights = useReqs
+      ? [
+          { id: 'SAQ Reporting', share: 0.28 },
+          { id: 'PCI DSS Overview', share: 0.26 },
+          { id: 'PCI Essentials', share: 0.20 },
+          { id: 'PCIP Welcome', share: 0.18 },
+          { id: 'Requirements', share: 0.08 }
+        ]
+      : [
+          { id: 'SAQ Reporting', share: 0.31 },
+          { id: 'PCI DSS Overview', share: 0.28 },
+          { id: 'PCI Essentials', share: 0.22 },
+          { id: 'PCIP Welcome', share: 0.19 }
+        ];
+
+    const quotas = {};
+    const remainders = [];
     let assigned = 0;
     weights.forEach((w, idx) => {
-      const n = idx === weights.length - 1 ? Math.max(1, total - assigned) : Math.max(1, Math.round(total * w.share));
-      counts[w.id] = n;
-      assigned += n;
+      const avail = allQuestions.filter(q => getQuestionExamCategory(q) === w.id).length;
+      const exact = total * w.share;
+      let base = Math.min(avail, Math.max(1, Math.floor(exact)));
+      quotas[w.id] = base;
+      assigned += base;
+      remainders.push({ id: w.id, rem: exact - Math.floor(exact), idx, avail });
     });
+
+    while (assigned > total) {
+      const largest = weights.map(w => w.id).sort((a, b) => quotas[b] - quotas[a])[0];
+      if (quotas[largest] <= 1) break;
+      quotas[largest]--;
+      assigned--;
+    }
+
+    remainders.sort((a, b) => (b.rem - a.rem) || (a.idx - b.idx));
+    let guard = 0;
+    while (assigned < total && guard < 60) {
+      guard++;
+      for (const r of remainders) {
+        if (assigned >= total) break;
+        if (quotas[r.id] < r.avail) {
+          quotas[r.id]++;
+          assigned++;
+        }
+      }
+    }
+
+    const used = new Set();
+    const picked = [];
     weights.forEach(w => {
       const pool = allQuestions.filter(q => getQuestionExamCategory(q) === w.id);
-      picked.push(...selectPrioritisedQuestionsFromPool(pool, counts[w.id], used, 'weak'));
+      picked.push(...selectPrioritisedQuestionsFromPool(pool, quotas[w.id], used, 'weak'));
     });
-    const summary = weights.map(w => `${w.id}: ${counts[w.id]}`).join(' · ');
+
+    if (picked.length < total) {
+      const fallbackPool = allQuestions.filter(q => LOWEST_FOUR_DOMAIN_SET.has(getQuestionExamCategory(q)));
+      picked.push(...selectPrioritisedQuestionsFromPool(fallbackPool, total - picked.length, used, 'weak'));
+    }
+
+    const summary = weights.map(w => `${w.id}: ${quotas[w.id]}`).join(' · ');
     startStructuredSession(
-      'weak',
-      `23 Oct Original Exam Weak-Areas Blitz (${picked.length} Questions)`,
-      `Targeted to your 4 original weak sections — ${summary} (prioritising wrong, unsure & unattempted items).`,
+      'sprint',
+      `🔥 Weak Area Sprint (${picked.length} Questions${useReqs ? ' · +8% Reqs Maint.' : ' · 4 Weak Domains Only'})`,
+      `Weighted Mix — ${summary} (prioritising missed, uncertain, scenario & fresh items).`,
       shuffleArrayCopy(picked.slice(0, total))
     );
   };
 
-  // Targeted combined drill for Schedule Block 4: Requirements (60%) + PCI Welcome (66%)
-  window.startReqsAndWelcomeSession = function(count = 25) {
+  // 1-Click Filter Practice View directly to Lowest-Scoring Domains
+  window.filterPracticeToLowestDomains = function(presetKey = 'preset:lowest4', statusOverride = null) {
     if (!allQuestions.length) allQuestions = getQuestions();
-    const total = Math.max(10, Number(count) || 25);
-    const reqCount = Math.round(total * 0.68);
-    const welCount = total - reqCount;
+    practiceSession = null;
+    activePracticeMode = 'browse';
+    practiceFilter = presetKey || 'preset:lowest4';
+    practiceSearch = '';
+    const matchPool = allQuestions.filter(q => matchesFilterSelection(q, practiceFilter));
+    if (statusOverride) {
+      practiceStatusFilter = statusOverride;
+    } else {
+      const hasUnans = matchPool.some(q => !completedQids.has(q.id));
+      practiceStatusFilter = hasUnans ? 'unanswered' : 'all';
+    }
+    practiceIndex = 0;
+    populateCategories();
+    if (categoryFilterSelect) categoryFilterSelect.value = practiceFilter;
+    const statSel = document.getElementById('practice-status-filter');
+    if (statSel) statSel.value = practiceStatusFilter;
+    const sInp = document.getElementById('search-questions');
+    if (sInp) sInp.value = '';
+    if (typeof closeScoreAnalyticsModal === 'function') closeScoreAnalyticsModal();
+    if (currentTab !== 'practice') switchTab('practice');
+    else {
+      renderPracticeModeControls();
+      updatePracticeList();
+      renderPracticeQuestion();
+    }
+  };
+
+  // Legacy alias preserved so existing buttons & callers seamlessly launch the 29 Dec Weak Area Sprint
+  window.startOriginalExamWeakAreasSession = function(count = 25) {
+    window.startWeakAreaSprint(count, true);
+  };
+
+  // Targeted combined drill: PCIP Welcome (33%) + PCI Essentials (60%) — the 2 domains that dropped on 29 Dec
+  window.startReqsAndWelcomeSession = function(count = 20) {
+    if (!allQuestions.length) allQuestions = getQuestions();
+    const total = Math.max(8, Number(count) || 20);
+    const essCount = Math.round(total * 0.55);
+    const welCount = total - essCount;
     const used = new Set();
-    const reqPool = allQuestions.filter(q => getQuestionExamCategory(q) === 'Requirements');
-    const welPool = allQuestions.filter(q => getQuestionExamCategory(q) === 'PCI Welcome');
+    const essPool = allQuestions.filter(q => getQuestionExamCategory(q) === 'PCI Essentials');
+    const welPool = allQuestions.filter(q => getQuestionExamCategory(q) === 'PCIP Welcome');
     const picked = [
-      ...selectPrioritisedQuestionsFromPool(reqPool, reqCount, used, 'weak'),
-      ...selectPrioritisedQuestionsFromPool(welPool, welCount, used, 'weak')
+      ...selectPrioritisedQuestionsFromPool(welPool, welCount, used, 'weak'),
+      ...selectPrioritisedQuestionsFromPool(essPool, essCount, used, 'weak')
     ];
     startStructuredSession(
-      'weak',
-      `Requirements (60%) & PCI Welcome (66%) Focus Drill (${picked.length} Questions)`,
-      `Requirements: ${reqCount} Qs · PCI Welcome: ${welCount} Qs — prioritising missed, uncertain & fresh items.`,
+      'sprint',
+      `PCIP Welcome (33%) & PCI Essentials (60%) Recovery Drill (${picked.length} Questions)`,
+      `PCIP Welcome: ${welCount} Qs · PCI Essentials: ${essCount} Qs — fixes the two domains that dropped on 29 Dec.`,
       shuffleArrayCopy(picked)
     );
   };
 
-  // Maintenance drill across the 3 strong areas passed on 23 October 2026 (80% / 80% / 100%)
+  // Maintenance drill across the 3 passed domains (Requirements 77% · PCI Standard Overview 80% · Reporting Fundamentals 100%)
   window.startOriginalStrongMaintenanceSession = function(count = 15) {
     if (!allQuestions.length) allQuestions = getQuestions();
-    const perCat = Math.max(3, Math.floor((Number(count) || 15) / 3));
-    const strongCats = ['PCI Essentials', 'PCI Standard Overview', 'Reporting Fundamentals'];
+    const total = Math.max(6, Number(count) || 15);
+    const reqN = Math.round(total * 0.46);
+    const stdN = Math.round(total * 0.27);
+    const repN = Math.max(1, total - reqN - stdN);
     const used = new Set();
-    const picked = [];
-    strongCats.forEach(cid => {
-      const pool = allQuestions.filter(q => getQuestionExamCategory(q) === cid);
-      picked.push(...selectPrioritisedQuestionsFromPool(pool, perCat, used, 'balanced'));
-    });
+    const picked = [
+      ...selectPrioritisedQuestionsFromPool(allQuestions.filter(q => getQuestionExamCategory(q) === 'Requirements'), reqN, used, 'balanced'),
+      ...selectPrioritisedQuestionsFromPool(allQuestions.filter(q => getQuestionExamCategory(q) === 'PCI Standard Overview'), stdN, used, 'balanced'),
+      ...selectPrioritisedQuestionsFromPool(allQuestions.filter(q => getQuestionExamCategory(q) === 'Reporting Fundamentals'), repN, used, 'balanced')
+    ];
     startStructuredSession(
       'balanced',
-      `Strong-Areas Maintenance Check (${picked.length} Questions)`,
-      `Keeps your 3 passed 23 Oct categories sharp: PCI Essentials (${perCat}) · PCI Standard Overview (${perCat}) · Reporting Fundamentals (${perCat}).`,
+      `Passed-Domains Maintenance Check (${picked.length} Questions)`,
+      `Keeps your 3 passed 29 Dec sections sharp: Requirements (${reqN}) · PCI Standard Overview (${stdN}) · Reporting Fundamentals (${repN}).`,
       shuffleArrayCopy(picked)
     );
   };
 
   window.playOriginalWeakCategoryAudio = function(catId) {
+    const norm = normaliseExamCategoryName(catId);
     const firstTopicByCat = {
       'PCI DSS Overview': 'ov-scoping-cde',
       'SAQ Reporting': 'saq-ecommerce',
-      'Requirements': 'req-7-8-access-mfa',
-      'PCI Welcome': 'wel-pcip-ethics'
+      'PCI Essentials': 'ess-lifecycle-brands',
+      'PCIP Welcome': 'wel-pcip-ethics',
+      'Requirements': 'req-7-8-access-mfa'
     };
-    const tid = firstTopicByCat[catId];
+    const tid = firstTopicByCat[norm];
     if (tid && typeof window.listenToTelltaleAudio === 'function') {
       window.listenToTelltaleAudio(tid);
     } else if (typeof window.openExamCramWithVoice === 'function') {
@@ -1534,83 +1751,91 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const ORIGINAL_WEAK_FOCUS_CARDS = [
     {
-      id: 'PCI DSS Overview',
-      rankLabel: 'Priority 1 · Critical',
-      octScore: 50,
-      drillCount: 15,
-      cheatSec: 'cheat-chd-vs-sad',
-      mustFixTopics: '3 scope buckets (CDE + Connected-To + Security-Impacting; VLAN ≠ seg), 12m Merch vs 6m SP seg/scope, CHD (Service Code) vs SAD (CVV/Track/PIN — 3.3.1 never post-auth, 3.3.2 pre-auth crypto, 3.3.3 Issuer-only), Masking (BIN+4) vs Keyed Hash (3.5.1.1) & Removable-only Disk Crypto (3.5.1.2), CCW vs Customised & TRAs (12.3.1 vs 12.3.2).'
-    },
-    {
       id: 'SAQ Reporting',
-      rankLabel: 'Priority 2 · Critical',
+      rankLabel: 'Sprint #1 · 28% Weight · Stuck',
       octScore: 57,
-      drillCount: 15,
+      decScore: 57,
+      deltaStr: '0% (Stuck)',
+      drillCount: 16,
       cheatSec: 'cheat-saq-decision',
-      mustFixTopics: 'SAQ A (redirect/TPSP iframe + v4.0.1 script check) vs SAQ A-EP (e-comm ONLY, merchant HTML/Direct Post/JS) vs SAQ D (RAM-proxied API/electronic CHD), SAQ B (no VoIP!) vs B-IP (4G/IP standalone, no PC link!) vs C vs C-VT (no USB reader!) vs Listed P2PE + PIM (non-listed E2EE fails!), Paper/Tokens keep short SAQs, Service Provider = SAQ D-SP only.'
+      mustFixTopics: 'SAQ A (100% redirect/TPSP iframe + v4.0.1 script safety) vs SAQ A-EP (e-comm ONLY, merchant HTML/Direct Post/parent-page JS) vs SAQ D (server RAM/electronic CHD/flat mixed channels), SAQ B (no VoIP!) vs B-IP (standalone PTS IP/4G) vs C vs C-VT (browser VT, no USB reader) vs Listed P2PE + PIM, SAQ Sections 1–3 & Expected Testing, Service Provider = SAQ D-SP only.'
     },
     {
-      id: 'Requirements',
-      rankLabel: 'Priority 3 · Critical',
-      octScore: 60,
-      drillCount: 20,
-      cheatSec: 'cheat-12-requirements',
-      mustFixTopics: '12-char passwords (8.3.6), ≤10 tries/≥30m lock, universal CDE MFA (8.4.2), no 90d rotation with MFA (8.3.9), mandatory automated WAF (6.4.2), browser scripts (6.4.3 + 11.6.1), tech anti-phishing (5.4.1), 30d critical patches, automated daily logs (10.4.1.1), 12m/3m logs, auth internal & ASV <4.0 scans, 12.8 vs 12.9 mirror, stray PAN (12.10.7).'
+      id: 'PCI DSS Overview',
+      rankLabel: 'Sprint #2 · 26% Weight · Stuck',
+      octScore: 50,
+      decScore: 50,
+      deltaStr: '0% (Stuck)',
+      drillCount: 15,
+      cheatSec: 'cheat-scoping-segmentation',
+      mustFixTopics: 'PCI DSS Sections 1–8 table layout (binding Applicability Notes vs non-binding Guidance), 6 Control Objectives ➔ 12 Requirements mapping (Req 9 = Goal 4!), Section 7 timeframes (90–92d / 180–184d) & 6 Significant Change triggers, 3 Scope Buckets (CDE + Connected-To + Security-Impacting; untested firewall ≠ seg; Scope-First rule), Compensating Controls (constraint, SAQ ok) vs Customised Approach (no constraint, 12.3.2 TRA, ROC only).'
     },
     {
-      id: 'PCI Welcome',
-      rankLabel: 'Priority 4 · High',
-      octScore: 66,
-      drillCount: 12,
+      id: 'PCI Essentials',
+      rankLabel: 'Sprint #3 · 20% Weight · Dropped',
+      octScore: 80,
+      decScore: 60,
+      deltaStr: '-20% Drop',
+      drillCount: 13,
       cheatSec: 'cheat-ecosystem-roles',
-      mustFixTopics: 'PCI SSC writes standards & qualifies assessors (NEVER fines!) vs 5 Founding Brands & Acquirers (enforce, fine, set levels), POs & SIGs (Info Supplements never supersede PCI DSS), PCIP portable 3 yrs / 30 CPEs (min 10/yr) vs employer-sponsored ISA, QSA/AQSA/ASV/QIR/PFI/QPA & Ethics sanctions.'
+      mustFixTopics: 'Acquirer functions (authorisation routing + clearing + settlement services to merchant & compliance enforcement) vs Issuer (issues cards & approves/declines cardholder auth), Authorisation ➔ Clearing ➔ Settlement, 4-Party Open vs 3-Party Closed, PCI SSC (standards/lists, never fines!) vs 5 Brands, Account Data = CHD (PAN, Name, Expiry, 3-digit Service Code) vs SAD (Track/CVV/PIN — never store post-auth 3.3.1, pre-auth crypto 3.3.2, Issuer-only 3.3.3).'
+    },
+    {
+      id: 'PCIP Welcome',
+      rankLabel: 'Sprint #4 · 18% Weight · Dropped',
+      octScore: 66,
+      decScore: 33,
+      deltaStr: '-33% Drop',
+      drillCount: 12,
+      cheatSec: 'cheat-payment-lifecycle-brands',
+      mustFixTopics: 'PCIP individual & portable (zero employer sponsorship, unlike employer-bound ISA or QSA Company QSA), 365-day exam retake window (+ retake fee; 2nd fail/>365d = full fee), next-day removal from public List of PCIPs + strict 14-day renewal grace period, 30 CPEs / 3 yrs (min 10/yr in 0.5-hr PCI Portal units + annual fee), personal-only PCIP logo rules, Code of Professional Responsibility (Warning, Suspension, Revocation).'
     }
   ];
 
   const COUNTDOWN_STUDY_SCHEDULE = [
     {
       phaseKey: 'day1',
-      dayBadge: 'Day 1 · Sun 27 Dec',
-      title: 'Attack Your 4 Original Weak Areas (50% · 57% · 60% · 66%)',
-      matchDaysRem: d => d >= 2,
+      dayBadge: 'Phase 1 · Fix Stuck Domains',
+      title: 'Crack SAQ Reporting (57% ➔ 85%+) & PCI DSS Overview (50% ➔ 85%+)',
+      matchDaysRem: d => d >= 2 || d < 0,
       steps: [
         {
           id: 'sched-d1-1',
-          duration: '25 mins',
-          label: 'Core Exam Cram + Voice Warm-Up (All 6 Tight Cards)',
-          note: 'Read & listen to Hollie/Oliver lock in every baseline v4.0.1 rule and number.',
-          ctaLabel: '🎧 Cram + Voice',
-          ctaFn: 'window.openExamCramWithVoice(true)'
+          duration: '15 mins',
+          label: 'Audio Warm-Up: 6 Catch-Out Traps + 7 Plain-English Cards',
+          note: 'Listen to Hollie/Oliver lock in one-word exam flippers (RAM vs disk, pre- vs post-auth, N/A vs Not Tested).',
+          ctaLabel: '🎧 Catch-Out Traps',
+          ctaFn: 'window.openCatchOutTrapsWithVoice(true)'
         },
         {
           id: 'sched-d1-2',
-          duration: '35 mins',
-          label: 'Priority 1 Fix: PCI DSS Overview (50% on 23 Oct)',
-          note: 'Drill scoping, CHD vs SAD, masking vs keyed hash/removable disk crypto & TRAs.',
-          ctaLabel: '▶ 20-Q Overview Drill',
-          ctaFn: "window.startCategoryQuickSession('PCI DSS Overview', 20)"
+          duration: '25 mins',
+          label: 'SAQ Reporting Complete Scenario Sweep (All 32 Verified Qs)',
+          note: 'Master every SAQ A vs A-EP vs D, B vs B-IP, C vs C-VT, P2PE & SAQ Sections 1–3 scenario.',
+          ctaLabel: '▶ 16-Q SAQ Sprint',
+          ctaFn: "window.startCategoryQuickSession('SAQ Reporting', 16)"
         },
         {
           id: 'sched-d1-3',
-          duration: '35 mins',
-          label: 'Priority 2 Fix: SAQ Reporting (57% on 23 Oct)',
-          note: 'Drill SAQ A vs A-EP vs D, B vs B-IP vs C-VT, listed P2PE + PIM & paper vs electronic.',
-          ctaLabel: '▶ 20-Q SAQ Drill',
-          ctaFn: "window.startCategoryQuickSession('SAQ Reporting', 20)"
+          duration: '25 mins',
+          label: 'PCI DSS Overview Complete Scenario Sweep (All 30 Verified Qs)',
+          note: 'Master 6 Goals ➔ 12 Reqs, Applicability Notes vs Guidance, Section 7 rules, CDE boundaries & CCW vs Customised.',
+          ctaLabel: '▶ 15-Q Overview Sprint',
+          ctaFn: "window.startCategoryQuickSession('PCI DSS Overview', 15)"
         },
         {
           id: 'sched-d1-4',
-          duration: '40 mins',
-          label: 'Priority 3 & 4 Fix: Requirements (60%) + PCI Welcome (66%)',
-          note: 'Combined 25-question session across v4.0.1 technical controls, frequencies, CPEs & roles.',
-          ctaLabel: '▶ 25-Q Reqs + Welcome',
-          ctaFn: 'window.startReqsAndWelcomeSession(25)'
+          duration: '25 mins',
+          label: 'PCIP Welcome (33%) + PCI Essentials (60%) Recovery Drill',
+          note: 'Recover the 2 domains that dropped on 29 Dec (PCIP 14-day grace/365d retake/CPEs + Acquirer vs Issuer & CHD/SAD).',
+          ctaLabel: '▶ 20-Q Welcome + Essentials',
+          ctaFn: 'window.startReqsAndWelcomeSession(20)'
         },
         {
           id: 'sched-d1-5',
-          duration: '20 mins',
-          label: 'Evening Cleanup: Retry Today\'s Wrong & Unsure Questions',
-          note: 'Review every missed option explanation while fresh so mistakes don\'t repeat tomorrow.',
+          duration: '15 mins',
+          label: 'Cleanup: Review Every Wrong Answer & Distractor Explanation',
+          note: 'Read why each distractor was wrong so tricky wording never catches you twice.',
           ctaLabel: '✕ Review Wrong Queue',
           ctaFn: "window.switchAppTab('review')"
         }
@@ -1618,63 +1843,63 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       phaseKey: 'day2',
-      dayBadge: 'Day 2 · Mon 28 Dec',
-      title: 'Full Timed Dress Rehearsal, Word Tell-Tales & Final Polish',
+      dayBadge: 'Phase 2 · Weak Area Sprints',
+      title: 'Weighted Weak Area Sprints (92% Weak + 8% Reqs) & Rapid Flashcards',
       matchDaysRem: d => d === 1,
       steps: [
         {
           id: 'sched-d2-1',
-          duration: '20 mins',
-          label: '45 Question-to-Answer Word Tell-Tales Drill',
-          note: 'Train your eye on yellow question trigger words ➔ green matching answer words.',
-          ctaLabel: '🎯 Word-Matcher Drill',
-          ctaFn: 'window.openTelltaleWordMatcherDrill()'
+          duration: '25 mins',
+          label: '25-Question Weighted Weak Area Sprint (+8% Reqs Maint.)',
+          note: '28% SAQ · 26% Overview · 20% Essentials · 18% Welcome · 8% Requirements maintenance.',
+          ctaLabel: '🔥 25-Q Weak Sprint',
+          ctaFn: 'window.startWeakAreaSprint(25, true)'
         },
         {
           id: 'sched-d2-2',
-          duration: '90 mins',
-          label: 'Full 75-Question Timed Mock Exam (All 7 Categories)',
-          note: 'Sit under real 90-minute exam conditions (personal readiness target: ≥85%).',
-          ctaLabel: '⏱️ Start 75-Q Mock',
-          ctaFn: "window.switchAppTab('exam')"
+          duration: '15 mins',
+          label: '80 Rapid Term ➔ Rule Flashcards & Word-Matcher Drill',
+          note: 'Shrink the flashcard pile using ✓ Got It and spot yellow question words ➔ green answer words.',
+          ctaLabel: '⚡ Rapid Flashcards',
+          ctaFn: "window.switchAppTab('flashcards')"
         },
         {
           id: 'sched-d2-3',
-          duration: '30 mins',
-          label: 'Retest Previously Wrong + Guessed/Unsure + 23 Oct Weak Areas',
-          note: 'Re-verify every question you previously got wrong or guessed on, plus your 4 October weak areas.',
-          ctaLabel: '🔁 25-Q Mistakes & Guesses',
+          duration: '20 mins',
+          label: 'Retest Past Mistakes + Guessed/Unsure Items',
+          note: 'Re-verify every question you ever missed or guessed across the 160-question verified bank.',
+          ctaLabel: '🔁 25-Q Mistakes Blitz',
           ctaFn: 'window.startCombinedMistakesAndWeakSession(25)'
         },
         {
           id: 'sched-d2-4',
-          duration: '20 mins',
-          label: '15-Q Strong-Areas Maintenance Check (80% / 80% / 100%)',
-          note: 'Keep PCI Essentials, PCI Standard Overview & Reporting Fundamentals sharp.',
-          ctaLabel: '🟢 15-Q Strong Check',
+          duration: '15 mins',
+          label: '15-Q Passed-Domains Maintenance Check (77% / 80% / 100%)',
+          note: 'Keep Requirements (77%), PCI Standard Overview (80%) & Reporting Fundamentals (100%) sharp.',
+          ctaLabel: '🟢 15-Q Maint. Check',
           ctaFn: 'window.startOriginalStrongMaintenanceSession(15)'
         }
       ]
     },
     {
       phaseKey: 'examday',
-      dayBadge: 'Exam Day · Tue 29 Dec',
-      title: 'Calm Morning Recall Only — Save Your Mental Energy for the Exam!',
-      matchDaysRem: d => d <= 0,
+      dayBadge: 'Phase 3 · 75-Q Dress Rehearsal',
+      title: 'Closed-Book 75-Question Timed Mock Exam (Target ≥85%)',
+      matchDaysRem: d => d === 0,
       steps: [
         {
           id: 'sched-d3-1',
-          duration: '15 mins',
-          label: 'Exam-Morning Audio: 6 Catch-Out Traps + All 7 Plain-English Cards',
-          note: 'Listen to Hollie or Oliver lock in one-word flippers (prior to vs after, RAM, no 90d with MFA, Not Tested vs N/A).',
-          ctaLabel: '⚠️ Catch-Out Traps + Voice',
-          ctaFn: 'window.openCatchOutTrapsWithVoice(true)'
+          duration: '75 mins',
+          label: 'Full 75-Question Timed Mock Exam (All 7 Domains)',
+          note: 'Closed-book 90-minute Pearson VUE simulation drawn from the tightened 160-question bank.',
+          ctaLabel: '⏱️ Start 75-Q Mock',
+          ctaFn: "window.switchAppTab('exam')"
         },
         {
           id: 'sched-d3-2',
           duration: '10 mins',
           label: 'Final Skim: Yellow Question ➔ Green Answer Quick Table',
-          note: 'Quickly scan the Cheat Sheet word pairs, close the app 45 mins before exam, breathe & go!',
+          note: 'Scan key numbers (15m ➔ 3 yrs), 14-day PCIP grace period, SAD rules & SAQ knock-outs.',
           ctaLabel: '⚡ Quick Word Table',
           ctaFn: "window.openCheatSheetSection('cheat-quick-telltales')"
         }
@@ -1691,11 +1916,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const doneSteps = allStepIds.filter(id => !!scheduleChecks[id]).length;
     const schedPct = allStepIds.length > 0 ? Math.round((doneSteps / allStepIds.length) * 100) : 0;
 
-    const strongCats = [
-      { id: 'PCI Essentials', oct: 80 },
-      { id: 'PCI Standard Overview', oct: 80 },
-      { id: 'Reporting Fundamentals', oct: 100 }
+    const passedCats = [
+      { id: 'Requirements', oct: 60, dec: 77, tag: '+17% Passed! · 8% Sprint Maint.' },
+      { id: 'PCI Standard Overview', oct: 80, dec: 80, tag: '80% Held' },
+      { id: 'Reporting Fundamentals', oct: 100, dec: 100, tag: '100% Perfect' }
     ];
+
+    const lowest4Count = allQuestions.filter(q => LOWEST_FOUR_DOMAIN_SET.has(getQuestionExamCategory(q))).length;
 
     const blankMockQids = getUnansweredMockBlankQids();
     const blankSet = new Set(blankMockQids);
@@ -1783,61 +2010,129 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
 
-      <!-- 1. 23 OCTOBER ORIGINAL EXAM WEAK-AREAS FOCUS HUB -->
+      <!-- 1. POST-29 DEC RETAKE SCORE BREAKDOWN & TARGETED WEAK AREA SPRINT HUB -->
       <div class="bg-white rounded-3xl border-2 border-rose-200 shadow-xs p-5 sm:p-7 space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-900 border border-rose-300 text-[11px] font-black uppercase">🎯 23 Oct Original Exam Weak-Areas Focus</span>
-              <span class="text-xs font-bold text-slate-500">Personal target: lift all 4 weak sections to ≥80%–85% while keeping strong sections sharp</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-black uppercase">🔥 Targeted Weak Area Sprint · 29 Dec vs 23 Oct</span>
+              <span class="text-xs font-bold text-slate-600">160 verified exam-realistic questions · 92% weighted to your 4 &lt;75% domains + 8% Requirements maintenance</span>
             </div>
-            <h3 class="text-lg sm:text-xl font-black text-slate-900">Your 4 Original Weak Areas to Turn Into Strengths</h3>
+            <h3 class="text-lg sm:text-xl font-black text-slate-900">29 Dec Retake Breakdown &amp; 1-Click Weak-Domain Quizzes</h3>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button type="button" onclick="window.startOriginalExamWeakAreasSession(25)" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer shadow-xs">
-              🔥 Start 25-Q Original Weak-Areas Blitz
+            <button type="button" onclick="window.startWeakAreaSprint(25, true)" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer shadow-xs">
+              🔥 Start 25-Q Weak Area Sprint
             </button>
-            <button type="button" onclick="window.openExamCramWithVoice(false)" class="px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 cursor-pointer">
-              📋 Cram Sheet
+            <button type="button" onclick="window.startWeakAreaSprint(15, true)" class="px-3 py-2.5 rounded-2xl text-xs font-extrabold bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-300 cursor-pointer">
+              ⚡ 15-Q Sprint
+            </button>
+            <button type="button" onclick="window.startWeakAreaSprint(40, true)" class="px-3 py-2.5 rounded-2xl text-xs font-extrabold bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-300 cursor-pointer">
+              💪 40-Q Sprint
+            </button>
+            <button type="button" onclick="window.filterPracticeToLowestDomains('preset:lowest4', 'all')" class="px-3.5 py-2.5 rounded-2xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">
+              🎯 Filter Quiz: 4 Lowest Domains (${lowest4Count} Qs)
             </button>
           </div>
+        </div>
+
+        <!-- Compact All-7-Domains Score & Live Accuracy Table (23 Oct -> 29 Dec -> Live Practice vs 75% Pass Mark) -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-slate-50/70">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-600 font-extrabold uppercase text-[11px] border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-3">Domain</th>
+                <th class="py-2.5 px-2.5">23 Oct ➔ 29 Dec (Δ)</th>
+                <th class="py-2.5 px-2.5">Sprint Role</th>
+                <th class="py-2.5 px-3">Live Practice Accuracy (vs 75% Pass)</th>
+                <th class="py-2.5 px-3 text-right">1-Click Quiz / Filter</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200/80 bg-white">
+              ${OFFICIAL_CATEGORIES.map(c => {
+                const st = catStatsMap[c.id] || getOfficialCategoryStats(c.id);
+                const deltaBadgeCls = c.examDelta > 0
+                  ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+                  : (c.examDelta < 0 ? 'bg-rose-100 text-rose-900 border-rose-300' : (c.prevExamPct < 75 ? 'bg-amber-100 text-amber-950 border-amber-300' : 'bg-slate-100 text-slate-700 border-slate-200'));
+                const deltaLabel = c.examDelta > 0 ? `+${c.examDelta}%` : (c.examDelta < 0 ? `${c.examDelta}%` : '0%');
+                const roleLabel = c.sprintWeight >= 18
+                  ? `<span class="px-2 py-0.5 rounded bg-rose-600 text-white font-black text-[10px]">${c.sprintWeight}% Weak Sprint</span>`
+                  : (c.sprintWeight > 0
+                    ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-950 border border-amber-300 font-extrabold text-[10px]">${c.sprintWeight}% Light Maint.</span>`
+                    : `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-[10px]">Passed Maint.</span>`);
+                const livePct = st.accPct;
+                const barW = livePct !== null ? Math.max(4, livePct) : 0;
+                return `
+                  <tr class="${c.prevExamPct < 75 ? 'bg-rose-50/25' : ''}">
+                    <td class="py-2.5 px-3 font-black text-slate-900">${c.title} <span class="text-[11px] font-normal text-slate-400">(${st.total} Qs)</span></td>
+                    <td class="py-2.5 px-2.5 whitespace-nowrap">
+                      <span class="text-slate-500">${c.octExamPct}%</span>
+                      <span class="text-slate-400 mx-0.5">➔</span>
+                      <strong class="${c.prevExamPct < 75 ? 'text-rose-700' : 'text-emerald-700'}">${c.prevExamPct}%</strong>
+                      <span class="ml-1 px-1.5 py-0.5 rounded border text-[10px] font-extrabold ${deltaBadgeCls}">${deltaLabel}</span>
+                    </td>
+                    <td class="py-2.5 px-2.5 whitespace-nowrap">${roleLabel}</td>
+                    <td class="py-2.5 px-3 min-w-[180px]">
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <strong class="${st.band.colorText}">${livePct !== null ? `${livePct}%` : 'Not yet quizzed'}</strong>
+                        <span class="text-[11px] text-slate-500">${st.attempted}/${st.total} (${st.correct}✓ · ${st.incorrect}✕)</span>
+                      </div>
+                      <div class="relative w-full h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                        <div class="${st.band.barColor} h-full rounded-full" style="width: ${barW}%"></div>
+                        <div class="absolute top-0 bottom-0 w-0.5 bg-slate-900/60" style="left: 75%" title="75% Official PCIP Pass Mark"></div>
+                      </div>
+                    </td>
+                    <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1">
+                      <button type="button" onclick="window.startCategoryQuickSession('${c.id}', ${Math.min(15, st.total)})" class="px-2.5 py-1 rounded-lg font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">▶ Quiz</button>
+                      <button type="button" onclick="window.filterPracticeToLowestDomains('official:${c.id}', 'all')" class="px-2 py-1 rounded-lg font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">🔍 Filter</button>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           ${ORIGINAL_WEAK_FOCUS_CARDS.map(w => {
             const st = catStatsMap[w.id] || getOfficialCategoryStats(w.id);
             const curPct = st.accPct;
-            const delta = curPct !== null ? (curPct - w.octScore) : null;
-            const deltaChip = delta !== null
-              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${delta >= 0 ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}">${delta >= 0 ? `+${delta}%` : `${delta}%`} vs Oct</span>`
-              : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Practise to measure lift</span>`;
+            const deltaVsDec = curPct !== null ? (curPct - w.decScore) : null;
+            const deltaChip = deltaVsDec !== null
+              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${deltaVsDec >= 0 ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}">${deltaVsDec >= 0 ? `+${deltaVsDec}%` : `${deltaVsDec}%`} vs 29 Dec</span>`
+              : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">23 Oct ${w.octScore}% ➔ 29 Dec ${w.decScore}% (${w.deltaStr})</span>`;
             const targetMet = curPct !== null && st.attempted >= 5 && curPct >= 80;
 
             return `
               <div class="p-4 rounded-2xl border ${targetMet ? 'border-emerald-300 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} flex flex-col justify-between gap-3">
                 <div class="space-y-2">
                   <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
-                    <span class="px-2 py-0.5 rounded-md font-black text-[11px] ${w.octScore <= 60 ? 'bg-rose-600 text-white' : 'bg-amber-500 text-slate-950'}">${w.rankLabel}</span>
+                    <span class="px-2 py-0.5 rounded-md font-black text-[11px] bg-rose-600 text-white">${w.rankLabel}</span>
                     ${deltaChip}
                   </div>
                   <div class="flex flex-wrap items-baseline justify-between gap-2">
                     <h4 class="text-base font-black text-slate-900">${w.id}</h4>
                     <div class="text-xs font-bold">
-                      <span class="text-rose-700">23 Oct: <strong>${w.octScore}%</strong></span>
-                      <span class="text-slate-400 mx-1">➔</span>
-                      <span class="${st.band.colorText}">Now: <strong>${curPct !== null ? `${curPct}%` : 'Not yet assessed'}</strong></span>
+                      <span class="text-slate-500">Oct: ${w.octScore}%</span>
+                      <span class="text-slate-400 mx-0.5">➔</span>
+                      <span class="text-rose-700">Dec: <strong>${w.decScore}%</strong></span>
+                      <span class="text-slate-400 mx-0.5">➔</span>
+                      <span class="${st.band.colorText}">Live: <strong>${curPct !== null ? `${curPct}%` : '—'}</strong></span>
                       <span class="text-slate-400 text-[11px]">(${st.attempted}/${st.total})</span>
                     </div>
                   </div>
-                  <p class="text-xs text-slate-700 leading-relaxed"><strong>Focus points:</strong> ${w.mustFixTopics}</p>
+                  <p class="text-xs text-slate-700 leading-relaxed"><strong>High-yield scenarios:</strong> ${w.mustFixTopics}</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200/70 text-xs">
                   <button type="button" onclick="window.startCategoryQuickSession('${w.id}', ${w.drillCount})" class="px-3 py-1.5 rounded-xl font-extrabold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">
                     ▶ Drill ${w.drillCount} Qs
                   </button>
+                  <button type="button" onclick="window.filterPracticeToLowestDomains('official:${w.id}', 'all')" class="px-2.5 py-1.5 rounded-xl font-bold bg-white hover:bg-indigo-50 text-indigo-800 border border-indigo-200 cursor-pointer">
+                    🔍 All ${st.total} Qs
+                  </button>
                   <button type="button" onclick="window.startCategorySpecialSession('${w.id}', 'incorrect')" class="px-2.5 py-1.5 rounded-xl font-bold bg-white hover:bg-rose-50 text-rose-800 border border-rose-200 cursor-pointer" title="${st.realIncorrect} still wrong + ${st.fixedAfterWrong} wrong once & fixed after">
-                    🕒 Past Wrong (${st.totalPastWrong})
+                    🕒 Missed (${st.totalPastWrong})
                   </button>
                   <button type="button" onclick="window.playOriginalWeakCategoryAudio('${w.id}')" class="px-2.5 py-1.5 rounded-xl font-bold bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 cursor-pointer">
                     🎧 Audio
@@ -1851,17 +2146,17 @@ document.addEventListener('DOMContentLoaded', () => {
           }).join('')}
         </div>
 
-        <!-- Compact Maintenance Strip for the 3 Passed 23 Oct Categories (80% / 80% / 100%) -->
+        <!-- Compact Maintenance Strip for the 3 Passed 29 Dec Categories (Requirements 77% · Standard Overview 80% · Reporting 100%) -->
         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black text-[11px] uppercase">🟢 23 Oct Strong Areas (Keep Sharp)</span>
-            ${strongCats.map(sc => {
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black text-[11px] uppercase">🟢 Passed on 29 Dec (Light Maintenance Rotation)</span>
+            ${passedCats.map(sc => {
               const st = catStatsMap[sc.id] || getOfficialCategoryStats(sc.id);
-              return `<button type="button" onclick="window.startCategoryQuickSession('${sc.id}', 10)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 text-slate-800 font-bold cursor-pointer">${sc.id}: Oct ${sc.oct}% ➔ Now ${st.accPct !== null ? `${st.accPct}%` : '—'}</button>`;
+              return `<button type="button" onclick="window.startCategoryQuickSession('${sc.id}', 10)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 text-slate-800 font-bold cursor-pointer">${sc.id}: Oct ${sc.oct}% ➔ Dec ${sc.dec}% (${sc.tag}) · Live ${st.accPct !== null ? `${st.accPct}%` : '—'}</button>`;
             }).join('')}
           </div>
           <button type="button" onclick="window.startOriginalStrongMaintenanceSession(15)" class="px-3.5 py-1.5 rounded-xl font-extrabold bg-emerald-700 hover:bg-emerald-800 text-white whitespace-nowrap cursor-pointer self-start md:self-auto">
-            🟢 15-Q Maintenance Check
+            🟢 15-Q Passed-Domains Check
           </button>
         </div>
       </div>
@@ -2167,19 +2462,20 @@ document.addEventListener('DOMContentLoaded', () => {
       const st = catStatsMap[c.id];
       const barWidth = st.accPct !== null ? Math.max(4, st.accPct) : 0;
       const impStr = st.improvement !== null
-        ? (st.improvement >= 0 ? `+${st.improvement}% vs Oct exam` : `${st.improvement}% vs Oct exam`)
+        ? (st.improvement >= 0 ? `+${st.improvement}% vs 29 Dec` : `${st.improvement}% vs 29 Dec`)
         : 'Need ≥3 Qs for comparison';
+      const examDeltaStr = c.examDelta > 0 ? `+${c.examDelta}%` : (c.examDelta < 0 ? `${c.examDelta}%` : '0%');
 
       return `
-        <div class="p-5 rounded-2xl border ${st.declinedFromStrong ? 'border-rose-300 bg-rose-50/20' : 'border-slate-200 bg-white'} space-y-3.5 flex flex-col justify-between">
+        <div class="p-5 rounded-2xl border ${st.declinedFromStrong || c.prevExamPct < 75 ? 'border-rose-200 bg-white' : 'border-slate-200 bg-white'} space-y-3.5 flex flex-col justify-between">
           <div class="space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${c.priorityBadge}">
-                  ${c.priority} Priority
+                  ${c.priority}
                 </span>
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
-                  Prev Exam: ${c.prevExamPct}%
+                  Oct ${c.octExamPct}% ➔ Dec ${c.prevExamPct}% (${examDeltaStr})
                 </span>
               </div>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${st.band.colorBg}">
@@ -2259,14 +2555,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function matchesFilterSelection(q, filterVal) {
     if (!filterVal || filterVal === 'all') return true;
+    if (filterVal === 'preset:lowest4') {
+      return LOWEST_FOUR_DOMAIN_SET.has(getQuestionExamCategory(q));
+    }
+    if (filterVal === 'preset:critical3') {
+      return CRITICAL_THREE_DOMAIN_SET.has(getQuestionExamCategory(q));
+    }
+    if (filterVal === 'preset:live_below75') {
+      const ec = getQuestionExamCategory(q);
+      const st = getOfficialCategoryStats(ec);
+      if (st.attempted >= 2 && st.accPct !== null) return st.accPct < 75;
+      return LOWEST_FOUR_DOMAIN_SET.has(ec);
+    }
     if (filterVal.startsWith('official:')) {
-      return getQuestionExamCategory(q) === filterVal.slice('official:'.length);
+      return getQuestionExamCategory(q) === normaliseExamCategoryName(filterVal.slice('official:'.length));
     }
     if (filterVal.startsWith('group:')) {
       return getQuestionStudyGroups(q).includes(filterVal.slice('group:'.length));
     }
-    if (OFFICIAL_CATEGORY_MAP[filterVal]) {
-      return getQuestionExamCategory(q) === filterVal;
+    const normFilter = normaliseExamCategoryName(filterVal);
+    if (OFFICIAL_CATEGORY_MAP[normFilter]) {
+      return getQuestionExamCategory(q) === OFFICIAL_CATEGORY_MAP[normFilter].id;
     }
     return (q.category === filterVal) || (getCanonicalDomain(q.category) === filterVal);
   }
@@ -2280,18 +2589,44 @@ document.addEventListener('DOMContentLoaded', () => {
     const unansAll = allQuestions.filter(q => !completedQids.has(q.id)).length;
     const allOpt = document.createElement('option');
     allOpt.value = 'all';
-    allOpt.textContent = `All 7 Exam Categories (${allQuestions.length} Qs · ${unansAll} unanswered)`;
+    allOpt.textContent = `All 7 Exam Categories (${allQuestions.length} Verified Qs · ${unansAll} unanswered)`;
     categoryFilterSelect.appendChild(allOpt);
+
+    // Optgroup 0: Weak-Domain Priority Presets (<75% on 29 Dec & Live Accuracy)
+    const ogPresets = document.createElement('optgroup');
+    ogPresets.label = '🔥 Weak-Domain Quiz Filters (29 Dec Retake < 75% Pass Mark)';
+    const low4Pool = allQuestions.filter(q => LOWEST_FOUR_DOMAIN_SET.has(getQuestionExamCategory(q)));
+    const low4Left = low4Pool.filter(q => !completedQids.has(q.id)).length;
+    const low4Stats = computePoolDetailedStats(low4Pool, null, null);
+    const optLow4 = document.createElement('option');
+    optLow4.value = 'preset:lowest4';
+    optLow4.textContent = `🔥 4 Lowest Domains (<75%: SAQ + Overview + Essentials + Welcome) — ${low4Stats.accPct !== null ? `Live ${low4Stats.accPct}%` : 'Target ≥75%'} (${low4Left}/${low4Pool.length} left)`;
+    ogPresets.appendChild(optLow4);
+
+    const crit3Pool = allQuestions.filter(q => CRITICAL_THREE_DOMAIN_SET.has(getQuestionExamCategory(q)));
+    const crit3Left = crit3Pool.filter(q => !completedQids.has(q.id)).length;
+    const optCrit3 = document.createElement('option');
+    optCrit3.value = 'preset:critical3';
+    optCrit3.textContent = `🚨 3 Lowest Retake Sections (Welcome 33% + Overview 50% + SAQ 57%) — (${crit3Left}/${crit3Pool.length} left)`;
+    ogPresets.appendChild(optCrit3);
+
+    const liveLowPool = allQuestions.filter(q => matchesFilterSelection(q, 'preset:live_below75'));
+    const liveLowLeft = liveLowPool.filter(q => !completedQids.has(q.id)).length;
+    const optLiveLow = document.createElement('option');
+    optLiveLow.value = 'preset:live_below75';
+    optLiveLow.textContent = `📉 Live Practice Domains Currently Below 75% Pass Mark (${liveLowLeft}/${liveLowPool.length} left)`;
+    ogPresets.appendChild(optLiveLow);
+    categoryFilterSelect.appendChild(ogPresets);
 
     // Optgroup 1: 7 Official PCIP Exam Categories
     const ogOfficial = document.createElement('optgroup');
-    ogOfficial.label = '1. Seven Official PCIP Examination Categories';
+    ogOfficial.label = '1. Seven Official PCIP Examination Categories (23 Oct ➔ 29 Dec)';
     OFFICIAL_CATEGORIES.forEach(c => {
       const st = getOfficialCategoryStats(c.id);
-      const accStr = st.accPct !== null ? `Practice: ${st.accPct}%` : 'Not yet assessed';
+      const accStr = st.accPct !== null ? `Live: ${st.accPct}% vs 75% pass` : 'Not yet quizzed';
       const opt = document.createElement('option');
       opt.value = `official:${c.id}`;
-      opt.textContent = `[${c.priority} · Prev ${c.prevExamPct}%] ${c.title} — ${accStr} (${st.unanswered}/${st.total} left)`;
+      opt.textContent = `[${c.priority} · Oct ${c.octExamPct}%➔Dec ${c.prevExamPct}%] ${c.title} — ${accStr} (${st.unanswered}/${st.total} left)`;
       ogOfficial.appendChild(opt);
     });
     categoryFilterSelect.appendChild(ogOfficial);
@@ -2359,7 +2694,7 @@ document.addEventListener('DOMContentLoaded', () => {
       optionPerms,
       showSummary: false
     };
-    activePracticeMode = (mode === 'quick' || mode === 'weak' || mode === 'balanced' || mode === 'learn') ? mode : 'quick';
+    activePracticeMode = (mode === 'sprint' || mode === 'quick' || mode === 'weak' || mode === 'balanced' || mode === 'learn') ? mode : 'quick';
     justSubmittedQid = null;
     practiceIndex = 0;
 
@@ -2675,16 +3010,53 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const catOptionsHtml = [
-      `<option value="all" ${quickConfig.target === 'all' ? 'selected' : ''}>All 7 Exam Categories</option>`,
-      `<optgroup label="7 Official Exam Categories">` +
-        OFFICIAL_CATEGORIES.map(c => `<option value="official:${c.id}" ${quickConfig.target === `official:${c.id}` ? 'selected' : ''}>${c.title} (Prev: ${c.prevExamPct}%)</option>`).join('') +
+      `<option value="all" ${quickConfig.target === 'all' ? 'selected' : ''}>All 7 Exam Categories (${allQuestions.length} Qs)</option>`,
+      `<option value="preset:lowest4" ${quickConfig.target === 'preset:lowest4' ? 'selected' : ''}>🔥 4 Lowest Retake Domains (&lt;75%: SAQ + Overview + Essentials + Welcome · 108 Qs)</option>`,
+      `<option value="preset:critical3" ${quickConfig.target === 'preset:critical3' ? 'selected' : ''}>🚨 3 Lowest Retake Sections (Welcome 33% + Overview 50% + SAQ 57% · 82 Qs)</option>`,
+      `<option value="preset:live_below75" ${quickConfig.target === 'preset:live_below75' ? 'selected' : ''}>📉 Live Practice Domains Below 75% Pass Mark</option>`,
+      `<optgroup label="7 Official Exam Categories (23 Oct ➔ 29 Dec)">` +
+        OFFICIAL_CATEGORIES.map(c => `<option value="official:${c.id}" ${quickConfig.target === `official:${c.id}` ? 'selected' : ''}>[${c.priority}] ${c.title} (Oct ${c.octExamPct}% ➔ Dec ${c.prevExamPct}%)</option>`).join('') +
       `</optgroup>`,
       `<optgroup label="5 Simplified Learning Groups">` +
         SIMPLIFIED_GROUPS.map(g => `<option value="group:${g.id}" ${quickConfig.target === `group:${g.id}` ? 'selected' : ''}>${g.title}</option>`).join('') +
       `</optgroup>`
     ].join('');
 
-    if (activePracticeMode === 'quick') {
+    if (activePracticeMode === 'sprint') {
+      panel.innerHTML = `
+        <div class="p-4 rounded-2xl bg-rose-50/80 border-2 border-rose-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1 max-w-2xl">
+              <span class="text-xs font-black text-rose-950 block">🔥 Weak Area Sprint — Tailored to 29 Dec vs 23 Oct Retake</span>
+              <p class="text-xs text-rose-900/90">Weights <strong>SAQ Reporting (28%)</strong>, <strong>PCI DSS Overview (26%)</strong>, <strong>PCI Essentials (20%)</strong>, and <strong>PCIP Welcome (18%)</strong> — plus optional <strong>8% Requirements</strong> light maintenance rotation.</p>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-rose-950 bg-white px-3 py-1.5 rounded-xl border border-rose-300 cursor-pointer">
+              <input type="checkbox" id="sprint-reqs-maint-toggle" ${sprintConfig.includeReqsMaint ? 'checked' : ''} class="rounded text-rose-600">
+              <span>+8% Requirements Light Maintenance</span>
+            </label>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-slate-700">Launch Sprint:</span>
+              ${[15, 25, 40].map(n => `
+                <button type="button" onclick="window.startWeakAreaSprint(${n}, document.getElementById('sprint-reqs-maint-toggle')?.checked)" class="px-4 py-2 rounded-xl text-xs font-extrabold ${sprintConfig.count === n ? 'bg-rose-600 text-white' : 'bg-white hover:bg-rose-100 text-rose-900 border border-rose-300'} cursor-pointer">
+                  🔥 ${n}-Q Sprint${n === 25 ? ' (Recommended)' : ''}
+                </button>
+              `).join('')}
+            </div>
+            <button type="button" onclick="window.filterPracticeToLowestDomains('preset:lowest4', 'all')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">
+              🎯 Browse Only 4 Lowest Domains (108 Qs)
+            </button>
+          </div>
+        </div>
+      `;
+      const spTog = document.getElementById('sprint-reqs-maint-toggle');
+      if (spTog) {
+        spTog.addEventListener('change', e => {
+          sprintConfig.includeReqsMaint = e.target.checked;
+        });
+      }
+    } else if (activePracticeMode === 'quick') {
       panel.innerHTML = `
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-end justify-between gap-4">
           <div class="space-y-2">
@@ -2783,10 +3155,10 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       panel.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200">
-          <span><strong>Browse &amp; Search All ${allQuestions.length} Questions:</strong> Filter by any of the 7 official categories, 5 simplified groups, status, or keyword below.</span>
+          <span><strong>Browse &amp; Search All ${allQuestions.length} Verified Questions:</strong> Filter to your 4 lowest-scoring domains (&lt;75%), scenarios, or any keyword below.</span>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="window.activateNewExpansionMode()" class="px-2.5 py-1 rounded-lg font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-pointer">🆕 160 New v4.0.1 Qs (Q541–Q700)</button>
-            <button type="button" onclick="activateRetakeNewMode()" class="px-2.5 py-1 rounded-lg font-bold bg-rose-50 text-rose-800 border border-rose-200 cursor-pointer">⚡ Q501–Q700 Retake &amp; Expansion</button>
+            <button type="button" onclick="window.filterPracticeToLowestDomains('preset:lowest4', 'all')" class="px-2.5 py-1 rounded-lg font-bold bg-rose-50 text-rose-800 border border-rose-200 cursor-pointer">🔥 4 Lowest Domains (108 Qs)</button>
+            <button type="button" onclick="window.filterPracticeToLowestDomains('preset:live_below75', 'all')" class="px-2.5 py-1 rounded-lg font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 cursor-pointer">📉 Live &lt;75% Domains</button>
             <button type="button" onclick="activateEqualizerMode()" class="px-2.5 py-1 rounded-lg font-bold bg-amber-50 text-amber-900 border border-amber-200 cursor-pointer">⚖️ Equalise Categories</button>
           </div>
         </div>
@@ -2938,12 +3310,10 @@ document.addEventListener('DOMContentLoaded', () => {
         matchStatus = !!q.isScenario;
       } else if (practiceStatusFilter === 'flagged_review') {
         matchStatus = !!q.reviewFlag;
-      } else if (practiceStatusFilter === 'new_expansion') {
-        matchStatus = (q.id >= 541);
+      } else if (practiceStatusFilter === 'lowest4_domains' || practiceStatusFilter === 'new_expansion' || practiceStatusFilter === 'retake_new') {
+        matchStatus = LOWEST_FOUR_DOMAIN_SET.has(getQuestionExamCategory(q));
       } else if (practiceStatusFilter === 'has_note') {
         matchStatus = !!questionNotes[q.id];
-      } else if (practiceStatusFilter === 'retake_new') {
-        matchStatus = (q.id >= 501);
       } else if (practiceStatusFilter === 'equalize') {
         matchStatus = true;
       }
@@ -3596,30 +3966,41 @@ document.addEventListener('DOMContentLoaded', () => {
     // Full Mock Exam: ALWAYS cover all 7 official examination categories (never excluding 80%/100% categories!)
     let quotas = {};
     if (cfg.distributionMode === 'broad7') {
-      // Broad coverage: guarantees minimum representation in all 7 categories + strong Requirements 1-12 share
+      // Broad coverage across all 7 categories, safely capped to each category's available pool in the 160-Q bank
       const broadWeights = {
-        'Requirements': 40,
-        'PCI DSS Overview': 15,
-        'SAQ Reporting': 13,
-        'Reporting Fundamentals': 8,
-        'PCI Welcome': 8,
-        'PCI Essentials': 8,
-        'PCI Standard Overview': 8
+        'Requirements': 28,
+        'SAQ Reporting': 20,
+        'PCI DSS Overview': 19,
+        'PCI Essentials': 14,
+        'PCIP Welcome': 11,
+        'Reporting Fundamentals': 4,
+        'PCI Standard Overview': 4
       };
+      const availMap = {};
       let assigned = 0;
       OFFICIAL_CATEGORIES.forEach(c => {
         const avail = allQuestions.filter(q => getQuestionExamCategory(q) === c.id).length;
-        const qn = Math.min(avail, Math.max(1, Math.round((count * broadWeights[c.id]) / 100)));
+        availMap[c.id] = avail;
+        const qn = Math.min(avail, Math.max(1, Math.round((count * (broadWeights[c.id] || 8)) / 100)));
         quotas[c.id] = qn;
         assigned += qn;
       });
       while (assigned > count) {
-        quotas['Requirements'] = Math.max(1, quotas['Requirements'] - 1);
+        const donor = OFFICIAL_CATEGORIES.map(c => c.id).sort((a, b) => quotas[b] - quotas[a])[0];
+        if (quotas[donor] <= 1) break;
+        quotas[donor]--;
         assigned--;
       }
-      while (assigned < count) {
-        quotas['Requirements']++;
-        assigned++;
+      let guard = 0;
+      while (assigned < count && guard < 100) {
+        guard++;
+        for (const c of OFFICIAL_CATEGORIES) {
+          if (assigned >= count) break;
+          if (quotas[c.id] < availMap[c.id]) {
+            quotas[c.id]++;
+            assigned++;
+          }
+        }
       }
     } else {
       const useAd = (cfg.distributionMode === 'adaptive7');
@@ -4534,26 +4915,58 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
 
+      <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="space-y-0.5">
+          <div class="font-black text-rose-950 text-sm">1-Click Lowest-Domain Quiz Filters (Target: ≥75% Pass · ≥85% Personal Readiness)</div>
+          <p class="text-rose-900/90">Jump straight into your 4 &lt;75% 29 Dec domains (SAQ 57%, Overview 50%, Essentials 60%, PCIP Welcome 33%) or launch a weighted Weak Area Sprint.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="closeScoreAnalyticsModal(); window.startWeakAreaSprint(25, true);" class="px-3.5 py-2 rounded-xl font-extrabold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">
+            🔥 25-Q Weak Area Sprint
+          </button>
+          <button type="button" onclick="window.filterPracticeToLowestDomains('preset:lowest4', 'all')" class="px-3.5 py-2 rounded-xl font-extrabold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer">
+            🎯 Filter Quiz: 4 Lowest Domains
+          </button>
+          <button type="button" onclick="window.filterPracticeToLowestDomains('preset:live_below75', 'all')" class="px-3 py-2 rounded-xl font-bold bg-white hover:bg-rose-100 text-rose-900 border border-rose-300 cursor-pointer">
+            📉 Filter Live &lt;75%
+          </button>
+        </div>
+      </div>
+
       <div class="space-y-2.5">
-        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Seven Official Examination Categories</h4>
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Domain Breakdown — 23 Oct vs 29 Dec Retake vs Live Practice Accuracy</h4>
         <div class="space-y-2">
-          ${catRows.map(({ def, st }) => `
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div>
-                <strong class="font-extrabold text-slate-900">${def.title}</strong>
-                <span class="text-slate-500 ml-1">(Prev Exam: ${def.prevExamPct}% · Bank: ${st.total} Qs)</span>
-                <div class="text-[11px] text-slate-500 mt-0.5">Attempted: ${st.attempted} · Correct: ${st.correct} · Incorrect: ${st.incorrect} · Need Revision: ${st.revisionCount}</div>
+          ${catRows.map(({ def, st }) => {
+            const dStr = def.examDelta > 0 ? `+${def.examDelta}%` : (def.examDelta < 0 ? `${def.examDelta}%` : '0%');
+            const barW = st.accPct !== null ? Math.max(4, st.accPct) : 0;
+            return `
+              <div class="p-3.5 rounded-xl ${def.prevExamPct < 75 ? 'bg-rose-50/40 border-rose-200' : 'bg-slate-50 border-slate-200'} border space-y-2 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <strong class="font-extrabold text-slate-900">${def.title}</strong>
+                    <span class="text-slate-600 ml-1.5 font-semibold">(23 Oct: ${def.octExamPct}% ➔ 29 Dec: <strong class="${def.prevExamPct < 75 ? 'text-rose-700' : 'text-emerald-700'}">${def.prevExamPct}%</strong> [${dStr}] · Bank: ${st.total} Qs)</span>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Attempted: ${st.attempted}/${st.total} · Correct: ${st.correct} · Incorrect: ${st.incorrect} · Need Revision: ${st.revisionCount}</div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2.5 py-1 rounded-full font-bold border ${st.band.colorBg}">
+                      ${st.accPct !== null ? `Live: ${st.accPct}% — ${st.band.readinessNote}` : 'Not yet quizzed'}
+                    </span>
+                    <button type="button" onclick="closeScoreAnalyticsModal(); window.startCategoryQuickSession('${def.id}', ${Math.min(12, st.total)});" class="px-2.5 py-1 rounded-lg font-bold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
+                      Quiz →
+                    </button>
+                    <button type="button" onclick="window.filterPracticeToLowestDomains('official:${def.id}', 'all')" class="px-2.5 py-1 rounded-lg font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 cursor-pointer">
+                      Filter
+                    </button>
+                  </div>
+                </div>
+                <div class="relative w-full h-2 bg-slate-200/70 rounded-full overflow-hidden">
+                  <div class="${st.band.barColor} h-full rounded-full" style="width: ${barW}%"></div>
+                  <div class="absolute top-0 bottom-0 w-0.5 bg-slate-900/70" style="left: 75%" title="75% Official PCIP Pass Mark"></div>
+                  <div class="absolute top-0 bottom-0 w-0.5 bg-emerald-800/70" style="left: 85%" title="85% Personal Readiness Target"></div>
+                </div>
               </div>
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-full font-bold border ${st.band.colorBg}">
-                  ${st.accPct !== null ? `${st.accPct}% — ${st.band.readinessNote}` : 'Not yet assessed.'}
-                </span>
-                <button type="button" onclick="closeScoreAnalyticsModal(); window.startCategoryQuickSession('${def.id}', 10);" class="px-2.5 py-1 rounded-lg font-bold bg-indigo-600 text-white cursor-pointer">
-                  Practise →
-                </button>
-              </div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       </div>
     `;
@@ -4572,17 +4985,11 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.activateRetakeNewMode = function() {
-    practiceSession = null;
-    activePracticeMode = 'browse';
-    practiceFilter = 'all';
-    practiceStatusFilter = 'retake_new';
-    const statSel = document.getElementById('practice-status-filter');
-    if (statSel) statSel.value = 'retake_new';
-    switchTab('practice');
+    window.filterPracticeToLowestDomains('preset:lowest4', 'all');
   };
 
   window.activateRetakeMode = function() {
-    window.startAdaptiveWeakAreaSession(25);
+    window.startWeakAreaSprint(25, true);
   };
 
   // ---------------------------------------------------------------------
@@ -5365,7 +5772,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function getDeckCards(deckType) {
     if (!allQuestions.length) allQuestions = getQuestions();
     const blankSet = new Set(getUnansweredMockBlankQids());
-    const failedOctSet = new Set(['PCI DSS Overview', 'SAQ Reporting', 'Requirements', 'PCI Welcome']);
+    const failedOctSet = new Set(['PCI DSS Overview', 'SAQ Reporting', 'PCI Essentials', 'PCIP Welcome', 'PCI Welcome']);
 
     let base = [];
     if (deckType === 'traps_only') {
@@ -5634,8 +6041,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (/\b(11\.[23456]|ASV|vulnerability scan|penetration test|FIM|wireless|tamper-detection)\b/i.test(blob)) return 'req-11-scans-pentest-fim';
       return 'req-12-policy-tpsp-ir';
     }
-    if (ec === 'PCI Welcome') {
-      if (/\b(PCIP|CPE|Code of Professional|ethics|conflict of interest|Warning|Suspension|Revocation|portable)\b/i.test(blob)) return 'wel-pcip-ethics';
+    if (ec === 'PCIP Welcome' || ec === 'PCI Welcome') {
+      if (/\b(PCIP|CPE|Code of Professional|ethics|conflict of interest|Warning|Suspension|Revocation|portable|grace|retake|365)\b/i.test(blob)) return 'wel-pcip-ethics';
       return 'wel-council-assessors';
     }
     if (ec === 'PCI Essentials') {
@@ -5699,11 +6106,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const prevBaselineBoost = {
-      'PCI DSS Overview': 36,    // 50% prev exam (Critical)
-      'SAQ Reporting': 30,       // 57% prev exam (Critical)
-      'Requirements': 22,        // 60% prev exam (Critical)
-      'PCI Welcome': 16,         // 66% prev exam (High)
-      'PCI Essentials': 0,       // 80%
+      'PCIP Welcome': 38,        // 33% on 29 Dec (-33% drop — Critical)
+      'PCI Welcome': 38,         // Manifest alias for PCIP Welcome
+      'PCI DSS Overview': 36,    // 50% on 29 Dec (Stuck — Critical)
+      'SAQ Reporting': 34,       // 57% on 29 Dec (Stuck — Critical)
+      'PCI Essentials': 28,      // 60% on 29 Dec (-20% drop — Critical)
+      'Requirements': 10,        // 77% on 29 Dec (+17% passed — Light Maint.)
       'PCI Standard Overview': 0,// 80%
       'Reporting Fundamentals': 0// 100%
     };
@@ -7275,6 +7683,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return {
       appName: 'MY PCIP EXAM PREPARATION',
       standard: 'PCI DSS v4.0.1',
+      bankVersion: 'v8_160',
       exportedAt: new Date().toISOString(),
       completedQids: Array.from(completedQids),
       userAnswers,
@@ -7295,15 +7704,66 @@ document.addEventListener('DOMContentLoaded', () => {
       alert('Invalid backup file.');
       return;
     }
-    data.completedQids.forEach(id => completedQids.add(Number(id)));
-    if (data.userAnswers && typeof data.userAnswers === 'object') Object.assign(userAnswers, data.userAnswers);
-    if (data.userSubmitted && typeof data.userSubmitted === 'object') Object.assign(userSubmitted, data.userSubmitted);
+    const isLegacy700Backup = data.bankVersion !== 'v8_160' && (
+      data.completedQids.some(id => Number(id) > allQuestions.length)
+      || (Array.isArray(data.everIncorrectQids) && data.everIncorrectQids.some(id => Number(id) > allQuestions.length))
+    );
+    const mapImportedQid = rawId => {
+      const n = Number(rawId);
+      if (isLegacy700Backup) {
+        const mapped = legacyToNewQidMap.get(n);
+        return (mapped && validQidSet.has(mapped)) ? mapped : null;
+      }
+      return validQidSet.has(n) ? n : null;
+    };
+
+    data.completedQids.forEach(id => {
+      const nid = mapImportedQid(id);
+      if (nid) completedQids.add(nid);
+    });
+    if (data.userAnswers && typeof data.userAnswers === 'object') {
+      Object.keys(data.userAnswers).forEach(k => {
+        const nid = mapImportedQid(k);
+        if (nid) userAnswers[nid] = data.userAnswers[k];
+      });
+    }
+    if (data.userSubmitted && typeof data.userSubmitted === 'object') {
+      Object.keys(data.userSubmitted).forEach(k => {
+        const nid = mapImportedQid(k);
+        if (nid) userSubmitted[nid] = data.userSubmitted[k];
+      });
+    }
     completedQids.forEach(qid => { userSubmitted[qid] = true; });
-    if (Array.isArray(data.incorrectQids)) data.incorrectQids.forEach(id => { incorrectQids.add(Number(id)); everIncorrectQids.add(Number(id)); });
-    if (Array.isArray(data.everIncorrectQids)) data.everIncorrectQids.forEach(id => everIncorrectQids.add(Number(id)));
-    if (Array.isArray(data.bookmarks)) data.bookmarks.forEach(id => bookmarks.add(Number(id)));
-    if (data.revisionMeta && typeof data.revisionMeta === 'object') Object.assign(revisionMeta, data.revisionMeta);
-    if (data.questionNotes && typeof data.questionNotes === 'object') Object.assign(questionNotes, data.questionNotes);
+    if (Array.isArray(data.incorrectQids)) {
+      data.incorrectQids.forEach(id => {
+        const nid = mapImportedQid(id);
+        if (nid) { incorrectQids.add(nid); everIncorrectQids.add(nid); }
+      });
+    }
+    if (Array.isArray(data.everIncorrectQids)) {
+      data.everIncorrectQids.forEach(id => {
+        const nid = mapImportedQid(id);
+        if (nid) everIncorrectQids.add(nid);
+      });
+    }
+    if (Array.isArray(data.bookmarks)) {
+      data.bookmarks.forEach(id => {
+        const nid = mapImportedQid(id);
+        if (nid) bookmarks.add(nid);
+      });
+    }
+    if (data.revisionMeta && typeof data.revisionMeta === 'object') {
+      Object.keys(data.revisionMeta).forEach(k => {
+        const nid = mapImportedQid(k);
+        if (nid) revisionMeta[nid] = data.revisionMeta[k];
+      });
+    }
+    if (data.questionNotes && typeof data.questionNotes === 'object') {
+      Object.keys(data.questionNotes).forEach(k => {
+        const nid = mapImportedQid(k);
+        if (nid) questionNotes[nid] = data.questionNotes[k];
+      });
+    }
     if (data.scheduleChecks && typeof data.scheduleChecks === 'object') {
       Object.assign(scheduleChecks, data.scheduleChecks);
       saveScheduleChecks();
@@ -10123,9 +10583,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function isTelltaleInPastWrongOrFailed4(item) {
-    const failed4 = new Set(['PCI DSS Overview', 'SAQ Reporting', 'Requirements', 'PCI Welcome']);
     if (isTelltaleMatchedToPastMistake(item)) return true;
-    if (failed4.has(item.examCategory)) return true;
+    const normCat = normaliseExamCategoryName(item.examCategory);
+    if (LOWEST_FOUR_DOMAIN_SET.has(normCat)) return true;
     return false;
   }
 
@@ -10350,7 +10810,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else if (telltaleSelectedCategory !== 'all' && item.category !== telltaleSelectedCategory) {
         return false;
       }
-      if (telltaleSelectedExamCat !== 'all' && item.examCategory !== telltaleSelectedExamCat) {
+      if (telltaleSelectedExamCat !== 'all' && normaliseExamCategoryName(item.examCategory) !== normaliseExamCategoryName(telltaleSelectedExamCat)) {
         return false;
       }
       if (telltaleSearchTerm) {
@@ -10563,16 +11023,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   window.activateNewExpansionMode = function() {
-    practiceSession = null;
-    activePracticeMode = 'browse';
-    practiceFilter = 'all';
-    practiceStatusFilter = 'new_expansion';
-    practiceSearch = '';
-    practiceIndex = 0;
-    if (categoryFilterSelect) categoryFilterSelect.value = 'all';
-    if (practiceStatusSelect) practiceStatusSelect.value = 'new_expansion';
-    if (searchInput) searchInput.value = '';
-    switchTab('practice');
+    window.filterPracticeToLowestDomains('preset:lowest4', 'all');
   };
 
   // Instant Cheat Sheet Live Search & Highlighting

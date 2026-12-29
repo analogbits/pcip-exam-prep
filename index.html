@@ -187,8 +187,8 @@
 
           <div class="text-left lg:text-right text-xs text-slate-500 space-y-1 shrink-0">
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 font-semibold">
-              <span>📚 Question Bank:</span>
-              <strong id="dash-total-bank-count" class="text-slate-900">700 Questions</strong>
+              <span>📚 Verified Question Bank:</span>
+              <strong id="dash-total-bank-count" class="text-slate-900">160 Questions</strong>
             </div>
             <p class="text-[11px] text-slate-400">Practice benchmarks only — not official PCI SSC exam predictions.</p>
           </div>
@@ -204,11 +204,11 @@
             </div>
           </button>
 
-          <button type="button" onclick="window.startAdaptiveWeakAreaSession(20)" class="p-4 rounded-2xl border border-rose-200 bg-rose-600 hover:bg-rose-700 text-white text-left transition-colors cursor-pointer flex items-start gap-3 shadow-xs">
-            <span class="text-2xl leading-none mt-0.5">🎯</span>
+          <button type="button" onclick="window.startWeakAreaSprint(25, true)" class="p-4 rounded-2xl border border-rose-200 bg-rose-600 hover:bg-rose-700 text-white text-left transition-colors cursor-pointer flex items-start gap-3 shadow-xs">
+            <span class="text-2xl leading-none mt-0.5">🔥</span>
             <div>
-              <span class="font-extrabold text-sm sm:text-base block">2. Practise Weak Areas</span>
-              <span class="text-xs text-rose-100 block mt-0.5">Prioritises wrong, uncertain, low-accuracy &amp; due topics</span>
+              <span class="font-extrabold text-sm sm:text-base block">2. Practise Weak Areas (Sprint)</span>
+              <span class="text-xs text-rose-100 block mt-0.5">25-Q sprint: 92% SAQ, Overview, Essentials &amp; Welcome + 8% Reqs</span>
             </div>
           </button>
 
@@ -329,11 +329,14 @@
         <!-- Mode Pills -->
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
           <div class="flex flex-wrap items-center gap-1.5" id="practice-mode-pills">
-            <button type="button" data-pmode="quick" onclick="window.openPracticeMode('quick')" class="pmode-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white cursor-pointer">
+            <button type="button" data-pmode="sprint" onclick="window.openPracticeMode('sprint')" class="pmode-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white cursor-pointer">
+              🔥 Weak Area Sprint
+            </button>
+            <button type="button" data-pmode="quick" onclick="window.openPracticeMode('quick')" class="pmode-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
               💡 Quick Practice
             </button>
             <button type="button" data-pmode="weak" onclick="window.openPracticeMode('weak')" class="pmode-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
-              🎯 Weak Area Practice
+              🎯 Weak Adaptive
             </button>
             <button type="button" data-pmode="balanced" onclick="window.openPracticeMode('balanced')" class="pmode-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
               ⚖️ Balanced (All 7)
@@ -342,7 +345,7 @@
               📖 Learn &amp; Practise
             </button>
             <button type="button" data-pmode="browse" onclick="window.openPracticeMode('browse')" class="pmode-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
-              📚 Browse &amp; Search All
+              📚 Browse &amp; Filter
             </button>
           </div>
 
@@ -365,7 +368,7 @@
             <div class="w-full sm:w-auto">
               <label for="category-filter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Category / Simplified Group / Topic</label>
               <select id="category-filter" class="w-full sm:w-80 lg:w-96 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none">
-                <option value="all">All 7 Exam Categories (700 Questions)</option>
+                <option value="all">All 7 Exam Categories (160 Verified Questions)</option>
               </select>
             </div>
 
@@ -374,14 +377,13 @@
               <select id="practice-status-filter" class="w-full sm:w-64 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none">
                 <option value="unanswered">Unanswered Only</option>
                 <option value="all">All Questions (Answered &amp; Unanswered)</option>
-                <option value="new_expansion">🆕 160 New v4.0.1 Exam Questions (Q541–Q700)</option>
+                <option value="lowest4_domains">🔥 4 Lowest Retake Domains (&lt;75% · 108 Qs)</option>
+                <option value="scenarios">🎭 Scenario Questions Only (87 Qs)</option>
                 <option value="incorrect">Previously Incorrect (Active)</option>
                 <option value="difficult">Marked Difficult / Unsure / Guessed</option>
                 <option value="has_note">📝 Questions With My Personal Notes</option>
                 <option value="due_sr">Due for Spaced-Repetition Review</option>
-                <option value="scenarios">Exam Scenarios Only</option>
                 <option value="flagged_review">Flagged for Manual Quality Review</option>
-                <option value="retake_new">200 Targeted Retake &amp; Expansion Qs (Q501–Q700)</option>
                 <option value="equalize">Equalise Least-Attempted Categories</option>
                 <option value="answered">Answered Only</option>
               </select>
@@ -397,7 +399,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 text-xs">
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="font-bold text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-100">
-                <span id="practice-answered-count">0</span> / <span id="practice-total-available">700</span> Attempted (<span id="practice-progress-pct">0%</span>)
+                <span id="practice-answered-count">0</span> / <span id="practice-total-available">160</span> Attempted (<span id="practice-progress-pct">0%</span>)
               </span>
               <button id="practice-accuracy-badge" type="button" onclick="openScoreAnalyticsModal()" class="font-bold text-slate-700 bg-slate-50 hover:bg-indigo-50 px-2.5 py-1 rounded-lg border border-slate-200 inline-flex items-center gap-1.5 cursor-pointer">
                 <span>Practice Accuracy:</span>
@@ -1631,13 +1633,13 @@
           <div class="flex flex-wrap items-center gap-2 self-end md:self-auto">
             <select id="telltale-exam-cat-select" aria-label="Filter tell-tales by official PCIP exam category" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800">
               <option value="all">All 7 Exam Categories</option>
-              <option value="PCI DSS Overview">PCI DSS Overview (50% Prev)</option>
-              <option value="SAQ Reporting">SAQ Reporting (57% Prev)</option>
-              <option value="Requirements">Requirements (60% Prev)</option>
-              <option value="PCI Welcome">PCI Welcome (66% Prev)</option>
-              <option value="PCI Essentials">PCI Essentials (80% Prev)</option>
-              <option value="PCI Standard Overview">PCI Standard Overview (80% Prev)</option>
-              <option value="Reporting Fundamentals">Reporting Fundamentals (100% Prev)</option>
+              <option value="PCIP Welcome">PCIP Welcome (33% Dec / 66% Oct)</option>
+              <option value="PCI DSS Overview">PCI DSS Overview (50% Dec / 50% Oct)</option>
+              <option value="SAQ Reporting">SAQ Reporting (57% Dec / 57% Oct)</option>
+              <option value="PCI Essentials">PCI Essentials (60% Dec / 80% Oct)</option>
+              <option value="Requirements">Requirements (77% Dec / 60% Oct)</option>
+              <option value="PCI Standard Overview">PCI Standard Overview (80% Dec / 80% Oct)</option>
+              <option value="Reporting Fundamentals">Reporting Fundamentals (100% Dec / 100% Oct)</option>
             </select>
             <span id="telltale-count-badge" class="text-xs font-bold px-3 py-2 rounded-xl bg-slate-100 text-slate-700">55 Tell-Tales</span>
             <button id="telltale-toggle-all-btn" type="button" class="text-xs font-bold px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Expand All</button>
@@ -1751,8 +1753,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="questions.js?v=7.1.0"></script>
-  <script src="audio/cheat-audio-manifest.js?v=7.1.0"></script>
-  <script src="app.js?v=7.1.0"></script>
+  <script src="questions.js?v=8.0.0"></script>
+  <script src="audio/cheat-audio-manifest.js?v=8.0.0"></script>
+  <script src="app.js?v=8.0.0"></script>
 </body>
 </html>
