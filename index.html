@@ -442,39 +442,41 @@
     <div id="view-exam" class="hidden"></div>
 
     <!-- ========================================================== -->
-    <!-- VIEW 3: RAPID CRAM FLASHCARDS (SMART DECKS + 60 v4.0.1)     -->
+    <!-- VIEW 3: TRUE BITE-SIZED RAPID FLASHCARDS (TERM/CUE -> INSTANT ANSWER) -->
     <!-- ========================================================== -->
     <div id="view-flashcards" class="hidden max-w-3xl mx-auto space-y-5">
       <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-7 shadow-xs border border-slate-800 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-extrabold uppercase">⚡ Smart Revision Flashcards</span>
-          <span id="flashcard-deck-badge" class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200 text-xs font-bold">60 Cards</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 text-xs font-extrabold uppercase">⚡ True Bite-Sized Flashcards · Term ➔ Instant Rule</span>
+          <span id="flashcard-deck-badge" class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200 text-xs font-bold">80 Cards</span>
         </div>
-        <h2 class="text-xl sm:text-2xl font-black text-white">PCIP v4.0.1 Rapid Flashcards &amp; Past-Mistake Recall</h2>
-        <p class="text-xs sm:text-sm text-slate-300">Flip through your past wrong questions (including ones marked wrong once &amp; fixed after!), guessed items, your 4 failed 23 Oct exam areas, or all 60 core PCI DSS v4.0.1 cram cards.</p>
+        <h2 class="text-xl sm:text-2xl font-black text-white">Rapid-Fire PCI DSS v4.0.1 Flashcards</h2>
+        <p class="text-xs sm:text-sm text-slate-300">Short term, number, or scenario trigger on the front ➔ instant bold answer + 1-line trap on the back. Mark <strong>✓ Got It</strong> to shrink your pile down to just the ones you still hesitate on.</p>
 
-        <!-- 1-Click Smart Deck Quick-Switch Pills -->
+        <!-- 1-Click True Flashcard Sub-Decks -->
         <div class="flex flex-wrap gap-1.5 pt-1 text-xs" id="flashcard-quick-pills">
-          <button type="button" onclick="window.switchFlashcardDeck('priority_focus')" class="px-3 py-1.5 rounded-xl font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer">🔥 Priority Focus Mix</button>
-          <button type="button" onclick="window.switchFlashcardDeck('missed')" class="px-3 py-1.5 rounded-xl font-bold bg-rose-500/25 hover:bg-rose-500/35 text-rose-200 border border-rose-400/30 cursor-pointer">🕒 All Past Wrong (Active + Fixed)</button>
-          <button type="button" onclick="window.switchFlashcardDeck('fixed_after_wrong')" class="px-3 py-1.5 rounded-xl font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 cursor-pointer">🔄 Fixed After Wrong</button>
-          <button type="button" onclick="window.switchFlashcardDeck('guessed_unsure')" class="px-3 py-1.5 rounded-xl font-bold bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/30 cursor-pointer">? Guessed &amp; Unsure</button>
+          <button type="button" onclick="window.switchFlashcardDeck('core')" class="px-3 py-1.5 rounded-xl font-extrabold bg-emerald-400 hover:bg-emerald-300 text-slate-950 cursor-pointer">⚡ All 80 Rapid Cards</button>
+          <button type="button" onclick="window.switchFlashcardDeck('traps_only')" class="px-3 py-1.5 rounded-xl font-extrabold bg-rose-500 hover:bg-rose-400 text-white cursor-pointer">⚠️ Catch-Out Traps (22)</button>
+          <button type="button" onclick="window.switchFlashcardDeck('numbers_only')" class="px-3 py-1.5 rounded-xl font-bold bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-400/30 cursor-pointer">⏱️ Numbers &amp; Timeframes</button>
+          <button type="button" onclick="window.switchFlashcardDeck('saq_data_only')" class="px-3 py-1.5 rounded-xl font-bold bg-indigo-500/25 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/30 cursor-pointer">💳 SAQs &amp; Data Rules</button>
           <button type="button" onclick="window.switchFlashcardDeck('failed_oct_4')" class="px-3 py-1.5 rounded-xl font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 cursor-pointer">🎯 4 Failed Oct Areas</button>
-          <button type="button" onclick="window.switchFlashcardDeck('core')" class="px-3 py-1.5 rounded-xl font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 cursor-pointer">⚡ 60 Core Cram Cards</button>
+          <button type="button" onclick="window.switchFlashcardDeck('missed')" class="px-3 py-1.5 rounded-xl font-bold bg-white/10 hover:bg-white/20 text-rose-200 border border-rose-400/30 cursor-pointer">🔄 My Past Mistakes (Concept Cards)</button>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
         <div class="flex items-center gap-2 flex-1 min-w-[230px]">
-          <label for="flashcard-deck-select" class="text-xs font-bold text-slate-500 uppercase tracking-wider shrink-0">Deck:</label>
+          <label for="flashcard-deck-select" class="text-xs font-bold text-slate-500 uppercase tracking-wider shrink-0">Pile:</label>
           <select id="flashcard-deck-select" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500">
-            <option value="priority_focus">🔥 Priority Focus Mix (Past Wrong + Fixed-After + Guessed + 4 Failed Oct Areas)</option>
-            <option value="missed">🕒 All Past Wrong Questions (Still Wrong + Fixed After)</option>
-            <option value="fixed_after_wrong">🔄 Wrong Once, Fixed After Only (Verify Retention!)</option>
-            <option value="guessed_unsure">? My Guessed, Unsure &amp; Difficult Questions</option>
-            <option value="failed_oct_4">🎯 My 4 Failed 23 Oct Areas (Overview 50% · SAQ 57% · Reqs 60% · Welcome 66%)</option>
-            <option value="core">⚡ 60 Core PCI DSS v4.0.1 Cram Concepts</option>
-            <option value="questions">📚 Full 700 Questions Bank (Flip Q&amp;A)</option>
+            <option value="core" selected>⚡ All 80 Rapid Term, Number &amp; Trap Flashcards</option>
+            <option value="traps_only">⚠️ 22 Exam-Day Catch-Out Trap Flashcards</option>
+            <option value="numbers_only">⏱️ Numbers &amp; Testing Frequencies Flashcards</option>
+            <option value="saq_data_only">💳 SAQ Selector &amp; CHD/SAD Crypto Flashcards</option>
+            <option value="failed_oct_4">🎯 4 Failed 23 Oct Areas (Overview · SAQ · Reqs · Welcome)</option>
+            <option value="missed">🔄 My Past Mistakes — Concept Recall Cards (No Multiple Choice)</option>
+            <option value="fixed_after_wrong">🔄 Wrong Once, Fixed After — Retention Recall Cards</option>
+            <option value="guessed_unsure">? Guessed &amp; Unsure — Concept Recall Cards</option>
+            <option value="priority_focus">🔥 Combined 80 Rapid Cards + My Past Mistakes</option>
           </select>
         </div>
         <div class="flex items-center gap-2">
@@ -491,13 +493,13 @@
 
       <div class="flex items-center justify-between pt-1">
         <button id="flashcard-prev-btn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-slate-700 cursor-pointer">
-          ← Previous Card
+          ← Previous
         </button>
         <span class="text-xs font-bold text-slate-500">
-          Card <span id="flashcard-current">1</span> of <span id="flashcard-total">60</span>
+          Card <span id="flashcard-current">1</span> of <span id="flashcard-total">80</span>
         </span>
         <button id="flashcard-next-btn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 cursor-pointer">
-          Next Card →
+          Next →
         </button>
       </div>
     </div>
@@ -748,7 +750,7 @@
             <button type="button" onclick="window.startAllPreviouslyWrongSession(30)" class="px-3.5 py-2.5 rounded-2xl text-xs font-bold text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 cursor-pointer">
               🕒 Retest Past Wrong
             </button>
-            <button type="button" onclick="window.switchFlashcardDeck('priority_focus'); window.switchAppTab('flashcards');" class="px-3.5 py-2.5 rounded-2xl text-xs font-bold text-amber-950 bg-amber-100 hover:bg-amber-200 border border-amber-300 cursor-pointer">
+            <button type="button" onclick="window.switchFlashcardDeck('core'); window.switchAppTab('flashcards');" class="px-3.5 py-2.5 rounded-2xl text-xs font-bold text-amber-950 bg-amber-100 hover:bg-amber-200 border border-amber-300 cursor-pointer">
               ⚡ Flashcards
             </button>
           </div>
@@ -962,7 +964,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="window.startAllPreviouslyWrongSession(30)" class="text-xs font-bold text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-2 rounded-xl cursor-pointer">🕒 Retest All Past Wrong</button>
-            <button type="button" onclick="window.switchFlashcardDeck('priority_focus'); window.switchAppTab('flashcards');" class="text-xs font-bold text-amber-950 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-3 py-2 rounded-xl cursor-pointer">⚡ Priority Flashcards</button>
+            <button type="button" onclick="window.switchFlashcardDeck('core'); window.switchAppTab('flashcards');" class="text-xs font-bold text-amber-950 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-3 py-2 rounded-xl cursor-pointer">⚡ Priority Flashcards</button>
             <button type="button" data-target="cheat-exam-cram" class="section-audio-btn text-xs font-extrabold text-white bg-indigo-600 hover:bg-indigo-700 px-3.5 py-2 rounded-xl cursor-pointer shadow-2xs">🔊 Listen to Exam Cram</button>
           </div>
         </div>
@@ -1749,8 +1751,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="questions.js?v=7.0.0"></script>
-  <script src="audio/cheat-audio-manifest.js?v=7.0.0"></script>
-  <script src="app.js?v=7.0.0"></script>
+  <script src="questions.js?v=7.1.0"></script>
+  <script src="audio/cheat-audio-manifest.js?v=7.1.0"></script>
+  <script src="app.js?v=7.1.0"></script>
 </body>
 </html>
