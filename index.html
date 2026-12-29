@@ -509,7 +509,7 @@
             </span>
             <h2 class="text-2xl sm:text-3xl font-black">PCIP Master Cheat Sheet</h2>
             <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-              <strong>13-Hour Calm Focus Mode:</strong> 5 plain-English cards + conversational British tutor voiceover + Yellow-to-Green word spotter (no jargon walls). Switch to Full Reference anytime.
+              <strong>13-Hour Calm Focus Mode:</strong> All 7 official exam areas in 7 plain-English cards (weak areas first, plus strong-area refresh) + verified UK Neural tutor voiceover + Yellow-to-Green word spotter.
             </p>
           </div>
           <div class="inline-flex rounded-2xl bg-white/10 p-1.5 border border-white/15 shrink-0 self-start lg:self-center">
@@ -539,7 +539,7 @@
 
           <div class="flex flex-wrap items-center gap-1.5">
             <select id="tts-section-select" aria-label="Cheat sheet section to read" class="text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-2.5 py-2 max-w-[230px]">
-              <option value="cheat-calm-focus" selected>🌙 13-Hour Calm Plain-English Tutor</option>
+              <option value="cheat-calm-focus" selected>🌙 Calm Plain-English Tutor (All 7 Areas)</option>
               <option value="cheat-quick-telltales">⚡ Quick Tell-Tales &amp; 60s Numbers</option>
               <option value="dynamic-weak">🎯 My Dynamic Weak Areas (Live Neural Playlist)</option>
               <option value="all">📖 Entire Cheat Sheet (Calm + A–J)</option>
@@ -605,7 +605,7 @@
           <button id="cheatsheet-search-clear" type="button" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">✕ Clear</button>
         </div>
         <div class="flex flex-wrap gap-2 text-xs font-bold">
-          <a href="#cheat-calm-focus" onclick="window.openCheatSheetSection('cheat-calm-focus'); return false;" class="px-3 py-2 bg-emerald-600 rounded-xl border border-emerald-600 hover:bg-emerald-700 text-white">🌙 5 Plain-English Cards</a>
+          <a href="#cheat-calm-focus" onclick="window.openCheatSheetSection('cheat-calm-focus'); return false;" class="px-3 py-2 bg-emerald-600 rounded-xl border border-emerald-600 hover:bg-emerald-700 text-white">🌙 All 7 Areas (Plain English)</a>
           <a href="#cheat-quick-telltales" onclick="window.openCheatSheetSection('cheat-quick-telltales'); return false;" class="px-3 py-2 bg-amber-50 rounded-xl border border-amber-300 hover:border-amber-500 text-amber-900">⚡ Yellow ➔ Green Spotter</a>
           <a href="#cheatsheet-weak-areas-section" onclick="window.openCheatSheetSection('cheatsheet-weak-areas-section'); return false;" class="px-3 py-2 bg-indigo-600 rounded-xl border border-indigo-600 hover:bg-indigo-700 text-white">🎯 K. My Past Wrong &amp; Live Tutor</a>
           <a href="#cheat-12-requirements" onclick="window.openCheatSheetSection('cheat-12-requirements'); return false;" class="px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 hover:border-indigo-500 text-slate-700">A. 12 Reqs</a>
@@ -621,20 +621,20 @@
         </div>
       </div>
 
-      <!-- 🌙 13-HOUR CALM PLAIN-ENGLISH FOCUS (CONVERSATIONAL TUTOR — ZERO JARGON WALLS) -->
+      <!-- 🌙 13-HOUR CALM PLAIN-ENGLISH FOCUS (ALL 7 EXAM AREAS — CONVERSATIONAL TUTOR) -->
       <section id="cheat-calm-focus" class="cheat-section bg-white rounded-3xl border-2 border-emerald-500 shadow-sm p-6 sm:p-8 space-y-5">
         <div data-audio-seg="calm-intro" class="border-b border-slate-100 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-3 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-black uppercase tracking-wider">🌙 13-Hour Calm Focus · Plain English</span>
-              <span class="text-xs font-bold text-slate-500">Covers your 4 failed Oct sections + past wrong/guessed traps (~2 mins per card)</span>
+              <span class="px-3 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-black uppercase tracking-wider">🌙 Calm Plain-English Tutor · All 7 Exam Areas</span>
+              <span class="text-xs font-bold text-slate-500">Weak areas first (Cards 1–4) + complete strong-area refresh (Cards 5–7) · ~2m per card</span>
             </div>
-            <h3 class="text-xl sm:text-2xl font-black text-slate-900">5 Simple Things to Know Cold for Tomorrow's Exam</h3>
-            <p class="text-xs sm:text-sm text-slate-600">Press <strong>Listen to Calm Tutor</strong> to sit back and hear Hollie or Oliver explain each card in natural, unhurried British English — or tap <strong>🔊 Hear Card</strong> on any single topic.</p>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900">Complete 7-Card Plain-English Talk-Through (Every Exam Category)</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Press <strong>Listen to All 7 Areas</strong> to hear Hollie or Oliver calmly walk through the entire syllabus in natural British English — or tap <strong>🔊 Hear Card</strong> on any individual area.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button type="button" data-target="cheat-calm-focus" class="section-audio-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black text-white bg-emerald-600 hover:bg-emerald-700 cursor-pointer shadow-xs">
-              🎧 Listen to Calm Tutor (~11–12m)
+              🎧 Listen to All 7 Areas (~18m)
             </button>
             <button type="button" onclick="window.startAllPreviouslyWrongSession(30)" class="px-3.5 py-2.5 rounded-2xl text-xs font-bold text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 cursor-pointer">
               🕒 Retest Past Wrong
@@ -650,16 +650,16 @@
           <div data-audio-seg="calm-1-data" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-900 font-black text-xs">Fixes Oct 50% · PCI DSS Overview</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-900 font-black text-xs">🔴 Priority Weak Area · Oct 50% PCI DSS Overview</span>
                 <h4 class="font-black text-slate-900 text-base">1. Card Data Rules: What You Can Keep vs NEVER Keep</h4>
               </div>
               <button type="button" onclick="window.playCalmFocusSegment('calm-1-data')" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs cursor-pointer">🔊 Hear Card 1</button>
             </div>
             <ul class="space-y-2">
-              <li>🟢 <strong>Allowed to Keep (Cardholder Data — if needed &amp; protected):</strong> Card Number (<strong>PAN</strong>), Cardholder Name, Expiry Date, and the <strong>3-digit Service Code</strong> (sets chip/magstripe acceptance rules).</li>
-              <li>🔴 <strong>NEVER Keep After Authorisation (Sensitive Authentication Data):</strong> The printed 3/4-digit security code (<strong>CVV2 / CVC2 / CID</strong>), <strong>Full Magnetic-Stripe or Chip Track</strong>, and <strong>PIN / PIN Block</strong>. <strong>Never store them after authorisation — not even encrypted!</strong> <em>(Before authorisation finishes, any temporary copy must be strongly encrypted; only <strong>Issuing Banks</strong> ever have a post-auth exception.)</em></li>
-              <li>🖥️ <strong>Screen Display vs Saving on Disk:</strong> <strong>Masking</strong> (showing at most the <strong>first 6–8 BIN digits + last 4</strong>) is <strong>ONLY for screens and paper receipts</strong> — it does not protect files on disk! Saving PAN on disk requires <strong>Strong Encryption</strong> (split-knowledge + dual-control keys), <strong>Truncation</strong>, <strong>Tokens</strong>, or a <strong>Keyed Hash (HMAC + secret key)</strong> — plain SHA-256 fails.</li>
-              <li>⚠️ <strong>Two Classic Exam Traps:</strong> <strong>Full-disk encryption (BitLocker)</strong> counts <strong>ONLY on removable media</strong> (USB drives / backup tapes), never on live servers! And <strong>EMV chip cards</strong> generate a one-time dynamic code to stop cloning — they do <em>not</em> encrypt the card number.</li>
+              <li>🟢 <strong>Allowed to Keep (Cardholder Data — if needed &amp; protected):</strong> Card Number (<strong>PAN</strong> = 6–8 digit BIN + Account + 1 <strong>Luhn</strong> typo-check digit), Cardholder Name, Expiry Date, and the <strong>3-digit Service Code</strong> (sets chip/magstripe acceptance rules). <em>(AVS billing postcodes are NOT account data!)</em></li>
+              <li>🔴 <strong>NEVER Keep After Authorisation (Sensitive Authentication Data):</strong> Printed security code (<strong>CVV2 / CVC2 / CID</strong>), stripe/chip codes (<code>CVV1</code> / <code>iCVV</code>), <strong>Full Magnetic-Stripe or Chip Track</strong>, and <strong>PIN / PIN Block</strong>. <strong>Never store them after authorisation — not even encrypted, and not even for delayed shipping!</strong> <em>(Temporary pre-auth SAD must be strongly encrypted; only <strong>Issuing Banks</strong> ever have a post-auth exception.)</em></li>
+              <li>🖥️ <strong>Screen Display vs Saving on Disk:</strong> <strong>Masking</strong> (showing at most the <strong>first 6–8 BIN digits + last 4</strong>) is <strong>ONLY for screens and paper receipts</strong> (and remote desktop sessions must block copying displayed PANs). Saving PAN on disk requires <strong>Strong Encryption</strong> (split-knowledge + dual-control keys), <strong>Truncation</strong>, <strong>Tokens</strong>, or a <strong>Keyed Hash (HMAC + secret key)</strong> — plain SHA-256 fails.</li>
+              <li>⚠️ <strong>Two Classic Exam Traps:</strong> <strong>Full-disk encryption (BitLocker)</strong> counts <strong>ONLY on removable media</strong> (USB drives / backup tapes), never on live database servers! And <strong>EMV chip cards</strong> generate a one-time dynamic code to stop cloning — they do <em>not</em> encrypt the card number.</li>
             </ul>
           </div>
 
@@ -667,63 +667,95 @@
           <div data-audio-seg="calm-2-saq" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-900 font-black text-xs">Fixes Oct 57% · SAQ Reporting</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-900 font-black text-xs">🔴 Priority Weak Area · Oct 57% SAQ Reporting</span>
                 <h4 class="font-black text-slate-900 text-base">2. Picking the Right SAQ in 10 Seconds</h4>
               </div>
               <button type="button" onclick="window.playCalmFocusSegment('calm-2-saq')" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs cursor-pointer">🔊 Hear Card 2</button>
             </div>
             <ul class="space-y-2">
-              <li>🚨 <strong>Two Instant Knock-Outs to SAQ D:</strong> (1) Any <strong>Service Provider</strong> using an SAQ must ALWAYS use <strong>SAQ D for Service Providers</strong>. (2) Any merchant storing <strong>even one card number electronically</strong>, letting card data touch its <strong>server RAM</strong>, or mixing payment channels on an <strong>unsegmented flat network</strong> (like a hotel linking front-desk tills and office PCs) goes straight to <strong>SAQ D for Merchants</strong>. <em>(Locked <strong>paper receipts</strong> and <strong>processor tokens</strong> still allow short SAQs!)</em></li>
-              <li>🌐 <strong>Online Shopping:</strong> <strong>SAQ A</strong> = 100% URL redirect or third-party hosted iframe <em>(in v4.0.1 you confirm your page is protected from malicious scripts)</em>. <strong>SAQ A-EP</strong> = <strong>e-commerce ONLY</strong> (never phone orders) where your own server delivers the checkout HTML or Direct Post JavaScript.</li>
-              <li>💳 <strong>Physical Terminals &amp; Phone Orders:</strong> <strong>SAQ B</strong> = analogue phone line / imprinter <em>(internet VoIP kills SAQ B!)</em> · <strong>SAQ B-IP</strong> = standalone Ethernet / Wi-Fi / 4G card machine <em>(not wired to a till PC!)</em> · <strong>SAQ C</strong> = till PC running checkout software + card reader on an isolated network · <strong>SAQ C-VT</strong> = typing phone orders on a computer keyboard into a web browser Virtual Terminal <em>(no USB card reader!)</em> · <strong>SAQ P2PE</strong> = <strong>PCI-listed</strong> hardware P2PE terminal following its PIM manual <em>(unlisted vendor encryption fails!)</em>.</li>
+              <li>🚨 <strong>Two Instant Knock-Outs to SAQ D:</strong> (1) Any <strong>Service Provider</strong> using an SAQ must ALWAYS complete <strong>SAQ D for Service Providers</strong>. (2) Any merchant storing <strong>even one card number electronically</strong> (encrypted database, MP3 call recording), letting card data touch its <strong>server RAM</strong>, or mixing channels on an <strong>unsegmented flat network</strong> (like a hotel linking front-desk tills and office PCs) drops straight to <strong>SAQ D for Merchants</strong>. <em>(Locked <strong>paper receipts</strong> and <strong>processor tokens</strong> still allow short SAQs!)</em></li>
+              <li>🌐 <strong>Online Retail:</strong> <strong>SAQ A</strong> = 100% URL redirect or third-party hosted i-frame <em>(covers completely outsourced online &amp; mail/phone orders; v4.0.1 confirms your page is protected from malicious scripts)</em>. <strong>SAQ A-EP</strong> = <strong>online retail ONLY</strong> (never phone orders!) where your web server delivers the checkout HTML or Direct Post JavaScript.</li>
+              <li>💳 <strong>Physical Terminals &amp; Phone Orders:</strong> <strong>SAQ B</strong> = analogue landline / imprinter <em>(voice-over-IP disqualifies SAQ B!)</em> · <strong>SAQ B-IP</strong> = standalone PTS-approved Ethernet / Wi-Fi / 4G card machine <em>(not wired to a till PC!)</em> · <strong>SAQ C</strong> = till computer running checkout software + card reader on an isolated network · <strong>SAQ C-VT</strong> = typing phone orders on a PC keyboard into a web browser Virtual Terminal <em>(no USB card reader!)</em> · <strong>SAQ P2PE</strong> = <strong>PCI-listed</strong> hardware P2PE terminal following its PIM manual <em>(unlisted vendor encryption fails!)</em>.</li>
             </ul>
           </div>
 
           <!-- Calm Card 3 -->
-          <div data-audio-seg="calm-3-scope-standards" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div data-audio-seg="calm-3-reqs-1-6" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-950 font-black text-xs">Fixes Oct 50% + Your Missed 3DS / SSF / MPoC Qs</span>
-                <h4 class="font-black text-slate-900 text-base">3. What Is In Scope &amp; Which Companion PCI Standard Applies</h4>
+                <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-900 font-black text-xs">🔴 Priority Weak Area · Oct 60% Requirements (Part 1: Reqs 1–6)</span>
+                <h4 class="font-black text-slate-900 text-base">3. Requirements 1 to 6: Firewalls, Encryption, Malware &amp; Web Apps</h4>
               </div>
-              <button type="button" onclick="window.playCalmFocusSegment('calm-3-scope-standards')" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs cursor-pointer">🔊 Hear Card 3</button>
+              <button type="button" onclick="window.playCalmFocusSegment('calm-3-reqs-1-6')" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs cursor-pointer">🔊 Hear Card 3</button>
             </div>
             <ul class="space-y-2">
-              <li>🔭 <strong>Three Buckets Are Always In Scope:</strong> <strong>(1) CDE</strong> systems touching card data (including flat LANs &amp; VoIP phone systems taking spoken card numbers), <strong>(2) Connected-To</strong> systems, and <strong>(3) Security-Impacting</strong> systems (firewalls, Active Directory login servers, DNS, NTP time servers, log servers). <strong>VLAN tags alone never reduce scope</strong> — block traffic with firewall rules and pen-test segmentation <strong>once a year for Merchants</strong> vs <strong>every 6 months for Service Providers</strong> <em>(and Appendix A3 Designated Entities)</em>.</li>
-              <li>🧰 <strong>Match Product ➔ PCI Standard:</strong> <strong>PTS</strong> = hardware card readers &amp; HSM vaults <em>(if PTS expires, keep existing terminals, just don't buy new ones)</em> · <strong>SSF</strong> <em>(Secure Software + Secure Software Lifecycle, replacing PA-DSS)</em> = commercial payment apps sold to merchants <em>(custom software built for just 1 merchant uses PCI DSS Req 6)</em> · <strong>MPoC</strong> = contactless tap + PIN on an everyday smartphone · <strong>3DS Core</strong> = 3 back-end servers (<strong>3DS Server, Directory Server, Access Control Server</strong>) · <strong>Key Injection Facility (PCI PIN)</strong> = audited room loading keys into PIN pads.</li>
-              <li>🚫 <strong>Fake Vendor Marketing Trap:</strong> The PCI Council <strong>NEVER</strong> certifies or lists general network firewalls, operating systems, or antivirus!</li>
+              <li>🧱 <strong>Req 1 (Network Security Controls) &amp; Req 2 (Hardening):</strong> Keep live network &amp; data-flow diagrams; deny traffic by default <strong>both inbound and outbound</strong>; block direct public internet access into card databases; run personal firewalls on roaming laptops; review firewall rules <strong>every 6 months</strong>. Disable unneeded services, change <strong>all vendor default passwords, SNMP strings &amp; Wi-Fi keys</strong> before going live, and encrypt admin logins with <strong>SSH or TLS — never Telnet</strong>.</li>
+              <li>🔒 <strong>Req 3 (Stored Data) &amp; Req 4 (Data in Transit):</strong> Set a strict retention limit with <strong>quarterly (3-month) disposal checks</strong> — and remember encrypted card numbers stay fully in scope whenever you hold the decryption keys! Encrypt card numbers across open public networks (internet, Wi-Fi, mobile) using <strong>TLS 1.2 or 1.3</strong>, keep a <strong>trusted TLS certificate inventory</strong>, and <strong>never send unprotected card numbers by email, SMS, or chat</strong>.</li>
+              <li>🛡️ <strong>Req 5 (Malware &amp; Phishing) &amp; Req 6 (Patching, WAF &amp; Browser Scripts):</strong> Run auto-updating anti-malware (check non-targeted platforms like mainframes periodically via a <strong>Targeted Risk Analysis</strong>), scan removable media, and enforce <strong>automated technical anti-phishing filters</strong> (<code>SPF</code>, <code>DKIM</code>, <code>DMARC</code>). Keep a software inventory, install <strong>critical/high security patches within 30 days</strong>, have custom code reviewed before release by someone other than the author, never use live card numbers in test environments, place a <strong>mandatory automated WAF</strong> in front of public web apps (manual code review alone banned!), and inventory + integrity-check every <strong>payment-page JavaScript</strong> file.</li>
             </ul>
           </div>
 
           <!-- Calm Card 4 -->
-          <div data-audio-seg="calm-4-controls-numbers" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div data-audio-seg="calm-4-reqs-7-12" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-900 font-black text-xs">Fixes Oct 60% · Requirements 1–12 &amp; MFA Trap</span>
-                <h4 class="font-black text-slate-900 text-base">4. Must-Know v4.0.1 Controls &amp; Easy Timeframe Ladder</h4>
+                <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-900 font-black text-xs">🔴 Priority Weak Area · Oct 60% Requirements (Part 2: Reqs 7–12 &amp; Numbers)</span>
+                <h4 class="font-black text-slate-900 text-base">4. Requirements 7 to 12: Logins, MFA, Logs, Scans &amp; Timeframe Ladder</h4>
               </div>
-              <button type="button" onclick="window.playCalmFocusSegment('calm-4-controls-numbers')" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs cursor-pointer">🔊 Hear Card 4</button>
+              <button type="button" onclick="window.playCalmFocusSegment('calm-4-reqs-7-12')" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs cursor-pointer">🔊 Hear Card 4</button>
             </div>
             <ul class="space-y-2">
-              <li>🔐 <strong>Logins &amp; MFA:</strong> <strong>12-character</strong> minimum passwords · lock for <strong>≥30 mins</strong> after <strong>≤10 failed tries</strong> · <strong>15-min</strong> idle lock · disable inactive IDs in <strong>90 days</strong>. <strong>MFA is mandatory for ALL human logins into the CDE</strong> — and <strong>when MFA is active, you do NOT need 90-day password changes</strong> <em>(90-day rotation is ONLY for password-only accounts without MFA!)</em>. Vendor support accounts stay <strong>disabled until needed</strong>; service accounts ban interactive human login; legacy shared admin accounts must log <strong>which individual</strong> used them.</li>
-              <li>🛡️ <strong>Web &amp; Email Defences:</strong> Automated technical <strong>anti-phishing</strong> filters (SPF/DKIM/DMARC) + annual staff phishing training · <strong>Mandatory automated WAF</strong> in front of public web apps (manual code review alone banned) · <strong>Payment-page JavaScript</strong> inventory, integrity check &amp; <strong>weekly</strong> tamper monitoring.</li>
-              <li>⏱️ <strong>Simple Timeframe Ladder:</strong> <strong>Daily</strong> = automated CDE &amp; security log reviews · <strong>Weekly</strong> = file-integrity &amp; payment-page tamper checks · <strong>30 Days</strong> = critical/high security patches · <strong>Every 3 Months (90d)</strong> = rogue Wi-Fi checks (even with a no-Wi-Fi policy!), card data disposal, <strong>authenticated</strong> internal scans, external <strong>ASV scans (&lt; 4.0)</strong>, CCTV &amp; visitor logs · <strong>Every 6 Months</strong> = firewall rules, user access reviews, <strong>Service Provider</strong> scope &amp; segmentation · <strong>Every 12 Months</strong> = <strong>12m logs (3m immediate)</strong>, policies, pen-tests, <strong>Merchant</strong> scope &amp; segmentation, TRAs, incident response test <em>(and run incident response if stray PAN turns up outside the CDE)</em>.</li>
+              <li>🔐 <strong>Req 7 (Least Privilege) &amp; Req 8 (Logins &amp; MFA):</strong> Review all human user privileges <strong>every 6 months</strong>. Unique IDs · revoke leavers immediately · disable inactive IDs in <strong>90 days</strong> · <strong>15-min</strong> idle lock · lock for <strong>≥30 mins</strong> after <strong>≤10 failed tries</strong> · <strong>12-character</strong> passwords (8 only if hardware-limited). <strong>MFA is mandatory for ALL human logins into the CDE</strong> — and <strong>when MFA is active, 90-day password changes are NOT required</strong> <em>(90-day rotation is ONLY for password-only accounts without MFA!)</em>. Keep vendor accounts <strong>disabled until needed</strong>; ban interactive human login on service accounts; log <strong>individual attribution</strong> on legacy shared admin IDs.</li>
+              <li>📹 <strong>Req 9 (Physical) &amp; Req 10 (Logging):</strong> Escort badged visitors, keep <strong>CCTV &amp; visitor logs 90 days</strong>, inventory stored media annually, cross-cut shred paper, and check card readers for skimming per TRA. Sync clocks via <strong>NTP</strong>, run <strong>automated daily log reviews</strong> of CDE &amp; security servers, retain <strong>12 months of logs (3 months immediately available)</strong>, and alert promptly on <strong>critical security control failures</strong> for both Service Providers and Merchants.</li>
+              <li>⏱️ <strong>Req 11 (Testing), Req 12 (Governance) &amp; Timeframe Ladder:</strong> <strong>Weekly</strong> = file-integrity &amp; payment-page tamper checks · <strong>Every 3 Months</strong> = rogue Wi-Fi checks (even with a no-wireless policy!), <strong>authenticated</strong> internal scans &amp; external <strong>ASV scans (&lt; 4.0)</strong> · <strong>Every 6 Months</strong> = firewall rules, user access, <strong>Service Provider</strong> scope &amp; segmentation · <strong>Every 12 Months</strong> = pen-tests, <strong>Merchant</strong> scope &amp; segmentation, policies, TRAs, cipher &amp; end-of-life reviews, phishing training &amp; incident response test <em>(isolate breached hosts without rebooting; launch incident response if stray card numbers turn up outside the CDE)</em> · <strong>Req 12.8</strong> (customer managing vendors) vs <strong>Req 12.9</strong> (Service Provider written acknowledgment to customers).</li>
             </ul>
           </div>
 
           <!-- Calm Card 5 -->
-          <div data-audio-seg="calm-5-audits-roles" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div data-audio-seg="calm-5-welcome-essentials" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-950 font-black text-xs">Fixes Oct 66% Welcome + ROC / Customised Traps</span>
-                <h4 class="font-black text-slate-900 text-base">5. Who Does What, ROC Verdicts &amp; Customised vs Compensating</h4>
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-950 font-black text-xs">🟡/🟢 Complete Coverage · Oct 66% PCI Welcome + Oct 80% PCI Essentials</span>
+                <h4 class="font-black text-slate-900 text-base">5. PCI Council, Payment Brands, Transaction Flow &amp; Credentials</h4>
               </div>
-              <button type="button" onclick="window.playCalmFocusSegment('calm-5-audits-roles')" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs cursor-pointer">🔊 Hear Card 5</button>
+              <button type="button" onclick="window.playCalmFocusSegment('calm-5-welcome-essentials')" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs cursor-pointer">🔊 Hear Card 5</button>
             </div>
             <ul class="space-y-2">
-              <li>🏛️ <strong>PCI SSC vs Payment Brands:</strong> <strong>PCI SSC</strong> writes standards, qualifies assessors &amp; hosts validated lists (<strong>never fines or sets levels!</strong>). The <strong>5 Founding Brands</strong> (Visa <code>CISP</code>, Mastercard <code>SDP</code>, Amex <code>DSOP</code>, Discover <code>DISC</code>, JCB) &amp; <strong>Acquirers</strong> enforce compliance, levy fines, can escalate a breached small merchant to Level 1, and set tiers (<strong>&gt;6M/yr</strong> Merchant L1, <strong>&gt;300k/yr</strong> SP L1). Only the <strong>Issuing Bank</strong> approves/declines authorisation <em>(Clearing = batch records; Settlement = money moves)</em>.</li>
-              <li>🎓 <strong>Credentials &amp; Guidance:</strong> <strong>PCIP</strong> is personal &amp; portable across employers (<strong>3 yrs / 30 CPEs, ≥10/yr</strong>, cannot sign external ROCs), whereas <strong>ISA</strong> ends when you leave your sponsoring employer. <strong>Information Supplements</strong> give helpful guidance — they never override PCI DSS.</li>
-              <li>📋 <strong>ROC Verdicts, Sampling &amp; Approaches:</strong> <strong>In Place with Remediation</strong> = failed during audit, fixed + root-cause BAU process fixed <em>before</em> ROC closes · <strong>Not Applicable</strong> = doesn't exist (document why; full Compliant Executive-signed AOC ok!) · <strong>Not Tested</strong> = <strong>Partial Assessment ONLY</strong> (blocks a full Compliant AOC!) · <strong>1 sampled server fails</strong> = fix the <strong>entire population</strong>. <strong>Compensating Control</strong> needs a technical/business constraint (<em>never cost!</em>) and <strong>IS allowed on SAQs</strong>; <strong>Customised Approach</strong> needs <strong>no constraint</strong>, QSA writes custom tests + special TRA, and is <strong>ROC ONLY (banned on all SAQs &amp; post-auth SAD!)</strong>.</li>
+              <li>🏛️ <strong>PCI SSC vs Payment Brands &amp; Acquirers:</strong> Founded by <strong>5 Founding Brands</strong> (Visa <code>CISP</code>, Mastercard <code>SDP</code>, Amex <code>DSOP</code>, Discover <code>DISC</code>, JCB + Strategic Member UnionPay). <strong>PCI SSC</strong> writes standards, qualifies &amp; polices assessors, and hosts public lists (<strong>never fines merchants or sets tiers!</strong>). <strong>Brands &amp; Acquirers</strong> enforce compliance, impose fines, can escalate a breached small merchant to Level 1, and set tiers (<strong>&gt;6M/yr</strong> Merchant L1 across all channels; <strong>&gt;300k/yr</strong> Service Provider L1).</li>
+              <li>💳 <strong>3 Payment Steps &amp; Card Networks:</strong> <strong>1. Authorisation</strong> (approved/declined <strong>solely by the Issuing Bank</strong>) ➔ <strong>2. Clearing</strong> (batch records &amp; interchange) ➔ <strong>3. Settlement</strong> (money moves into merchant's account; <strong>Chargebacks</strong> reverse disputed settled payments). <strong>4-Party Open-Loop</strong> (Visa/Mastercard separate Issuers &amp; Acquirers) vs <strong>3-Party Closed-Loop</strong> (direct Amex/Discover act as both) · <strong>PayFacs</strong> board sub-merchants and are <strong>Service Providers</strong>.</li>
+              <li>🎓 <strong>All PCI Credentials &amp; Guidance:</strong> <strong>PCIP</strong> = personal &amp; portable across employers (<strong>3 yrs / 30 CPEs, ≥10/yr</strong>, keep CPE proof 12m, annual fee, <strong>cannot sign external ROCs</strong>; former employer diagrams stay confidential!) · <strong>ISA</strong> = ends when you leave your sponsoring employer · <strong>QSA</strong> = independent 3rd-party ROC auditor (<strong>AQSA</strong> mentored) · <strong>ASV</strong> = quarterly external scanner · <strong>QIR</strong> = POS installer · <strong>PFI</strong> = breach forensics · <strong>QPA</strong> = PIN auditor. <strong>Information Supplements / SIG papers</strong> never override PCI DSS!</li>
+            </ul>
+          </div>
+
+          <!-- Calm Card 6 -->
+          <div data-audio-seg="calm-6-scope-standards" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-950 font-black text-xs">🟢 Strong-Area Refresh · Scoping, Appendices A1–A3 &amp; Oct 80% Standards</span>
+                <h4 class="font-black text-slate-900 text-base">6. Scoping, Appendices A1–A3 &amp; All Companion PCI Standards</h4>
+              </div>
+              <button type="button" onclick="window.playCalmFocusSegment('calm-6-scope-standards')" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs cursor-pointer">🔊 Hear Card 6</button>
+            </div>
+            <ul class="space-y-2">
+              <li>🔭 <strong>Three Scope Buckets &amp; Appendices A1–A3:</strong> Scope = <strong>(1) CDE</strong> (card systems, flat LANs, voice-over-IP card calls) + <strong>(2) Connected-To</strong> + <strong>(3) Security-Impacting</strong> (firewalls, Active Directory, DNS, NTP, log servers). <strong>VLAN tags alone never isolate scope</strong> — use firewall rules and pen-test segmentation (<strong>12m Merchants / 6m Service Providers</strong>), and the <strong>entity itself</strong> confirms scope. <strong>Appendix A1</strong> = Multi-Tenant Service Providers · <strong>Appendix A2</strong> = SSL/early TLS banned except legacy POS terminals immune to known exploits · <strong>Appendix A3</strong> = Designated Entities (<strong>DESV</strong> — <strong>6-month</strong> segmentation pen-tests!).</li>
+              <li>🧰 <strong>Match Product ➔ Companion PCI Standard:</strong> <strong>PTS</strong> = tamper-resistant POI card readers (<code>SRED</code> encrypts at swipe) &amp; HSM vaults <em>(PTS expiry stops new sales, not existing use)</em> · <strong>P2PE</strong> = listed hardware-to-HSM encryption with <code>DUKPT</code> unique keys + merchant <code>PIM</code> · <strong>SSF</strong> (<code>Secure Software</code> + <code>Secure Software Lifecycle</code>, replacing <code>PA-DSS</code>) = commercial payment apps sold to merchants <em>(custom 1-merchant code uses PCI DSS Req 6)</em> · <strong>MPoC</strong> = contactless tap + PIN on commercial smartphones · <strong>3DS Core</strong> = 3 back-end servers (<strong>3DS Server, Directory Server, Access Control Server</strong>) · <strong>PCI PIN</strong> = PIN processing &amp; audited <strong>Key Injection Facilities (KIFs)</strong> · <strong>TSP</strong> = EMVCo token vaults.</li>
+              <li>🚫 <strong>Fake Vendor Marketing Trap:</strong> The PCI Council <strong>NEVER</strong> certifies or lists general network firewalls, operating systems, or antivirus!</li>
+            </ul>
+          </div>
+
+          <!-- Calm Card 7 -->
+          <div data-audio-seg="calm-7-reporting" class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-950 font-black text-xs">🟢 Strong-Area Refresh · Oct 100% Reporting Fundamentals + Guessing Traps</span>
+                <h4 class="font-black text-slate-900 text-base">7. ROC Verdicts, AOC, Sampling, Vendors &amp; Validation Approaches</h4>
+              </div>
+              <button type="button" onclick="window.playCalmFocusSegment('calm-7-reporting')" class="px-3 py-1 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 font-extrabold text-xs cursor-pointer">🔊 Hear Card 7</button>
+            </div>
+            <ul class="space-y-2">
+              <li>📋 <strong>5 ROC Verdicts &amp; Executive AOC:</strong> <strong>In Place</strong> · <strong>In Place with Remediation</strong> <em>(failed earlier, fixed + root-cause BAU process fixed before ROC closes)</em> · <strong>Not Applicable</strong> <em>(verified absent + documented why ➔ full Compliant AOC allowed!)</em> · <strong>Not Tested</strong> <em>(<strong>Partial Assessment ONLY</strong> — blocks a full Compliant AOC!)</em> · <strong>Not in Place</strong> <em>(Non-Compliant AOC + Part 4 Action Plan)</em>. An <strong>Executive-signed AOC</strong> accompanies <strong>both ROCs and SAQs</strong> (3 outcomes: <em>Compliant</em>, <em>Non-Compliant</em>, <em>Compliant with Legal Exception</em>; QSA workpapers kept <strong>≥3 years</strong>).</li>
+              <li>🔍 <strong>Sampling &amp; Third-Party Service Providers (TPSPs):</strong> <strong>Sampling</strong> is optional only across uniform BAU populations; the assessor picks a fresh sample <code>&gt;1</code> each year, and if <strong>even 1 sampled server fails</strong>, fix the <strong>entire population</strong>. <strong>TPSPs</strong> validate in only <strong>2 ways</strong>: share their own annual Service Provider AOC <em>(verify Part 2 covers your exact service!)</em> OR undergo on-demand testing inside each customer's audit (<strong>SOC 2 and ISO 27001 never count!</strong>).</li>
+              <li>⚖️ <strong>Compensating Controls vs Customised Approach:</strong> <strong>Compensating Control (Appendices B/C)</strong> = requires a genuine technical or business constraint (<strong>never cost!</strong>), goes above &amp; beyond other rules, and <strong>IS allowed on SAQs</strong>. <strong>Customised Approach (Appendices D/E)</strong> = needs <strong>no constraint</strong>, uses a Controls Matrix + <strong>Req 12.3.2</strong> TRA while the QSA/ISA writes custom tests <em>(vs <strong>Req 12.3.1</strong> TRA for flexible frequencies)</em>, and is <strong>ROC ONLY — banned on all SAQs and on post-auth SAD!</strong></li>
             </ul>
           </div>
         </div>
@@ -1608,8 +1640,8 @@
   </div>
 
   <!-- Scripts -->
-  <script src="questions.js?v=6.8.0"></script>
-  <script src="audio/cheat-audio-manifest.js?v=6.8.0"></script>
-  <script src="app.js?v=6.8.0"></script>
+  <script src="questions.js?v=6.9.0"></script>
+  <script src="audio/cheat-audio-manifest.js?v=6.9.0"></script>
+  <script src="app.js?v=6.9.0"></script>
 </body>
 </html>

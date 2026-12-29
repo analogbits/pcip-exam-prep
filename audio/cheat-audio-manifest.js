@@ -1,6 +1,6 @@
-// Auto-generated Studio British Neural Audio Manifest (13-Hour Calm Tutor + Top Exam Cram + Quick Section + Sections A-J + 24 Live Adaptive Weak-Area Modules)
+// Auto-generated Studio British Neural Audio Manifest (7-Area Calm Tutor + Phonetic Verified Sections A-J + 24 Live Weak-Area Modules)
 window.PCIP_CHEAT_AUDIO_MANIFEST = {
-  "version": "6.8.0",
+  "version": "6.9.0",
   "voices": {
     "hollie": {
       "label": "🎙️ Hollie — Studio British Female (Neural HD)",
@@ -258,121 +258,121 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
       "voices": {
         "hollie": {
           "src": "audio/hollie/cheat-saq-decision.mp3",
-          "duration": 192.168,
+          "duration": 193.032,
           "cues": [
             {
               "segId": "c-intro",
               "label": "Section C: SAQ Golden Rules",
               "start": 0.0,
-              "end": 36.504
+              "end": 36.624
             },
             {
               "segId": "c-saq-a",
               "label": "SAQ A",
-              "start": 36.504,
-              "end": 61.536
+              "start": 36.624,
+              "end": 62.064
             },
             {
               "segId": "c-saq-aep",
               "label": "SAQ A-EP",
-              "start": 61.536,
-              "end": 77.64
+              "start": 62.064,
+              "end": 78.432
             },
             {
               "segId": "c-saq-b",
               "label": "SAQ B",
-              "start": 77.64,
-              "end": 91.992
+              "start": 78.432,
+              "end": 92.784
             },
             {
               "segId": "c-saq-bip",
               "label": "SAQ B-IP",
-              "start": 91.992,
-              "end": 110.136
+              "start": 92.784,
+              "end": 110.928
             },
             {
               "segId": "c-saq-c",
               "label": "SAQ C",
-              "start": 110.136,
-              "end": 125.496
+              "start": 110.928,
+              "end": 126.288
             },
             {
               "segId": "c-saq-cvt",
               "label": "SAQ C-VT",
-              "start": 125.496,
-              "end": 145.272
+              "start": 126.288,
+              "end": 146.064
             },
             {
               "segId": "c-saq-p2pe",
               "label": "SAQ P2PE",
-              "start": 145.272,
-              "end": 167.4
+              "start": 146.064,
+              "end": 168.192
             },
             {
               "segId": "c-saq-d",
               "label": "SAQ D (Merchants & Service Providers)",
-              "start": 167.4,
-              "end": 192.168
+              "start": 168.192,
+              "end": 193.032
             }
           ]
         },
         "oliver": {
           "src": "audio/oliver/cheat-saq-decision.mp3",
-          "duration": 175.488,
+          "duration": 176.328,
           "cues": [
             {
               "segId": "c-intro",
               "label": "Section C: SAQ Golden Rules",
               "start": 0.0,
-              "end": 33.408
+              "end": 33.48
             },
             {
               "segId": "c-saq-a",
               "label": "SAQ A",
-              "start": 33.408,
-              "end": 56.184
+              "start": 33.48,
+              "end": 56.592
             },
             {
               "segId": "c-saq-aep",
               "label": "SAQ A-EP",
-              "start": 56.184,
-              "end": 71.016
+              "start": 56.592,
+              "end": 71.688
             },
             {
               "segId": "c-saq-b",
               "label": "SAQ B",
-              "start": 71.016,
-              "end": 84.192
+              "start": 71.688,
+              "end": 84.864
             },
             {
               "segId": "c-saq-bip",
               "label": "SAQ B-IP",
-              "start": 84.192,
-              "end": 100.728
+              "start": 84.864,
+              "end": 101.472
             },
             {
               "segId": "c-saq-c",
               "label": "SAQ C",
-              "start": 100.728,
-              "end": 114.84
+              "start": 101.472,
+              "end": 115.584
             },
             {
               "segId": "c-saq-cvt",
               "label": "SAQ C-VT",
-              "start": 114.84,
-              "end": 132.744
+              "start": 115.584,
+              "end": 133.488
             },
             {
               "segId": "c-saq-p2pe",
               "label": "SAQ P2PE",
-              "start": 132.744,
-              "end": 153.216
+              "start": 133.488,
+              "end": 153.96
             },
             {
               "segId": "c-saq-d",
               "label": "SAQ D (Merchants & Service Providers)",
-              "start": 153.216,
-              "end": 175.488
+              "start": 153.96,
+              "end": 176.328
             }
           ]
         }
@@ -436,7 +436,7 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
       "voices": {
         "hollie": {
           "src": "audio/hollie/cheat-ecosystem-roles.mp3",
-          "duration": 126.84,
+          "duration": 127.296,
           "cues": [
             {
               "segId": "e-intro",
@@ -448,19 +448,19 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "segId": "e-gov",
               "label": "Governance & Transaction Entities",
               "start": 7.176,
-              "end": 76.392
+              "end": 76.848
             },
             {
               "segId": "e-roles",
               "label": "Qualified Assessor Roles (QSA, ISA, ASV, PCIP)",
-              "start": 76.392,
-              "end": 126.84
+              "start": 76.848,
+              "end": 127.296
             }
           ]
         },
         "oliver": {
           "src": "audio/oliver/cheat-ecosystem-roles.mp3",
-          "duration": 115.44,
+          "duration": 115.872,
           "cues": [
             {
               "segId": "e-intro",
@@ -472,13 +472,13 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "segId": "e-gov",
               "label": "Governance & Transaction Entities",
               "start": 6.672,
-              "end": 69.288
+              "end": 69.72
             },
             {
               "segId": "e-roles",
               "label": "Qualified Assessor Roles (QSA, ISA, ASV, PCIP)",
-              "start": 69.288,
-              "end": 115.44
+              "start": 69.72,
+              "end": 115.872
             }
           ]
         }
@@ -489,7 +489,7 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
       "voices": {
         "hollie": {
           "src": "audio/hollie/cheat-top-traps.mp3",
-          "duration": 232.2,
+          "duration": 232.272,
           "cues": [
             {
               "segId": "f-intro",
@@ -519,49 +519,49 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "segId": "f-trap-4",
               "label": "Trap 4: SAQ A vs SAQ A-EP",
               "start": 79.848,
-              "end": 101.784
+              "end": 101.808
             },
             {
               "segId": "f-trap-5",
               "label": "Trap 5: SAQ B vs SAQ B-IP",
-              "start": 101.784,
-              "end": 122.232
+              "start": 101.808,
+              "end": 122.304
             },
             {
               "segId": "f-trap-6",
               "label": "Trap 6: SAQ C vs SAQ C-VT",
-              "start": 122.232,
-              "end": 144.12
+              "start": 122.304,
+              "end": 144.192
             },
             {
               "segId": "f-trap-7",
               "label": "Trap 7: SAQ vs ROC vs AOC",
-              "start": 144.12,
-              "end": 168.696
+              "start": 144.192,
+              "end": 168.768
             },
             {
               "segId": "f-trap-8",
               "label": "Trap 8: Vuln Scanning vs Pen Testing",
-              "start": 168.696,
-              "end": 193.2
+              "start": 168.768,
+              "end": 193.272
             },
             {
               "segId": "f-trap-9",
               "label": "Trap 9: PCI SSC vs Payment Brands",
-              "start": 193.2,
-              "end": 212.616
+              "start": 193.272,
+              "end": 212.688
             },
             {
               "segId": "f-trap-10",
               "label": "Trap 10: Issuer vs Acquirer",
-              "start": 212.616,
-              "end": 232.2
+              "start": 212.688,
+              "end": 232.272
             }
           ]
         },
         "oliver": {
           "src": "audio/oliver/cheat-top-traps.mp3",
-          "duration": 211.848,
+          "duration": 211.968,
           "cues": [
             {
               "segId": "f-intro",
@@ -591,43 +591,43 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "segId": "f-trap-4",
               "label": "Trap 4: SAQ A vs SAQ A-EP",
               "start": 71.784,
-              "end": 92.016
+              "end": 92.112
             },
             {
               "segId": "f-trap-5",
               "label": "Trap 5: SAQ B vs SAQ B-IP",
-              "start": 92.016,
-              "end": 111.12
+              "start": 92.112,
+              "end": 111.24
             },
             {
               "segId": "f-trap-6",
               "label": "Trap 6: SAQ C vs SAQ C-VT",
-              "start": 111.12,
-              "end": 131.64
+              "start": 111.24,
+              "end": 131.76
             },
             {
               "segId": "f-trap-7",
               "label": "Trap 7: SAQ vs ROC vs AOC",
-              "start": 131.64,
-              "end": 154.224
+              "start": 131.76,
+              "end": 154.344
             },
             {
               "segId": "f-trap-8",
               "label": "Trap 8: Vuln Scanning vs Pen Testing",
-              "start": 154.224,
-              "end": 176.352
+              "start": 154.344,
+              "end": 176.472
             },
             {
               "segId": "f-trap-9",
               "label": "Trap 9: PCI SSC vs Payment Brands",
-              "start": 176.352,
-              "end": 194.04
+              "start": 176.472,
+              "end": 194.16
             },
             {
               "segId": "f-trap-10",
               "label": "Trap 10: Issuer vs Acquirer",
-              "start": 194.04,
-              "end": 211.848
+              "start": 194.16,
+              "end": 211.968
             }
           ]
         }
@@ -638,7 +638,7 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
       "voices": {
         "hollie": {
           "src": "audio/hollie/cheat-scoping-segmentation.mp3",
-          "duration": 147.696,
+          "duration": 147.888,
           "cues": [
             {
               "segId": "g-intro",
@@ -662,13 +662,13 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "segId": "g-standards",
               "label": "Companion PCI SSC Standards",
               "start": 109.608,
-              "end": 147.696
+              "end": 147.888
             }
           ]
         },
         "oliver": {
           "src": "audio/oliver/cheat-scoping-segmentation.mp3",
-          "duration": 133.32,
+          "duration": 133.944,
           "cues": [
             {
               "segId": "g-intro",
@@ -692,7 +692,7 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "segId": "g-standards",
               "label": "Companion PCI SSC Standards",
               "start": 98.688,
-              "end": 133.32
+              "end": 133.944
             }
           ]
         }
@@ -703,7 +703,7 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
       "voices": {
         "hollie": {
           "src": "audio/hollie/cheat-reporting-roc-aoc.mp3",
-          "duration": 233.112,
+          "duration": 231.984,
           "cues": [
             {
               "segId": "h-intro",
@@ -715,31 +715,31 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "segId": "h-roc-findings",
               "label": "The 5 PCI DSS v4.0.1 ROC Findings",
               "start": 12.648,
-              "end": 80.928
+              "end": 80.352
             },
             {
               "segId": "h-aoc-parts",
               "label": "AOC Parts 1–4 & 3 Compliance Outcomes",
-              "start": 80.928,
-              "end": 127.464
+              "start": 80.352,
+              "end": 126.984
             },
             {
               "segId": "h-ccw-vs-custom",
               "label": "Compensating Controls vs Customised Approach",
-              "start": 127.464,
-              "end": 176.424
+              "start": 126.984,
+              "end": 175.68
             },
             {
               "segId": "h-sampling-tpsp",
               "label": "Sampling Rules & TPSP Validation Options",
-              "start": 176.424,
-              "end": 233.112
+              "start": 175.68,
+              "end": 231.984
             }
           ]
         },
         "oliver": {
           "src": "audio/oliver/cheat-reporting-roc-aoc.mp3",
-          "duration": 212.208,
+          "duration": 210.432,
           "cues": [
             {
               "segId": "h-intro",
@@ -751,25 +751,25 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "segId": "h-roc-findings",
               "label": "The 5 PCI DSS v4.0.1 ROC Findings",
               "start": 11.112,
-              "end": 72.312
+              "end": 71.52
             },
             {
               "segId": "h-aoc-parts",
               "label": "AOC Parts 1–4 & 3 Compliance Outcomes",
-              "start": 72.312,
-              "end": 114.768
+              "start": 71.52,
+              "end": 114.0
             },
             {
               "segId": "h-ccw-vs-custom",
               "label": "Compensating Controls vs Customised Approach",
-              "start": 114.768,
-              "end": 160.512
+              "start": 114.0,
+              "end": 159.168
             },
             {
               "segId": "h-sampling-tpsp",
               "label": "Sampling Rules & TPSP Validation Options",
-              "start": 160.512,
-              "end": 212.208
+              "start": 159.168,
+              "end": 210.432
             }
           ]
         }
@@ -857,7 +857,7 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
       "voices": {
         "hollie": {
           "src": "audio/hollie/cheat-v401-changes.mp3",
-          "duration": 297.192,
+          "duration": 296.688,
           "cues": [
             {
               "segId": "j-intro",
@@ -869,31 +869,31 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "segId": "j-auth-mfa",
               "label": "Authentication, Passwords & Service Accounts (Req 8)",
               "start": 13.92,
-              "end": 77.304
+              "end": 76.944
             },
             {
               "segId": "j-web-phish",
               "label": "E-Commerce Skimming, Mandatory WAF & Anti-Phishing (Reqs 5, 6, 11)",
-              "start": 77.304,
-              "end": 134.04
+              "start": 76.944,
+              "end": 133.8
             },
             {
               "segId": "j-data-crypto",
               "label": "Account Data, Keyed Hashes, Disk Encryption & Inventories (Reqs 3, 4, 12)",
-              "start": 134.04,
-              "end": 216.864
+              "start": 133.8,
+              "end": 216.36
             },
             {
               "segId": "j-ops-sp",
               "label": "Authenticated Scans, Automated Logs, Unexpected PAN & Service Providers",
-              "start": 216.864,
-              "end": 297.192
+              "start": 216.36,
+              "end": 296.688
             }
           ]
         },
         "oliver": {
           "src": "audio/oliver/cheat-v401-changes.mp3",
-          "duration": 268.944,
+          "duration": 268.344,
           "cues": [
             {
               "segId": "j-intro",
@@ -905,25 +905,25 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "segId": "j-auth-mfa",
               "label": "Authentication, Passwords & Service Accounts (Req 8)",
               "start": 13.128,
-              "end": 70.584
+              "end": 70.248
             },
             {
               "segId": "j-web-phish",
               "label": "E-Commerce Skimming, Mandatory WAF & Anti-Phishing (Reqs 5, 6, 11)",
-              "start": 70.584,
-              "end": 122.688
+              "start": 70.248,
+              "end": 122.448
             },
             {
               "segId": "j-data-crypto",
               "label": "Account Data, Keyed Hashes, Disk Encryption & Inventories (Reqs 3, 4, 12)",
-              "start": 122.688,
-              "end": 196.992
+              "start": 122.448,
+              "end": 196.392
             },
             {
               "segId": "j-ops-sp",
               "label": "Authenticated Scans, Automated Logs, Unexpected PAN & Service Providers",
-              "start": 196.992,
-              "end": 268.944
+              "start": 196.392,
+              "end": 268.344
             }
           ]
         }
@@ -934,7 +934,7 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
       "voices": {
         "hollie": {
           "src": "audio/hollie/cheat-quick-telltales.mp3",
-          "duration": 398.616,
+          "duration": 400.152,
           "cues": [
             {
               "segId": "q-intro",
@@ -946,25 +946,25 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "segId": "q-numbers",
               "label": "60-Second PCI DSS v4.0.1 Numbers & Thresholds",
               "start": 15.912,
-              "end": 125.304
+              "end": 125.088
             },
             {
               "segId": "q-keywords-data-saq",
               "label": "Stem Keywords → Data, Crypto & SAQ Answers",
-              "start": 125.304,
-              "end": 268.68
+              "start": 125.088,
+              "end": 269.16
             },
             {
               "segId": "q-keywords-controls-gov",
               "label": "Stem Keywords → Action Verbs, Roles & Reporting Answers",
-              "start": 268.68,
-              "end": 398.616
+              "start": 269.16,
+              "end": 400.152
             }
           ]
         },
         "oliver": {
           "src": "audio/oliver/cheat-quick-telltales.mp3",
-          "duration": 362.688,
+          "duration": 363.984,
           "cues": [
             {
               "segId": "q-intro",
@@ -976,19 +976,19 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "segId": "q-numbers",
               "label": "60-Second PCI DSS v4.0.1 Numbers & Thresholds",
               "start": 14.64,
-              "end": 113.112
+              "end": 112.752
             },
             {
               "segId": "q-keywords-data-saq",
               "label": "Stem Keywords → Data, Crypto & SAQ Answers",
-              "start": 113.112,
-              "end": 244.344
+              "start": 112.752,
+              "end": 244.8
             },
             {
               "segId": "q-keywords-controls-gov",
               "label": "Stem Keywords → Action Verbs, Roles & Reporting Answers",
-              "start": 244.344,
-              "end": 362.688
+              "start": 244.8,
+              "end": 363.984
             }
           ]
         }
@@ -999,7 +999,7 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
       "voices": {
         "hollie": {
           "src": "audio/hollie/cheat-exam-cram.mp3",
-          "duration": 688.632,
+          "duration": 688.2,
           "cues": [
             {
               "segId": "cram-intro",
@@ -1011,43 +1011,43 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "segId": "cram-1-ecosystem",
               "label": "Card 1: PCI SSC, Brands, Flow & Credentials",
               "start": 11.16,
-              "end": 110.016
+              "end": 109.752
             },
             {
               "segId": "cram-2-data-scope",
               "label": "Card 2: CHD vs SAD, Scoping & Companion Standards",
-              "start": 110.016,
-              "end": 230.712
+              "start": 109.752,
+              "end": 230.952
             },
             {
               "segId": "cram-3-reqs-1-6",
               "label": "Card 3: Core Requirements 1–6",
-              "start": 230.712,
-              "end": 329.76
+              "start": 230.952,
+              "end": 330.0
             },
             {
               "segId": "cram-4-reqs-7-12",
               "label": "Card 4: Core Requirements 7–12",
-              "start": 329.76,
-              "end": 457.272
+              "start": 330.0,
+              "end": 456.984
             },
             {
               "segId": "cram-5-saq-roc",
               "label": "Card 5: SAQs, 5 ROC Findings, AOC & Approaches",
-              "start": 457.272,
-              "end": 599.496
+              "start": 456.984,
+              "end": 599.064
             },
             {
               "segId": "cram-6-numbers",
               "label": "Card 6: Master Timeframe Ladder",
-              "start": 599.496,
-              "end": 688.632
+              "start": 599.064,
+              "end": 688.2
             }
           ]
         },
         "oliver": {
           "src": "audio/oliver/cheat-exam-cram.mp3",
-          "duration": 626.472,
+          "duration": 625.992,
           "cues": [
             {
               "segId": "cram-intro",
@@ -1059,126 +1059,150 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
               "segId": "cram-1-ecosystem",
               "label": "Card 1: PCI SSC, Brands, Flow & Credentials",
               "start": 10.536,
-              "end": 101.184
+              "end": 100.968
             },
             {
               "segId": "cram-2-data-scope",
               "label": "Card 2: CHD vs SAD, Scoping & Companion Standards",
-              "start": 101.184,
-              "end": 209.88
+              "start": 100.968,
+              "end": 210.12
             },
             {
               "segId": "cram-3-reqs-1-6",
               "label": "Card 3: Core Requirements 1–6",
-              "start": 209.88,
-              "end": 299.184
+              "start": 210.12,
+              "end": 299.424
             },
             {
               "segId": "cram-4-reqs-7-12",
               "label": "Card 4: Core Requirements 7–12",
-              "start": 299.184,
-              "end": 414.024
+              "start": 299.424,
+              "end": 413.328
             },
             {
               "segId": "cram-5-saq-roc",
               "label": "Card 5: SAQs, 5 ROC Findings, AOC & Approaches",
-              "start": 414.024,
-              "end": 545.664
+              "start": 413.328,
+              "end": 545.184
             },
             {
               "segId": "cram-6-numbers",
               "label": "Card 6: Master Timeframe Ladder",
-              "start": 545.664,
-              "end": 626.472
+              "start": 545.184,
+              "end": 625.992
             }
           ]
         }
       }
     },
     "cheat-calm-focus": {
-      "title": "🌙 13-Hour Calm Plain-English Tutor (5 Key Exam Areas)",
+      "title": "🌙 13-Hour Calm Plain-English Tutor (All 7 Exam Areas)",
       "voices": {
         "hollie": {
           "src": "audio/hollie/cheat-calm-focus.mp3",
-          "duration": 746.544,
+          "duration": 1178.016,
           "cues": [
             {
               "segId": "calm-intro",
-              "label": "Welcome: 5 Simple Things to Know Cold",
+              "label": "Welcome: All 7 Exam Areas in Calm Plain English",
               "start": 0.0,
-              "end": 17.568
+              "end": 17.28
             },
             {
               "segId": "calm-1-data",
               "label": "1. Card Data Rules: What You Can Keep vs Never Keep",
-              "start": 17.568,
-              "end": 137.52
+              "start": 17.28,
+              "end": 160.704
             },
             {
               "segId": "calm-2-saq",
               "label": "2. Picking the Right SAQ in 10 Seconds",
-              "start": 137.52,
-              "end": 270.528
+              "start": 160.704,
+              "end": 307.32
             },
             {
-              "segId": "calm-3-scope-standards",
-              "label": "3. What Is In Scope & Which PCI Standard Applies",
-              "start": 270.528,
-              "end": 400.536
+              "segId": "calm-3-reqs-1-6",
+              "label": "3. Requirements 1 to 6: Firewalls, Encryption, Malware & Web",
+              "start": 307.32,
+              "end": 450.096
             },
             {
-              "segId": "calm-4-controls-numbers",
-              "label": "4. Must-Know v4.0.1 Controls & Timeframes",
-              "start": 400.536,
-              "end": 568.512
+              "segId": "calm-4-reqs-7-12",
+              "label": "4. Requirements 7 to 12: Logins, MFA, Logs, Scans & Timeframes",
+              "start": 450.096,
+              "end": 639.336
             },
             {
-              "segId": "calm-5-audits-roles",
-              "label": "5. Who Does What, ROC Verdicts & Validation Rules",
-              "start": 568.512,
-              "end": 746.544
+              "segId": "calm-5-welcome-essentials",
+              "label": "5. PCI Council, Payment Brands, Transaction Flow & Credentials",
+              "start": 639.336,
+              "end": 807.072
+            },
+            {
+              "segId": "calm-6-scope-standards",
+              "label": "6. Scoping, Appendices A1–A3 & Companion PCI Standards",
+              "start": 807.072,
+              "end": 987.84
+            },
+            {
+              "segId": "calm-7-reporting",
+              "label": "7. ROC Verdicts, AOC, Sampling, Vendors & Validation Paths",
+              "start": 987.84,
+              "end": 1178.016
             }
           ]
         },
         "oliver": {
           "src": "audio/oliver/cheat-calm-focus.mp3",
-          "duration": 678.864,
+          "duration": 1065.456,
           "cues": [
             {
               "segId": "calm-intro",
-              "label": "Welcome: 5 Simple Things to Know Cold",
+              "label": "Welcome: All 7 Exam Areas in Calm Plain English",
               "start": 0.0,
-              "end": 16.464
+              "end": 16.032
             },
             {
               "segId": "calm-1-data",
               "label": "1. Card Data Rules: What You Can Keep vs Never Keep",
-              "start": 16.464,
-              "end": 126.12
+              "start": 16.032,
+              "end": 146.88
             },
             {
               "segId": "calm-2-saq",
               "label": "2. Picking the Right SAQ in 10 Seconds",
-              "start": 126.12,
-              "end": 247.776
+              "start": 146.88,
+              "end": 280.872
             },
             {
-              "segId": "calm-3-scope-standards",
-              "label": "3. What Is In Scope & Which PCI Standard Applies",
-              "start": 247.776,
-              "end": 366.288
+              "segId": "calm-3-reqs-1-6",
+              "label": "3. Requirements 1 to 6: Firewalls, Encryption, Malware & Web",
+              "start": 280.872,
+              "end": 409.992
             },
             {
-              "segId": "calm-4-controls-numbers",
-              "label": "4. Must-Know v4.0.1 Controls & Timeframes",
-              "start": 366.288,
-              "end": 517.584
+              "segId": "calm-4-reqs-7-12",
+              "label": "4. Requirements 7 to 12: Logins, MFA, Logs, Scans & Timeframes",
+              "start": 409.992,
+              "end": 579.216
             },
             {
-              "segId": "calm-5-audits-roles",
-              "label": "5. Who Does What, ROC Verdicts & Validation Rules",
-              "start": 517.584,
-              "end": 678.864
+              "segId": "calm-5-welcome-essentials",
+              "label": "5. PCI Council, Payment Brands, Transaction Flow & Credentials",
+              "start": 579.216,
+              "end": 730.584
+            },
+            {
+              "segId": "calm-6-scope-standards",
+              "label": "6. Scoping, Appendices A1–A3 & Companion PCI Standards",
+              "start": 730.584,
+              "end": 893.64
+            },
+            {
+              "segId": "calm-7-reporting",
+              "label": "7. ROC Verdicts, AOC, Sampling, Vendors & Validation Paths",
+              "start": 893.64,
+              "end": 1065.456
             }
           ]
         }
@@ -1196,11 +1220,11 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
       "voices": {
         "hollie": {
           "src": "audio/hollie/weak/ov-scoping-cde.mp3",
-          "duration": 53.064
+          "duration": 53.472
         },
         "oliver": {
           "src": "audio/oliver/weak/ov-scoping-cde.mp3",
-          "duration": 47.712
+          "duration": 47.928
         }
       }
     },
@@ -1214,11 +1238,11 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
       "voices": {
         "hollie": {
           "src": "audio/hollie/weak/ov-segmentation-reduction.mp3",
-          "duration": 44.352
+          "duration": 44.112
         },
         "oliver": {
           "src": "audio/oliver/weak/ov-segmentation-reduction.mp3",
-          "duration": 40.176
+          "duration": 40.008
         }
       }
     },
@@ -1268,11 +1292,11 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
       "voices": {
         "hollie": {
           "src": "audio/hollie/weak/ov-approaches-tra.mp3",
-          "duration": 47.232
+          "duration": 46.944
         },
         "oliver": {
           "src": "audio/oliver/weak/ov-approaches-tra.mp3",
-          "duration": 43.968
+          "duration": 43.68
         }
       }
     },
@@ -1286,11 +1310,11 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
       "voices": {
         "hollie": {
           "src": "audio/hollie/weak/saq-ecommerce.mp3",
-          "duration": 45.888
+          "duration": 46.752
         },
         "oliver": {
           "src": "audio/oliver/weak/saq-ecommerce.mp3",
-          "duration": 42.048
+          "duration": 43.608
         }
       }
     },
@@ -1304,11 +1328,11 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
       "voices": {
         "hollie": {
           "src": "audio/hollie/weak/saq-terminals-pos.mp3",
-          "duration": 43.032
+          "duration": 43.728
         },
         "oliver": {
           "src": "audio/oliver/weak/saq-terminals-pos.mp3",
-          "duration": 40.056
+          "duration": 40.608
         }
       }
     },
@@ -1430,11 +1454,11 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
       "voices": {
         "hollie": {
           "src": "audio/hollie/weak/req-7-8-access-mfa.mp3",
-          "duration": 53.448
+          "duration": 52.992
         },
         "oliver": {
           "src": "audio/oliver/weak/req-7-8-access-mfa.mp3",
-          "duration": 47.952
+          "duration": 47.568
         }
       }
     },
@@ -1538,11 +1562,11 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
       "voices": {
         "hollie": {
           "src": "audio/hollie/weak/wel-council-assessors.mp3",
-          "duration": 52.896
+          "duration": 53.232
         },
         "oliver": {
           "src": "audio/oliver/weak/wel-council-assessors.mp3",
-          "duration": 47.928
+          "duration": 48.336
         }
       }
     },
@@ -1592,11 +1616,11 @@ window.PCIP_CHEAT_AUDIO_MANIFEST = {
       "voices": {
         "hollie": {
           "src": "audio/hollie/weak/std-companion-standards.mp3",
-          "duration": 58.992
+          "duration": 60.888
         },
         "oliver": {
           "src": "audio/oliver/weak/std-companion-standards.mp3",
-          "duration": 54.576
+          "duration": 56.472
         }
       }
     },
